@@ -1,0 +1,71 @@
+tool_id: ai_ml.evaluation.reciprocal_rank_mrr
+name: Mean Reciprocal Rank (MRR@K) Retrieval Scorer
+version: 1.0.0
+category: ai_ml
+subcategory: evaluation
+description: Compute exact Mean Reciprocal Rank (MRR@K) across ranked retrieval prediction
+  lists and gold relevant IDs.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Information Retrieval MRR@K Metric
+implementation_path: capabilities.ai_ml.tools_phase7:reciprocal_rank_mrr
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - queries
+  properties:
+    queries:
+      type: array
+      minItems: 1
+      items:
+        type: object
+        required:
+        - ranked_ids
+        - relevant_ids
+    k:
+      type: integer
+      minimum: 1
+      maximum: 1000
+output_schema:
+  type: object
+  required:
+  - mrr
+  - hits_at_k_ratio
+  properties:
+    mrr:
+      type: number
+    hits_at_k_ratio:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: a1cb233f76c465e3337b6c93dc7403d3d5deba3294155f909ba1a050c099d542

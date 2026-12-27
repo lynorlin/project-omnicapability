@@ -1,0 +1,68 @@
+tool_id: devops.observability.log_rate_burst_detect
+name: Incident Log Timestamp Error-Rate Spike Detector
+version: 1.0.0
+category: devops
+subcategory: cicd_observability
+description: Bucket sorted epoch-second error event timestamps into minute windows
+  and detect peak spike factor vs median baseline.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Log-Rate Minute Bucketing Spike Detection
+implementation_path: capabilities.devops.tools_phase7:log_rate_burst_detect
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - epoch_seconds
+  properties:
+    epoch_seconds:
+      type: array
+      minItems: 3
+      items:
+        type: number
+        minimum: 0
+output_schema:
+  type: object
+  required:
+  - peak_per_min
+  - median_per_min
+  - burst_ratio
+  properties:
+    peak_per_min:
+      type: integer
+    median_per_min:
+      type: number
+    burst_ratio:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: aa62b3d1308cc72bfe680e3cc728e505465cc39304046aedd0ee8d1754b5cc44

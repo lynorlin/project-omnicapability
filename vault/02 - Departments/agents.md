@@ -2,8 +2,8 @@
 department_id: agents
 title: "AI Agent Development"
 target_tools: 3000
-registered_tools: 32
-verified_tools: 32
+registered_tools: 36
+verified_tools: 36
 tags: [department, agents]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, agents]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 3,000
-- **Currently Registered:** 32
-- **Verified Countable:** 32
+- **Currently Registered:** 36
+- **Verified Countable:** 36
 - **Module Directory:** `capabilities/agents`
 
 ## Taxonomy Subcategories & Families
@@ -35,6 +35,7 @@ Families: `working_memory_compact`, `episodic_search`, `tool_ranking`, `executio
 - **`agents.collaboration.consensus_vote`** (VERIFIED, `local_free`) — Multi-Agent Weighted Consensus Aggregator: Aggregate candidate answers from multiple agents using weighted voting and compute agreement entropy.
 - **`agents.collaboration.contract_net_bid`** (VERIFIED, `local_free`) — Contract-Net Multi-Agent Bid Ranker: Score and award task contracts among bidding specialist agents by capability match, inverse cost, and ETA.
 - **`agents.collaboration.handoff_pack`** (VERIFIED, `local_free`) — Agent-to-Agent Handoff Packet Builder: Construct a deterministic structured handoff bundle with goal, constraints, verified artifacts, and open risks.
+- **`agents.collaboration.round_robin_load_balance`** (VERIFIED, `local_free`) — Capacity-Bounded Worker Agent Least-Loaded Assigner: Assign pending tasks greedily to available agents sorted by lowest current load respecting max slot limits.
 - **`agents.config.manifest_validate`** (VERIFIED, `local_free`) — Agent Manifest Least-Privilege Validator: Validate an agent manifest for required role/goal fields, unknown permissions, and unguarded wildcard privileges.
 - **`agents.eval.trajectory_efficiency`** (VERIFIED, `local_free`) — Agent Execution Trajectory Step & Error Efficiency Scorer: Score completed agent tool-call trace against optimal step count, penalizing retries and failed calls.
 - **`agents.execution.call_validate`** (VERIFIED, `local_free`) — Structured Tool-Call Argument Verifier: Validate model-generated JSON tool arguments against a target JSON Schema before runtime execution.
@@ -44,10 +45,12 @@ Families: `working_memory_compact`, `episodic_search`, `tool_ranking`, `executio
 - **`agents.memory.episodic_dedup_merge`** (VERIFIED, `local_free`) — Episodic Agent Memory Deduplicator: Merge multiple agent episodic records while deduplicating high-overlap events and preserving provenance.
 - **`agents.memory.episodic_timeline_slice`** (VERIFIED, `local_free`) — Episodic Memory Time-Window & Tag Filter: Filter timestamped agent episodic memory records by inclusive ISO start/end window and required tags.
 - **`agents.memory.salience_evict`** (VERIFIED, `local_free`) — Salience-Weighted Working Memory LRU Evictor: Retain top-K agent working memory records under a token budget by priority/salience weight and recency.
+- **`agents.memory.token_lru_evict`** (VERIFIED, `local_free`) — Agent Context Budget Priority-LRU Memory Evictor: Select memory items to retain within a strict max token ceiling prioritizing pinned entries and higher priority/recency.
 - **`agents.memory.watermark_check`** (VERIFIED, `local_free`) — Context Window High-Watermark Tracker: Compute token saturation across system, tool schemas, memory, and turn history and recommend compaction triggers.
 - **`agents.observability.cost_budget_rollout`** (VERIFIED, `local_free`) — Multi-Step Agent Token Spend & Budget Ceiling Tracker: Compute itemized prompt + completion token spend across mixed local/commercial calls and check budget cap.
 - **`agents.observability.state_diff`** (VERIFIED, `local_free`) — Agent State Snapshot Diff Analyzer: Compare two structured agent state dictionaries and emit added, removed, and modified keys.
 - **`agents.observability.trace_critical_path`** (VERIFIED, `local_free`) — Execution Trace DAG Critical-Path Analyzer: Compute total critical-path duration and bottleneck span sequence across dependent agent execution spans.
+- **`agents.planning.dag_ready_frontier`** (VERIFIED, `local_free`) — Plan DAG Executable Ready-Frontier Selector: Given agent plan steps, dependencies, and completed step IDs, compute next parallelizable frontier steps.
 - **`agents.planning.dependency_order`** (VERIFIED, `local_free`) — Agent Task DAG Topological Scheduler: Compute a deterministic topological execution wave order across dependent agent subtasks and detect cycles.
 - **`agents.planning.gap_detect`** (VERIFIED, `local_free`) — Capability Coverage Gap Analyzer: Compare required subtask capabilities against available registered tool tags to identify unmet needs.
 - **`agents.planning.goal_conflict_detect`** (VERIFIED, `local_free`) — Agent Constraint & Subgoal Contradiction Detector: Detect incompatible boolean or numeric bounds across subgoal constraint dictionaries before planning execution.
@@ -62,5 +65,6 @@ Families: `working_memory_compact`, `episodic_search`, `tool_ranking`, `executio
 - **`agents.routing.specialist_match`** (VERIFIED, `local_free`) — Capability-Constrained Specialist Agent Router: Select the best specialist agent profile matching required capabilities and maximum permitted security tier.
 - **`agents.security.policy_enforce`** (VERIFIED, `local_free`) — Agent Capability Policy Gatekeeper: Evaluate a proposed tool call's required permissions and security tier against an agent's allowed policy.
 - **`agents.security.prompt_injection_scan`** (VERIFIED, `local_free`) — Untrusted Content Prompt-Injection Scanner: Scan retrieved web/document text for embedded instruction-override and credential-exfiltration patterns.
+- **`agents.security.tool_arg_path_jail`** (VERIFIED, `local_free`) — Agent Tool Argument Path Traversal & Null-Byte Jail: Verify candidate file path tool arguments stay strictly confined inside an authorized workspace root without traversal.
 - **`agents.security.url_allowlist_guard`** (VERIFIED, `local_free`) — Agent Outbound URL Allowlist & Spoof Guard: Validate agent fetch URLs against explicit hostname allowlists while blocking userinfo@ spoofing and private IPs.
 - **`agents.verification.claim_consistency`** (VERIFIED, `local_free`) — Multi-Agent Output Consistency Checker: Detect conflicting key-value assertions produced across independent agent reviews.

@@ -2,8 +2,8 @@
 department_id: business
 title: "Business and Finance"
 target_tools: 2000
-registered_tools: 32
-verified_tools: 32
+registered_tools: 36
+verified_tools: 36
 tags: [department, business]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, business]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 2,000
-- **Currently Registered:** 32
-- **Verified Countable:** 32
+- **Currently Registered:** 36
+- **Verified Countable:** 36
 - **Module Directory:** `capabilities/business`
 
 ## Taxonomy Subcategories & Families
@@ -41,13 +41,16 @@ Families: `cohort_retention`, `rfm_segmentation`, `okr_progress`
 - **`business.finance.cagr_calculate`** (VERIFIED, `local_free`) — Compound Annual Growth Rate (CAGR) Calculator: Calculate Compound Annual Growth Rate (CAGR) percentage between starting and ending values over N years.
 - **`business.finance.dcf_enterprise_value`** (VERIFIED, `local_free`) — Discounted Cash Flow (DCF) Terminal Valuation Model: Compute PV of explicit free cash flows plus Gordon Growth terminal value discounted at WACC.
 - **`business.finance.dupont_roe_decompose`** (VERIFIED, `local_free`) — 3-Step DuPont Return-on-Equity (ROE) Decomposer: Decompose Return on Equity into Net Profit Margin, Total Asset Turnover, and Financial Leverage multiplier.
+- **`business.finance.gross_margin_cohort_ltv`** (VERIFIED, `local_free`) — WACC-Discounted Cohort Customer Lifetime Value (LTV): Compute discounted present-value LTV factoring gross margin %, monthly churn %, and annual cost of capital.
 - **`business.finance.loan_amortization`** (VERIFIED, `local_free`) — Fixed-Rate Loan Amortization Schedule: Compute monthly payment, total interest, and principal/interest amortization schedule for a fixed-rate loan.
 - **`business.finance.margin_markup_convert`** (VERIFIED, `local_free`) — Gross Margin <-> Markup Pricing Calculator: Compute selling price, profit, and markup percentage from unit cost and target gross margin percentage.
 - **`business.finance.npv_irr`** (VERIFIED, `local_free`) — NPV & Internal Rate of Return (IRR) Calculator: Compute Net Present Value at a discount rate and solve Internal Rate of Return (IRR) via bisection over cash flows.
 - **`business.finance.payback_period`** (VERIFIED, `local_free`) — Investment Payback Period Calculator: Compute exact fractional payback period in periods from an initial outlay and periodic cash inflows.
 - **`business.finance.runway_burn`** (VERIFIED, `local_free`) — Cash Runway & Net Burn Modeler: Simulate monthly cash balance and runway duration given starting cash, operating burn, revenue, and monthly revenue growth.
+- **`business.finance.saas_quick_ratio`** (VERIFIED, `local_free`) — SaaS Revenue Quick Ratio & Growth Efficiency Scorer: Compute SaaS Quick Ratio = (New MRR + Expansion MRR) / (Churned MRR + Contraction MRR) and net MRR delta.
 - **`business.finance.wacc_cost_capital`** (VERIFIED, `local_free`) — Corporate WACC & Tax-Shield Cost of Capital Calculator: Compute market-weighted WACC from equity value, debt value, cost of equity, pre-tax cost of debt, and tax rate.
 - **`business.finance.working_capital_ccc`** (VERIFIED, `local_free`) — Working Capital Cash Conversion Cycle (DIO/DSO/DPO) Analyzer: Compute DIO, DSO, DPO, and net Cash Conversion Cycle (CCC = DIO + DSO - DPO) in days cleanly.
+- **`business.invoicing.early_payment_apr_equivalent`** (VERIFIED, `local_free`) — B2B Trade Credit Early-Payment Discount APR Analyzer: Calculate effective annualized APR of foregoing trade credit early-payment terms (e.g. 2/10 net 30).
 - **`business.metrics.rule_of_40_score`** (VERIFIED, `local_free`) — SaaS Rule of 40 Growth + Profitability Evaluator: Compute combined YoY revenue growth percentage plus operating margin percentage against the 40% SaaS benchmark.
 - **`business.ops.eoq_inventory`** (VERIFIED, `local_free`) — Economic Order Quantity (EOQ) Optimizer: Compute optimal Economic Order Quantity (EOQ), annual order count, and total inventory holding+ordering cost.
 - **`business.ops.invoice_calculate`** (VERIFIED, `local_free`) — Invoice Line-Item & Tax Calculator: Compute line-item totals, discount amount, sales tax/VAT, and invoice total from structured items.
@@ -57,6 +60,7 @@ Families: `cohort_retention`, `rfm_segmentation`, `okr_progress`
 - **`business.ops.sprint_capacity_plan`** (VERIFIED, `local_free`) — Engineering Team Effective Sprint Capacity Planner: Compute net deliverable team engineering hours subtracting PTO, ceremony overhead, and on-call reserve.
 - **`business.ops.tiered_volume_pricing`** (VERIFIED, `local_free`) — Graduated Volume Tier Pricing Calculator: Compute total order cost and effective unit price across graduated quantity pricing tiers.
 - **`business.ops.unit_price_compare`** (VERIFIED, `local_free`) — Procurement Vendor Unit-Cost Comparator: Normalize vendor quotes across different pack quantities and shipping fees to rank lowest effective unit cost.
+- **`business.planning.capacity_hiring_ramp`** (VERIFIED, `local_free`) — Quarterly New-Hire Onboarding Ramp Effective FTE Projector: Project effective ramped sales/engineering FTE across future quarters factoring multi-quarter ramp productivity.
 - **`business.planning.okr_progress`** (VERIFIED, `local_free`) — OKR Objective & Key-Result Rollup Scorer: Compute normalized [0.0..1.0] progress for each Key Result, weighted Objective score, and at-risk KRs.
 - **`business.pricing.van_westendorp_psm`** (VERIFIED, `local_free`) — Van Westendorp Price Sensitivity Meter Analyzer: Compute median acceptable price band (PMC to PME) and Optimal Price Point (OPP) from Van Westendorp survey responses.
 - **`business.sales.magic_number_saas`** (VERIFIED, `local_free`) — SaaS Go-to-Market Magic Number Efficiency Calculator: Evaluate quarterly net new ARR growth divided by prior-quarter S&M spend to score GTM scalability.

@@ -1,0 +1,71 @@
+tool_id: devops.containers.helm_values_required_lint
+name: Helm values.yaml Default Placeholder & Missing-Key Auditor
+version: 1.0.0
+category: devops
+subcategory: containers_iac
+description: Parse Helm values.yaml text, check required dotted key paths, and flag
+  unsafe default credentials ('changeme'/'password').
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Kubernetes Helm Deployment Configuration Hygiene
+implementation_path: capabilities.devops.tools_phase7:helm_values_required_lint
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - values_yaml
+  - required_paths
+  properties:
+    values_yaml:
+      type: string
+      minLength: 4
+    required_paths:
+      type: array
+      items:
+        type: string
+output_schema:
+  type: object
+  required:
+  - missing_paths
+  - placeholder_secrets
+  - clean
+  properties:
+    missing_paths:
+      type: array
+    placeholder_secrets:
+      type: array
+    clean:
+      type: boolean
+dependencies:
+- pyyaml
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 0e3bff547809dd9d7d3b0aa740a6a3b6946cd0bcfd14b74996171a99693c7a3e

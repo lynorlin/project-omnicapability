@@ -2,8 +2,8 @@
 department_id: reasoning
 title: "Reasoning and Optimization"
 target_tools: 500
-registered_tools: 32
-verified_tools: 32
+registered_tools: 36
+verified_tools: 36
 tags: [department, reasoning]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, reasoning]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 500
-- **Currently Registered:** 32
-- **Verified Countable:** 32
+- **Currently Registered:** 36
+- **Verified Countable:** 36
 - **Module Directory:** `capabilities/reasoning`
 
 ## Taxonomy Subcategories & Families
@@ -31,9 +31,11 @@ Families: `bayesian_update`, `pareto_frontier`, `topsis_mcda`, `dependency_resol
 
 - **`reasoning.constraints.csp_map_color`** (VERIFIED, `local_free`) — CSP Backtracking + MRV Graph Assignment Solver: Solve a finite-domain graph coloring / inequality Constraint Satisfaction Problem using backtracking with Minimum Remaining Values.
 - **`reasoning.constraints.dpll_sat_solve`** (VERIFIED, `local_free`) — DPLL Boolean SAT Solver (CNF): Solve a Boolean Conjunctive Normal Form (CNF) formula using Davis-Putnam-Logemann-Loveland (DPLL) with unit propagation.
+- **`reasoning.constraints.exact_cover_subset_sum`** (VERIFIED, `local_free`) — Exact Positive-Integer Subset-Sum DP Witness Solver: Solve whether a positive integer subset sums exactly to target S via dynamic programming and return witness subset.
 - **`reasoning.constraints.job_schedule_edf`** (VERIFIED, `local_free`) — Earliest Deadline First (EDF) Task Scheduler: Schedule single-machine jobs via Earliest Deadline First (minimizing max lateness) and report completion times and tardiness.
 - **`reasoning.constraints.nqueens_solve`** (VERIFIED, `local_free`) — N-Queens Constraint Satisfaction Placement Solver: Solve conflict-free N-Queens chess board placement for N in [4..14] using diagonal bitmask backtracking.
 - **`reasoning.decision.borda_rank_aggregate`** (VERIFIED, `local_free`) — Borda Count & Majority Social-Choice Rank Aggregator: Aggregate ranked preference ballots using Borda count scoring and report consensus winner.
+- **`reasoning.decision.condorcet_pairwise_winner`** (VERIFIED, `local_free`) — Condorcet Pairwise Tournament Preference Matrix & Winner Solver: Compute pairwise head-to-head ballot wins across ranked choices and detect strict Condorcet winner or cycle.
 - **`reasoning.decision.pareto_frontier`** (VERIFIED, `local_free`) — Multi-Objective Pareto Frontier Extractor: Identify non-dominated Pareto-optimal candidates across multiple numeric minimization/maximization objectives.
 - **`reasoning.decision.regret_minimax`** (VERIFIED, `local_free`) — Savage Minimax Regret Decision Criterion Solver: Compute column-wise opportunity loss regret table and select the alternative minimizing worst-case regret.
 - **`reasoning.decision.topsis_rank`** (VERIFIED, `local_free`) — TOPSIS Multi-Criteria Decision Ranker: Rank decision alternatives using TOPSIS (Euclidean distance to positive and negative ideal solutions).
@@ -53,11 +55,13 @@ Families: `bayesian_update`, `pareto_frontier`, `topsis_mcda`, `dependency_resol
 - **`reasoning.optimization.linear_program`** (VERIFIED, `local_free`) — SciPy HiGHS Linear Programming Solver: Minimize c^T x subject to A_ub x <= b_ub and non-negativity bounds using SciPy's HiGHS LP solver.
 - **`reasoning.probabilistic.bayesian_update`** (VERIFIED, `local_free`) — Discrete Bayesian Posterior Updater: Compute exact normalized Bayesian posterior probabilities over hypotheses given priors and likelihoods.
 - **`reasoning.probabilistic.entropy_kl_divergence`** (VERIFIED, `local_free`) — Discrete Shannon Entropy & KL Divergence Calculator: Compute Shannon entropy H(P), cross-entropy, and Kullback-Leibler divergence D_KL(P || Q) in bits cleanly.
+- **`reasoning.probabilistic.markov_absorption_steps`** (VERIFIED, `local_free`) — Absorbing Markov Chain Fundamental Matrix & Expected Steps Solver: Given transient transition submatrix Q and absorbing matrix R, compute fundamental N=(I-Q)^(-1), expected steps, and absorption probs.
 - **`reasoning.schedule.critical_path_cpm`** (VERIFIED, `local_free`) — Critical Path Method (CPM) Slack & Bottleneck Solver: Compute forward/backward passes (ES, EF, LS, LF, total float) across a task DAG and return critical-path tasks.
 - **`reasoning.scheduling.interval_partition_rooms`** (VERIFIED, `local_free`) — Minimum Resource / Interval Graph Coloring Solver: Compute exact minimum parallel workers or rooms required to schedule overlapping [start, end] tasks greedily.
 - **`reasoning.scheduling.weighted_interval_dp`** (VERIFIED, `local_free`) — Weighted Interval Maximum-Value DP Scheduler: Solve exact maximum-value set of non-overlapping [start, end, weight] jobs via DP + binary search.
 - **`reasoning.search.astar_grid`** (VERIFIED, `local_free`) — A* 2D Grid Shortest-Path Solver: Find an optimal shortest path on a 2D occupancy grid (0=open, 1=blocked) using A* with Manhattan heuristic.
 - **`reasoning.search.beam_search_graph`** (VERIFIED, `local_free`) — Bounded-Width Heuristic Beam Search Solver: Search a weighted state graph using fixed beam width B with per-state heuristic evaluation.
 - **`reasoning.search.dijkstra_graph`** (VERIFIED, `local_free`) — Dijkstra Weighted Directed Graph Shortest Path: Compute shortest weighted path and distance between source and target nodes in a non-negative weighted graph.
+- **`reasoning.search.levenshtein_edit_ops`** (VERIFIED, `local_free`) — Levenshtein Edit Distance & Step-by-Step Script Alignment: Compute minimum Wagner-Fischer Levenshtein edit distance and explicit match/substitute/insert/delete edit sequence.
 - **`reasoning.search.minimax_alphabeta`** (VERIFIED, `local_free`) — Alpha-Beta Pruning Minimax Game-Tree Solver: Evaluate a zero-sum two-player game tree using Minimax with Alpha-Beta pruning, returning optimal root value and move.
 - **`reasoning.symbolic.horn_forward_chain`** (VERIFIED, `local_free`) — Propositional Horn-Clause Forward Chainer: Execute deterministic forward-chaining modus ponens over propositional Horn rules (if premises then conclusion) from initial facts.

@@ -2,8 +2,8 @@
 department_id: research
 title: "Research and Education"
 target_tools: 2500
-registered_tools: 32
-verified_tools: 32
+registered_tools: 36
+verified_tools: 36
 tags: [department, research]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, research]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 2,500
-- **Currently Registered:** 32
-- **Verified Countable:** 32
+- **Currently Registered:** 36
+- **Verified Countable:** 36
 - **Module Directory:** `capabilities/research`
 
 ## Taxonomy Subcategories & Families
@@ -38,6 +38,7 @@ Families: `entity_cooccurrence`, `extractive_summary`, `glossary_builder`
 - **`research.citations.bibtex_parse`** (VERIFIED, `local_free`) — BibTeX Entry Parser: Parse BibTeX bibliography entries into structured metadata records (type, key, author, title, year).
 - **`research.citations.claim_verify_map`** (VERIFIED, `local_free`) — Claim-to-Evidence Provenance Matcher: Score candidate evidence passages against a factual claim using token overlap and identify top supporting citations.
 - **`research.citations.doi_validate`** (VERIFIED, `local_free`) — DOI Syntax Validator & Parser: Validate Digital Object Identifier (DOI) syntax and extract registrant prefix and suffix.
+- **`research.citations.ris_to_bibtex_convert`** (VERIFIED, `local_free`) — RIS Reference File to BibTeX Entry Transcoder: Parse RIS bibliography text (TY/TI/AU/PY/DO tags) cleanly into standard BibTeX @article entries.
 - **`research.education.bloom_classify`** (VERIFIED, `local_free`) — Bloom's Taxonomy Learning Objective Classifier: Classify educational prompts or rubric objectives across the 6 cognitive levels of Bloom's Taxonomy.
 - **`research.education.rubric_weighted_score`** (VERIFIED, `local_free`) — Academic Grading Rubric Weighted Percentage Calculator: Compute normalized weighted percentage grade and letter tier across multi-criterion assessment rubrics.
 - **`research.evidence.claim_overlap`** (VERIFIED, `local_free`) — Cross-Source Claim Polarity & Contradiction Scorer: Measure lexical concept overlap vs negation polarity divergence between two research claim statements.
@@ -45,8 +46,10 @@ Families: `entity_cooccurrence`, `extractive_summary`, `glossary_builder`
 - **`research.knowledge.concept_cooccurrence_graph`** (VERIFIED, `local_free`) — Abstract Sentence Concept Co-Occurrence Graph Builder: Construct weighted concept co-occurrence edges across sentences from academic abstracts.
 - **`research.knowledge.entity_cooccurrence`** (VERIFIED, `local_free`) — Sentence-Level Concept Co-occurrence Graph: Build an undirected weighted co-occurrence graph across sentences for a target list of concepts.
 - **`research.knowledge.glossary_extract`** (VERIFIED, `local_free`) — Acronym & Definition Glossary Extractor: Extract parenthetical acronyms 'Full Phrase (ACR)' from technical documents into a sorted glossary.
+- **`research.knowledge.tf_idf_cosine_pairs`** (VERIFIED, `local_free`) — Pairwise Abstract TF-IDF Document Similarity Matrix: Vectorize research abstracts with smooth IDF weights and return pairwise cosine similarity matrix & top matching pair.
 - **`research.learning.curriculum_topo_order`** (VERIFIED, `local_free`) — Curriculum Prerequisite Topological Sequencer: Sequence learning modules into valid study levels respecting prerequisite dependencies and flagging cycles.
 - **`research.learning.distractor_discrimination`** (VERIFIED, `local_free`) — Assessment Question Item Difficulty & Distractor Auditor: Compute psychometric p-value difficulty index and flag non-functioning zero-selection quiz distractors.
+- **`research.learning.f1_rubric_precision_recall`** (VERIFIED, `local_free`) — Exact Label-Set Micro/Macro Precision, Recall & F1 Grader: Compute exact set-based micro Precision, Recall, F1, and Jaccard overlap between predicted tags and gold answers.
 - **`research.learning.leitner_box_advance`** (VERIFIED, `local_free`) — Leitner Spaced-Repetition Box Promotion Simulator: Compute updated Leitner card box level (1-5) and day interval from a recall outcome sequence.
 - **`research.learning.quiz_from_facts`** (VERIFIED, `local_free`) — Deterministic Concept Flashcard & Quiz Builder: Generate multiple-choice review questions with plausible distractors from concept-definition pairs.
 - **`research.learning.sm2_schedule`** (VERIFIED, `local_free`) — SuperMemo SM-2 Spaced Repetition Scheduler: Compute next review interval, repetition count, and updated easiness factor using the SM-2 algorithm.
@@ -58,6 +61,7 @@ Families: `entity_cooccurrence`, `extractive_summary`, `glossary_builder`
 - **`research.stats.cohens_d_effect`** (VERIFIED, `local_free`) — Cohen's d Effect Size Calculator: Compute Cohen's d standardized mean difference, pooled standard deviation, and magnitude tier for two experimental groups.
 - **`research.stats.cohens_kappa`** (VERIFIED, `local_free`) — Cohen's Kappa Inter-Rater Agreement Calculator: Compute observed agreement and Cohen's kappa statistic between two independent annotators.
 - **`research.stats.effect_size_hedges_g`** (VERIFIED, `local_free`) — Cohen's d & Small-Sample Hedges' g Effect Size Calculator: Compute pooled standard deviation, Cohen's d, and bias-corrected Hedges' g effect sizes between control and treatment groups.
+- **`research.stats.odds_ratio_2x2_ci`** (VERIFIED, `local_free`) — 2x2 Epidemiological Odds Ratio, Relative Risk & Woolf 95% CI: Compute exact 2x2 table Odds Ratio, Relative Risk, and Woolf log-scale 95% confidence interval cleanly.
 - **`research.stats.power_sample_size`** (VERIFIED, `local_free`) — Statistical Power Two-Sample Sample Size Estimator: Estimate required participants per arm for balanced two-group study given effect size d, alpha, and target power.
 - **`research.stats.rank_biserial_u_effect`** (VERIFIED, `local_free`) — Mann-Whitney Rank-Biserial Effect Size Estimator: Compute exact Mann-Whitney U statistic, p-value, and non-parametric rank-biserial correlation effect size r.
 - **`research.summary.extractive_tfidf`** (VERIFIED, `local_free`) — Extractive TF-IDF Text Summarizer: Select the top-K most informative sentences from a document using TF-IDF sentence scoring.

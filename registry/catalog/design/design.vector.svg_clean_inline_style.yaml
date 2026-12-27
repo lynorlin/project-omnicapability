@@ -1,0 +1,66 @@
+tool_id: design.vector.svg_clean_inline_style
+name: SVG Security Sanitizer & Explicit Dimension Normalizer
+version: 1.0.0
+category: design
+subcategory: vector_layout
+description: Strip embedded <script> tags and on* event handler attributes cleanly
+  from SVG markup via lxml.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- OWASP Inline SVG Active Script Sanitization
+implementation_path: capabilities.design.tools_phase7:svg_clean_inline_style
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - svg_text
+  properties:
+    svg_text:
+      type: string
+      minLength: 10
+output_schema:
+  type: object
+  required:
+  - sanitized_svg
+  - removed_scripts
+  - removed_handlers
+  properties:
+    sanitized_svg:
+      type: string
+    removed_scripts:
+      type: integer
+    removed_handlers:
+      type: integer
+dependencies:
+- lxml
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 76df97a4595d5f11b72725d05de8ba8dfecb2f2938648afc83bc650fa58b7987

@@ -1,0 +1,68 @@
+tool_id: documents.text.reading_level_word_stats
+name: Markdown Structural Element Density Counter
+version: 1.0.0
+category: documents
+subcategory: markdown_html_text
+description: Count headings, fenced code blocks, inline links, and non-empty paragraphs
+  cleanly inside a Markdown document.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Structured Markdown Document Composition Metrics
+implementation_path: capabilities.documents.tools_phase7:reading_level_word_stats
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - markdown
+  properties:
+    markdown:
+      type: string
+      minLength: 5
+output_schema:
+  type: object
+  required:
+  - heading_count
+  - code_fence_count
+  - link_count
+  - paragraph_count
+  properties:
+    heading_count:
+      type: integer
+    code_fence_count:
+      type: integer
+    link_count:
+      type: integer
+    paragraph_count:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 3dff0d2109442bf68e8a7ce71ae7f7369aa29ec9bd314253a39ce0c458c76689

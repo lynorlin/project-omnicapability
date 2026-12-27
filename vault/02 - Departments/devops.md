@@ -2,8 +2,8 @@
 department_id: devops
 title: "Cloud and DevOps"
 target_tools: 2000
-registered_tools: 32
-verified_tools: 32
+registered_tools: 36
+verified_tools: 36
 tags: [department, devops]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, devops]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 2,000
-- **Currently Registered:** 32
-- **Verified Countable:** 32
+- **Currently Registered:** 36
+- **Verified Countable:** 36
 - **Module Directory:** `capabilities/devops`
 
 ## Taxonomy Subcategories & Families
@@ -31,11 +31,14 @@ Families: `resource_sizing`, `port_conflict_check`, `backup_retention_plan`
 
 - **`devops.backup.rpo_rto_verify`** (VERIFIED, `local_free`) — Disaster Recovery RPO & RTO SLA Compliance Checker: Verify backup frequency and archive restore time (size / throughput + startup) satisfy declared RPO/RTO SLAs.
 - **`devops.ci.matrix_job_count`** (VERIFIED, `local_free`) — CI Build Matrix Expansion & Runner Wave Estimator: Expand axis combinations across OS/language/arch CI matrices minus exclusions and estimate total runner minutes.
+- **`devops.cicd.artifact_retention_bytes_est`** (VERIFIED, `local_free`) — CI/CD Build Artifact Retention Storage Footprint Estimator: Compute steady-state CI artifact storage consumption in GiB from daily run rate, payload MB, and retention days.
 - **`devops.cicd.gha_workflow_audit`** (VERIFIED, `local_free`) — GitHub Actions Workflow Security Linter: Audit GitHub Actions YAML for unpinned third-party actions, missing top-level permissions, and pull_request_target risk.
 - **`devops.cicd.stage_critical_duration`** (VERIFIED, `local_free`) — CI/CD Stage Graph Duration & Bottleneck Calculator: Compute total CI pipeline wall-clock duration and critical stage sequence across parallel stage dependencies.
 - **`devops.cicd.yaml_policy_check`** (VERIFIED, `local_free`) — Declarative YAML Prohibited-Key Policy Checker: Recursively scan any YAML configuration document against a list of forbidden keys (e.g. hostPID, privileged).
 - **`devops.containers.compose_audit`** (VERIFIED, `local_free`) — Docker Compose Configuration Auditor: Parse docker-compose YAML and flag privileged services, host networking, and missing restart policies.
 - **`devops.containers.dockerfile_lint`** (VERIFIED, `local_free`) — Dockerfile Best-Practice & Security Linter: Lint a Dockerfile for unpinned :latest tags, root execution, ADD misuse, and missing HEALTHCHECK.
+- **`devops.containers.helm_values_required_lint`** (VERIFIED, `local_free`) — Helm values.yaml Default Placeholder & Missing-Key Auditor: Parse Helm values.yaml text, check required dotted key paths, and flag unsafe default credentials ('changeme'/'password').
+- **`devops.containers.k8s_pdb_availability_check`** (VERIFIED, `local_free`) — Kubernetes PodDisruptionBudget vs Deployment Replicas Auditor: Verify Kubernetes PodDisruptionBudget allows voluntary node drains without blocking (e.g. minAvailable < replicas).
 - **`devops.containers.registry_tag_parse`** (VERIFIED, `local_free`) — OCI Container Image Reference & Digest Pin Auditor: Parse OCI image references (registry/repo:tag@sha256:...) and verify immutable digest pinning.
 - **`devops.deploy.canary_rollout_steps`** (VERIFIED, `local_free`) — Progressive Canary Deployment Schedule Builder: Generate deterministic canary traffic weights (e.g. 5%, 25%, 50%, 100%) and cumulative soak minutes.
 - **`devops.docker.image_layer_audit`** (VERIFIED, `local_free`) — Dockerfile Multi-Stage & Layer Cache Auditor: Analyze Dockerfile instructions for multi-stage AS builds, non-root USER declaration, and copy-order hygiene.
@@ -50,6 +53,7 @@ Families: `resource_sizing`, `port_conflict_check`, `backup_retention_plan`
 - **`devops.logs.latency_p50_p95_p99`** (VERIFIED, `local_free`) — Service Request Tail-Latency & SLA Percentile Aggregator: Compute P50, P95, P99 latencies and SLA breach percentage over raw HTTP/RPC duration samples in milliseconds.
 - **`devops.logs.structured_json_aggregate`** (VERIFIED, `local_free`) — JSONL Service Log Level & Error Aggregator: Parse JSON-lines application logs, aggregate counts by log level and service, and compute error rate percentage.
 - **`devops.networking.nginx_audit`** (VERIFIED, `local_free`) — Nginx TLS & Security Header Auditor: Audit nginx.conf text for deprecated TLSv1/TLSv1.1 protocols, exposed server_tokens, and missing security headers.
+- **`devops.observability.log_rate_burst_detect`** (VERIFIED, `local_free`) — Incident Log Timestamp Error-Rate Spike Detector: Bucket sorted epoch-second error event timestamps into minute windows and detect peak spike factor vs median baseline.
 - **`devops.observability.prometheus_metric_lint`** (VERIFIED, `local_free`) — Prometheus Metric Name & Exposition Linter: Validate Prometheus metric names against naming conventions (snake_case, _total on counters, base units).
 - **`devops.ops.backup_retention_gfs`** (VERIFIED, `local_free`) — GFS Backup Retention & Storage Planner: Compute retained snapshot counts and estimated backup storage under Grandfather-Father-Son retention rules.
 - **`devops.ops.capacity_pod_sizing`** (VERIFIED, `local_free`) — Kubernetes Replica & Node Bin-Packing Calculator: Compute required pod replicas for target RPS and minimum cluster nodes given per-node CPU/memory budgets.

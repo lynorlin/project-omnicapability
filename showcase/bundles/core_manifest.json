@@ -16,8 +16,8 @@
     "uvicorn"
   ],
   "missing_dependencies": [],
-  "tool_count": 65,
-  "verified_tool_count": 64,
+  "tool_count": 73,
+  "verified_tool_count": 72,
   "tools": [
     {
       "tool_id": "computer.diagnostics.env_var_resolve_expand",
@@ -945,6 +945,175 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "d0d9745caede449018dfc49d8badc9e290c1b63f758f49553b428e16d9fa8e0c"
+    },
+    {
+      "tool_id": "computer.filesystem.largest_files_top_n",
+      "name": "Directory Top-N Largest Disk Consumers Profiler",
+      "version": "1.0.0",
+      "category": "computer",
+      "subcategory": "filesystem_utilities",
+      "description": "Report the N largest files inside a directory tree with exact byte and MiB sizes cleanly read-only.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Disk Footprint Heavy-Hitter Inspection"
+      ],
+      "implementation_path": "capabilities.computer.tools_phase7:largest_files_top_n",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "root_path"
+        ],
+        "properties": {
+          "root_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "top_n": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "top_files",
+          "scanned_count"
+        ],
+        "properties": {
+          "top_files": {
+            "type": "array"
+          },
+          "scanned_count": {
+            "type": "integer"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "filesystem:read"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "safe_read_only",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "b48426b17902a72f083ed36e6cbe9590d5ffb39a79cb53569c3225564b984f7c"
+    },
+    {
+      "tool_id": "computer.filesystem.stale_lockfile_scan",
+      "name": "Read-Only Stale .lock / .pid Lockfile Age Auditor",
+      "version": "1.0.0",
+      "category": "computer",
+      "subcategory": "filesystem_utilities",
+      "description": "Scan a directory tree read-only for leftover .lock or .pid files older than max_age_hours without deleting them.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Safe Non-Destructive Stale Lockfile Inspection"
+      ],
+      "implementation_path": "capabilities.computer.tools_phase7:stale_lockfile_scan",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "root_path"
+        ],
+        "properties": {
+          "root_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "max_age_hours": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "stale_lockfiles",
+          "stale_count"
+        ],
+        "properties": {
+          "stale_lockfiles": {
+            "type": "array"
+          },
+          "stale_count": {
+            "type": "integer"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "filesystem:read"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "safe_read_only",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "171d77a687e08b0c3f4679717bd005eab095e4f41c65ec9839e2309610da1877"
     },
     {
       "tool_id": "computer.filesystem.symlink_audit",
@@ -2393,6 +2562,174 @@
       "capability_fingerprint": "600b0414a359b7c0c318122369919304bfaeda11cfa342c1795b632e785c5add"
     },
     {
+      "tool_id": "computer.system.cidr_subnet_hosts_calc",
+      "name": "IPv4/IPv6 CIDR Subnet Boundary & Host Capacity Calculator",
+      "version": "1.0.0",
+      "category": "computer",
+      "subcategory": "system_inspection",
+      "description": "Compute network address, broadcast/last address, prefix length, and usable host capacity for any IPv4/IPv6 CIDR block.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "RFC 4632 CIDR Address Subnetting"
+      ],
+      "implementation_path": "capabilities.computer.tools_phase7:cidr_subnet_hosts_calc",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "cidr"
+        ],
+        "properties": {
+          "cidr": {
+            "type": "string",
+            "minLength": 3
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "network_address",
+          "broadcast_address",
+          "prefix_len",
+          "total_addresses"
+        ],
+        "properties": {
+          "network_address": {
+            "type": "string"
+          },
+          "broadcast_address": {
+            "type": "string"
+          },
+          "prefix_len": {
+            "type": "integer"
+          },
+          "total_addresses": {
+            "type": "integer"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "4b0c3c1fb40da32c0cd2ce4444642d963cb0a9d96eb3f6dc35cd995164154a90"
+    },
+    {
+      "tool_id": "computer.system.cpu_core_topology_probe",
+      "name": "Local CPU Logical Core Count & Pointer Architecture Probe",
+      "version": "1.0.0",
+      "category": "computer",
+      "subcategory": "system_inspection",
+      "description": "Report host logical CPU count, Python pointer width (32/64-bit), machine ISA, and OS release cleanly read-only.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Cross-Platform Python stdlib os/platform Inspection"
+      ],
+      "implementation_path": "capabilities.computer.tools_phase7:cpu_core_topology_probe",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "include_machine": {
+            "type": "boolean"
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "logical_cpus",
+          "pointer_bits",
+          "os_name"
+        ],
+        "properties": {
+          "logical_cpus": {
+            "type": "integer"
+          },
+          "pointer_bits": {
+            "type": "integer"
+          },
+          "os_name": {
+            "type": "string"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "safe_read_only",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "2cbb509fd02ad40a8615622649f23c6d8a3b16b844c6fc9b460c48e189300e3a"
+    },
+    {
       "tool_id": "computer.system.disk_usage_tree",
       "name": "Workspace Disk Usage & Extension Breakdown",
       "version": "1.0.0",
@@ -2804,6 +3141,90 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "ecd23ad8d6930bd465c46de7d24c69ddf2f7be3f87f91905a81d73e7b2a11bed"
+    },
+    {
+      "tool_id": "documents.archives.zip_slip_safety_audit",
+      "name": "ZIP Archive Path-Traversal (Zip Slip) Inspector",
+      "version": "1.0.0",
+      "category": "documents",
+      "subcategory": "archives_hashing",
+      "description": "Inspect a base64/raw-bytes ZIP archive directory listing without extraction to flag '..' or rooted Zip-Slip paths.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Snyk Zip Slip Vulnerability Archive Member Validation"
+      ],
+      "implementation_path": "capabilities.documents.tools_phase7:zip_slip_safety_audit",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "zip_hex"
+        ],
+        "properties": {
+          "zip_hex": {
+            "type": "string",
+            "minLength": 20
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "member_count",
+          "unsafe_members",
+          "safe_to_extract"
+        ],
+        "properties": {
+          "member_count": {
+            "type": "integer"
+          },
+          "unsafe_members": {
+            "type": "array"
+          },
+          "safe_to_extract": {
+            "type": "boolean"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "safe_read_only",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "9f55a244488085b41960b112fcb00638249a1c06401cfacee9fe96e04dcb7038"
     },
     {
       "tool_id": "documents.data.csv_column_reorder",
@@ -4381,6 +4802,89 @@
       "capability_fingerprint": "7e03fe0a7d7a7c07f3fd8b096b62e435a016de394c816ba6b9e844a5470e0371"
     },
     {
+      "tool_id": "documents.markdown.frontmatter_tag_normalize",
+      "name": "Markdown Frontmatter Tag Slugger & Deduplicator",
+      "version": "1.0.0",
+      "category": "documents",
+      "subcategory": "markdown_html_text",
+      "description": "Normalize mixed-case or space-separated frontmatter document tags into unique sorted lowercase kebab slugs.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Obsidian / Static-Site Tag Canonicalization"
+      ],
+      "implementation_path": "capabilities.documents.tools_phase7:frontmatter_tag_normalize",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "tags"
+        ],
+        "properties": {
+          "tags": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "normalized_tags",
+          "deduplicated_count"
+        ],
+        "properties": {
+          "normalized_tags": {
+            "type": "array"
+          },
+          "deduplicated_count": {
+            "type": "integer"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "153c014f59361e6d7d01869de88943657ba56a1a86620a87d19914f76858de7a"
+    },
+    {
       "tool_id": "documents.markdown.link_audit",
       "name": "Markdown & Obsidian Wikilink Extractor",
       "version": "1.0.0",
@@ -4458,6 +4962,90 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "9a6bce0ee033c85cb7b221b5bcc70e95d68f5bfa991743ab2a951560588dec73"
+    },
+    {
+      "tool_id": "documents.markdown.table_column_align_check",
+      "name": "Markdown Pipe Table Column Count Consistency Auditor",
+      "version": "1.0.0",
+      "category": "documents",
+      "subcategory": "markdown_html_text",
+      "description": "Audit GFM Markdown pipe tables to ensure header, delimiter, and every data row have equal column counts.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "GitHub Flavored Markdown Table Specification"
+      ],
+      "implementation_path": "capabilities.documents.tools_phase7:table_column_align_check",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "markdown"
+        ],
+        "properties": {
+          "markdown": {
+            "type": "string",
+            "minLength": 8
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "expected_columns",
+          "mismatched_lines",
+          "valid"
+        ],
+        "properties": {
+          "expected_columns": {
+            "type": "integer"
+          },
+          "mismatched_lines": {
+            "type": "array"
+          },
+          "valid": {
+            "type": "boolean"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "28487788c8348e818a894a9ec41284d099ab2dce224e7fc0dca74bdb345bcabf"
     },
     {
       "tool_id": "documents.markdown.to_clean_html",
@@ -5209,6 +5797,94 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "e998d8f69188aaa595b3c6d930a54c14e8ea49f5b8458e09861214d188872118"
+    },
+    {
+      "tool_id": "documents.text.reading_level_word_stats",
+      "name": "Markdown Structural Element Density Counter",
+      "version": "1.0.0",
+      "category": "documents",
+      "subcategory": "markdown_html_text",
+      "description": "Count headings, fenced code blocks, inline links, and non-empty paragraphs cleanly inside a Markdown document.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Structured Markdown Document Composition Metrics"
+      ],
+      "implementation_path": "capabilities.documents.tools_phase7:reading_level_word_stats",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "markdown"
+        ],
+        "properties": {
+          "markdown": {
+            "type": "string",
+            "minLength": 5
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "heading_count",
+          "code_fence_count",
+          "link_count",
+          "paragraph_count"
+        ],
+        "properties": {
+          "heading_count": {
+            "type": "integer"
+          },
+          "code_fence_count": {
+            "type": "integer"
+          },
+          "link_count": {
+            "type": "integer"
+          },
+          "paragraph_count": {
+            "type": "integer"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "3dff0d2109442bf68e8a7ce71ae7f7369aa29ec9bd314253a39ce0c458c76689"
     },
     {
       "tool_id": "documents.text.redact_terms",

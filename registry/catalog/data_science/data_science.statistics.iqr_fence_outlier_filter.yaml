@@ -1,0 +1,71 @@
+tool_id: data_science.statistics.iqr_fence_outlier_filter
+name: Tukey 1.5x IQR Fence Outlier Bound & Index Filter
+version: 1.0.0
+category: data_science
+subcategory: statistics_outliers
+description: Calculate Q1, Q3, IQR, lower/upper Tukey fences, and outlier index list
+  via NumPy quantiles.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Tukey (1977) Exploratory Data Analysis Boxplot Fences
+implementation_path: capabilities.data_science.tools_phase7:iqr_fence_outlier_filter
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - values
+  properties:
+    values:
+      type: array
+      minItems: 4
+      items:
+        type: number
+    k:
+      type: number
+      minimum: 0.5
+output_schema:
+  type: object
+  required:
+  - lower_fence
+  - upper_fence
+  - outlier_indices
+  properties:
+    lower_fence:
+      type: number
+    upper_fence:
+      type: number
+    outlier_indices:
+      type: array
+dependencies:
+- numpy
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 2b00f2a147cbddab0ce6b470baca4a19087afd85362ee28038e1acb9f90613aa

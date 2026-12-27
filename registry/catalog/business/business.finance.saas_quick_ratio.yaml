@@ -1,0 +1,77 @@
+tool_id: business.finance.saas_quick_ratio
+name: SaaS Revenue Quick Ratio & Growth Efficiency Scorer
+version: 1.0.0
+category: business
+subcategory: financial_modeling
+description: Compute SaaS Quick Ratio = (New MRR + Expansion MRR) / (Churned MRR +
+  Contraction MRR) and net MRR delta.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Mamoon Hamid SaaS Quick Ratio Benchmark (>4.0 = Strong)
+implementation_path: capabilities.business.tools_phase7:saas_quick_ratio
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - new_mrr
+  - expansion_mrr
+  - churned_mrr
+  - contraction_mrr
+  properties:
+    new_mrr:
+      type: number
+      minimum: 0
+    expansion_mrr:
+      type: number
+      minimum: 0
+    churned_mrr:
+      type: number
+      minimum: 0
+    contraction_mrr:
+      type: number
+      minimum: 0
+output_schema:
+  type: object
+  required:
+  - quick_ratio
+  - net_mrr_change
+  - health_tier
+  properties:
+    quick_ratio:
+      type: number
+    net_mrr_change:
+      type: number
+    health_tier:
+      type: string
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: ffb59a18f3af0774044358297e0026ebc2e6a04ccb442011deeb17e8c892ccee

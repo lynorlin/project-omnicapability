@@ -1,0 +1,72 @@
+tool_id: reasoning.constraints.exact_cover_subset_sum
+name: Exact Positive-Integer Subset-Sum DP Witness Solver
+version: 1.0.0
+category: reasoning
+subcategory: constraints_lp
+description: Solve whether a positive integer subset sums exactly to target S via
+  dynamic programming and return witness subset.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Exact Pseudopolynomial Subset-Sum DP Reconstruction
+implementation_path: capabilities.reasoning.tools_phase7:exact_cover_subset_sum
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - numbers
+  - target
+  properties:
+    numbers:
+      type: array
+      minItems: 1
+      items:
+        type: integer
+        minimum: 1
+    target:
+      type: integer
+      minimum: 1
+      maximum: 100000
+output_schema:
+  type: object
+  required:
+  - feasible
+  - witness_subset
+  properties:
+    feasible:
+      type: boolean
+    witness_subset:
+      type: array
+      items:
+        type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 41ccf13cdd98fc7ec0481e2fe6fc10f8900962157f6cd4a848c779aac1af03b8

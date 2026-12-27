@@ -2,8 +2,8 @@
 department_id: productivity
 title: "Everyday Productivity"
 target_tools: 3500
-registered_tools: 32
-verified_tools: 32
+registered_tools: 36
+verified_tools: 36
 tags: [department, productivity]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, productivity]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 3,500
-- **Currently Registered:** 32
-- **Verified Countable:** 32
+- **Currently Registered:** 36
+- **Verified Countable:** 36
 - **Module Directory:** `capabilities/productivity`
 
 ## Taxonomy Subcategories & Families
@@ -35,6 +35,7 @@ Families: `grammar_style_check`, `text_diff_summary`, `resume_ats_check`, `conta
 - **`productivity.finance.emergency_fund_target`** (VERIFIED, `local_free`) — Household Emergency Reserve Coverage Estimator: Compute liquid savings runway in months against essential living costs and remaining target shortfall.
 - **`productivity.finance.expense_split_settle`** (VERIFIED, `local_free`) — Group Expense Equal-Split Settlement Solver: Compute fair per-person share and minimal debtor->creditor transfer instructions for shared group expenses.
 - **`productivity.finance.mortgage_extra_payment`** (VERIFIED, `local_free`) — Mortgage Prepayment Months & Interest Savings Simulator: Simulate base amortization vs extra monthly principal payments to calculate interest saved and months shortened.
+- **`productivity.finance.savings_goal_monthly_deposit`** (VERIFIED, `local_free`) — Target Savings Goal Monthly Deposit Solver: Solve exact monthly contribution needed to grow current balance to a target goal over N months at annual APR.
 - **`productivity.finance.subscription_annual_rollup`** (VERIFIED, `local_free`) — Mixed-Cadence Recurring Subscription Spend Rollup: Normalize weekly, monthly, quarterly, and annual subscriptions into total yearly cost and monthly equivalent.
 - **`productivity.finance.subscription_audit`** (VERIFIED, `local_free`) — Recurring Subscription Cost Auditor: Normalize recurring subscriptions across weekly, monthly, and annual billing cycles into annualized cost.
 - **`productivity.health.ergonomic_break_plan`** (VERIFIED, `local_free`) — Workday Eye & Movement Break Scheduler: Generate 20-20-20 eye micro-breaks and hourly stretch intervals across a deep-work session.
@@ -57,7 +58,10 @@ Families: `grammar_style_check`, `text_diff_summary`, `resume_ats_check`, `conta
 - **`productivity.tasks.markdown_checklist_stats`** (VERIFIED, `local_free`) — Markdown Task Checklist Progress Counter: Parse Markdown '- [ ]' and '- [x]' task items and compute completion count, open items, and completion percentage.
 - **`productivity.text.duplicate_lines`** (VERIFIED, `local_free`) — Order-Preserving Line Deduplicator: Remove duplicate lines from text while preserving first-seen order and reporting removed line counts.
 - **`productivity.text.word_frequency_clean`** (VERIFIED, `local_free`) — Stopword-Filtered Word Frequency Analyzer: Extract top-K content keywords from text after removing common English stopwords.
+- **`productivity.time.habit_streak_longest`** (VERIFIED, `local_free`) — Habit Log Consecutive Streak & Longest Run Analyzer: Analyze completed ISO dates to compute longest consecutive-day habit streak, current trailing streak, and total days.
+- **`productivity.time.workdays_between_dates`** (VERIFIED, `local_free`) — Business Workdays Counter with Holiday Exclusions: Count business weekdays cleanly between two ISO YYYY-MM-DD dates inclusive while excluding specified holidays.
 - **`productivity.travel.packing_checklist`** (VERIFIED, `local_free`) — Trip Packing Checklist Generator: Generate a deterministic packing checklist scaled by trip length, climate, and trip purpose.
 - **`productivity.travel.timezone_meeting_overlap`** (VERIFIED, `local_free`) — Multi-Timezone Working-Hours Meeting Overlap Finder: Find overlapping UTC hours during which all global participants fall inside [work_start..work_end] local hours.
+- **`productivity.writing.markdown_heading_slugs`** (VERIFIED, `local_free`) — GitHub-Style Unique Markdown Anchor Slug Generator: Extract Markdown headings and compute collision-deduplicated #anchor-1 GitHub-compatible TOC links cleanly.
 - **`productivity.writing.reading_time_stats`** (VERIFIED, `local_free`) — Document Reading & Speaking Duration Estimator: Compute exact word count, silent reading minutes (238 WPM), spoken talk minutes (135 WPM), and paragraph count.
 - **`productivity.writing.resume_ats_match`** (VERIFIED, `local_free`) — Resume-to-Job ATS Keyword Matcher: Compare resume text against a job description to compute keyword match percentage and missing target terms.

@@ -1,0 +1,65 @@
+tool_id: data_science.tabular.cardinality_key_uniqueness
+name: Tabular Column Cardinality & Candidate Primary-Key Profiler
+version: 1.0.0
+category: data_science
+subcategory: tabular_formats
+description: Compute distinct value counts, uniqueness ratios, constant columns, and
+  unique candidate primary keys across rows.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Schema Profiling Cardinality & Key Discovery
+implementation_path: capabilities.data_science.tools_phase7:cardinality_key_uniqueness
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - rows
+  properties:
+    rows:
+      type: array
+      minItems: 2
+output_schema:
+  type: object
+  required:
+  - distinct_counts
+  - candidate_keys
+  - constant_columns
+  properties:
+    distinct_counts:
+      type: object
+    candidate_keys:
+      type: array
+    constant_columns:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 5e80f79048b7b4831c33df9951ad2918c35d489b2dd20b87821e92c1df28e16e

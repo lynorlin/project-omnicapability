@@ -1,0 +1,73 @@
+tool_id: business.planning.capacity_hiring_ramp
+name: Quarterly New-Hire Onboarding Ramp Effective FTE Projector
+version: 1.0.0
+category: business
+subcategory: planning_analytics
+description: Project effective ramped sales/engineering FTE across future quarters
+  factoring multi-quarter ramp productivity.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Cohort Onboarding Productivity Ramp Modeling
+implementation_path: capabilities.business.tools_phase7:capacity_hiring_ramp
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - hires_per_quarter
+  - ramp_weights
+  properties:
+    hires_per_quarter:
+      type: array
+      minItems: 1
+      items:
+        type: integer
+        minimum: 0
+    ramp_weights:
+      type: array
+      minItems: 1
+      items:
+        type: number
+        minimum: 0
+        maximum: 1
+output_schema:
+  type: object
+  required:
+  - effective_fte_by_quarter
+  - final_quarter_fte
+  properties:
+    effective_fte_by_quarter:
+      type: array
+    final_quarter_fte:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 63b97695a93efaa3c125bee929821b2b75d875e71a7ec907666e3d98478d0e62

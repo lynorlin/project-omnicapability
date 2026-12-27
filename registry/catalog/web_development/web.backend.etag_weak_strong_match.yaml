@@ -1,0 +1,66 @@
+tool_id: web.backend.etag_weak_strong_match
+name: HTTP RFC 9110 If-None-Match Weak/Strong ETag Evaluator
+version: 1.0.0
+category: web_development
+subcategory: web_backend_apis
+description: Evaluate HTTP If-None-Match request header against current resource ETag
+  cleanly under RFC 9110 weak comparison.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- RFC 9110 Section 13.1.2 If-None-Match Weak Comparison
+implementation_path: capabilities.web_development.tools_phase7:etag_weak_strong_match
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - if_none_match
+  - current_etag
+  properties:
+    if_none_match:
+      type: string
+      minLength: 1
+    current_etag:
+      type: string
+      minLength: 3
+output_schema:
+  type: object
+  required:
+  - matched
+  - http_status
+  properties:
+    matched:
+      type: boolean
+    http_status:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 20f7b74febabbe43936bd474912b3cb8c25934d09f1020c2d6e68ce0c5baf5fd

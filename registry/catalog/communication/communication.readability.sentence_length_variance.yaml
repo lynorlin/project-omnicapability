@@ -1,0 +1,65 @@
+tool_id: communication.readability.sentence_length_variance
+name: Prose Sentence-Length Rhythm & Pacing Variance Analyzer
+version: 1.0.0
+category: communication
+subcategory: readability_clarity
+description: Compute mean, std-dev, min, and max words-per-sentence to evaluate syntactic
+  rhythm variation cleanly.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Editorial Sentence Length Burstiness & Rhythm
+implementation_path: capabilities.communication.tools_phase7:sentence_length_variance
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - text
+  properties:
+    text:
+      type: string
+      minLength: 8
+output_schema:
+  type: object
+  required:
+  - sentence_count
+  - mean_words
+  - stddev_words
+  properties:
+    sentence_count:
+      type: integer
+    mean_words:
+      type: number
+    stddev_words:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 10930ce883de9d072706708599222eb371be48d8e678e840736fe4c9b0962d2e

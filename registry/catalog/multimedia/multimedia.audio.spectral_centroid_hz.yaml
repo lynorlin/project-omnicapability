@@ -1,0 +1,64 @@
+tool_id: multimedia.audio.spectral_centroid_hz
+name: Audio RFFT Spectral Centroid Brightness Analyzer
+version: 1.0.0
+category: multimedia
+subcategory: audio_dsp
+description: Compute spectral centroid (frequency center-of-mass in Hz) of a WAV file
+  via soundfile + NumPy RFFT.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Discrete RFFT Spectral Centroid Timbre Feature
+implementation_path: capabilities.multimedia.tools_phase7:spectral_centroid_hz
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - wav_path
+  properties:
+    wav_path:
+      type: string
+      minLength: 1
+output_schema:
+  type: object
+  required:
+  - centroid_hz
+  - sample_rate
+  properties:
+    centroid_hz:
+      type: number
+    sample_rate:
+      type: integer
+dependencies:
+- numpy
+- soundfile
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- filesystem:read
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: safe_read_only
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 50a76d25b373c09ed6601354a25320982c0b65bbfd5babc0fe8a6d11263c2877

@@ -1,0 +1,69 @@
+tool_id: game.world.chunk_coord_ring_spiral
+name: Spiral Chunk Streaming Coordinate Generator
+version: 1.0.0
+category: game_development
+subcategory: world_generation
+description: Emit world streaming chunk (cx, cz) coordinates ordered nearest-first
+  radially around center chunk inside radius R.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Open-World Radial Chunk Load Priority
+implementation_path: capabilities.game_development.tools_phase7:chunk_coord_ring_spiral
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - center_x
+  - center_z
+  - radius
+  properties:
+    center_x:
+      type: integer
+    center_z:
+      type: integer
+    radius:
+      type: integer
+      minimum: 0
+      maximum: 32
+output_schema:
+  type: object
+  required:
+  - chunk_coords
+  - total_chunks
+  properties:
+    chunk_coords:
+      type: array
+    total_chunks:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 87b80c4dd760d192c1c11082368a77778baad8e92081ddf8d29c4f69898ba3ce

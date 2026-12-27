@@ -2,8 +2,8 @@
 department_id: game_development
 title: "Game Development"
 target_tools: 4000
-registered_tools: 32
-verified_tools: 32
+registered_tools: 36
+verified_tools: 36
 tags: [department, game_development]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, game_development]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 4,000
-- **Currently Registered:** 32
-- **Verified Countable:** 32
+- **Currently Registered:** 36
+- **Verified Countable:** 36
 - **Module Directory:** `capabilities/game_development`
 
 ## Taxonomy Subcategories & Families
@@ -43,6 +43,7 @@ Families: `luau_static_check`, `rojo_project_scaffold`, `remote_event_security`,
 
 - **`game.assets.lod_triangle_budget`** (VERIFIED, `local_free`) — 3D Mesh LOD0-LOD3 Triangle Reduction Planner: Compute geometric LOD triangle decimation targets and camera switch thresholds for real-time 3D engines.
 - **`game.assets.obj_mesh_analyze`** (VERIFIED, `local_free`) — Wavefront OBJ Mesh Geometry Analyzer: Parse Wavefront .obj content to count vertices, faces, triangles, UVs, normals, and compute the axis-aligned bounding box.
+- **`game.economy.crafting_margin_rank`** (VERIFIED, `local_free`) — MMO/RPG Crafting Item Profit-Per-Second Ranker: Compute net margin and gold-per-second crafting profitability across recipes cleanly.
 - **`game.economy.gacha_pity_expectation`** (VERIFIED, `local_free`) — Soft/Hard Pity Drop-Rate Expected Pull Calculator: Compute exact expected pulls, effective drop rate %, and 90th-percentile pull cost for a pity-capped banner.
 - **`game.economy.sink_source_sim`** (VERIFIED, `local_free`) — Game Economy Faucet-Sink Simulator: Simulate currency supply over days given daily faucets, proportional sinks, and active player count.
 - **`game.gameplay.cooldown_dps_calc`** (VERIFIED, `local_free`) — Ability Rotation Burst & Sustained DPS Simulator: Compute sustained DPS, mana-per-second drain, and sustainable rotation window from skill damage, cast time, cooldown, and resource regen.
@@ -50,6 +51,7 @@ Families: `luau_static_check`, `rojo_project_scaffold`, `remote_event_security`,
 - **`game.gameplay.damage_mitigation_calc`** (VERIFIED, `local_free`) — Combat Armor Mitigation & Effective HP Calculator: Compute hyperbolic armor damage multiplier, effective health pool (EHP), and net damage after shields.
 - **`game.gameplay.dialogue_tree_validate`** (VERIFIED, `local_free`) — Branching Dialogue Graph Validator: Audit a game dialogue graph from a start node for broken choice targets and unreachable orphan nodes.
 - **`game.gameplay.loot_drop_sim`** (VERIFIED, `local_free`) — Loot Table Drop & Pity Simulator: Simulate weighted loot table rolls over N trials to validate empirical drop rates and rarity balance.
+- **`game.gameplay.status_effect_stack_tick`** (VERIFIED, `local_free`) — RPG Buff/Debuff Stack & Tick Damage Integrator: Simulate finite tick-by-tick stacking DoT/HoT status applications enforcing max_stacks and expiry durations.
 - **`game.gameplay.xp_progression_curve`** (VERIFIED, `local_free`) — RPG XP & Level Progression Curve Generator: Generate level-by-level XP requirements and cumulative totals using polynomial or exponential RPG scaling.
 - **`game.math.bezier_cubic_sample`** (VERIFIED, `local_free`) — Cubic Bezier Spline & Tangent Trajectory Sampler: Evaluate cubic Bezier 2D control points across N uniform parametric samples and estimate arc length.
 - **`game.math.quaternion_slerp`** (VERIFIED, `local_free`) — 3D Rotation Quaternion SLERP Interpolator: Compute shortest-path Spherical Linear Interpolation (SLERP) between two unit [x, y, z, w] quaternions.
@@ -59,6 +61,7 @@ Families: `luau_static_check`, `rojo_project_scaffold`, `remote_event_security`,
 - **`game.physics.verlet_spring_step`** (VERIFIED, `local_free`) — Damped Hooke Spring Camera/Cloth Verlet Integrator: Simulate a 1D damped Hooke spring system over N fixed-timestep substeps for smooth UI/camera motion.
 - **`game.roblox.collection_tag_audit`** (VERIFIED, `local_free`) — Roblox CollectionService Tag Coverage Auditor: Audit Roblox workspace instance specs for required CollectionService gameplay tags and typos.
 - **`game.roblox.datastore_budget`** (VERIFIED, `local_free`) — Roblox DataStore Request & Key-Size Budgeter: Compute Roblox DataStoreService per-minute request budgets (60 + 10*players) vs autosave demand and 4MB key utilization.
+- **`game.roblox.datastore_key_budget_audit`** (VERIFIED, `local_free`) — Roblox DataStore Key Length & 4MB Value Limit Checker: Validate Roblox DataStore key length (<=50 UTF-8 chars) and serialized JSON value size against the 4,194,304-byte cap.
 - **`game.roblox.instance_streaming_budget`** (VERIFIED, `local_free`) — Roblox StreamingEnabled & Instance Budget Estimator: Estimate client memory and StreamingEnabled radius coverage from active BasePart counts and average chunk density.
 - **`game.roblox.luau_audit`** (VERIFIED, `local_free`) — Roblox Luau Static Security & Best-Practice Auditor: Audit Roblox Luau source code for deprecated wait()/spawn(), unsafe loadstring(), unvalidated OnServerEvent, and missing --!strict.
 - **`game.roblox.remote_payload_validate`** (VERIFIED, `local_free`) — Roblox RemoteEvent Bandwidth & Rate Auditor: Measure JSON/Luau RemoteEvent payload size and projected KB/s throughput across active player broadcasts.
@@ -68,6 +71,7 @@ Families: `luau_static_check`, `rojo_project_scaffold`, `remote_event_security`,
 - **`game.vfx.easing_sample`** (VERIFIED, `local_free`) — Animation Easing Curve Sampler: Sample standard game animation easing curves (linear, ease_out_cubic, ease_in_out_quad, ease_out_back) across N frames.
 - **`game.world.astar_navgrid`** (VERIFIED, `local_free`) — 8-Directional Octile Tilemap Pathfinder: Find shortest 8-directional path on a game tilemap using octile heuristic without corner-cutting through walls.
 - **`game.world.cellular_cave`** (VERIFIED, `local_free`) — Cellular Automata Procedural Cave Generator: Generate organic 2D caverns using 4-5 cellular automata smoothing and report open tile ratio and connected region count.
+- **`game.world.chunk_coord_ring_spiral`** (VERIFIED, `local_free`) — Spiral Chunk Streaming Coordinate Generator: Emit world streaming chunk (cx, cz) coordinates ordered nearest-first radially around center chunk inside radius R.
 - **`game.world.dungeon_bsp`** (VERIFIED, `local_free`) — BSP Procedural Dungeon Generator: Generate connected non-overlapping rooms and L-shaped corridors using Binary Space Partitioning.
 - **`game.world.hex_grid_neighbors`** (VERIFIED, `local_free`) — Axial Hexagonal Strategy Grid Distance & Neighbors: Compute exact cube-coordinate distance between two axial hex cells (q, r) and list all 6 adjacent neighbors.
 - **`game.world.poisson_disc_sample`** (VERIFIED, `local_free`) — 2D Blue-Noise Prop & Foliage Scatter Generator: Generate non-overlapping deterministic 2D Poisson-disc scatter coordinates for trees, rocks, and props.

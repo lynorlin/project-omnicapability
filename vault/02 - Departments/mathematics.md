@@ -2,8 +2,8 @@
 department_id: mathematics
 title: "Mathematics and Engineering"
 target_tools: 1500
-registered_tools: 32
-verified_tools: 32
+registered_tools: 36
+verified_tools: 36
 tags: [department, mathematics]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, mathematics]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 1,500
-- **Currently Registered:** 32
-- **Verified Countable:** 32
+- **Currently Registered:** 36
+- **Verified Countable:** 36
 - **Module Directory:** `capabilities/mathematics`
 
 ## Taxonomy Subcategories & Families
@@ -34,6 +34,7 @@ Families: `ohms_rlc_calc`, `beam_deflection`, `dimensional_units`, `tolerance_st
 - **`math.engineering.beam_simply_supported`** (VERIFIED, `local_free`) — Simply Supported Beam Deflection & Moment: Compute max bending moment, max shear force, and midspan deflection for a simply supported beam under uniform distributed load.
 - **`math.engineering.heat_conduction_fourier`** (VERIFIED, `local_free`) — Multi-Layer 1D Fourier Steady-State Heat Transfer: Compute composite slab thermal resistance R_total and steady-state Fourier heat transfer watts across material layers.
 - **`math.engineering.ohms_rlc_resonance`** (VERIFIED, `local_free`) — Series RLC Resonance & Impedance Calculator: Compute resonant frequency f0, quality factor Q, bandwidth, and impedance magnitude for a series RLC circuit.
+- **`math.engineering.parallel_resistors_thermal`** (VERIFIED, `local_free`) — Parallel Resistor Network Equivalent Resistance & Power: Calculate equivalent parallel resistance R_eq, total supply current, and thermal power dissipation V^2 / R_eq.
 - **`math.geometry.circle_line_intersect`** (VERIFIED, `local_free`) — Analytical 2D Circle-Line Intersection Solver: Compute exact 0, 1, or 2 intersection coordinates between an infinite 2D line (P1->P2) and circle (C, R).
 - **`math.geometry.convex_hull_2d`** (VERIFIED, `local_free`) — 2D Convex Hull (Andrew's Monotone Chain): Compute the counter-clockwise 2D convex hull vertices and enclosed area for a set of 2D points.
 - **`math.geometry.point_in_polygon_wn`** (VERIFIED, `local_free`) — Winding-Number 2D Point-in-Polygon Inclusion Test: Determine whether a 2D test point lies inside an arbitrary simple polygon using Dan Sunday's winding number algorithm.
@@ -49,14 +50,17 @@ Families: `ohms_rlc_calc`, `beam_deflection`, `dimensional_units`, `tolerance_st
 - **`math.numerical.polynomial_roots`** (VERIFIED, `local_free`) — NumPy Polynomial Real & Complex Root Finder: Compute all roots (real parts and imaginary parts) of a univariate polynomial given descending coefficients via NumPy.
 - **`math.numerical.scipy_quad_integrate`** (VERIFIED, `local_free`) — SciPy Adaptive Gauss-Kronrod Numerical Integrator: Numerically integrate a mathematical expression over [lower, upper] using SciPy QUADPACK without eval().
 - **`math.numerical.simpson_tabular_integrate`** (VERIFIED, `local_free`) — Tabular Data Simpson & Trapezoidal Integrator: Integrate experimental (x, y) sample arrays using SciPy Simpson and Trapezoidal quadrature rules.
+- **`math.numerical.trapezoidal_cumul_integral`** (VERIFIED, `local_free`) — Composite Trapezoidal Cumulative Definite Integrator: Compute running cumulative definite integral sequence and total integral area over (x, y) samples via SciPy.
 - **`math.optimization.scipy_curve_fit`** (VERIFIED, `local_free`) — SciPy Nonlinear Least-Squares Exponential Curve Fit: Fit y = a * exp(b * x) + c to observed (x, y) coordinates via SciPy Levenberg-Marquardt nonlinear least squares.
 - **`math.probability.binomial_normal`** (VERIFIED, `local_free`) — Binomial & Normal Distribution Evaluator: Compute exact Binomial PMF/CDF (for k successes in n trials) and Normal PDF/CDF via math.erf.
 - **`math.probability.markov_steady_state`** (VERIFIED, `local_free`) — Finite Markov Chain Stationary Distribution Solver: Compute stationary distribution pi satisfying pi @ P = pi for a row-stochastic Markov transition matrix via NumPy.
+- **`math.probability.poisson_tail_probs`** (VERIFIED, `local_free`) — Exact Poisson Distribution PMF, CDF & Upper Tail Calculator: Compute exact Poisson probability P(X=k), cumulative P(X<=k), and exceedance P(X>k) for event rate lambda.
 - **`math.signal.fft_dominant_freq`** (VERIFIED, `local_free`) — Real FFT Dominant Frequency Analyzer: Compute real Fast Fourier Transform spectrum of a time-domain signal and return top dominant frequencies.
 - **`math.signal.scipy_butter_lowpass`** (VERIFIED, `local_free`) — SciPy Zero-Phase Butterworth Low-Pass Filter: Design and apply a zero-phase digital Butterworth low-pass filter (filtfilt) to smooth high-frequency signal noise.
 - **`math.signal.signal_to_noise_db`** (VERIFIED, `local_free`) — Signal-to-Noise Ratio (SNR dB) & RMSE Calculator: Compute Signal-to-Noise Ratio in dB and RMSE between clean reference waveform and noisy measured samples.
 - **`math.stats.bayes_ab_posterior`** (VERIFIED, `local_free`) — Bayesian Beta-Binomial A/B Test Credible Interval: Compute exact conjugate Beta posterior means, 95% credible intervals, and chance Variant B outperforms A.
 - **`math.symbolic.calculus_diff_int`** (VERIFIED, `local_free`) — SymPy Symbolic Derivative & Integral: Compute exact symbolic derivative or indefinite/definite integral of a mathematical expression via SymPy.
+- **`math.symbolic.matrix_determinant_trace_inv`** (VERIFIED, `local_free`) — Exact Square Matrix Determinant, Trace & Inverse Solver: Compute exact trace, determinant, and inverse matrix (when invertible) via NumPy linear algebra.
 - **`math.symbolic.solve_equation`** (VERIFIED, `local_free`) — SymPy Symbolic Equation Solver: Solve a symbolic algebraic equation (expr = 0) for a given variable using SymPy.
 - **`math.symbolic.sympy_matrix_rref`** (VERIFIED, `local_free`) — SymPy Exact Matrix RREF & Rank Solver: Compute exact Reduced Row Echelon Form (RREF), pivot columns, and matrix rank using SymPy rational arithmetic.
 - **`math.symbolic.sympy_taylor_series`** (VERIFIED, `local_free`) — SymPy Symbolic Taylor Series Expander: Compute exact symbolic Taylor polynomial expansion of an expression around x0 up to degree N via SymPy.

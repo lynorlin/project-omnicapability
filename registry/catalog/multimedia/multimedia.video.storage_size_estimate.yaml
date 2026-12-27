@@ -1,0 +1,70 @@
+tool_id: multimedia.video.storage_size_estimate
+name: Muxed Video+Audio Export File Size Estimator
+version: 1.0.0
+category: multimedia
+subcategory: video_planning
+description: Estimate encoded MP4/MKV container storage size in MiB and GiB from video
+  kbps, audio kbps, and clip seconds.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Bitrate x Duration Multiplexed Media Sizing
+implementation_path: capabilities.multimedia.tools_phase7:storage_size_estimate
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - video_kbps
+  - audio_kbps
+  - duration_seconds
+  properties:
+    video_kbps:
+      type: number
+      minimum: 50
+    audio_kbps:
+      type: number
+      minimum: 16
+    duration_seconds:
+      type: number
+      minimum: 1
+output_schema:
+  type: object
+  required:
+  - estimated_mib
+  - estimated_gib
+  properties:
+    estimated_mib:
+      type: number
+    estimated_gib:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 46bacdc9c08fc45550f051c90dd8228f218e32896964818c15ba6233de0ff525

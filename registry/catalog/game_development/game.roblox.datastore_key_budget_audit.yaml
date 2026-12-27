@@ -1,0 +1,70 @@
+tool_id: game.roblox.datastore_key_budget_audit
+name: Roblox DataStore Key Length & 4MB Value Limit Checker
+version: 1.0.0
+category: game_development
+subcategory: roblox_tools
+description: Validate Roblox DataStore key length (<=50 UTF-8 chars) and serialized
+  JSON value size against the 4,194,304-byte cap.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Roblox Creator Docs DataStore Limits (50-char key, 4MB value)
+implementation_path: capabilities.game_development.tools_phase7:datastore_key_budget_audit
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - key
+  - payload
+  properties:
+    key:
+      type: string
+      minLength: 1
+    payload: {}
+output_schema:
+  type: object
+  required:
+  - key_len
+  - payload_bytes
+  - utilization_pct
+  - valid
+  properties:
+    key_len:
+      type: integer
+    payload_bytes:
+      type: integer
+    utilization_pct:
+      type: number
+    valid:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 36ce5c5c36b9ee438885320162d3ae487bf220fc6475efa23360d35ab16052d9

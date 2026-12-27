@@ -2,8 +2,8 @@
 department_id: documents
 title: "Documents and Files"
 target_tools: 1500
-registered_tools: 32
-verified_tools: 32
+registered_tools: 36
+verified_tools: 36
 tags: [department, documents]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, documents]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 1,500
-- **Currently Registered:** 32
-- **Verified Countable:** 32
+- **Currently Registered:** 36
+- **Verified Countable:** 36
 - **Module Directory:** `capabilities/documents`
 
 ## Taxonomy Subcategories & Families
@@ -26,6 +26,7 @@ Families: `zip_inspect_pack`, `file_multi_hash`, `duplicate_file_hash`, `batch_r
 
 ## Implemented Capabilities
 
+- **`documents.archives.zip_slip_safety_audit`** (VERIFIED, `local_free`) — ZIP Archive Path-Traversal (Zip Slip) Inspector: Inspect a base64/raw-bytes ZIP archive directory listing without extraction to flag '..' or rooted Zip-Slip paths.
 - **`documents.data.csv_column_reorder`** (VERIFIED, `local_free`) — CSV Column Projection & Rename Transformer: Project, reorder, or rename columns in an RFC 4180 CSV document cleanly via stdlib csv.
 - **`documents.data.csv_to_markdown_table`** (VERIFIED, `local_free`) — CSV to GitHub-Flavored Markdown Table: Convert CSV rows into a clean, pipe-escaped GitHub-Flavored Markdown table.
 - **`documents.data.jsonl_to_csv_convert`** (VERIFIED, `local_free`) — JSONL Records to Strict RFC-4180 CSV Converter: Convert newline-delimited JSON objects into deterministic column-ordered RFC 4180 CSV text.
@@ -44,7 +45,9 @@ Families: `zip_inspect_pack`, `file_multi_hash`, `duplicate_file_hash`, `batch_r
 - **`documents.markdown.footnote_verify`** (VERIFIED, `local_free`) — Markdown [^footnote] Reference & Definition Auditor: Verify inline Markdown footnote citations [^id] match defined [^id]: blocks cleanly.
 - **`documents.markdown.frontmatter_inject`** (VERIFIED, `local_free`) — Markdown YAML Frontmatter Property Merger: Merge or prepend canonical YAML frontmatter properties onto a Markdown note cleanly.
 - **`documents.markdown.frontmatter_parse`** (VERIFIED, `local_free`) — Markdown YAML Frontmatter Parser: Parse YAML frontmatter metadata, extract body text, and compute word count and reading time.
+- **`documents.markdown.frontmatter_tag_normalize`** (VERIFIED, `local_free`) — Markdown Frontmatter Tag Slugger & Deduplicator: Normalize mixed-case or space-separated frontmatter document tags into unique sorted lowercase kebab slugs.
 - **`documents.markdown.link_audit`** (VERIFIED, `local_free`) — Markdown & Obsidian Wikilink Extractor: Extract standard Markdown links [text](url) and Obsidian [[wikilinks]] from Markdown content.
+- **`documents.markdown.table_column_align_check`** (VERIFIED, `local_free`) — Markdown Pipe Table Column Count Consistency Auditor: Audit GFM Markdown pipe tables to ensure header, delimiter, and every data row have equal column counts.
 - **`documents.markdown.to_clean_html`** (VERIFIED, `local_free`) — Markdown to Semantic HTML Converter: Convert Markdown headings, paragraphs, unordered lists, and inline code into escaped semantic HTML.
 - **`documents.pdf.print_html_build`** (VERIFIED, `local_free`) — Print-Ready @page CSS HTML Document Generator: Render structured sections into print-ready semantic HTML with A4/Letter @page margins and clean typography.
 - **`documents.presentations.pptx_build`** (VERIFIED, `local_free`) — PowerPoint (.pptx) Presentation Builder: Generate a real .pptx PowerPoint presentation file from structured slide titles and bullet points via python-pptx.
@@ -53,6 +56,7 @@ Families: `zip_inspect_pack`, `file_multi_hash`, `duplicate_file_hash`, `batch_r
 - **`documents.spreadsheets.xlsx_inspect`** (VERIFIED, `local_free`) — OOXML Excel (.xlsx) Reader & Sheet Profiler: Inspect real .xlsx workbook sheet names, shared strings, row counts, and first-sheet cell preview via OOXML XML parsing.
 - **`documents.text.diff_patch_stats`** (VERIFIED, `local_free`) — Unified Diff Patch Insertion/Deletion Counter: Parse unified diff patch text to report touched file paths, added lines, deleted lines, and hunk counts.
 - **`documents.text.line_patch_apply`** (VERIFIED, `local_free`) — Exact Multi-Hunk Text Patcher: Apply exact target->replacement text hunks deterministically, aborting atomically if any target is missing.
+- **`documents.text.reading_level_word_stats`** (VERIFIED, `local_free`) — Markdown Structural Element Density Counter: Count headings, fenced code blocks, inline links, and non-empty paragraphs cleanly inside a Markdown document.
 - **`documents.text.redact_terms`** (VERIFIED, `local_free`) — Deterministic Term & Pattern Document Redactor: Mask specified sensitive terms in text with a replacement placeholder and report replacement counts.
 - **`documents.text.word_wrap_columns`** (VERIFIED, `local_free`) — Paragraph Column Word-Wrapper: Hard-wrap prose paragraphs cleanly to a target column width while preserving blank-line paragraph breaks.
 - **`documents.xml.html_extract_tables`** (VERIFIED, `local_free`) — HTML Table Structured Extractor: Parse HTML <table> elements cleanly into JSON row matrices via lxml.html.

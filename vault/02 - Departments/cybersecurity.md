@@ -2,8 +2,8 @@
 department_id: cybersecurity
 title: "Cybersecurity and Diagnostics"
 target_tools: 2000
-registered_tools: 32
-verified_tools: 32
+registered_tools: 36
+verified_tools: 36
 tags: [department, cybersecurity]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, cybersecurity]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 2,000
-- **Currently Registered:** 32
-- **Verified Countable:** 32
+- **Currently Registered:** 36
+- **Verified Countable:** 36
 - **Module Directory:** `capabilities/cybersecurity`
 
 ## Taxonomy Subcategories & Families
@@ -38,6 +38,7 @@ Families: `merkle_manifest`, `log_anomaly_scan`, `stride_checklist`, `file_integ
 - **`cybersecurity.crypto.pbkdf2_derive_verify`** (VERIFIED, `local_free`) — PBKDF2-HMAC-SHA256 Key Derivation & Constant-Time Verifier: Derive or verify a PBKDF2-HMAC-SHA256 digest cleanly using configurable iteration count and salt.
 - **`cybersecurity.headers.cookie_set_parse`** (VERIFIED, `local_free`) — HTTP Set-Cookie Security Attribute Parser: Parse a raw Set-Cookie response header and report Secure, HttpOnly, SameSite attributes and security gaps.
 - **`cybersecurity.headers.security_headers_audit`** (VERIFIED, `local_free`) — HTTP Security Response Header Posture Auditor: Audit HTTP response headers for HSTS, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, and CSP.
+- **`cybersecurity.integrity.chmod_umask_risk_eval`** (VERIFIED, `local_free`) — POSIX File Permission Octal Mode Security Classifier: Audit octal POSIX permission bits (e.g. '0644', '0777', '0600') against asset sensitivity (public vs secret_key).
 - **`cybersecurity.integrity.merkle_manifest`** (VERIFIED, `local_free`) — Directory SHA-256 Merkle Integrity Manifest: Compute SHA-256 hashes of all files in a directory and aggregate them into a deterministic Merkle root hash.
 - **`cybersecurity.jwt.claims_exp_audit`** (VERIFIED, `local_free`) — JWT Claims Lifetime & Algorithm Policy Auditor: Audit decoded JWT header algorithm and claims (exp, nbf, iat, iss) against maximum TTL and weak alg='none' rules.
 - **`cybersecurity.logs.http_anomaly_scan`** (VERIFIED, `local_free`) — HTTP Access Log Anomaly Scanner: Analyze HTTP access log lines for 4xx/5xx error spikes, path traversal attempts, and top source IPs.
@@ -46,13 +47,16 @@ Families: `merkle_manifest`, `log_anomaly_scan`, `stride_checklist`, `file_integ
 - **`cybersecurity.net.open_ports_risk_score`** (VERIFIED, `local_free`) — Network Listening Port Exposure Risk Scorer: Assess defensive exposure risk of declared listening TCP ports against plaintext/admin port baselines.
 - **`cybersecurity.network.cidr_analyze`** (VERIFIED, `local_free`) — IPv4/IPv6 CIDR Subnet Analyzer: Compute network address, broadcast address, netmask, usable host count, and RFC1918 private status for a CIDR block.
 - **`cybersecurity.network.ssrf_url_audit`** (VERIFIED, `local_free`) — URL SSRF & Unsafe Scheme Risk Auditor: Inspect outbound URLs for SSRF risks (loopback, link-local 169.254.169.254 metadata IPs, private RFC1918 IPs, non-HTTPS schemes).
+- **`cybersecurity.policy.cors_wildcard_cred_check`** (VERIFIED, `local_free`) — CORS Origin Wildcard + Credentials Misconfiguration Checker: Audit HTTP CORS origin allowlists combined with Allow-Credentials for '*' or 'null' origin vulnerabilities.
 - **`cybersecurity.policy.csp_audit`** (VERIFIED, `local_free`) — Content-Security-Policy Header Auditor: Audit a Content-Security-Policy header string for unsafe-inline, unsafe-eval, wildcards, and missing directives.
+- **`cybersecurity.policy.hsts_header_audit`** (VERIFIED, `local_free`) — HTTP Strict-Transport-Security (HSTS) Policy Auditor: Parse Strict-Transport-Security header for max-age >= 31536000 (1yr), includeSubDomains, and preload readiness.
 - **`cybersecurity.policy.password_entropy`** (VERIFIED, `local_free`) — Password Character-Pool Entropy Evaluator: Evaluate password strength using NIST-aligned length, character-pool bits of entropy, and repetition penalties.
 - **`cybersecurity.policy.rbac_matrix_audit`** (VERIFIED, `local_free`) — RBAC Role-Permission Matrix Auditor: Audit Role-Based Access Control (RBAC) mappings for wildcard grants, privileged non-admin roles, and unused permissions.
 - **`cybersecurity.privacy.pii_exposure_scan`** (VERIFIED, `local_free`) — Text PII & Structured Identifier Exposure Scanner: Detect potential unmasked email addresses, SSN-shaped numbers, IPv4 addresses, and credit-card-like patterns.
 - **`cybersecurity.sbom.license_copyleft_gate`** (VERIFIED, `local_free`) — SBOM Dependency License Compatibility & Copyleft Gate: Audit package SPDX license tags against permissive allowlists and flag strong copyleft or UNKNOWN entries.
 - **`cybersecurity.secrets.scan_text`** (VERIFIED, `local_free`) — Static Secret & Credential Scanner: Scan source code or config text for common credential patterns (AWS keys, GitHub PATs, private key headers, OpenAI keys) without exposing raw secrets.
 - **`cybersecurity.secrets.shannon_entropy`** (VERIFIED, `local_free`) — Shannon Entropy Secret Heuristic: Compute Shannon entropy (bits/char) of a string to identify high-entropy cryptographic keys or tokens.
+- **`cybersecurity.static.sql_concat_sink_scan`** (VERIFIED, `local_free`) — Python AST Unparameterized SQL String-Format execute() Scanner: Detect Python .execute(f'...') / .execute('...' + var) dynamic SQL string formatting patterns via AST.
 - **`cybersecurity.supplychain.lockfile_hash_audit`** (VERIFIED, `local_free`) — Supply-Chain Lockfile Cryptographic Hash Verifier: Check pip hash-pinned requirements lines for --hash=sha256 entries to enforce reproducible supply-chain installs.
 - **`cybersecurity.supplychain.package_json_pin_audit`** (VERIFIED, `local_free`) — npm package.json Unpinned Range & HTTP Registry Auditor: Inspect package.json dependencies dict for wildcards ('*', 'latest') and insecure git+http:// references.
 - **`cybersecurity.supplychain.requirements_pin_audit`** (VERIFIED, `local_free`) — Python Requirements Pinning Auditor: Audit requirements.txt lines for unpinned packages, >= floating ranges, and VCS git+ URLs.

@@ -1,0 +1,73 @@
+tool_id: design.vector.grid_gutter_breakpoint_check
+name: Multi-Breakpoint Editorial Layout Column Parity Validator
+version: 1.0.0
+category: design
+subcategory: vector_layout
+description: Validate that viewport column width >= minimum touch/card threshold across
+  responsive breakpoints.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Responsive Design System Breakpoint Column Budgets
+implementation_path: capabilities.design.tools_phase7:grid_gutter_breakpoint_check
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - breakpoints
+  properties:
+    breakpoints:
+      type: array
+      minItems: 1
+      items:
+        type: object
+        required:
+        - name
+        - width_px
+        - columns
+        - margin_px
+        - gutter_px
+    min_col_px:
+      type: number
+      minimum: 16
+output_schema:
+  type: object
+  required:
+  - results
+  - all_valid
+  properties:
+    results:
+      type: array
+    all_valid:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 6fb79ae5447205eeb054bc5ad633cf900f570b9c78ada2c87801612c4a38f001

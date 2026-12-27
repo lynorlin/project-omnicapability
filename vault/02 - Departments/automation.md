@@ -2,8 +2,8 @@
 department_id: automation
 title: "Automation and Workflows"
 target_tools: 3000
-registered_tools: 32
-verified_tools: 32
+registered_tools: 36
+verified_tools: 36
 tags: [department, automation]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, automation]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 3,000
-- **Currently Registered:** 32
-- **Verified Countable:** 32
+- **Currently Registered:** 36
+- **Verified Countable:** 36
 - **Module Directory:** `capabilities/automation`
 
 ## Taxonomy Subcategories & Families
@@ -40,6 +40,7 @@ Families: `batch_chunker`, `state_checkpoint`, `webhook_payload_validate`, `noti
 - **`automation.queue.priority_aging_score`** (VERIFIED, `local_free`) — Starvation-Free Job Queue Priority Aging Scheduler: Rank pending queue jobs by base priority plus wait-duration aging weight so low-priority tasks never starve.
 - **`automation.queue.priority_order`** (VERIFIED, `local_free`) — Age-Fair Priority Job Scheduler: Order queued automation jobs using priority plus age-based starvation prevention.
 - **`automation.reliability.idempotency_check`** (VERIFIED, `local_free`) — Idempotency Deduplication Key Evaluators: Classify incoming event keys against a seen ledger to identify first-seen vs duplicate-replay dispatches.
+- **`automation.reporting.sla_breach_digest`** (VERIFIED, `local_free`) — Workflow Job Execution SLA Breach & P95 Digest: Summarize observed workflow run durations against an SLA target seconds ceiling with breach IDs and P95 latency.
 - **`automation.retry.backoff_plan`** (VERIFIED, `local_free`) — Deterministic Exponential Backoff Schedule Builder: Compute capped exponential backoff delays with deterministic decorrelated jitter offsets per attempt.
 - **`automation.retry.circuit_breaker_state`** (VERIFIED, `local_free`) — Service Circuit Breaker State Transition Evaluator: Evaluate recent request outcomes against failure-rate threshold to transition circuit breaker CLOSED/OPEN/HALF_OPEN.
 - **`automation.retry.jitter_window_sample`** (VERIFIED, `local_free`) — Bounded Deterministic Decorrelated Retry Delay Generator: Compute deterministic hash-jittered retry sleep windows bounded within [min_ms, cap_ms] per task key & attempt.
@@ -47,6 +48,7 @@ Families: `batch_chunker`, `state_checkpoint`, `webhook_payload_validate`, `noti
 - **`automation.routing.schema_version_route`** (VERIFIED, `local_free`) — Event Envelope Major-Version Compatibility Router: Route event payloads to handler endpoints matching their schema SemVer major version cleanly.
 - **`automation.schedule.cron_next`** (VERIFIED, `local_free`) — Cron Expression Next-Run Evaluator: Validate a 5-field cron expression and compute the next N UTC execution timestamps starting from an ISO instant.
 - **`automation.schedule.sla_window_check`** (VERIFIED, `local_free`) — Batch Job Completion SLA Deadline Auditor: Verify ISO completion timestamps against scheduled start + max_delay_minutes SLA thresholds.
+- **`automation.schedule.window_blackout_filter`** (VERIFIED, `local_free`) — ISO Scheduled Timestamp Maintenance Blackout Filter: Filter ISO-8601 candidate execution timestamps excluding UTC hours falling inside recurring maintenance blackout intervals.
 - **`automation.state.diff_checkpoints`** (VERIFIED, `local_free`) — Workflow Checkpoint Delta Analyzer: Compare two workflow step-status checkpoint maps to identify newly completed, failed, or pending steps.
 - **`automation.throttle.token_bucket`** (VERIFIED, `local_free`) — Token-Bucket API Rate-Limiter Simulator: Simulate token-bucket admission control over timestamped request arrivals to predict throttling.
 - **`automation.trigger.glob_match`** (VERIFIED, `local_free`) — File-Watch Include/Exclude Path Filter: Evaluate candidate file paths against include and exclude glob rules for file-triggered workflows.
@@ -54,8 +56,10 @@ Families: `batch_chunker`, `state_checkpoint`, `webhook_payload_validate`, `noti
 - **`automation.triggers.file_glob_match`** (VERIFIED, `local_free`) — File-Watcher Include/Exclude Glob Filter: Filter relative file paths using include and exclude fnmatch glob patterns for event-driven automation.
 - **`automation.triggers.webhook_hmac_verify`** (VERIFIED, `local_free`) — Webhook HMAC-SHA256 Signer & Verifier: Compute or constant-time verify an HMAC-SHA256 webhook signature over a raw payload.
 - **`automation.webhook.hmac_verify`** (VERIFIED, `local_free`) — Webhook HMAC-SHA256 Signer & Verifier: Compute and constant-time verify an HMAC-SHA256 webhook signature over a raw payload body.
+- **`automation.workflow.compensating_rollback_order`** (VERIFIED, `local_free`) — Saga Pattern Reverse-Dependency Compensating Plan Generator: Given completed forward workflow steps and optional rollback handlers, emit reverse compensating execution order.
 - **`automation.workflow.cron_overlap_detect`** (VERIFIED, `local_free`) — Multi-Cron 24h Schedule Collision Detector: Compare job (hour, minute) trigger times over a 24h day to find simultaneous cron stampedes.
 - **`automation.workflow.dag_toposort`** (VERIFIED, `local_free`) — Workflow DAG Topological Wave Planner: Validate workflow task dependencies for cycles and group tasks into parallel execution waves.
+- **`automation.workflow.fanout_merge_reduce`** (VERIFIED, `local_free`) — Parallel Fan-Out Record Group-By Sum & Count Reducer: Reduce flattened parallel branch result dictionaries grouped by a key field summing a numeric value field.
 - **`automation.workflow.fsm_validate`** (VERIFIED, `local_free`) — Finite State Machine Transition Auditor: Verify workflow finite state machine reachability, terminal states, and trace transitions.
 - **`automation.workflow.idempotency_digest`** (VERIFIED, `local_free`) — Canonical Idempotency Key Generator: Generate a deterministic SHA-256 idempotency key from an action name and canonicalized JSON payload.
 - **`automation.workflow.retry_schedule`** (VERIFIED, `local_free`) — Exponential Backoff Retry Schedule Calculator: Compute bounded exponential backoff retry delays in seconds with optional deterministic jitter.

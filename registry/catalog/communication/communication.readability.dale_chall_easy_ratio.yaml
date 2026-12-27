@@ -1,0 +1,68 @@
+tool_id: communication.readability.dale_chall_easy_ratio
+name: Familiar-Word Coverage & Unfamiliar Token Ratio Scorer
+version: 1.0.0
+category: communication
+subcategory: readability_clarity
+description: Compute share of prose words present in a caller-supplied familiar basic
+  word list vs unfamiliar jargon/rare terms.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Vocabulary-List Familiarity Coverage Method
+implementation_path: capabilities.communication.tools_phase7:dale_chall_easy_ratio
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - text
+  - familiar_words
+  properties:
+    text:
+      type: string
+      minLength: 5
+    familiar_words:
+      type: array
+      minItems: 1
+      items:
+        type: string
+output_schema:
+  type: object
+  required:
+  - familiar_pct
+  - unfamiliar_words
+  properties:
+    familiar_pct:
+      type: number
+    unfamiliar_words:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 618b5c0046ad6e6face348fe96bf71dece78afc5e50413bbd28e4adc55050de8

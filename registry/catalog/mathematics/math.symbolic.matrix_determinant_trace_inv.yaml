@@ -1,0 +1,71 @@
+tool_id: math.symbolic.matrix_determinant_trace_inv
+name: Exact Square Matrix Determinant, Trace & Inverse Solver
+version: 1.0.0
+category: mathematics
+subcategory: symbolic_calculus
+description: Compute exact trace, determinant, and inverse matrix (when invertible)
+  via NumPy linear algebra.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Linear Algebra Matrix Determinant & Invertibility
+implementation_path: capabilities.mathematics.tools_phase7:matrix_determinant_trace_inv
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - matrix
+  properties:
+    matrix:
+      type: array
+      minItems: 2
+output_schema:
+  type: object
+  required:
+  - determinant
+  - trace
+  - invertible
+  - inverse
+  properties:
+    determinant:
+      type: number
+    trace:
+      type: number
+    invertible:
+      type: boolean
+    inverse:
+      type:
+      - array
+      - 'null'
+dependencies:
+- numpy
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: ab493e5c12946438ea80fef33e75bd7492d14aea70b72709febbcf89d3096724

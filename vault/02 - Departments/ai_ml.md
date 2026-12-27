@@ -2,8 +2,8 @@
 department_id: ai_ml
 title: "AI and Machine Learning Development"
 target_tools: 4500
-registered_tools: 33
-verified_tools: 33
+registered_tools: 37
+verified_tools: 37
 tags: [department, ai_ml]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, ai_ml]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 4,500
-- **Currently Registered:** 33
-- **Verified Countable:** 33
+- **Currently Registered:** 37
+- **Verified Countable:** 37
 - **Module Directory:** `capabilities/ai_ml`
 
 ## Taxonomy Subcategories & Families
@@ -42,6 +42,7 @@ Families: `experiment_tracking`, `ablation_design`, `learning_curve_analysis`, `
 - **`ai_ml.data.dataset_split`** (VERIFIED, `local_free`) — Stratified Dataset Splitter: Split labeled or unlabeled records deterministically into train, validation, and test partitions with optional stratification.
 - **`ai_ml.data.dedup_records`** (VERIFIED, `local_free`) — Near-Duplicate Corpus Deduplicator: Deduplicate text records using normalized token-shingle Jaccard similarity above a configurable threshold.
 - **`ai_ml.data.jsonl_chat_validate`** (VERIFIED, `local_free`) — JSONL Conversational Fine-Tuning Dataset Validator: Validate JSONL chat fine-tuning records for valid JSON, message list schema, valid roles, and non-empty turns.
+- **`ai_ml.data.minhash_jaccard_shingles`** (VERIFIED, `local_free`) — Character k-Shingle Jaccard Corpus Near-Duplicate Scorer: Compute exact character k-shingle Jaccard similarity between two training text documents for contamination/dedup thresholds.
 - **`ai_ml.data.pii_anonymize`** (VERIFIED, `local_free`) — Corpus PII Redactor: Detect and mask emails, phone numbers, SSNs, and IPv4 addresses in text before training or logging.
 - **`ai_ml.data.stratified_kfold_indices`** (VERIFIED, `local_free`) — Stratified K-Fold Cross-Validation Splitter: Assign class-balanced fold IDs (0..k-1) across sample labels for leakage-free cross-validation.
 - **`ai_ml.data.token_length_percentiles`** (VERIFIED, `local_free`) — Prompt/Sequence Length Quantiles & Truncation Auditor: Measure P50, P90, P99 estimated token counts and truncation percentage against a target max_seq_len.
@@ -54,6 +55,8 @@ Families: `experiment_tracking`, `ablation_design`, `learning_curve_analysis`, `
 - **`ai_ml.eval.retrieval_metrics`** (VERIFIED, `local_free`) — IR & RAG Retrieval Metrics (MRR, Recall@K, NDCG@K): Evaluate ranked retrieval results against relevant item sets using MRR, Recall@K, and NDCG@K.
 - **`ai_ml.eval.rouge_l_score`** (VERIFIED, `local_free`) — ROUGE-L Longest Common Subsequence Evaluator: Compute token-level ROUGE-L precision, recall, and F1 score via dynamic-programming LCS.
 - **`ai_ml.eval.top_k_accuracy_score`** (VERIFIED, `local_free`) — Multi-Class Top-1 & Top-K Accuracy Evaluator: Compute exact Top-1 and Top-K classification accuracy across score vectors and integer target class indices.
+- **`ai_ml.evaluation.reciprocal_rank_mrr`** (VERIFIED, `local_free`) — Mean Reciprocal Rank (MRR@K) Retrieval Scorer: Compute exact Mean Reciprocal Rank (MRR@K) across ranked retrieval prediction lists and gold relevant IDs.
+- **`ai_ml.inference.continuous_batch_vram_slots`** (VERIFIED, `local_free`) — Paged KV-Cache Concurrent Batch Capacity Calculator: Compute maximum concurrent serving sequences fitting in GPU VRAM after subtracting static model weights and runtime overhead.
 - **`ai_ml.inference.kv_cache_memory`** (VERIFIED, `local_free`) — Transformer KV-Cache VRAM Calculator: Compute exact Transformer KV-cache memory footprint in GB from layer count, KV heads, head dimension, context length, batch size, and dtype bytes.
 - **`ai_ml.inference.kv_vram_concurrency`** (VERIFIED, `local_free`) — GPU Serving Max Concurrent Batch & KV-Cache Sizer: Compute maximum concurrent LLM serving requests fitting inside GPU VRAM after model weights reservation.
 - **`ai_ml.inference.speculative_speedup`** (VERIFIED, `local_free`) — Speculative Decoding Throughput Speedup Estimator: Model expected speedup factor of draft+verifier speculative decoding given draft cost ratio gamma and acceptance alpha.
@@ -64,6 +67,7 @@ Families: `experiment_tracking`, `ablation_design`, `learning_curve_analysis`, `
 - **`ai_ml.model.pytorch_conv2d_out_shape`** (VERIFIED, `local_free`) — CNN 2D Convolution Output Shape & MACs Calculator: Compute exact output spatial dimensions (H_out, W_out) and multiply-accumulate operations (MACs) for stacked Conv2d specs.
 - **`ai_ml.model.pytorch_param_counter`** (VERIFIED, `local_free`) — PyTorch MLP Layer Parameter & Memory Footprint Estimator: Construct a real PyTorch Linear+LayerNorm stack from layer widths and count exact parameters and FP16/FP32 MB.
 - **`ai_ml.model.quantization_error_sim`** (VERIFIED, `local_free`) — Uniform Symmetric Quantization SQNR Simulator: Simulate symmetric integer quantization (4-bit or 8-bit) on a float weight vector and measure MSE and SQNR (dB).
+- **`ai_ml.model.transformer_attention_flops`** (VERIFIED, `local_free`) — Decoder Transformer Per-Token Attention & MLP FLOPs Estimator: Calculate standard Chinchilla/PaLM decoder forward FLOPs per token including context-dependent attention QK^T cost.
 - **`ai_ml.research.seed_variance_summary`** (VERIFIED, `local_free`) — Multi-Seed Experiment Mean & 95% Confidence Interval: Compute mean, sample standard deviation, and Student-t 95% confidence interval across independent random seeds.
 - **`ai_ml.stats.scipy_rank_correlation`** (VERIFIED, `local_free`) — Spearman & Kendall Rank Correlation: Compute Spearman rho and Kendall tau rank correlations between predicted rankings and human reference scores.
 - **`ai_ml.stats.scipy_ttest_ind`** (VERIFIED, `local_free`) — SciPy Welch Two-Sample t-Test: Test statistical significance between two model evaluation score samples using Welch's unequal-variance t-test.

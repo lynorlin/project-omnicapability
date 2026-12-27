@@ -1,0 +1,67 @@
+tool_id: cybersecurity.policy.cors_wildcard_cred_check
+name: CORS Origin Wildcard + Credentials Misconfiguration Checker
+version: 1.0.0
+category: cybersecurity
+subcategory: policy_config
+description: Audit HTTP CORS origin allowlists combined with Allow-Credentials for
+  '*' or 'null' origin vulnerabilities.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- OWASP HTML5 CORS Misconfiguration Cheat Sheet
+implementation_path: capabilities.cybersecurity.tools_phase7:cors_wildcard_cred_check
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - allowed_origins
+  - allow_credentials
+  properties:
+    allowed_origins:
+      type: array
+      minItems: 1
+      items:
+        type: string
+    allow_credentials:
+      type: boolean
+output_schema:
+  type: object
+  required:
+  - issues
+  - secure
+  properties:
+    issues:
+      type: array
+    secure:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: bfe08bd8662d987e3de0307664c99f4ac510b4104f1529d6a4832da04f876e01

@@ -1,0 +1,68 @@
+tool_id: devops.containers.k8s_pdb_availability_check
+name: Kubernetes PodDisruptionBudget vs Deployment Replicas Auditor
+version: 1.0.0
+category: devops
+subcategory: containers_k8s
+description: Verify Kubernetes PodDisruptionBudget allows voluntary node drains without
+  blocking (e.g. minAvailable < replicas).
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Kubernetes PDB Safe Node Eviction Guidelines
+implementation_path: capabilities.devops.tools_phase7:k8s_pdb_availability_check
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - replicas
+  properties:
+    replicas:
+      type: integer
+      minimum: 1
+    min_available:
+      type: integer
+      minimum: 0
+    max_unavailable:
+      type: integer
+      minimum: 0
+output_schema:
+  type: object
+  required:
+  - disruptions_allowed
+  - drain_safe
+  properties:
+    disruptions_allowed:
+      type: integer
+    drain_safe:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: d18cb8b46916ab042c3cae1e581c10fa26de29d71081f0384faae8525247b2ef

@@ -63,5 +63,11 @@
 ## ADR-011 — Phase 6 Algorithmic Verification Expansion (`642` Verified / `>=32` per Department)
 - **Status:** Accepted
 - **Context:** Continuing Phase 2D–6 native capability scaling toward 1,000+ verified tools without duplicates or stubs across all 20 taxonomy departments.
-- **Decision:** Add 80 genuinely distinct, unit+negative-tested native capabilities (`capabilities/*/tools_phase6.py`), validated against `registry/fingerprint.py`, `core/verification/verifier.py`, and `tests/test_phase6_ecosystem.py`, preserving strict separation from unverified Rust/connector items (`642` verified countable out of `644` registered).
+- **Decision:** Add 80 genuinely distinct, unit+negative-tested native capabilities (`capabilities/*/tools_phase6.py`), validated against `registry/fingerprint.py`, `core/verification/verifier.py`, and `tests/test_phase6_ecosystem.py`, preserving strict separation from unverified Rust/connector items (`642` verified countable out of `643` registered).
 - **Consequences:** Raises the uniform verified floor to `>=32` tools across every department (`1.284%` of 50,000) while keeping 100% negative-input test synthesis coverage.
+
+## ADR-012 — Phase 7 Algorithmic Verification Expansion (`722` Verified / `>=36` per Department)
+- **Status:** Accepted
+- **Context:** Scaling genuine verified tooling past 700 toward 1,000+ across all 20 taxonomy departments while mapping directly onto `departments.yaml` subcategory IDs.
+- **Decision:** Add 80 genuinely distinct, unit+negative-tested native capabilities (`capabilities/*/tools_phase7.py`), validated against `registry/fingerprint.py`, `core/verification/verifier.py`, and `tests/test_phase7_ecosystem.py`, maintaining strict unverified separation (`722` verified countable out of `723` registered).
+- **Consequences:** Raises the uniform verified floor to `>=36` tools across every department (`1.444%` of 50,000) with zero semantic duplicates and 100% negative test synthesis coverage.

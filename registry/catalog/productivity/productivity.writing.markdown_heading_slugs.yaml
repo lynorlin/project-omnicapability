@@ -1,0 +1,62 @@
+tool_id: productivity.writing.markdown_heading_slugs
+name: GitHub-Style Unique Markdown Anchor Slug Generator
+version: 1.0.0
+category: productivity
+subcategory: writing_organization
+description: 'Extract Markdown headings and compute collision-deduplicated #anchor-1
+  GitHub-compatible TOC links cleanly.'
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- GitHub Markdown Heading Anchor Disambiguation
+implementation_path: capabilities.productivity.tools_phase7:markdown_heading_slugs
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - markdown
+  properties:
+    markdown:
+      type: string
+      minLength: 3
+output_schema:
+  type: object
+  required:
+  - headings
+  - count
+  properties:
+    headings:
+      type: array
+    count:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 543826aab0897d3a2e1990c178a6ba96fb4dd525e91d895d64c9c95d4d1123b7

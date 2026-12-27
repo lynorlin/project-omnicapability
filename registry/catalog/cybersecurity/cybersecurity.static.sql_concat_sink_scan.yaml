@@ -1,0 +1,62 @@
+tool_id: cybersecurity.static.sql_concat_sink_scan
+name: Python AST Unparameterized SQL String-Format execute() Scanner
+version: 1.0.0
+category: cybersecurity
+subcategory: static_secrets
+description: Detect Python .execute(f'...') / .execute('...' + var) dynamic SQL string
+  formatting patterns via AST.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- OWASP SQL Injection Parameterization AST Rule (B608)
+implementation_path: capabilities.cybersecurity.tools_phase7:sql_concat_sink_scan
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - source
+  properties:
+    source:
+      type: string
+      minLength: 5
+output_schema:
+  type: object
+  required:
+  - findings
+  - clean
+  properties:
+    findings:
+      type: array
+    clean:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: c152989aac99555d4651d78b34579af3483f9541dc72dfee76b36179b87a1bd7

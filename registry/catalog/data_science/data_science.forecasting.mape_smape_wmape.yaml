@@ -1,0 +1,76 @@
+tool_id: data_science.forecasting.mape_smape_wmape
+name: Time-Series Forecast Error Suite (MAE, RMSE, sMAPE, WMAPE)
+version: 1.0.0
+category: data_science
+subcategory: forecasting_ml
+description: Compute MAE, RMSE, Symmetric MAPE (%), and Weighted MAPE (%) comparing
+  forecast values against actuals.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Makridakis M-Competition sMAPE & WMAPE Forecast Error
+implementation_path: capabilities.data_science.tools_phase7:mape_smape_wmape
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - actual
+  - forecast
+  properties:
+    actual:
+      type: array
+      minItems: 1
+      items:
+        type: number
+    forecast:
+      type: array
+      minItems: 1
+      items:
+        type: number
+output_schema:
+  type: object
+  required:
+  - mae
+  - rmse
+  - smape_pct
+  - wmape_pct
+  properties:
+    mae:
+      type: number
+    rmse:
+      type: number
+    smape_pct:
+      type: number
+    wmape_pct:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 1f29bb39d729f2b65fdeee165612426e0fcbcc3cf48091ae78400db7eb2932de

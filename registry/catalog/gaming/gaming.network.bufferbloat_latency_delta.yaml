@@ -1,0 +1,72 @@
+tool_id: gaming.network.bufferbloat_latency_delta
+name: Idle vs Under-Load Ping Bufferbloat Severity Grader
+version: 1.0.0
+category: gaming
+subcategory: network_diagnostics
+description: Compare idle vs download/upload loaded ping latency distributions and
+  assign a bufferbloat latency penalty grade.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Waveform Bufferbloat Latency-Under-Load Grading
+implementation_path: capabilities.gaming.tools_phase7:bufferbloat_latency_delta
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - idle_ms
+  - loaded_ms
+  properties:
+    idle_ms:
+      type: array
+      minItems: 3
+      items:
+        type: number
+        minimum: 0.1
+    loaded_ms:
+      type: array
+      minItems: 3
+      items:
+        type: number
+        minimum: 0.1
+output_schema:
+  type: object
+  required:
+  - added_latency_ms
+  - grade
+  properties:
+    added_latency_ms:
+      type: number
+    grade:
+      type: string
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 84b3c51dd511f2a716c58f90094e3f9b65b6d8aeb1934e609bf5b597bda8259c

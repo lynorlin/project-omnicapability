@@ -1,0 +1,67 @@
+tool_id: software.deps.license_allowlist_gate
+name: SPDX Dependency License Policy Allow/Deny Gate
+version: 1.0.0
+category: software
+subcategory: repository_management
+description: Audit package-to-SPDX license inventories against an explicit organizational
+  allowlist and flag unknown or denied licenses.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- SPDX Open-Source Dependency Compliance Policy
+implementation_path: capabilities.software.tools_phase7:license_allowlist_gate
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - packages
+  - allowed_licenses
+  properties:
+    packages:
+      type: object
+    allowed_licenses:
+      type: array
+      minItems: 1
+      items:
+        type: string
+output_schema:
+  type: object
+  required:
+  - violations
+  - compliant
+  properties:
+    violations:
+      type: array
+    compliant:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 6e05dafd148a58487eca4d1927d05a1d66d6dba2286771654ed6ee86b569cbb2

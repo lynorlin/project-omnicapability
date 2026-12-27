@@ -1,0 +1,78 @@
+tool_id: gaming.performance.upscale_render_res
+name: DLSS / FSR Preset Internal Render Resolution Calculator
+version: 1.0.0
+category: gaming
+subcategory: performance_telemetry
+description: Compute exact internal base render resolution (width x height) and pixel
+  fill reduction from output display dimensions and upscale preset.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- AMD FSR / NVIDIA DLSS Standard Scale Factors
+implementation_path: capabilities.gaming.tools_phase7:upscale_render_res
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - out_width
+  - out_height
+  - preset
+  properties:
+    out_width:
+      type: integer
+      minimum: 640
+    out_height:
+      type: integer
+      minimum: 480
+    preset:
+      type: string
+      enum:
+      - ultra_quality
+      - quality
+      - balanced
+      - performance
+      - ultra_performance
+output_schema:
+  type: object
+  required:
+  - render_width
+  - render_height
+  - shading_pixel_ratio
+  properties:
+    render_width:
+      type: integer
+    render_height:
+      type: integer
+    shading_pixel_ratio:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 1e5f9f255eeb59511c171a427b9fa3afd9949422a93cdebb9ee67d7432397a4e

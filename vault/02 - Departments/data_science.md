@@ -2,8 +2,8 @@
 department_id: data_science
 title: "Data Science and Analytics"
 target_tools: 2500
-registered_tools: 32
-verified_tools: 32
+registered_tools: 36
+verified_tools: 36
 tags: [department, data_science]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, data_science]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 2,500
-- **Currently Registered:** 32
-- **Verified Countable:** 32
+- **Currently Registered:** 36
+- **Verified Countable:** 36
 - **Module Directory:** `capabilities/data_science`
 
 ## Taxonomy Subcategories & Families
@@ -30,6 +30,7 @@ Families: `moving_average_forecast`, `linear_regression`, `kmeans_cluster`, `sql
 ## Implemented Capabilities
 
 - **`data_science.eval.confusion_matrix_stats`** (VERIFIED, `local_free`) — Multi-Class Confusion Matrix & Macro-F1 Evaluator: Compute exact per-label counts, accuracy, per-class precision/recall, and unweighted macro-F1.
+- **`data_science.forecasting.mape_smape_wmape`** (VERIFIED, `local_free`) — Time-Series Forecast Error Suite (MAE, RMSE, sMAPE, WMAPE): Compute MAE, RMSE, Symmetric MAPE (%), and Weighted MAPE (%) comparing forecast values against actuals.
 - **`data_science.ml.kmeans_cluster`** (VERIFIED, `local_free`) — NumPy K-Means Clustering: Partition multi-dimensional numeric points into K clusters using Lloyd's K-Means algorithm.
 - **`data_science.ml.linear_regression_fit`** (VERIFIED, `local_free`) — Ordinary Least Squares Linear Regression: Fit exact 1D OLS linear regression y = slope * x + intercept and return R-squared and RMSE.
 - **`data_science.ml.pca_variance_ratio`** (VERIFIED, `local_free`) — Standardized NumPy SVD Principal Component Analyzer: Standardize an N x D feature matrix and compute exact SVD explained variance ratios per principal component.
@@ -38,6 +39,8 @@ Families: `moving_average_forecast`, `linear_regression`, `kmeans_cluster`, `sql
 - **`data_science.quality.schema_drift_detect`** (VERIFIED, `local_free`) — Tabular Dataset Schema & Null-Rate Drift Auditor: Compare two record batches to flag added/missing columns, type changes, and elevated null rates.
 - **`data_science.sql.query_safety_lint`** (VERIFIED, `local_free`) — SQL Query Safety & Quality Linter: Audit SQL statements for DELETE/UPDATE missing WHERE clauses, SELECT *, and unparameterized interpolation.
 - **`data_science.sql.sqlite_memory_query`** (VERIFIED, `local_free`) — In-Memory SQLite Analytical Query Runner: Load JSON records into an ephemeral SQLite table 'records' and execute a validated read-only SELECT SQL query.
+- **`data_science.statistics.iqr_fence_outlier_filter`** (VERIFIED, `local_free`) — Tukey 1.5x IQR Fence Outlier Bound & Index Filter: Calculate Q1, Q3, IQR, lower/upper Tukey fences, and outlier index list via NumPy quantiles.
+- **`data_science.statistics.pearson_spearman_compare`** (VERIFIED, `local_free`) — Pearson Linear vs Spearman Rank Non-Linearity Comparator: Compute Pearson r and Spearman rho side by side via SciPy to detect non-linear monotonic distortion.
 - **`data_science.stats.ab_test_ztest`** (VERIFIED, `local_free`) — A/B Test Two-Proportion Z-Test: Compute conversion rates, relative lift, pooled Z-statistic, and two-tailed p-value for A/B experiments.
 - **`data_science.stats.anova_oneway_f`** (VERIFIED, `local_free`) — One-Way ANOVA F-Test Across Multiple Experiment Arms: Compute SciPy one-way ANOVA F-statistic and p-value across 3 or more experimental groups.
 - **`data_science.stats.bootstrap_mean_ci`** (VERIFIED, `local_free`) — Non-Parametric Percentile Bootstrap 95% Mean CI: Run seeded NumPy bootstrap resampling over an empirical sample to compute percentile 95% confidence bounds.
@@ -50,6 +53,7 @@ Families: `moving_average_forecast`, `linear_regression`, `kmeans_cluster`, `sql
 - **`data_science.stats.scipy_mann_whitney`** (VERIFIED, `local_free`) — SciPy Mann-Whitney U Non-Parametric Test: Compare two independent non-normal samples using the Mann-Whitney U rank test via SciPy.
 - **`data_science.stats.shapiro_normality`** (VERIFIED, `local_free`) — Shapiro-Wilk Sample Gaussian Normality Test: Run SciPy Shapiro-Wilk normality hypothesis test returning W-statistic, p-value, and normality check.
 - **`data_science.stats.summary_stats`** (VERIFIED, `local_free`) — Descriptive Statistics & Quartile Analyzer: Calculate count, mean, median, sample stdev, min, max, Q1, Q3, and IQR for a numeric series.
+- **`data_science.tabular.cardinality_key_uniqueness`** (VERIFIED, `local_free`) — Tabular Column Cardinality & Candidate Primary-Key Profiler: Compute distinct value counts, uniqueness ratios, constant columns, and unique candidate primary keys across rows.
 - **`data_science.tabular.csv_profile`** (VERIFIED, `local_free`) — CSV Dataset Profiler: Parse CSV content and compute row count, column types, null counts, unique counts, and numeric ranges.
 - **`data_science.tabular.json_flatten`** (VERIFIED, `local_free`) — Nested JSON Flattener: Flatten nested dictionaries and lists into a single-level dot-separated key-value dictionary.
 - **`data_science.tabular.missingness_matrix_audit`** (VERIFIED, `local_free`) — Tabular Dataset Null & Empty-String Missingness Profiler: Measure per-column missing count and completeness % across JSON record arrays cleanly.

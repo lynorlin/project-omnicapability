@@ -2,8 +2,8 @@
 department_id: computer
 title: "Computer and Operating Systems"
 target_tools: 1500
-registered_tools: 33
-verified_tools: 32
+registered_tools: 37
+verified_tools: 36
 tags: [department, computer]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, computer]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 1,500
-- **Currently Registered:** 33
-- **Verified Countable:** 32
+- **Currently Registered:** 37
+- **Verified Countable:** 36
 - **Module Directory:** `capabilities/computer`
 
 ## Taxonomy Subcategories & Families
@@ -37,6 +37,8 @@ Families: `directory_index`, `incremental_backup_plan`, `symlink_audit`, `file_a
 - **`computer.filesystem.directory_index`** (VERIFIED, `local_free`) — Local Directory File Indexer: Build a searchable index of files under a directory filtered by optional substring or extension.
 - **`computer.filesystem.file_age_buckets`** (VERIFIED, `local_free`) — Directory File Age Distribution Analyzer: Group files in a directory by modification age (<24h, <7d, <30d, >=30d) with file counts and total bytes.
 - **`computer.filesystem.incremental_backup_plan`** (VERIFIED, `local_free`) — Incremental Directory Sync & Backup Planner: Compare source and backup directories without modifying files, listing new, modified, and unchanged items.
+- **`computer.filesystem.largest_files_top_n`** (VERIFIED, `local_free`) — Directory Top-N Largest Disk Consumers Profiler: Report the N largest files inside a directory tree with exact byte and MiB sizes cleanly read-only.
+- **`computer.filesystem.stale_lockfile_scan`** (VERIFIED, `local_free`) — Read-Only Stale .lock / .pid Lockfile Age Auditor: Scan a directory tree read-only for leftover .lock or .pid files older than max_age_hours without deleting them.
 - **`computer.filesystem.symlink_audit`** (VERIFIED, `local_free`) — Directory Symlink & Escape Auditor: Scan a local directory for symbolic links and flag broken targets or links pointing outside the root directory.
 - **`computer.fs.extension_histogram`** (VERIFIED, `local_free`) — Directory File Extension & Byte Distribution Analyzer: Aggregate workspace file counts and cumulative byte sizes grouped by lowercase extension cleanly.
 - **`computer.fs.hidden_dotfiles_audit`** (VERIFIED, `local_free`) — Workspace Hidden Dotfiles & Config Inventory: Read-only scan of top-level hidden dotfiles and directories inside a target workspace directory.
@@ -54,6 +56,8 @@ Families: `directory_index`, `incremental_backup_plan`, `symlink_audit`, `file_a
 - **`computer.sys.mac_address_normalize`** (VERIFIED, `local_free`) — IEEE 802 MAC Address Validator & Format Normalizer: Validate and normalize colon/hyphen/Cisco-dot MAC addresses into canonical colon format and check unicast/multicast bits.
 - **`computer.sys.monotonic_clock_probe`** (VERIFIED, `local_free`) — High-Resolution Monotonic & Perf-Counter Timer Diagnostics: Inspect OS monotonic_ns and perf_counter_ns clock resolution and precision characteristics cleanly.
 - **`computer.system.checksum_fnv1a_adler`** (VERIFIED, `local_free`) — FNV-1a 64-bit & Adler-32 Pure-Python Checksum: Compute exact 64-bit FNV-1a and Adler-32 checksums in pure Python matching crates/omni_native_hash.
+- **`computer.system.cidr_subnet_hosts_calc`** (VERIFIED, `local_free`) — IPv4/IPv6 CIDR Subnet Boundary & Host Capacity Calculator: Compute network address, broadcast/last address, prefix length, and usable host capacity for any IPv4/IPv6 CIDR block.
+- **`computer.system.cpu_core_topology_probe`** (VERIFIED, `local_free`) — Local CPU Logical Core Count & Pointer Architecture Probe: Report host logical CPU count, Python pointer width (32/64-bit), machine ISA, and OS release cleanly read-only.
 - **`computer.system.disk_usage_tree`** (VERIFIED, `local_free`) — Workspace Disk Usage & Extension Breakdown: Scan a local directory to report total files, total bytes, and top file extensions by storage size.
 - **`computer.system.env_path_audit`** (VERIFIED, `local_free`) — PATH Environment Integrity Auditor: Audit system PATH entries for missing directories and duplicate segments without reading secret environment variables.
 - **`computer.system.hardware_profile`** (VERIFIED, `local_free`) — Host Hardware & Runtime Profiler: Inspect local OS, CPU architecture, logical core count, Python version, CUDA GPU availability, and disk free space.

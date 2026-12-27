@@ -1,0 +1,66 @@
+tool_id: communication.accessibility.link_new_tab_rel_audit
+name: HTML target=_blank Tabnabbing & Screen-Reader Warning Auditor
+version: 1.0.0
+category: communication
+subcategory: accessibility_structure
+description: Inspect <a target='_blank'> links for security rel='noopener' AND accessible
+  new-window cue per WCAG G201.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- WCAG Technique G201 & Safe target=_blank Anchor Hygiene
+implementation_path: capabilities.communication.tools_phase7:link_new_tab_rel_audit
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - html
+  properties:
+    html:
+      type: string
+      minLength: 8
+output_schema:
+  type: object
+  required:
+  - blank_link_count
+  - unsafe_or_unannounced
+  - compliant
+  properties:
+    blank_link_count:
+      type: integer
+    unsafe_or_unannounced:
+      type: array
+    compliant:
+      type: boolean
+dependencies:
+- lxml
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: c206dae073a6507dbbe71aba76b1b628a5713615b1889c8c7f55aa9785c8d6d1

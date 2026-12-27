@@ -2,8 +2,8 @@
 department_id: design
 title: "Graphics and UI/UX"
 target_tools: 2500
-registered_tools: 32
-verified_tools: 32
+registered_tools: 36
+verified_tools: 36
 tags: [department, design]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, design]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 2,500
-- **Currently Registered:** 32
-- **Verified Countable:** 32
+- **Currently Registered:** 36
+- **Verified Countable:** 36
 - **Module Directory:** `capabilities/design`
 
 ## Taxonomy Subcategories & Families
@@ -35,12 +35,14 @@ Families: `image_resize`, `image_histogram`, `thumbnail_gen`, `dominant_colors`,
 - **`design.charts.svg_donut_chart`** (VERIFIED, `local_free`) — Vector Inline SVG Proportional Donut Chart Renderer: Render an inline vector <svg> donut chart from labeled category counts using stroke-dasharray segments.
 - **`design.color.colorblind_simulate`** (VERIFIED, `local_free`) — Color Vision Deficiency Simulator: Transform a hex color through linear-RGB CVD simulation matrices (protanopia, deuteranopia, tritanopia).
 - **`design.color.hex_oklch_convert`** (VERIFIED, `local_free`) — sRGB Hex to Perceptual OKLCH Converter: Convert an sRGB hex color to perceptual OKLab and OKLCH (Lightness, Chroma, Hue degrees) coordinates.
+- **`design.color.mix_srgb_interpolated`** (VERIFIED, `local_free`) — Linear-Space sRGB Multi-Stop Gradient Swatch Interpolator: Interpolate N smooth intermediate hex color stops in linearized sRGB light space between two #RRGGBB colors.
 - **`design.color.palette_harmony`** (VERIFIED, `local_free`) — HSL Harmonic Color Palette Generator: Generate complementary, analogous, triadic, and tint/shade swatches from a base hex color.
 - **`design.color.relative_luminance_sort`** (VERIFIED, `local_free`) — WCAG Relative Luminance Palette Ramp Sorter: Sort arbitrary HEX color swatches from lightest to darkest by WCAG 2.2 linearized relative luminance Y.
 - **`design.color.tint_shade_ramp`** (VERIFIED, `local_free`) — 50-900 Brand Color Tonal Scale Generator: Synthesize a 10-step (50..900) HEX tint and shade ramp anchored around a brand primary HEX color.
 - **`design.color.wcag_contrast`** (VERIFIED, `local_free`) — WCAG 2.2 Color Contrast Checker: Compute exact WCAG 2.2 contrast ratio between foreground and background hex colors and evaluate AA/AAA compliance.
 - **`design.color.wcag_large_text_matrix`** (VERIFIED, `local_free`) — UI Palette Foreground-Background WCAG Matrix Evaluator: Compute pairwise WCAG contrast ratios across foreground & background HEX palettes returning AAA/AA/Fail grades.
 - **`design.components.elevation_tokens`** (VERIFIED, `local_free`) — Surface Elevation & Layered Shadow Token Generator: Generate physical Y-offset, blur, spread, and 1px hairline border CSS elevation tokens across surface levels.
+- **`design.image.aspect_pad_crop_box`** (VERIFIED, `local_free`) — Center-Anchored Exact Aspect Ratio Image Crop Box Calculator: Calculate pixel-exact centered crop box [x1, y1, x2, y2] inside a source canvas to match a target aspect ratio.
 - **`design.image.channel_stats_pillow`** (VERIFIED, `local_free`) — Image RGB Per-Channel Brightness & Spread Analyzer: Compute RGB channel means, standard deviations, and dynamic extrema via Pillow ImageStat.
 - **`design.image.dominant_palette`** (VERIFIED, `local_free`) — Image Dominant Color Palette Extractor: Quantize a local image with Pillow median-cut to extract its top-K dominant hex colors.
 - **`design.image.histogram_luma`** (VERIFIED, `local_free`) — Image Luminance Histogram & Exposure Analyzer: Compute mean luminance, shadow clipping (<10), and highlight clipping (>245) percentages via Pillow and NumPy.
@@ -58,6 +60,8 @@ Families: `image_resize`, `image_histogram`, `thumbnail_gen`, `dominant_colors`,
 - **`design.typography.font_metrics_inspect`** (VERIFIED, `local_free`) — TTF/OTF Font Table & Glyph Metrics Inspector: Inspect OpenType/TrueType font metrics (unitsPerEm, ascender, descender, glyph count, family) using fontTools.
 - **`design.typography.line_length_cpl`** (VERIFIED, `local_free`) — Editorial Prose Measure (Characters-Per-Line) Ergonomics Checker: Estimate characters per line from column pixel width and body font size against the 45-75 CPL readability band.
 - **`design.typography.modular_scale`** (VERIFIED, `local_free`) — Modular Typography Scale Generator: Compute a typographic size and line-height hierarchy from a base pixel size and modular ratio.
+- **`design.vector.grid_gutter_breakpoint_check`** (VERIFIED, `local_free`) — Multi-Breakpoint Editorial Layout Column Parity Validator: Validate that viewport column width >= minimum touch/card threshold across responsive breakpoints.
 - **`design.vector.svg_badge`** (VERIFIED, `local_free`) — Flat Editorial SVG Status Badge Generator: Generate a crisp, zero-gradient flat SVG badge for documentation or status headers.
+- **`design.vector.svg_clean_inline_style`** (VERIFIED, `local_free`) — SVG Security Sanitizer & Explicit Dimension Normalizer: Strip embedded <script> tags and on* event handler attributes cleanly from SVG markup via lxml.
 - **`design.vector.svg_optimize`** (VERIFIED, `local_free`) — SVG Markup Cleaner & Size Optimizer: Strip XML comments, editor metadata tags, and redundant whitespace from SVG markup and compute byte savings.
 - **`design.vector.svg_viewbox_normalize`** (VERIFIED, `local_free`) — SVG ViewBox & Coordinate Geometry Inspector: Parse SVG root viewBox, width/height, path primitive count, and intrinsic aspect ratio cleanly.

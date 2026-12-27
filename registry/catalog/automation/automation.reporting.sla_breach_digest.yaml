@@ -1,0 +1,74 @@
+tool_id: automation.reporting.sla_breach_digest
+name: Workflow Job Execution SLA Breach & P95 Digest
+version: 1.0.0
+category: automation
+subcategory: reporting_notifications
+description: Summarize observed workflow run durations against an SLA target seconds
+  ceiling with breach IDs and P95 latency.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Workflow Runtime SLA Digest Reporting
+implementation_path: capabilities.automation.tools_phase7:sla_breach_digest
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - runs
+  - sla_seconds
+  properties:
+    runs:
+      type: array
+      minItems: 1
+      items:
+        type: object
+        required:
+        - run_id
+        - duration_s
+    sla_seconds:
+      type: number
+      minimum: 0.01
+output_schema:
+  type: object
+  required:
+  - breached_run_ids
+  - compliance_pct
+  - p95_seconds
+  properties:
+    breached_run_ids:
+      type: array
+    compliance_pct:
+      type: number
+    p95_seconds:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 2cba23169e2275f530b94c033969aae71ca25153d4af0f4c76d5705f10fb6b7d

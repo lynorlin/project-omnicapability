@@ -1,0 +1,72 @@
+tool_id: cybersecurity.integrity.chmod_umask_risk_eval
+name: POSIX File Permission Octal Mode Security Classifier
+version: 1.0.0
+category: cybersecurity
+subcategory: integrity_logs
+description: Audit octal POSIX permission bits (e.g. '0644', '0777', '0600') against
+  asset sensitivity (public vs secret_key).
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- CIS Unix File Permission Bit Hardening
+implementation_path: capabilities.cybersecurity.tools_phase7:chmod_umask_risk_eval
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - octal_mode
+  - sensitivity
+  properties:
+    octal_mode:
+      type: string
+      minLength: 3
+    sensitivity:
+      type: string
+      enum:
+      - secret_key
+      - config
+      - public
+output_schema:
+  type: object
+  required:
+  - world_writable
+  - world_readable
+  - compliant
+  properties:
+    world_writable:
+      type: boolean
+    world_readable:
+      type: boolean
+    compliant:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: b5ac40d7324374746f659bf47cb90c85563b26591606a4aee35d0535f2fea8fe

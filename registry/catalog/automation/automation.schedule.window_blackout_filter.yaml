@@ -1,0 +1,71 @@
+tool_id: automation.schedule.window_blackout_filter
+name: ISO Scheduled Timestamp Maintenance Blackout Filter
+version: 1.0.0
+category: automation
+subcategory: triggers_schedules
+description: Filter ISO-8601 candidate execution timestamps excluding UTC hours falling
+  inside recurring maintenance blackout intervals.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Maintenance Blackout Window Scheduler Gate
+implementation_path: capabilities.automation.tools_phase7:window_blackout_filter
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - timestamps_iso
+  - blackout_hours_utc
+  properties:
+    timestamps_iso:
+      type: array
+      minItems: 1
+      items:
+        type: string
+    blackout_hours_utc:
+      type: array
+      items:
+        type: integer
+        minimum: 0
+        maximum: 23
+output_schema:
+  type: object
+  required:
+  - allowed_timestamps
+  - blocked_count
+  properties:
+    allowed_timestamps:
+      type: array
+    blocked_count:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 6a227abc3abffa81f9a5efbb665321cf202d3093309e639b0f4070dc47280383

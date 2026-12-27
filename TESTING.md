@@ -32,3 +32,4 @@ omni benchmark
 - `tests/test_phase4_ecosystem.py`: GraphQL SDL connector compiler, Dashboard `/api/bundles`, `/api/plan`, `/api/factory/*` routes, OpenTelemetry instrumentation, and `>=25` verified tools per department across all 20 departments.
 - `tests/test_phase5_ecosystem.py`: Workbench UI **Planner & Bundles** / **Factory & QA** panels, live 500+ tool orchestrator & maintenance benchmarks, and `>=28` verified tools per department (`562` total verified countable).
 - `tests/test_phase6_ecosystem.py`: Functional and negative-input verification for 80 new algorithmic capabilities (`capabilities/*/tools_phase6.py`) raising every department to `>=32` verified tools (`642` total verified countable).
+- `tests/test_phase7_ecosystem.py`: Functional and negative-input verification for 80 new algorithmic capabilities (`capabilities/*/tools_phase7.py`) raising every department to `>=36` verified tools (`722` total verified countable).

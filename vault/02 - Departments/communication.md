@@ -2,8 +2,8 @@
 department_id: communication
 title: "Communication and Accessibility"
 target_tools: 1000
-registered_tools: 32
-verified_tools: 32
+registered_tools: 36
+verified_tools: 36
 tags: [department, communication]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, communication]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 1,000
-- **Currently Registered:** 32
-- **Verified Countable:** 32
+- **Currently Registered:** 36
+- **Verified Countable:** 36
 - **Module Directory:** `capabilities/communication`
 
 ## Taxonomy Subcategories & Families
@@ -33,18 +33,22 @@ Families: `html_a11y_landmarks`, `caption_readability`, `keyboard_tabindex_audit
 - **`communication.a11y.form_label_association`** (VERIFIED, `local_free`) — HTML Form Control Accessible Label (WCAG 1.3.1 / 3.3.2) Auditor: Check HTML <input>, <select>, and <textarea> controls for explicit <label for=id> bindings or aria-label.
 - **`communication.a11y.heading_outline_check`** (VERIFIED, `local_free`) — Document Heading Outline Hierarchy Validator: Verify that a document's heading levels (1..6) start at H1, avoid multiple H1s, and never skip levels.
 - **`communication.a11y.keyboard_tabindex_audit`** (VERIFIED, `local_free`) — Keyboard Focus & Tabindex Accessibility Auditor: Detect positive tabindex (>0) anti-patterns and clickable non-semantic div/span elements in HTML.
+- **`communication.a11y.landmark_unique_labels`** (VERIFIED, `local_free`) — HTML Duplicate Landmark Aria-Label Distinguisher Audit: Verify HTML <nav> or <aside> landmarks occurring more than once carry unique aria-label attributes per WCAG 1.3.1.
 - **`communication.a11y.link_purpose_audit`** (VERIFIED, `local_free`) — HTML Descriptive Link Text (WCAG 2.4.4) Auditor: Audit HTML <a> anchor links for ambiguous generic text ('click here', 'read more', 'here') lacking aria-label.
 - **`communication.a11y.skip_link_verify`** (VERIFIED, `local_free`) — HTML Keyboard Skip-to-Main-Content Link Verifier: Verify HTML contains an early skip navigation link targeting an existing landmark element ID.
 - **`communication.a11y.table_headers_audit`** (VERIFIED, `local_free`) — Accessible HTML Data Table Structure Auditor: Verify HTML data tables include <thead>, header <th> cells, scope attributes, and descriptive <caption>.
+- **`communication.accessibility.link_new_tab_rel_audit`** (VERIFIED, `local_free`) — HTML target=_blank Tabnabbing & Screen-Reader Warning Auditor: Inspect <a target='_blank'> links for security rel='noopener' AND accessible new-window cue per WCAG G201.
 - **`communication.captions.vtt_timing_lint`** (VERIFIED, `local_free`) — WebVTT Caption Cue Overlap & Order Validator: Validate WebVTT cues for monotonic ordering, positive cue durations, and zero overlapping ranges.
 - **`communication.clarity.jargon_passive_audit`** (VERIFIED, `local_free`) — Plain-Language Jargon & Sentence-Length Auditor: Flag overly long sentences (>28 words) and corporate/AI cliché phrases to improve clarity.
 - **`communication.i18n.bidi_isolation_check`** (VERIFIED, `local_free`) — Unicode Bidirectional (BiDi) Override Safety Checker: Detect balanced vs unclosed Unicode BiDi isolates/overrides (Trojan Source style control chars).
 - **`communication.i18n.plural_rule_select`** (VERIFIED, `local_free`) — CLDR Cardinal Plural Form Classifier: Select the Unicode CLDR cardinal plural category ('zero','one','two','few','many','other') for English, French, Russian, Japanese, or Arabic.
 - **`communication.language.script_detect`** (VERIFIED, `local_free`) — Unicode Writing Script & Character Detector: Classify text character distributions across Unicode scripts (Latin, Cyrillic, Arabic, Devanagari, CJK, Hangul).
 - **`communication.localization.icu_placeholder_check`** (VERIFIED, `local_free`) — i18n Translation Placeholder Parity Checker: Verify that translated UI/localization strings preserve the exact set of {variable} placeholders from the source string.
+- **`communication.readability.dale_chall_easy_ratio`** (VERIFIED, `local_free`) — Familiar-Word Coverage & Unfamiliar Token Ratio Scorer: Compute share of prose words present in a caller-supplied familiar basic word list vs unfamiliar jargon/rare terms.
 - **`communication.readability.flesch_kincaid`** (VERIFIED, `local_free`) — Flesch-Kincaid Readability Analyzer: Compute Flesch Reading Ease, Flesch-Kincaid Grade Level, average sentence length, and syllable density.
 - **`communication.readability.gunning_fog_index`** (VERIFIED, `local_free`) — Gunning Fog Readability Grade Level Estimator: Compute Gunning Fog Index (0.4 * (ASL + PHW)) estimating years of formal education required to read prose.
 - **`communication.readability.passive_ratio_score`** (VERIFIED, `local_free`) — English Passive-Voice Sentence Ratio Analyzer: Estimate percentage of sentences containing auxiliary-be + past-participle passive constructions.
+- **`communication.readability.sentence_length_variance`** (VERIFIED, `local_free`) — Prose Sentence-Length Rhythm & Pacing Variance Analyzer: Compute mean, std-dev, min, and max words-per-sentence to evaluate syntactic rhythm variation cleanly.
 - **`communication.readability.smog_coleman_liau`** (VERIFIED, `local_free`) — SMOG & Coleman-Liau Readability Grade Calculator: Compute Coleman-Liau Index and SMOG readability grade levels from character, word, and sentence counts.
 - **`communication.readability.type_token_lexical_richness`** (VERIFIED, `local_free`) — Text Type-Token Ratio (TTR) & Root TTR Lexical Diversity: Compute unique vocabulary count, raw Type-Token Ratio, and Guiraud's Root TTR length-invariant richness.
 - **`communication.summary.meeting_action_extract`** (VERIFIED, `local_free`) — Meeting Notes Action-Item Extractor: Extract explicit action items, owners (@mentions), and checklists from raw meeting notes.

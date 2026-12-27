@@ -1,0 +1,72 @@
+tool_id: math.numerical.trapezoidal_cumul_integral
+name: Composite Trapezoidal Cumulative Definite Integrator
+version: 1.0.0
+category: mathematics
+subcategory: numerical_geometry
+description: Compute running cumulative definite integral sequence and total integral
+  area over (x, y) samples via SciPy.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- SciPy cumulative_trapezoid Numerical Integration
+implementation_path: capabilities.mathematics.tools_phase7:trapezoidal_cumul_integral
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - x
+  - y
+  properties:
+    x:
+      type: array
+      minItems: 2
+      items:
+        type: number
+    y:
+      type: array
+      minItems: 2
+      items:
+        type: number
+output_schema:
+  type: object
+  required:
+  - cumulative
+  - total_area
+  properties:
+    cumulative:
+      type: array
+    total_area:
+      type: number
+dependencies:
+- scipy
+- numpy
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 0d8b19b20c9d898c73b443b54bb1c2bb4e93321ff622a624325c2fa04f1c3589

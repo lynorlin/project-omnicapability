@@ -1,0 +1,67 @@
+tool_id: productivity.time.habit_streak_longest
+name: Habit Log Consecutive Streak & Longest Run Analyzer
+version: 1.0.0
+category: productivity
+subcategory: time_tasks
+description: Analyze completed ISO dates to compute longest consecutive-day habit
+  streak, current trailing streak, and total days.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Habit Tracker Consecutive-Day Streak Counting
+implementation_path: capabilities.productivity.tools_phase7:habit_streak_longest
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - completed_dates
+  properties:
+    completed_dates:
+      type: array
+      minItems: 1
+      items:
+        type: string
+output_schema:
+  type: object
+  required:
+  - longest_streak
+  - latest_streak
+  - unique_days
+  properties:
+    longest_streak:
+      type: integer
+    latest_streak:
+      type: integer
+    unique_days:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 00530272cfd717130f657fe5094384819cd47a333ee81185cb97962fe81f4613

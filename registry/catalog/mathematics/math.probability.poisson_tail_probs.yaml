@@ -1,0 +1,71 @@
+tool_id: math.probability.poisson_tail_probs
+name: Exact Poisson Distribution PMF, CDF & Upper Tail Calculator
+version: 1.0.0
+category: mathematics
+subcategory: numerical_geometry
+description: Compute exact Poisson probability P(X=k), cumulative P(X<=k), and exceedance
+  P(X>k) for event rate lambda.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Poisson Counting Process Probability Distribution
+implementation_path: capabilities.mathematics.tools_phase7:poisson_tail_probs
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - lam
+  - k
+  properties:
+    lam:
+      type: number
+      minimum: 0.01
+      maximum: 100
+    k:
+      type: integer
+      minimum: 0
+      maximum: 200
+output_schema:
+  type: object
+  required:
+  - pmf
+  - cdf_le_k
+  - upper_gt_k
+  properties:
+    pmf:
+      type: number
+    cdf_le_k:
+      type: number
+    upper_gt_k:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: a52f62de81acdbece7d1ed92594788f56818f7b8a597979927dc7c783f2f6d76

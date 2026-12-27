@@ -1,0 +1,71 @@
+tool_id: agents.security.tool_arg_path_jail
+name: Agent Tool Argument Path Traversal & Null-Byte Jail
+version: 1.0.0
+category: agents
+subcategory: agent_construction
+description: Verify candidate file path tool arguments stay strictly confined inside
+  an authorized workspace root without traversal.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Canonical Workspace Path Confinement Guard
+implementation_path: capabilities.agents.tools_phase7:tool_arg_path_jail
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - workspace_root
+  - candidate_path
+  properties:
+    workspace_root:
+      type: string
+      minLength: 1
+    candidate_path:
+      type: string
+      minLength: 1
+output_schema:
+  type: object
+  required:
+  - allowed
+  - resolved_path
+  - reason
+  properties:
+    allowed:
+      type: boolean
+    resolved_path:
+      type:
+      - string
+      - 'null'
+    reason:
+      type: string
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 395df8572f591fd0d9c3bb241c9f7d801688a80d6bcc0cf0722d60b238ad11a5

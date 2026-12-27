@@ -2,8 +2,8 @@
 department_id: multimedia
 title: "Video and Audio"
 target_tools: 2000
-registered_tools: 32
-verified_tools: 32
+registered_tools: 36
+verified_tools: 36
 tags: [department, multimedia]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, multimedia]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 2,000
-- **Currently Registered:** 32
-- **Verified Countable:** 32
+- **Currently Registered:** 36
+- **Verified Countable:** 36
 - **Module Directory:** `capabilities/multimedia`
 
 ## Taxonomy Subcategories & Families
@@ -34,6 +34,8 @@ Families: `bitrate_calculator`, `aspect_ratio_fit`, `ffmpeg_cmd_builder`, `story
 - **`multimedia.audio.fade_envelope`** (VERIFIED, `local_free`) — WAV Cosine Fade-In & Fade-Out Envelope Processor: Apply smooth half-cosine fade-in and fade-out envelopes to a WAV audio file via soundfile.
 - **`multimedia.audio.fft_spectrum`** (VERIFIED, `local_free`) — Audio FFT Frequency Spectrum & Harmonic Peak Analyzer: Compute FFT magnitude spectrum over WAV file or float samples to find dominant frequency peaks and spectral centroid.
 - **`multimedia.audio.resample_scipy`** (VERIFIED, `local_free`) — Audio Sample-Rate Converter (SciPy Signal): Resample a WAV audio file to a target sample rate cleanly using SciPy bandlimited resampling.
+- **`multimedia.audio.silence_head_tail_trim_bounds`** (VERIFIED, `local_free`) — WAV Leading & Trailing Silence Trim Sample-Offset Finder: Locate exact non-silent [start_sample, end_sample] boundaries in a WAV file above a dBFS gate without mutating audio.
+- **`multimedia.audio.spectral_centroid_hz`** (VERIFIED, `local_free`) — Audio RFFT Spectral Centroid Brightness Analyzer: Compute spectral centroid (frequency center-of-mass in Hz) of a WAV file via soundfile + NumPy RFFT.
 - **`multimedia.audio.stereo_phase_balance`** (VERIFIED, `local_free`) — Stereo Audio L/R Balance & Phase Correlation Inspector: Compute Left/Right channel RMS balance (dB) and stereo Pearson phase correlation [-1, +1] for WAV files.
 - **`multimedia.audio.wav_analyze`** (VERIFIED, `local_free`) — PCM WAV Loudness & Metadata Analyzer: Inspect a local 16-bit PCM .wav file and compute channels, sample rate, duration, peak dBFS, and RMS dBFS.
 - **`multimedia.audio.wav_generate_tone`** (VERIFIED, `local_free`) — PCM WAV Sine/Square Tone Synthesizer: Synthesize a mono 16-bit PCM .wav audio file at a specified frequency, duration, and sample rate.
@@ -49,6 +51,7 @@ Families: `bitrate_calculator`, `aspect_ratio_fit`, `ffmpeg_cmd_builder`, `story
 - **`multimedia.image.watermark_stamp`** (VERIFIED, `local_free`) — Image Corner Label Watermark Stamper: Overlay a subtle translucent attribution pill banner in the bottom-right corner of an image.
 - **`multimedia.subtitles.cps_reading_lint`** (VERIFIED, `local_free`) — Subtitle Reading Speed (CPS) & Line Width Linter: Audit SRT subtitle cues for reading speed (characters per second) and line width ergonomics.
 - **`multimedia.subtitles.speaker_tag_stats`** (VERIFIED, `local_free`) — Transcript Speaker Turn & Word-Share Diarization Stats: Aggregate 'Speaker: utterance' lines in podcast/video transcripts into turn counts and spoken word share %.
+- **`multimedia.subtitles.srt_overlap_gap_audit`** (VERIFIED, `local_free`) — SRT Subtitle Cue Overlap & Duration Anomaly Auditor: Parse SRT timestamp ranges and detect inverted durations or overlapping consecutive caption cues.
 - **`multimedia.subtitles.srt_parse_lint`** (VERIFIED, `local_free`) — SRT Subtitle Timing & Reading-Speed Linter: Parse SRT captions and check for timestamp overlaps, excessive reading speed (>20 cps), and long lines.
 - **`multimedia.subtitles.srt_timeshift`** (VERIFIED, `local_free`) — SRT Subtitle Offset Synchronizer: Shift all SubRip (.srt) cue timestamps by a positive or negative millisecond offset safely.
 - **`multimedia.subtitles.srt_to_vtt`** (VERIFIED, `local_free`) — SRT to WebVTT Converter & Time-Shifter: Convert SubRip (.srt) captions into WebVTT (.vtt) format with optional millisecond offset shift.
@@ -61,3 +64,4 @@ Families: `bitrate_calculator`, `aspect_ratio_fit`, `ffmpeg_cmd_builder`, `story
 - **`multimedia.video.ffmpeg_pipeline_build`** (VERIFIED, `local_free`) — Safe FFmpeg Argument Vector Builder: Construct a shell-safe FFmpeg argv list for transcoding, scaling, CRF compression, or audio extraction.
 - **`multimedia.video.frame_timecode_convert`** (VERIFIED, `local_free`) — SMPTE Frame <-> Timecode Converter: Convert integer frame numbers to SMPTE non-drop-frame HH:MM:SS:FF timecodes and seconds at exact FPS.
 - **`multimedia.video.gop_keyframe_plan`** (VERIFIED, `local_free`) — Video GOP Keyframe & VBV Buffer Planner: Compute optimal H.264/HEVC keyframe interval, GOP frame count, and VBV buffer sizing for streaming targets.
+- **`multimedia.video.storage_size_estimate`** (VERIFIED, `local_free`) — Muxed Video+Audio Export File Size Estimator: Estimate encoded MP4/MKV container storage size in MiB and GiB from video kbps, audio kbps, and clip seconds.

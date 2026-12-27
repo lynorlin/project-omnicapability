@@ -18,3 +18,4 @@ Back to [[00 - Home MOC]]. Full text in `D:\cckkkkk\DECISIONS.md`.
 - **ADR-009:** GraphQL SDL compiler, OpenTelemetry spans, Dashboard Phase 3 APIs, and >=25 verified floor per department (`502` total).
 - **ADR-010:** Workbench Planner/Factory UI tabs, orchestrator/maintenance benchmarks, and >=28 verified floor (`562` total).
 - **ADR-011:** Phase 6 native algorithmic expansion raising all 20 departments to >=32 verified tools (`642` total verified countable).
+- **ADR-012:** Phase 7 native algorithmic expansion raising all 20 departments to >=36 verified tools (`722` total verified countable).

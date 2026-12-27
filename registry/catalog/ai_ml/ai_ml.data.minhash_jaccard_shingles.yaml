@@ -1,0 +1,70 @@
+tool_id: ai_ml.data.minhash_jaccard_shingles
+name: Character k-Shingle Jaccard Corpus Near-Duplicate Scorer
+version: 1.0.0
+category: ai_ml
+subcategory: data_engineering
+description: Compute exact character k-shingle Jaccard similarity between two training
+  text documents for contamination/dedup thresholds.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Broder Character Shingling Document Similarity
+implementation_path: capabilities.ai_ml.tools_phase7:minhash_jaccard_shingles
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - text_a
+  - text_b
+  properties:
+    text_a:
+      type: string
+      minLength: 5
+    text_b:
+      type: string
+      minLength: 5
+    k:
+      type: integer
+      minimum: 2
+      maximum: 12
+output_schema:
+  type: object
+  required:
+  - jaccard_similarity
+  - is_near_duplicate
+  properties:
+    jaccard_similarity:
+      type: number
+    is_near_duplicate:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 091ad8cc0905a212f6030b2d65c2af4877473dad10399e87fc5ea5a25de0a0b9

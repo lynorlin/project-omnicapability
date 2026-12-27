@@ -1,0 +1,79 @@
+tool_id: design.image.aspect_pad_crop_box
+name: Center-Anchored Exact Aspect Ratio Image Crop Box Calculator
+version: 1.0.0
+category: design
+subcategory: image_processing
+description: Calculate pixel-exact centered crop box [x1, y1, x2, y2] inside a source
+  canvas to match a target aspect ratio.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Center-Crop Exact Ratio Geometry
+implementation_path: capabilities.design.tools_phase7:aspect_pad_crop_box
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - src_width
+  - src_height
+  - target_ratio_w
+  - target_ratio_h
+  properties:
+    src_width:
+      type: integer
+      minimum: 10
+    src_height:
+      type: integer
+      minimum: 10
+    target_ratio_w:
+      type: number
+      minimum: 0.1
+    target_ratio_h:
+      type: number
+      minimum: 0.1
+output_schema:
+  type: object
+  required:
+  - crop_box
+  - out_width
+  - out_height
+  properties:
+    crop_box:
+      type: array
+      items:
+        type: integer
+    out_width:
+      type: integer
+    out_height:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 68649e5236e4f1a2850ca4e99f014f8309e780ee36654ce203c4fd24a1e55c1e

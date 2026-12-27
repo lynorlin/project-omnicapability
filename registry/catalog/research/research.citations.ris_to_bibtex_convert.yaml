@@ -1,0 +1,62 @@
+tool_id: research.citations.ris_to_bibtex_convert
+name: RIS Reference File to BibTeX Entry Transcoder
+version: 1.0.0
+category: research
+subcategory: citations_literature
+description: Parse RIS bibliography text (TY/TI/AU/PY/DO tags) cleanly into standard
+  BibTeX @article entries.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- RIS & BibTeX Academic Reference Interoperability
+implementation_path: capabilities.research.tools_phase7:ris_to_bibtex_convert
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - ris_text
+  properties:
+    ris_text:
+      type: string
+      minLength: 15
+output_schema:
+  type: object
+  required:
+  - bibtex
+  - entry_count
+  properties:
+    bibtex:
+      type: string
+    entry_count:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: e2664699d642b78c6cee3718116bc41d0a995347c97552ed58f537215e4087a0

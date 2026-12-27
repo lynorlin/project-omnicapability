@@ -1,0 +1,68 @@
+tool_id: gaming.performance.one_pct_low_fps_calc
+name: Average, 1% Low & 0.1% Low FPS Frame-Time Telemetry Scorer
+version: 1.0.0
+category: gaming
+subcategory: performance_telemetry
+description: Compute true frame-time-weighted average FPS, 1% low FPS, and 0.1% low
+  FPS cleanly from frame durations in ms.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- NVIDIA FrameView / CapFrameX Percentile FPS Calculation
+implementation_path: capabilities.gaming.tools_phase7:one_pct_low_fps_calc
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - frametimes_ms
+  properties:
+    frametimes_ms:
+      type: array
+      minItems: 5
+      items:
+        type: number
+        minimum: 0.1
+output_schema:
+  type: object
+  required:
+  - avg_fps
+  - low_1pct_fps
+  - low_01pct_fps
+  properties:
+    avg_fps:
+      type: number
+    low_1pct_fps:
+      type: number
+    low_01pct_fps:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: de0e9ad62e610959a48f19ab2ded59d9deac7c750cd5cfb79069f2a517f02808

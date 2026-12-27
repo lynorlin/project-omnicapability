@@ -1,0 +1,68 @@
+tool_id: computer.system.cidr_subnet_hosts_calc
+name: IPv4/IPv6 CIDR Subnet Boundary & Host Capacity Calculator
+version: 1.0.0
+category: computer
+subcategory: system_inspection
+description: Compute network address, broadcast/last address, prefix length, and usable
+  host capacity for any IPv4/IPv6 CIDR block.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- RFC 4632 CIDR Address Subnetting
+implementation_path: capabilities.computer.tools_phase7:cidr_subnet_hosts_calc
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - cidr
+  properties:
+    cidr:
+      type: string
+      minLength: 3
+output_schema:
+  type: object
+  required:
+  - network_address
+  - broadcast_address
+  - prefix_len
+  - total_addresses
+  properties:
+    network_address:
+      type: string
+    broadcast_address:
+      type: string
+    prefix_len:
+      type: integer
+    total_addresses:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 4b0c3c1fb40da32c0cd2ce4444642d963cb0a9d96eb3f6dc35cd995164154a90
