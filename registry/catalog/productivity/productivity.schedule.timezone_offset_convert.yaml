@@ -22,6 +22,8 @@ input_schema:
   properties:
     iso_time:
       type: string
+      minLength: 1
+      pattern: \S
     from_offset_hours:
       type: number
       minimum: -12

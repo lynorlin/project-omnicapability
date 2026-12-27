@@ -227,6 +227,8 @@ def multi_hash(text: str | None = None, file_path: str | None = None) -> dict[st
     },
 })
 def find_duplicates(directory: str) -> dict[str, Any]:
+    if not directory.strip():
+        raise ValueError("directory must not be blank.")
     root = Path(directory).resolve()
     if not root.is_dir():
         raise FileNotFoundError(f"Directory not found: {directory}")

@@ -21,8 +21,12 @@ input_schema:
   properties:
     baseline_dir:
       type: string
+      minLength: 1
+      pattern: \S
     current_dir:
       type: string
+      minLength: 1
+      pattern: \S
 output_schema:
   type: object
   required:

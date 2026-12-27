@@ -21,6 +21,8 @@ input_schema:
   properties:
     project_name:
       type: string
+      minLength: 1
+      pattern: \S
     dependencies:
       type: array
       items:

@@ -25,6 +25,7 @@ input_schema:
       minItems: 1
     durations_s:
       type: object
+      minProperties: 1
     max_workers:
       type: integer
       minimum: 1

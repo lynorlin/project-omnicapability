@@ -7,10 +7,10 @@
     "completion_percent": 2.204
   },
   "workspace_telemetry": {
-    "total_files": 1861,
-    "total_bytes": 11480840,
-    "reclaimable_cache_bytes": 2955257,
-    "core_runtime_functions": 9,
+    "total_files": 1862,
+    "total_bytes": 11563292,
+    "reclaimable_cache_bytes": 2958946,
+    "core_runtime_functions": 10,
     "core_runtime_security_clean": true,
     "gitignore_hygiene_pct": 100.0
   },
@@ -61,8 +61,8 @@
     "mcp_tool_call_ok": true,
     "bundle_manifest": "bundles\\core_manifest.json",
     "audit_chain_valid": true,
-    "audit_chain_entries": 28299,
-    "workflow_run_id": "c747d3dfe09c",
+    "audit_chain_entries": 34047,
+    "workflow_run_id": "0187624327a3",
     "workflow_step_statuses": {
       "chart_depts": "completed",
       "chart_exts": "completed",

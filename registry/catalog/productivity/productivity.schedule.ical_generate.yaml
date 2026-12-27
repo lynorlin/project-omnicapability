@@ -23,8 +23,11 @@ input_schema:
     summary:
       type: string
       minLength: 1
+      pattern: \S
     start_iso:
       type: string
+      minLength: 1
+      pattern: \S
     duration_minutes:
       type: integer
       minimum: 5

@@ -21,6 +21,8 @@ input_schema:
   properties:
     action:
       type: string
+      minLength: 1
+      pattern: \S
     payload:
       type: object
 output_schema:

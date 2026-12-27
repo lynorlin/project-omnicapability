@@ -1,44 +1,37 @@
-tool_id: reasoning.constraints_lp.knapsack_zero_one_dp
-name: Exact 0/1 Knapsack Dynamic Programming Optimizer
+tool_id: gaming.display.hdr_nits_pq_eotf_nits
+name: SMPTE ST 2084 HDR10 PQ Signal <-> Display Nits Converter
 version: 1.0.0
-category: reasoning
-subcategory: constraints_lp
-description: Solve integer-weight 0/1 knapsack maximization exactly via dynamic programming
-  with item reconstruction.
+category: gaming
+subcategory: telemetry_perf
+description: Convert HDR10 ST 2084 Perceptual Quantizer signal [0..1] into absolute
+  luminance cd/m^2 nits (up to 10,000).
 capability_type: native
 implementation_status: verified
 verification_status: verified
 source_references:
-- 0/1 Knapsack Combinatorial Optimization
-implementation_path: capabilities.reasoning.tools_phase10:knapsack_zero_one_dp
+- SMPTE ST 2084 HDR10 Perceptual Quantizer EOTF
+implementation_path: capabilities.gaming.tools_ext2:hdr_nits_pq_eotf_nits
 supported_platforms:
 - cross_platform
 input_schema:
   type: object
   required:
-  - items
-  - capacity
+  - pq_signal
   properties:
-    items:
-      type: array
-      minItems: 1
-    capacity:
-      type: integer
-      minimum: 1
-      maximum: 5000
+    pq_signal:
+      type: number
+      minimum: 0.0
+      maximum: 1.0
 output_schema:
   type: object
   required:
-  - max_value
-  - total_weight
-  - selected_names
+  - luminance_nits
+  - hdr_tier
   properties:
-    max_value:
+    luminance_nits:
       type: number
-    total_weight:
-      type: integer
-    selected_names:
-      type: array
+    hdr_tier:
+      type: string
 dependencies: []
 hardware_requirements: {}
 network_requirements:
@@ -67,4 +60,4 @@ benchmark_results: {}
 known_limitations: []
 maintainer: omnicapability-core
 documentation_path: ''
-capability_fingerprint: 22eeeeebcfe26ecc99073a2c7579b64832a61f041a1fbb538a31187f084a329e
+capability_fingerprint: 9e56a01fa0eb25db58c618a1c51733142be8d3ca2d556b361efca3f2865f8377

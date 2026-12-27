@@ -25,7 +25,7 @@ from core.runtime.engine import capability_tool
         "required": ["waves", "durations_s", "max_workers"],
         "properties": {
             "waves": {"type": "array", "minItems": 1},
-            "durations_s": {"type": "object"},
+            "durations_s": {"type": "object", "minProperties": 1},
             "max_workers": {"type": "integer", "minimum": 1},
         },
     },
@@ -42,6 +42,9 @@ def topo_wave_duration(
     seq = 0.0
     par = 0.0
     for wave in waves:
+        missing = [tid for tid in wave if tid not in durations_s]
+        if missing:
+            raise ValueError(f"Missing duration(s) for task ID(s): {missing}")
         task_durs = sorted((float(durations_s[tid]) for tid in wave), reverse=True)
         seq += sum(task_durs)
         workers = [0.0] * max_workers

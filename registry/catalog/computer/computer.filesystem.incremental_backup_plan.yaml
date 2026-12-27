@@ -21,8 +21,12 @@ input_schema:
   properties:
     source_dir:
       type: string
+      minLength: 1
+      pattern: \S
     backup_dir:
       type: string
+      minLength: 1
+      pattern: \S
 output_schema:
   type: object
   required:

@@ -95,7 +95,7 @@ def subgoal_dependency_closure(target_goal: str, dependencies: dict[str, list[st
     "input_schema": {
         "type": "object",
         "required": ["findings"],
-        "properties": {"findings": {"type": "array", "items": {"type": "object", "required": ["severity", "message"]}}},
+        "properties": {"findings": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["severity", "message"]}}},
     },
     "output_schema": {
         "type": "object",

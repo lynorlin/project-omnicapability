@@ -99,44 +99,52 @@ def sales_tax_jurisdiction_split(lines: list[dict[str, float]]) -> dict[str, Any
 
 
 @capability_tool({
-    "tool_id": "business.planning_analytics.cohort_nrr_bridge_decompose",
-    "name": "B2B SaaS ARR Expansion / Contraction / Churn NRR Bridge",
+    "tool_id": "business.planning_analytics.deferred_revenue_asc606_schedule",
+    "name": "ASC 606 Prepaid Contract Deferred-to-Recognized Revenue Schedule",
     "version": "1.0.0",
     "category": "business",
     "subcategory": "planning_analytics",
-    "description": "Compute Net Revenue Retention (NRR %) and Gross Revenue Retention (GRR %) from an ARR waterfall bridge.",
+    "description": "Compute monthly recognized SaaS revenue and ending deferred revenue liability over a prepaid contract term.",
     "implementation_status": "verified",
     "verification_status": "verified",
-    "source_references": ["B2B SaaS ARR Retention Waterfall Accounting"],
+    "source_references": ["FASB ASC 606 Ratable Performance-Obligation Revenue Recognition"],
     "cost_classification": "local_free",
     "security_classification": "local_compute",
     "input_schema": {
         "type": "object",
-        "required": ["starting_arr", "expansion", "contraction", "churn"],
+        "required": ["contract_total_usd", "term_months", "elapsed_months"],
         "properties": {
-            "starting_arr": {"type": "number", "exclusiveMinimum": 0},
-            "expansion": {"type": "number", "minimum": 0},
-            "contraction": {"type": "number", "minimum": 0},
-            "churn": {"type": "number", "minimum": 0},
+            "contract_total_usd": {"type": "number", "exclusiveMinimum": 0},
+            "term_months": {"type": "integer", "minimum": 1},
+            "elapsed_months": {"type": "integer", "minimum": 0},
         },
     },
     "output_schema": {
         "type": "object",
-        "required": ["ending_arr", "nrr_pct", "grr_pct"],
-        "properties": {"ending_arr": {"type": "number"}, "nrr_pct": {"type": "number"}, "grr_pct": {"type": "number"}},
+        "required": ["monthly_recognized_usd", "cumulative_recognized_usd", "remaining_deferred_usd"],
+        "properties": {
+            "monthly_recognized_usd": {"type": "number"},
+            "cumulative_recognized_usd": {"type": "number"},
+            "remaining_deferred_usd": {"type": "number"},
+        },
     },
 })
-def cohort_nrr_bridge_decompose(
-    starting_arr: float,
-    expansion: float,
-    contraction: float,
-    churn: float,
+def deferred_revenue_asc606_schedule(
+    contract_total_usd: float,
+    term_months: int,
+    elapsed_months: int,
 ) -> dict[str, Any]:
-    """Decompose ending cohort ARR, NRR %, and capped GRR %."""
-    ending = starting_arr + expansion - contraction - churn
-    nrr = (ending / starting_arr) * 100.0
-    grr = ((starting_arr - contraction - churn) / starting_arr) * 100.0
-    return {"ending_arr": round(ending, 2), "nrr_pct": round(nrr, 2), "grr_pct": round(max(0.0, min(100.0, grr)), 2)}
+    """Compute ratable ASC 606 recognized vs remaining deferred revenue balances."""
+    if elapsed_months > term_months:
+        raise ValueError("elapsed_months cannot exceed term_months.")
+    monthly = contract_total_usd / term_months
+    recognized = min(contract_total_usd, monthly * elapsed_months)
+    deferred = max(0.0, contract_total_usd - recognized)
+    return {
+        "monthly_recognized_usd": round(monthly, 2),
+        "cumulative_recognized_usd": round(recognized, 2),
+        "remaining_deferred_usd": round(deferred, 2),
+    }
 
 
 @capability_tool({

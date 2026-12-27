@@ -22,6 +22,7 @@ input_schema:
     octal_mode:
       type: string
       minLength: 3
+      pattern: \S
     sensitivity:
       type: string
       enum:

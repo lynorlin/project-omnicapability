@@ -23,6 +23,7 @@ input_schema:
     text:
       type: string
       minLength: 5
+      pattern: \S
     chunk_words:
       type: integer
       minimum: 3

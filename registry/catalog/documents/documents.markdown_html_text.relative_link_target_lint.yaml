@@ -22,9 +22,11 @@ input_schema:
     markdown:
       type: string
       minLength: 5
+      pattern: \S
     base_dir:
       type: string
       minLength: 1
+      pattern: \S
 output_schema:
   type: object
   required:

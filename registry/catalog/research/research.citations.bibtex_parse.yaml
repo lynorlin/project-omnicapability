@@ -21,6 +21,7 @@ input_schema:
     bibtex:
       type: string
       minLength: 5
+      pattern: \S
 output_schema:
   type: object
   required:

@@ -21,8 +21,12 @@ input_schema:
   properties:
     foreground:
       type: string
+      minLength: 1
+      pattern: \S
     background:
       type: string
+      minLength: 1
+      pattern: \S
 output_schema:
   type: object
   required:

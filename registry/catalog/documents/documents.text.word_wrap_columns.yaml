@@ -22,6 +22,7 @@ input_schema:
     text:
       type: string
       minLength: 1
+      pattern: \S
     width:
       type: integer
       minimum: 20

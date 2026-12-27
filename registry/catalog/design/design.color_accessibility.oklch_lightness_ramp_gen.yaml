@@ -23,6 +23,7 @@ input_schema:
       type: string
       minLength: 7
       maxLength: 7
+      pattern: \S
     steps:
       type: integer
       minimum: 3

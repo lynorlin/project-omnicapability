@@ -21,6 +21,7 @@ input_schema:
     path_d:
       type: string
       minLength: 4
+      pattern: \S
 output_schema:
   type: object
   required:

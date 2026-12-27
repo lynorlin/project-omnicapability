@@ -22,6 +22,7 @@ input_schema:
     cidr:
       type: string
       minLength: 3
+      pattern: \S
 output_schema:
   type: object
   required:

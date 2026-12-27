@@ -22,9 +22,11 @@ input_schema:
     text_a:
       type: string
       minLength: 5
+      pattern: \S
     text_b:
       type: string
       minLength: 5
+      pattern: \S
     k:
       type: integer
       minimum: 2

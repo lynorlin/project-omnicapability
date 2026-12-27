@@ -28,6 +28,7 @@ input_schema:
     formula:
       type: string
       minLength: 1
+      pattern: \S
 output_schema:
   type: object
   required:

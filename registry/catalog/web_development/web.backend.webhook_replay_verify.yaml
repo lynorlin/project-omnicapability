@@ -24,9 +24,12 @@ input_schema:
   properties:
     payload:
       type: string
+      minLength: 1
+      pattern: \S
     secret:
       type: string
       minLength: 4
+      pattern: \S
     timestamp_sec:
       type: integer
       minimum: 0

@@ -23,6 +23,7 @@ input_schema:
     target_item:
       type: string
       minLength: 1
+      pattern: \S
     quantity:
       type: integer
       minimum: 1

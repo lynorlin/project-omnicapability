@@ -26,6 +26,7 @@ from core.runtime.engine import capability_tool
         "properties": {
             "cohorts": {
                 "type": "object",
+                "minProperties": 1,
                 "additionalProperties": {"type": "array", "items": {"type": "number", "minimum": 0}, "minItems": 1},
             }
         },

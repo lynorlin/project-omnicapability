@@ -67,12 +67,13 @@ def check_potential_duplicate(
         other_fp = other.capability_fingerprint or compute_capability_fingerprint(other)
         if cand_fp == other_fp:
             return True, other.tool_id, 1.0
-        if other.category == candidate.category and other.subcategory == candidate.subcategory:
+        if other.category == candidate.category:
             other_tokens = _tokenize(f"{other.name} {other.description}")
             text_sim = jaccard_similarity(cand_tokens, other_tokens)
             in_sim = jaccard_similarity(cand_in, set(_schema_signature(other.input_schema)))
             out_sim = jaccard_similarity(cand_out, set(_schema_signature(other.output_schema)))
             combined = 0.5 * text_sim + 0.25 * in_sim + 0.25 * out_sim
-            if combined >= similarity_threshold:
+            eff_thresh = similarity_threshold if other.subcategory == candidate.subcategory else max(similarity_threshold, 0.88)
+            if combined >= eff_thresh:
                 return True, other.tool_id, round(combined, 4)
     return False, None, 0.0

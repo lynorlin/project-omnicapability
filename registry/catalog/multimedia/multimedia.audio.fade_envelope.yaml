@@ -24,9 +24,11 @@ input_schema:
     input_wav:
       type: string
       minLength: 1
+      pattern: \S
     output_wav:
       type: string
       minLength: 1
+      pattern: \S
     fade_in_ms:
       type: number
       minimum: 0

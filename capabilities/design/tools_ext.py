@@ -207,7 +207,7 @@ def histogram_luma(image_path: str) -> dict[str, Any]:
     "input_schema": {
         "type": "object",
         "required": ["tokens"],
-        "properties": {"tokens": {"type": "object"}},
+        "properties": {"tokens": {"type": "object", "minProperties": 1}},
     },
     "output_schema": {
         "type": "object",

@@ -23,8 +23,11 @@ input_schema:
     idempotency_key:
       type: string
       minLength: 4
+      pattern: \S
     request_body:
       type: string
+      minLength: 1
+      pattern: \S
     stored_keys:
       type: object
 output_schema:

@@ -22,6 +22,7 @@ input_schema:
     script:
       type: string
       minLength: 2
+      pattern: \S
     shell:
       type: string
       enum:

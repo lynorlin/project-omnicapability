@@ -23,9 +23,11 @@ input_schema:
     input_file:
       type: string
       minLength: 1
+      pattern: \S
     output_file:
       type: string
       minLength: 1
+      pattern: \S
     preset_mode:
       type: string
       enum:

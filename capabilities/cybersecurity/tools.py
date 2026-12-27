@@ -252,6 +252,8 @@ def password_entropy(candidate: str) -> dict[str, Any]:
     },
 })
 def merkle_manifest(directory: str) -> dict[str, Any]:
+    if not directory.strip():
+        raise ValueError("directory must not be blank.")
     root_dir = Path(directory).resolve()
     if not root_dir.is_dir():
         raise FileNotFoundError(f"Directory does not exist: {directory}")

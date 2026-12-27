@@ -21,6 +21,8 @@ input_schema:
   properties:
     text:
       type: string
+      minLength: 1
+      pattern: \S
     concepts:
       type: array
       items:

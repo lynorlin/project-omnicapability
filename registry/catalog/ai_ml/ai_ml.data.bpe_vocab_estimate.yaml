@@ -21,6 +21,7 @@ input_schema:
     corpus:
       type: string
       minLength: 10
+      pattern: \S
     num_merges:
       type: integer
       minimum: 1

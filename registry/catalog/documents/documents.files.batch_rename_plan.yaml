@@ -27,8 +27,12 @@ input_schema:
       minItems: 1
     pattern:
       type: string
+      minLength: 1
+      pattern: \S
     replacement:
       type: string
+      minLength: 1
+      pattern: \S
 output_schema:
   type: object
   required:

@@ -23,9 +23,11 @@ input_schema:
     scheduled_iso:
       type: string
       minLength: 10
+      pattern: \S
     completed_iso:
       type: string
       minLength: 10
+      pattern: \S
     max_delay_minutes:
       type: number
       minimum: 0

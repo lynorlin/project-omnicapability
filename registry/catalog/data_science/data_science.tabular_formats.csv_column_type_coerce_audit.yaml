@@ -22,6 +22,7 @@ input_schema:
     csv_text:
       type: string
       minLength: 5
+      pattern: \S
     expected_types:
       type: object
 output_schema:

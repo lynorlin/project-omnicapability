@@ -22,6 +22,7 @@ input_schema:
     coverage_xml:
       type: string
       minLength: 10
+      pattern: \S
     min_line_pct:
       type: number
       minimum: 0

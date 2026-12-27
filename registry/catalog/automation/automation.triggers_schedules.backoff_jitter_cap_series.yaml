@@ -24,6 +24,7 @@ input_schema:
     seed_key:
       type: string
       minLength: 1
+      pattern: \S
     attempts:
       type: integer
       minimum: 1

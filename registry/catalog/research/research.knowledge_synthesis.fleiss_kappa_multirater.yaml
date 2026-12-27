@@ -1,48 +1,39 @@
-tool_id: productivity.time_tasks.eisenhower_matrix_bucket
-name: Eisenhower Importance vs Urgency 4-Quadrant Task Sorter
+tool_id: research.knowledge_synthesis.fleiss_kappa_multirater
+name: Multi-Rater Fleiss' Kappa Nominal Inter-Annotator Agreement
 version: 1.0.0
-category: productivity
-subcategory: time_tasks
-description: Classify personal/team tasks (importance >=3, urgency >=3) cleanly into
-  do_now, schedule, delegate, or eliminate.
+category: research
+subcategory: knowledge_synthesis
+description: Compute Fleiss' Kappa agreement coefficient across N subjects rated independently
+  by K raters into C categories.
 capability_type: native
 implementation_status: verified
 verification_status: verified
 source_references:
-- Eisenhower Decision Matrix 4-Quadrant Triage
-implementation_path: capabilities.productivity.tools_phase9:eisenhower_matrix_bucket
+- Fleiss (1971) Measuring Nominal Scale Agreement Among Many Raters
+implementation_path: capabilities.research.tools_phase10:fleiss_kappa_multirater
 supported_platforms:
 - cross_platform
 input_schema:
   type: object
   required:
-  - tasks
+  - count_matrix
   properties:
-    tasks:
+    count_matrix:
       type: array
-      minItems: 1
-      items:
-        type: object
-        required:
-        - title
-        - importance
-        - urgency
+      minItems: 2
 output_schema:
   type: object
   required:
-  - do_now
-  - schedule
-  - delegate
-  - eliminate
+  - fleiss_kappa
+  - observed_agreement
+  - expected_agreement
   properties:
-    do_now:
-      type: array
-    schedule:
-      type: array
-    delegate:
-      type: array
-    eliminate:
-      type: array
+    fleiss_kappa:
+      type: number
+    observed_agreement:
+      type: number
+    expected_agreement:
+      type: number
 dependencies: []
 hardware_requirements: {}
 network_requirements:
@@ -71,4 +62,4 @@ benchmark_results: {}
 known_limitations: []
 maintainer: omnicapability-core
 documentation_path: ''
-capability_fingerprint: f41ec3dcc295e488b883a1853b9459dd339683c87086024d4f0059e5e0b83357
+capability_fingerprint: 2436b0446ab3cd2f7143b0e448bbc78b8ce2ff00960a5835d9bbf665b5024e66

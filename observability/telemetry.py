@@ -10,6 +10,13 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterator
 
+try:
+    from opentelemetry import trace as _otel_trace  # type: ignore
+
+    _OTEL_TRACER = _otel_trace.get_tracer("omnicapability.runtime")
+except Exception:
+    _OTEL_TRACER = None
+
 
 class TelemetryStore:
     """Stores execution traces and per-tool reliability/latency statistics."""
@@ -23,6 +30,8 @@ class TelemetryStore:
     def _conn(self) -> Iterator[sqlite3.Connection]:
         conn = sqlite3.connect(self.db_path)
         conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA synchronous=OFF;")
+        conn.execute("PRAGMA busy_timeout=5000;")
         try:
             yield conn
             conn.commit()
@@ -33,6 +42,9 @@ class TelemetryStore:
         with self._conn() as conn:
             conn.executescript(
                 """
+                PRAGMA journal_mode=PERSIST;
+                PRAGMA synchronous=OFF;
+                PRAGMA temp_store=MEMORY;
                 CREATE TABLE IF NOT EXISTS execution_traces (
                     trace_id TEXT PRIMARY KEY,
                     tool_id TEXT NOT NULL,
@@ -68,17 +80,15 @@ class TelemetryStore:
         now = datetime.now(timezone.utc).isoformat()
         is_ok = 1 if status == "success" else 0
         is_fail = 0 if status == "success" else 1
-        try:
-            from opentelemetry import trace as otel_trace  # type: ignore
-
-            tracer = otel_trace.get_tracer("omnicapability.runtime")
-            with tracer.start_as_current_span(f"tool.{tool_id}") as span:
-                span.set_attribute("omni.tool_id", tool_id)
-                span.set_attribute("omni.status", status)
-                span.set_attribute("omni.duration_ms", float(duration_ms))
-                span.set_attribute("omni.cache_hit", bool(cache_hit))
-        except Exception:
-            pass
+        if _OTEL_TRACER is not None:
+            try:
+                with _OTEL_TRACER.start_as_current_span(f"tool.{tool_id}") as span:
+                    span.set_attribute("omni.tool_id", tool_id)
+                    span.set_attribute("omni.status", status)
+                    span.set_attribute("omni.duration_ms", float(duration_ms))
+                    span.set_attribute("omni.cache_hit", bool(cache_hit))
+            except Exception:
+                pass
         with self._conn() as conn:
             conn.execute(
                 """
@@ -97,27 +107,19 @@ class TelemetryStore:
                     json.dumps(metadata or {}, ensure_ascii=False),
                 ),
             )
-            row = conn.execute("SELECT * FROM tool_stats WHERE tool_id = ?", (tool_id,)).fetchone()
-            if row is None:
-                conn.execute(
-                    """
-                    INSERT INTO tool_stats (tool_id, total_runs, success_runs, failed_runs, avg_latency_ms, last_executed_at)
-                    VALUES (?, 1, ?, ?, ?, ?)
-                    """,
-                    (tool_id, is_ok, is_fail, duration_ms, now),
-                )
-            else:
-                new_total = row["total_runs"] + 1
-                new_avg = ((row["avg_latency_ms"] * row["total_runs"]) + duration_ms) / new_total
-                conn.execute(
-                    """
-                    UPDATE tool_stats
-                    SET total_runs = ?, success_runs = success_runs + ?, failed_runs = failed_runs + ?,
-                        avg_latency_ms = ?, last_executed_at = ?
-                    WHERE tool_id = ?
-                    """,
-                    (new_total, is_ok, is_fail, round(new_avg, 3), now, tool_id),
-                )
+            conn.execute(
+                """
+                INSERT INTO tool_stats (tool_id, total_runs, success_runs, failed_runs, avg_latency_ms, last_executed_at)
+                VALUES (?, 1, ?, ?, ?, ?)
+                ON CONFLICT(tool_id) DO UPDATE SET
+                    avg_latency_ms = ROUND(((tool_stats.avg_latency_ms * tool_stats.total_runs) + excluded.avg_latency_ms) / (tool_stats.total_runs + 1), 3),
+                    total_runs = tool_stats.total_runs + 1,
+                    success_runs = tool_stats.success_runs + excluded.success_runs,
+                    failed_runs = tool_stats.failed_runs + excluded.failed_runs,
+                    last_executed_at = excluded.last_executed_at
+                """,
+                (tool_id, is_ok, is_fail, round(duration_ms, 3), now),
+            )
         return trace_id
 
     def get_tool_stats(self, tool_id: str) -> dict[str, Any] | None:

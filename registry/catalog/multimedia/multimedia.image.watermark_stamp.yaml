@@ -23,12 +23,15 @@ input_schema:
     input_path:
       type: string
       minLength: 1
+      pattern: \S
     output_path:
       type: string
       minLength: 1
+      pattern: \S
     label:
       type: string
       minLength: 1
+      pattern: \S
 output_schema:
   type: object
   required:

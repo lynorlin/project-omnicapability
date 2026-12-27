@@ -1,39 +1,42 @@
-tool_id: computer.system_inspection.ipv4_private_rfc1918_check
-name: IPv4 RFC1918 / CGNAT / Loopback Address Scope Classifier
+tool_id: automation.trigger.event_schema_required_check
+name: Inbound Automation Event Required Dot-Path Field Validator
 version: 1.0.0
-category: computer
-subcategory: system_inspection
-description: Classify an IPv4 address string into loopback, rfc1918_private, link_local,
-  cgnat_rfc6598, or public_routable.
+category: automation
+subcategory: triggers_webhooks
+description: Validate nested trigger event dictionaries against required dot-separated
+  field paths before workflow dispatch.
 capability_type: native
 implementation_status: verified
 verification_status: verified
 source_references:
-- RFC 1918, RFC 6598 CGNAT & RFC 6890 IPv4 Scope Registry
-implementation_path: capabilities.computer.tools_phase9:ipv4_private_rfc1918_check
+- Event-Driven Trigger Payload Contract Guard
+implementation_path: capabilities.automation.tools_ext2:event_schema_required_check
 supported_platforms:
 - cross_platform
 input_schema:
   type: object
   required:
-  - ip_str
+  - event_payload
+  - required_paths
   properties:
-    ip_str:
-      type: string
-      minLength: 7
+    event_payload:
+      type: object
+      minProperties: 1
+    required_paths:
+      type: array
+      minItems: 1
+      items:
+        type: string
 output_schema:
   type: object
   required:
-  - ip
-  - scope
-  - is_globally_routable
+  - valid
+  - missing_paths
   properties:
-    ip:
-      type: string
-    scope:
-      type: string
-    is_globally_routable:
+    valid:
       type: boolean
+    missing_paths:
+      type: array
 dependencies: []
 hardware_requirements: {}
 network_requirements:
@@ -62,4 +65,4 @@ benchmark_results: {}
 known_limitations: []
 maintainer: omnicapability-core
 documentation_path: ''
-capability_fingerprint: 0e187f6338936167c9de31566554fab276eb767a8e8187b26ae8a8d2ce0e8d3a
+capability_fingerprint: f5b7a1267096b918415ad62b12b3082191bdc3cdc41046808abb1cdfa23e885d

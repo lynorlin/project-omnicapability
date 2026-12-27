@@ -21,6 +21,8 @@ input_schema:
   properties:
     base_hex:
       type: string
+      minLength: 1
+      pattern: \S
     harmony:
       type: string
       enum:

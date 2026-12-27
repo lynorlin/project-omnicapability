@@ -23,6 +23,7 @@ input_schema:
     base_path:
       type: string
       minLength: 1
+      pattern: \S
     widths:
       type: array
       minItems: 2
@@ -32,6 +33,7 @@ input_schema:
     alt_text:
       type: string
       minLength: 1
+      pattern: \S
     ext:
       type: string
 output_schema:

@@ -25,7 +25,7 @@ from core.runtime.engine import capability_tool
     "input_schema": {
         "type": "object",
         "required": ["headers"],
-        "properties": {"headers": {"type": "object"}},
+        "properties": {"headers": {"type": "object", "minProperties": 1}},
     },
     "output_schema": {
         "type": "object",

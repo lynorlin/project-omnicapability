@@ -48,37 +48,49 @@ def unit_price_best_buy(options: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 @capability_tool({
-    "tool_id": "productivity.time_tasks.eisenhower_matrix_bucket",
-    "name": "Eisenhower Importance vs Urgency 4-Quadrant Task Sorter",
+    "tool_id": "productivity.time_tasks.focus_context_switch_penalty",
+    "name": "Multitasking Context-Switch Throughput & Focus Loss Estimator",
     "version": "1.0.0",
     "category": "productivity",
     "subcategory": "time_tasks",
-    "description": "Classify personal/team tasks (importance >=3, urgency >=3) cleanly into do_now, schedule, delegate, or eliminate.",
+    "description": "Compute net deep-work minutes lost to task switching penalties across concurrent daily workstreams.",
     "implementation_status": "verified",
     "verification_status": "verified",
-    "source_references": ["Eisenhower Decision Matrix 4-Quadrant Triage"],
+    "source_references": ["Weinberg Quality Software Management Context-Switch Loss Model"],
     "cost_classification": "local_free",
     "security_classification": "local_compute",
     "input_schema": {
         "type": "object",
-        "required": ["tasks"],
-        "properties": {"tasks": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["title", "importance", "urgency"]}}},
+        "required": ["work_hours", "concurrent_projects", "interruptions_per_day"],
+        "properties": {
+            "work_hours": {"type": "number", "exclusiveMinimum": 0},
+            "concurrent_projects": {"type": "integer", "minimum": 1, "maximum": 12},
+            "interruptions_per_day": {"type": "integer", "minimum": 0},
+        },
     },
     "output_schema": {
         "type": "object",
-        "required": ["do_now", "schedule", "delegate", "eliminate"],
-        "properties": {"do_now": {"type": "array"}, "schedule": {"type": "array"}, "delegate": {"type": "array"}, "eliminate": {"type": "array"}},
+        "required": ["effective_focus_pct", "lost_minutes_daily", "net_focus_minutes"],
+        "properties": {"effective_focus_pct": {"type": "number"}, "lost_minutes_daily": {"type": "number"}, "net_focus_minutes": {"type": "number"}},
     },
 })
-def eisenhower_matrix_bucket(tasks: list[dict[str, Any]]) -> dict[str, Any]:
-    """Bucket tasks cleanly into Eisenhower importance/urgency quadrants."""
-    buckets: dict[str, list[str]] = {"do_now": [], "schedule": [], "delegate": [], "eliminate": []}
-    for t in tasks:
-        imp = int(t["importance"]) >= 3
-        urg = int(t["urgency"]) >= 3
-        key = "do_now" if (imp and urg) else ("schedule" if imp else ("delegate" if urg else "eliminate"))
-        buckets[key].append(str(t["title"]))
-    return buckets
+def focus_context_switch_penalty(
+    work_hours: float,
+    concurrent_projects: int,
+    interruptions_per_day: int,
+) -> dict[str, Any]:
+    """Estimate deep-focus time lost from concurrent project switching and interruptions."""
+    tot_min = work_hours * 60.0
+    switch_tax_pct = min(0.75, max(0.0, (concurrent_projects - 1) * 0.15))
+    proj_loss = tot_min * switch_tax_pct
+    int_loss = interruptions_per_day * 15.0
+    lost = min(tot_min, proj_loss + int_loss)
+    net = max(0.0, tot_min - lost)
+    return {
+        "effective_focus_pct": round((net / tot_min) * 100.0, 2),
+        "lost_minutes_daily": round(lost, 1),
+        "net_focus_minutes": round(net, 1),
+    }
 
 
 @capability_tool({

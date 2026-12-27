@@ -21,6 +21,7 @@ input_schema:
     root_path:
       type: string
       minLength: 1
+      pattern: \S
     top_n:
       type: integer
       minimum: 1

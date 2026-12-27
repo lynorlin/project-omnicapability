@@ -82,7 +82,7 @@ def csv_profile(csv_text: str) -> dict[str, Any]:
     "input_schema": {
         "type": "object",
         "required": ["data"],
-        "properties": {"data": {"type": "object"}, "separator": {"type": "string"}},
+        "properties": {"data": {"type": "object", "minProperties": 1}, "separator": {"type": "string"}},
     },
     "output_schema": {
         "type": "object",

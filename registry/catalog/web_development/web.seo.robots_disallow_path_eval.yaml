@@ -23,12 +23,15 @@ input_schema:
     robots_txt:
       type: string
       minLength: 5
+      pattern: \S
     user_agent:
       type: string
       minLength: 1
+      pattern: \S
     path:
       type: string
       minLength: 1
+      pattern: \S
 output_schema:
   type: object
   required:

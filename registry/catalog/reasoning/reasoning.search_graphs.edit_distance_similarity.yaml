@@ -22,9 +22,11 @@ input_schema:
     str_a:
       type: string
       minLength: 1
+      pattern: \S
     str_b:
       type: string
       minLength: 1
+      pattern: \S
 output_schema:
   type: object
   required:

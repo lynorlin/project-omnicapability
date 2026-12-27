@@ -1,34 +1,47 @@
-tool_id: data_science.tabular_formats.json_flatten_dotpath
-name: Arbitrary Nested JSON Object Dotted-Path Flattener
+tool_id: research.citation.journal_volume_page_parse
+name: Academic Journal Volume, Issue & Page-Range Extractor
 version: 1.0.0
-category: data_science
-subcategory: tabular_formats
-description: Flatten deeply nested JSON dicts and indexed arrays into single-level
-  dotted key dictionaries cleanly.
+category: research
+subcategory: citations
+description: 'Parse structured volume, issue, start page, end page, and page extent
+  from citation strings like ''14(2): 105-128''.'
 capability_type: native
 implementation_status: verified
 verification_status: verified
 source_references:
-- Tabular Dotted-Path ETL Flattening
-implementation_path: capabilities.data_science.tools_phase10:json_flatten_dotpath
+- Bibliographic Volume/Issue/Pagination Parsing
+implementation_path: capabilities.research.tools_ext2:journal_volume_page_parse
 supported_platforms:
 - cross_platform
 input_schema:
   type: object
   required:
-  - payload
+  - citation_ref
   properties:
-    payload:
-      type: object
+    citation_ref:
+      type: string
+      minLength: 5
+      pattern: \S
 output_schema:
   type: object
   required:
-  - flattened
-  - leaf_count
+  - volume
+  - issue
+  - page_start
+  - page_end
+  - page_count
   properties:
-    flattened:
-      type: object
-    leaf_count:
+    volume:
+      type: string
+    issue:
+      type:
+      - string
+      - 'null'
+    page_start:
+      type: integer
+    page_end:
+      type: integer
+    page_count:
       type: integer
 dependencies: []
 hardware_requirements: {}
@@ -58,4 +71,4 @@ benchmark_results: {}
 known_limitations: []
 maintainer: omnicapability-core
 documentation_path: ''
-capability_fingerprint: 4734c84ffac85109b74d6f98f14b74307b16615af969e0b12157fd5ed3f076e8
+capability_fingerprint: a71d9a273449c6cff18d13b416a22ea40eefbfcd0d4ee7aa79a4ef0d32ad05a3

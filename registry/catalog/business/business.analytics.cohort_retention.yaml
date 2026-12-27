@@ -20,6 +20,7 @@ input_schema:
   properties:
     cohorts:
       type: object
+      minProperties: 1
       additionalProperties:
         type: array
         items:

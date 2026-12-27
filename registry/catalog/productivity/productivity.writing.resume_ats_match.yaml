@@ -22,9 +22,11 @@ input_schema:
     resume_text:
       type: string
       minLength: 5
+      pattern: \S
     job_description:
       type: string
       minLength: 5
+      pattern: \S
 output_schema:
   type: object
   required:

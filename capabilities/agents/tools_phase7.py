@@ -121,6 +121,8 @@ def token_lru_evict(items: list[dict[str, Any]], max_tokens: int) -> dict[str, A
 })
 def tool_arg_path_jail(workspace_root: str, candidate_path: str) -> dict[str, Any]:
     """Ensure tool path parameter cannot escape workspace sandbox."""
+    if not workspace_root.strip() or not candidate_path.strip():
+        return {"allowed": False, "resolved_path": None, "reason": "Empty or blank path rejected"}
     if "\x00" in candidate_path:
         return {"allowed": False, "resolved_path": None, "reason": "Null byte rejected"}
     root = Path(workspace_root).resolve()

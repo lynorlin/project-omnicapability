@@ -21,8 +21,12 @@ input_schema:
   properties:
     source_text:
       type: string
+      minLength: 1
+      pattern: \S
     translated_text:
       type: string
+      minLength: 1
+      pattern: \S
 output_schema:
   type: object
   required:

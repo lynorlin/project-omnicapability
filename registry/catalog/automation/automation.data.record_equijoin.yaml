@@ -29,6 +29,7 @@ input_schema:
     join_key:
       type: string
       minLength: 1
+      pattern: \S
     how:
       type: string
       enum:

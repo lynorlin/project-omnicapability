@@ -21,6 +21,7 @@ input_schema:
     wav_path:
       type: string
       minLength: 1
+      pattern: \S
     threshold_dbfs:
       type: number
       maximum: 0

@@ -19,6 +19,7 @@ input_schema:
   properties:
     bindings:
       type: array
+      minItems: 1
       items:
         type: object
         required:

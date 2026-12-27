@@ -27,6 +27,7 @@ input_schema:
     sql:
       type: string
       minLength: 6
+      pattern: \S
 output_schema:
   type: object
   required:

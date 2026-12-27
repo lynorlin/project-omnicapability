@@ -1,45 +1,51 @@
-tool_id: gaming.performance_telemetry.aspect_ratio_fov_convert
-name: Vertical/Horizontal FOV & Ultrawide Aspect Ratio Converter
+tool_id: computer.system_inspection.cpu_load_average_saturation
+name: POSIX 1m/5m/15m Load Average Core Saturation & Trend Classifier
 version: 1.0.0
-category: gaming
-subcategory: performance_telemetry
-description: Convert horizontal field-of-view (degrees) across arbitrary aspect ratios
-  preserving Hor+ vertical FOV.
+category: computer
+subcategory: system_inspection
+description: Normalize POSIX 1/5/15-minute load averages by logical CPU cores to classify
+  saturation & workload trend.
 capability_type: native
 implementation_status: verified
 verification_status: verified
 source_references:
-- 3D Projection Hor+ Field of View Trigonometry
-implementation_path: capabilities.gaming.tools_phase10:aspect_ratio_fov_convert
+- POSIX Load Average Per-Core Runqueue Normalization
+implementation_path: capabilities.computer.tools_phase9:cpu_load_average_saturation
 supported_platforms:
 - cross_platform
 input_schema:
   type: object
   required:
-  - hfov_source_deg
-  - source_aspect
-  - target_aspect
+  - load_1m
+  - load_5m
+  - load_15m
+  - logical_cores
   properties:
-    hfov_source_deg:
+    load_1m:
       type: number
-      minimum: 10.1
-      maximum: 174.9
-    source_aspect:
+      minimum: 0
+    load_5m:
       type: number
-      minimum: 0.51
-    target_aspect:
+      minimum: 0
+    load_15m:
       type: number
-      minimum: 0.51
+      minimum: 0
+    logical_cores:
+      type: integer
+      minimum: 1
 output_schema:
   type: object
   required:
-  - vfov_deg
-  - hfov_target_deg
+  - load_per_core_1m
+  - status
+  - trend
   properties:
-    vfov_deg:
+    load_per_core_1m:
       type: number
-    hfov_target_deg:
-      type: number
+    status:
+      type: string
+    trend:
+      type: string
 dependencies: []
 hardware_requirements: {}
 network_requirements:
@@ -68,4 +74,4 @@ benchmark_results: {}
 known_limitations: []
 maintainer: omnicapability-core
 documentation_path: ''
-capability_fingerprint: 35c0d26204ec86f044d0692edfba29e833928e96c21a75c1debc575a7068178d
+capability_fingerprint: 3bd9927f13dca28fceeee5f3da341fa89c68c6d0f404418e72943da80e7747b1

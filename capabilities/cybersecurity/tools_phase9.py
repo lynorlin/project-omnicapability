@@ -116,41 +116,48 @@ def audit_log_monotonic_ts(timestamps_epoch: list[float]) -> dict[str, Any]:
 
 
 @capability_tool({
-    "tool_id": "cybersecurity.policy_config.tls_cipher_suite_lint",
-    "name": "TLS Protocol & Cipher Suite Weak-Crypto Deprecation Linter",
+    "tool_id": "cybersecurity.policy_config.x509_san_hostname_match",
+    "name": "RFC 6125 X.509 SAN Wildcard DNS Hostname Matcher",
     "version": "1.0.0",
     "category": "cybersecurity",
     "subcategory": "policy_config",
-    "description": "Audit configured TLS versions & cipher strings rejecting SSLv3, TLSv1.0, TLSv1.1, RC4, 3DES, CBC, and NULL suites.",
+    "description": "Verify whether a target FQDN matches X.509 Subject Alternative Name DNS patterns obeying single-label wildcard rules.",
     "implementation_status": "verified",
     "verification_status": "verified",
-    "source_references": ["RFC 8996 Deprecating TLS 1.0 & 1.1 / Mozilla Intermediate TLS"],
+    "source_references": ["RFC 6125 Representation and Verification of Domain-Based Application Service Identity"],
     "cost_classification": "local_free",
     "security_classification": "local_compute",
     "input_schema": {
         "type": "object",
-        "required": ["protocols", "ciphers"],
+        "required": ["hostname", "san_dns_names"],
         "properties": {
-            "protocols": {"type": "array", "minItems": 1, "items": {"type": "string"}},
-            "ciphers": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+            "hostname": {"type": "string", "minLength": 3},
+            "san_dns_names": {"type": "array", "minItems": 1, "items": {"type": "string"}},
         },
     },
     "output_schema": {
         "type": "object",
-        "required": ["weak_items", "compliant"],
-        "properties": {"weak_items": {"type": "array"}, "compliant": {"type": "boolean"}},
+        "required": ["matches", "matched_san"],
+        "properties": {"matches": {"type": "boolean"}, "matched_san": {"type": ["string", "null"]}},
     },
 })
-def tls_cipher_suite_lint(protocols: list[str], ciphers: list[str]) -> dict[str, Any]:
-    """Check TLS protocol versions and cipher names for deprecated algorithms."""
-    weak: list[str] = []
-    for p in protocols:
-        if any(bad in p.upper() for bad in ("SSLV2", "SSLV3", "1.0", "1.1")):
-            weak.append(p)
-    for c in ciphers:
-        if any(bad in c.upper() for bad in ("RC4", "3DES", "DES-", "MD5", "NULL", "EXP")):
-            weak.append(c)
-    return {"weak_items": weak, "compliant": len(weak) == 0}
+def x509_san_hostname_match(hostname: str, san_dns_names: list[str]) -> dict[str, Any]:
+    """Match hostname against X.509 SAN DNS entries honoring single-label wildcard limits."""
+    host = hostname.strip().lower().rstrip(".")
+    if not host or "." not in host:
+        raise ValueError("hostname must be a non-blank domain name.")
+    host_labels = host.split(".")
+    for raw_pat in san_dns_names:
+        pat = str(raw_pat).strip().lower().rstrip(".")
+        if not pat:
+            continue
+        if pat == host:
+            return {"matches": True, "matched_san": raw_pat}
+        pat_labels = pat.split(".")
+        if pat_labels[0] == "*" and len(pat_labels) == len(host_labels) and len(pat_labels) >= 3:
+            if pat_labels[1:] == host_labels[1:]:
+                return {"matches": True, "matched_san": raw_pat}
+    return {"matches": False, "matched_san": None}
 
 
 @capability_tool({

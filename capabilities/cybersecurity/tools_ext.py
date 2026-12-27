@@ -122,7 +122,7 @@ def totp_generate_verify(
     "input_schema": {
         "type": "object",
         "required": ["log_lines"],
-        "properties": {"log_lines": {"type": "array", "items": {"type": "string"}}},
+        "properties": {"log_lines": {"type": "array", "minItems": 1, "items": {"type": "string"}}},
     },
     "output_schema": {
         "type": "object",
@@ -164,7 +164,7 @@ def http_log_anomaly_scan(log_lines: list[str]) -> dict[str, Any]:
         "type": "object",
         "required": ["roles"],
         "properties": {
-            "roles": {"type": "object", "additionalProperties": {"type": "array", "items": {"type": "string"}}}
+            "roles": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "array", "items": {"type": "string"}}}
         },
     },
     "output_schema": {

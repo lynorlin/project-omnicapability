@@ -22,9 +22,11 @@ input_schema:
     srcset:
       type: string
       minLength: 5
+      pattern: \S
     sizes:
       type: string
       minLength: 3
+      pattern: \S
 output_schema:
   type: object
   required:

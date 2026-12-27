@@ -21,6 +21,7 @@ input_schema:
     source:
       type: string
       minLength: 10
+      pattern: \S
 output_schema:
   type: object
   required:

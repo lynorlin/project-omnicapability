@@ -186,7 +186,7 @@ def gacha_soft_pity_sim(
     "input_schema": {
         "type": "object",
         "required": ["attributes", "schema"],
-        "properties": {"attributes": {"type": "object"}, "schema": {"type": "object"}},
+        "properties": {"attributes": {"type": "object"}, "schema": {"type": "object", "minProperties": 1}},
     },
     "output_schema": {
         "type": "object",
@@ -202,6 +202,8 @@ def instance_attribute_schema_check(
         raise ValueError("Attribute validation schema cannot be empty.")
     viols: list[str] = []
     for k, rule in sorted(schema.items()):
+        if not isinstance(rule, dict):
+            raise ValueError(f"Schema rule for attribute '{k}' must be an object.")
         if rule.get("required") and k not in attributes:
             viols.append(f"Missing attribute '{k}'")
             continue

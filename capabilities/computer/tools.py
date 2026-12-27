@@ -43,6 +43,8 @@ from sandbox.runner import run_sandboxed_subprocess
     },
 })
 def hardware_profile(path: str = ".") -> dict[str, Any]:
+    if not str(path).strip():
+        raise ValueError("path must not be blank.")
     usage = shutil.disk_usage(Path(path).resolve())
     cuda = False
     try:
@@ -218,6 +220,8 @@ def directory_index(directory: str, extension: str = "", limit: int = 200) -> di
     },
 })
 def incremental_backup_plan(source_dir: str, backup_dir: str) -> dict[str, Any]:
+    if not source_dir.strip() or not backup_dir.strip():
+        raise ValueError("source_dir and backup_dir must not be blank.")
     src = Path(source_dir).resolve()
     dst = Path(backup_dir).resolve()
     if not src.is_dir():

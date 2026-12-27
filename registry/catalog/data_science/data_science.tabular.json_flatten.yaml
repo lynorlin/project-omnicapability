@@ -20,6 +20,7 @@ input_schema:
   properties:
     data:
       type: object
+      minProperties: 1
     separator:
       type: string
 output_schema:

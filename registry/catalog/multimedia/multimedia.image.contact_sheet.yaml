@@ -27,6 +27,7 @@ input_schema:
     output_path:
       type: string
       minLength: 1
+      pattern: \S
     columns:
       type: integer
       minimum: 1

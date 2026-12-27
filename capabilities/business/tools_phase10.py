@@ -129,33 +129,49 @@ def aging_receivables_buckets(invoices: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 @capability_tool({
-    "tool_id": "business.planning_analytics.saas_magic_number_eval",
-    "name": "Quarterly SaaS Sales Efficiency Magic Number Verifier",
+    "tool_id": "business.planning_analytics.arpu_expansion_mix_shift",
+    "name": "MRR Growth Decomposition: Customer Volume vs ARPU Mix Effect",
     "version": "1.0.0",
     "category": "business",
     "subcategory": "planning_analytics",
-    "description": "Compute annualized net new ARR divided by prior-quarter sales & marketing spend scoring GTM efficiency.",
+    "description": "Decompose total MRR change across periods into customer-count volume delta and per-account ARPU expansion/mix effect.",
     "implementation_status": "verified",
     "verification_status": "verified",
-    "source_references": ["Scale Venture Partners SaaS Magic Number Formula"],
+    "source_references": ["SaaS Price-Volume Mix Revenue Decomposition"],
     "cost_classification": "local_free",
     "security_classification": "local_compute",
     "input_schema": {
         "type": "object",
-        "required": ["curr_q_rev", "prev_q_rev", "prev_q_sm_spend"],
-        "properties": {"curr_q_rev": {"type": "number", "minimum": 0}, "prev_q_rev": {"type": "number", "minimum": 0}, "prev_q_sm_spend": {"type": "number", "minimum": 1}},
+        "required": ["prev_customers", "prev_arpu", "curr_customers", "curr_arpu"],
+        "properties": {
+            "prev_customers": {"type": "integer", "minimum": 1},
+            "prev_arpu": {"type": "number", "exclusiveMinimum": 0},
+            "curr_customers": {"type": "integer", "minimum": 1},
+            "curr_arpu": {"type": "number", "exclusiveMinimum": 0},
+        },
     },
     "output_schema": {
         "type": "object",
-        "required": ["magic_number", "gtm_verdict"],
-        "properties": {"magic_number": {"type": "number"}, "gtm_verdict": {"type": "string"}},
+        "required": ["mrr_delta", "volume_effect", "arpu_mix_effect"],
+        "properties": {"mrr_delta": {"type": "number"}, "volume_effect": {"type": "number"}, "arpu_mix_effect": {"type": "number"}},
     },
 })
-def saas_magic_number_eval(curr_q_rev: float, prev_q_rev: float, prev_q_sm_spend: float) -> dict[str, Any]:
-    """Compute exact quarterly SaaS Magic Number go-to-market ratio."""
-    mn = ((curr_q_rev - prev_q_rev) * 4.0) / prev_q_sm_spend
-    verdict = "scale_aggressively" if mn >= 0.75 else ("efficient" if mn >= 0.5 else "optimize_funnel")
-    return {"magic_number": round(mn, 3), "gtm_verdict": verdict}
+def arpu_expansion_mix_shift(
+    prev_customers: int,
+    prev_arpu: float,
+    curr_customers: int,
+    curr_arpu: float,
+) -> dict[str, Any]:
+    """Decompose period MRR delta into seat/customer growth vs ARPU rate effect."""
+    prev_mrr = prev_customers * prev_arpu
+    curr_mrr = curr_customers * curr_arpu
+    vol_eff = (curr_customers - prev_customers) * prev_arpu
+    arpu_eff = curr_customers * (curr_arpu - prev_arpu)
+    return {
+        "mrr_delta": round(curr_mrr - prev_mrr, 2),
+        "volume_effect": round(vol_eff, 2),
+        "arpu_mix_effect": round(arpu_eff, 2),
+    }
 
 
 @capability_tool({

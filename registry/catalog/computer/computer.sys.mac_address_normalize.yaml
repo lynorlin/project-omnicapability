@@ -21,6 +21,7 @@ input_schema:
     mac:
       type: string
       minLength: 12
+      pattern: \S
 output_schema:
   type: object
   required:

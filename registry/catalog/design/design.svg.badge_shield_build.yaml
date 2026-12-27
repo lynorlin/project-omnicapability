@@ -22,9 +22,11 @@ input_schema:
     label:
       type: string
       minLength: 1
+      pattern: \S
     status:
       type: string
       minLength: 1
+      pattern: \S
     accent_hex:
       type: string
 output_schema:

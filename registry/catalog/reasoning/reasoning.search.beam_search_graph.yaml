@@ -25,9 +25,11 @@ input_schema:
     start:
       type: string
       minLength: 1
+      pattern: \S
     goal:
       type: string
       minLength: 1
+      pattern: \S
     edges:
       type: object
     heuristics:

@@ -1,43 +1,39 @@
-tool_id: research.knowledge_synthesis.cohens_d_two_sample
-name: Two-Sample Pooled Cohen's d & Hedges' g Effect Size Calculator
+tool_id: reasoning.search_graphs.eulerian_trail_degree_check
+name: Undirected Graph Eulerian Circuit vs Eulerian Trail Parity Solver
 version: 1.0.0
-category: research
-subcategory: knowledge_synthesis
-description: Compute pooled standard deviation, Cohen's d, Hedges' g small-sample
-  bias correction, and qualitative magnitude.
+category: reasoning
+subcategory: search_graphs
+description: Classify undirected multigraph connectivity and odd-degree vertices into
+  eulerian_circuit, eulerian_trail, or none.
 capability_type: native
 implementation_status: verified
 verification_status: verified
 source_references:
-- Cohen (1988) Statistical Power Analysis
-implementation_path: capabilities.research.tools_phase10:cohens_d_two_sample
+- Euler (1736) Königsberg Bridges Degree Parity Theorem
+implementation_path: capabilities.reasoning.tools_phase10:eulerian_trail_degree_check
 supported_platforms:
 - cross_platform
 input_schema:
   type: object
   required:
-  - group_a
-  - group_b
+  - edges
   properties:
-    group_a:
+    edges:
       type: array
-      minItems: 2
-    group_b:
-      type: array
-      minItems: 2
+      minItems: 1
 output_schema:
   type: object
   required:
-  - cohens_d
-  - hedges_g
-  - magnitude
+  - classification
+  - odd_degree_nodes
+  - is_connected
   properties:
-    cohens_d:
-      type: number
-    hedges_g:
-      type: number
-    magnitude:
+    classification:
       type: string
+    odd_degree_nodes:
+      type: array
+    is_connected:
+      type: boolean
 dependencies: []
 hardware_requirements: {}
 network_requirements:
@@ -66,4 +62,4 @@ benchmark_results: {}
 known_limitations: []
 maintainer: omnicapability-core
 documentation_path: ''
-capability_fingerprint: 1c1158353256408413f6eda2312892713de85ad1c6a8531800eb12cd1cd3a782
+capability_fingerprint: 993b37c2ac0a05dcd3be7f19f3da12306a86519b16c5937b400361e90615f96a

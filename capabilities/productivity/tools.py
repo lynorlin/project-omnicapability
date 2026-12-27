@@ -189,6 +189,7 @@ def budget_50_30_20(monthly_income: float, needs: float, wants: float, savings: 
         "properties": {
             "subscriptions": {
                 "type": "array",
+                "minItems": 1,
                 "items": {
                     "type": "object",
                     "required": ["name", "amount", "cycle"],

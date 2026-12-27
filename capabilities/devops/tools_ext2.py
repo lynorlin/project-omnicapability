@@ -147,6 +147,7 @@ def prometheus_metric_lint(metric_name: str, metric_type: str) -> dict[str, Any]
         "properties": {
             "bindings": {
                 "type": "array",
+                "minItems": 1,
                 "items": {
                     "type": "object",
                     "required": ["service", "port"],

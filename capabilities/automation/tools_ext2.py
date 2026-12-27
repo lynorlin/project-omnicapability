@@ -13,123 +13,103 @@ from core.runtime.engine import capability_tool
 
 
 @capability_tool({
-    "tool_id": "automation.schedule.cron_next",
-    "name": "Cron Expression Next-Run Evaluator",
+    "tool_id": "automation.schedule.maintenance_window_allow",
+    "name": "UTC Recurring Maintenance Window Schedule Gate",
     "version": "1.0.0",
     "category": "automation",
     "subcategory": "scheduling",
-    "description": "Validate a 5-field cron expression and compute the next N UTC execution timestamps starting from an ISO instant.",
+    "description": "Evaluate whether a target UTC ISO timestamp falls inside an allowed weekday and hour-of-day maintenance window.",
     "implementation_status": "verified",
     "verification_status": "verified",
-    "source_references": ["POSIX 5-Field Cron Semantics"],
+    "source_references": ["Change-Freeze & Maintenance Window Access Control"],
     "cost_classification": "local_free",
     "security_classification": "local_compute",
     "input_schema": {
         "type": "object",
-        "required": ["cron_expr", "start_iso"],
+        "required": ["timestamp_iso", "allowed_weekdays", "start_hour_utc", "end_hour_utc"],
         "properties": {
-            "cron_expr": {"type": "string", "minLength": 5},
-            "start_iso": {"type": "string", "minLength": 10},
-            "count": {"type": "integer", "minimum": 1, "maximum": 10},
+            "timestamp_iso": {"type": "string", "minLength": 10},
+            "allowed_weekdays": {"type": "array", "minItems": 1, "items": {"type": "integer", "minimum": 0, "maximum": 6}},
+            "start_hour_utc": {"type": "integer", "minimum": 0, "maximum": 23},
+            "end_hour_utc": {"type": "integer", "minimum": 0, "maximum": 23},
         },
     },
     "output_schema": {
         "type": "object",
-        "required": ["cron_expr", "next_runs"],
-        "properties": {"cron_expr": {"type": "string"}, "next_runs": {"type": "array", "items": {"type": "string"}}},
+        "required": ["allowed", "weekday_iso", "hour_utc"],
+        "properties": {"allowed": {"type": "boolean"}, "weekday_iso": {"type": "integer"}, "hour_utc": {"type": "integer"}},
     },
 })
-def cron_next(cron_expr: str, start_iso: str, count: int = 3) -> dict[str, Any]:
-    """Compute next N UTC trigger timestamps for a standard 5-field cron expression."""
-    parts = cron_expr.strip().split()
-    if len(parts) != 5:
-        raise ValueError("Cron expression must have exactly 5 fields: minute hour dom month dow.")
-
-    def _parse_field(expr: str, lo: int, hi: int) -> set[int]:
-        out: set[int] = set()
-        for chunk in expr.split(","):
-            step = 1
-            if "/" in chunk:
-                chunk, s_str = chunk.split("/", 1)
-                step = int(s_str)
-                if step <= 0:
-                    raise ValueError(f"Invalid cron step: {step}")
-            if chunk == "*":
-                out.update(range(lo, hi + 1, step))
-            elif "-" in chunk:
-                a_s, b_s = chunk.split("-", 1)
-                a, b = int(a_s), int(b_s)
-                if a < lo or b > hi or a > b:
-                    raise ValueError(f"Out-of-range cron span: {chunk}")
-                out.update(range(a, b + 1, step))
-            else:
-                v = int(chunk)
-                if v < lo or v > hi:
-                    raise ValueError(f"Out-of-range cron value: {v}")
-                out.add(v)
-        return out
-
-    mins = _parse_field(parts[0], 0, 59)
-    hours = _parse_field(parts[1], 0, 23)
-    doms = _parse_field(parts[2], 1, 31)
-    months = _parse_field(parts[3], 1, 12)
-    dows = _parse_field(parts[4], 0, 6)  # 0=Sunday..6=Saturday
-
-    cur = datetime.fromisoformat(start_iso.replace("Z", "+00:00"))
-    if cur.tzinfo is None:
-        cur = cur.replace(tzinfo=timezone.utc)
-    cur = cur.replace(second=0, microsecond=0) + timedelta(minutes=1)
-
-    found: list[str] = []
-    limit = 60 * 24 * 366
-    for _ in range(limit):
-        cron_dow = (cur.weekday() + 1) % 7
-        if cur.minute in mins and cur.hour in hours and cur.day in doms and cur.month in months and cron_dow in dows:
-            found.append(cur.isoformat())
-            if len(found) >= count:
-                break
-        cur += timedelta(minutes=1)
-    if len(found) < count:
-        raise ValueError("Unable to locate enough matching cron occurrences within 1 year.")
-    return {"cron_expr": cron_expr, "next_runs": found}
+def maintenance_window_allow(
+    timestamp_iso: str,
+    allowed_weekdays: list[int],
+    start_hour_utc: int,
+    end_hour_utc: int,
+) -> dict[str, Any]:
+    """Check if a UTC timestamp lies inside permitted weekday and hour bounds (0=Mon..6=Sun)."""
+    if not timestamp_iso.strip() or not allowed_weekdays:
+        raise ValueError("timestamp_iso and allowed_weekdays are required.")
+    dt = datetime.fromisoformat(timestamp_iso.replace("Z", "+00:00"))
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    dt_utc = dt.astimezone(timezone.utc)
+    wd = dt_utc.weekday()
+    hr = dt_utc.hour
+    if start_hour_utc <= end_hour_utc:
+        in_hours = start_hour_utc <= hr <= end_hour_utc
+    else:
+        in_hours = hr >= start_hour_utc or hr <= end_hour_utc
+    return {"allowed": (wd in set(allowed_weekdays)) and in_hours, "weekday_iso": wd, "hour_utc": hr}
 
 
 @capability_tool({
-    "tool_id": "automation.webhook.hmac_verify",
-    "name": "Webhook HMAC-SHA256 Signer & Verifier",
+    "tool_id": "automation.webhook.dead_letter_replay_batch",
+    "name": "Webhook Dead-Letter Queue HTTP Status Replay Classifier",
     "version": "1.0.0",
     "category": "automation",
     "subcategory": "triggers_webhooks",
-    "description": "Compute and constant-time verify an HMAC-SHA256 webhook signature over a raw payload body.",
+    "description": "Partition dead-lettered webhook delivery records into retryable transient vs terminal failure queues ordered by age.",
     "implementation_status": "verified",
     "verification_status": "verified",
-    "source_references": ["RFC 2104 HMAC Constant-Time Verification"],
+    "source_references": ["Webhook DLQ Transient vs Terminal Triage"],
     "cost_classification": "local_free",
     "security_classification": "local_compute",
     "input_schema": {
         "type": "object",
-        "required": ["payload", "secret"],
+        "required": ["records"],
         "properties": {
-            "payload": {"type": "string"},
-            "secret": {"type": "string", "minLength": 1},
-            "expected_hex": {"type": "string"},
+            "records": {
+                "type": "array",
+                "minItems": 1,
+                "items": {"type": "object", "required": ["delivery_id", "http_status", "attempts"]},
+            },
+            "max_attempts": {"type": "integer", "minimum": 1},
         },
     },
     "output_schema": {
         "type": "object",
-        "required": ["signature_hex", "verified"],
-        "properties": {"signature_hex": {"type": "string"}, "verified": {"type": "boolean"}},
+        "required": ["replay_ids", "terminal_ids"],
+        "properties": {"replay_ids": {"type": "array"}, "terminal_ids": {"type": "array"}},
     },
 })
-def hmac_verify(payload: str, secret: str, expected_hex: str | None = None) -> dict[str, Any]:
-    """Generate and optionally verify a webhook HMAC-SHA256 digest."""
-    sig = hmac.new(secret.encode("utf-8"), payload.encode("utf-8"), hashlib.sha256).hexdigest()
-    if expected_hex is not None:
-        clean = expected_hex.removeprefix("sha256=").strip().lower()
-        verified = hmac.compare_digest(sig, clean)
-    else:
-        verified = True
-    return {"signature_hex": sig, "verified": verified}
+def dead_letter_replay_batch(records: list[dict[str, Any]], max_attempts: int = 5) -> dict[str, Any]:
+    """Classify dead-lettered webhooks for automated replay vs terminal quarantine."""
+    if not records:
+        raise ValueError("records must not be empty.")
+    replay: list[str] = []
+    terminal: list[str] = []
+    for rec in records:
+        did = str(rec["delivery_id"]).strip()
+        if not did:
+            raise ValueError("delivery_id must not be blank.")
+        status = int(rec["http_status"])
+        tries = int(rec["attempts"])
+        transient = status in (408, 425, 429) or status >= 500
+        if transient and tries < max_attempts:
+            replay.append(did)
+        else:
+            terminal.append(did)
+    return {"replay_ids": replay, "terminal_ids": terminal}
 
 
 @capability_tool({
@@ -298,51 +278,48 @@ def chunk_split(items: list[Any], batch_size: int, max_workers: int = 4) -> dict
 
 
 @capability_tool({
-    "tool_id": "automation.trigger.glob_match",
-    "name": "File-Watch Include/Exclude Path Filter",
+    "tool_id": "automation.trigger.event_schema_required_check",
+    "name": "Inbound Automation Event Required Dot-Path Field Validator",
     "version": "1.0.0",
     "category": "automation",
     "subcategory": "triggers_webhooks",
-    "description": "Evaluate candidate file paths against include and exclude glob rules for file-triggered workflows.",
+    "description": "Validate nested trigger event dictionaries against required dot-separated field paths before workflow dispatch.",
     "implementation_status": "verified",
     "verification_status": "verified",
-    "source_references": ["POSIX fnmatch Glob Filtering"],
+    "source_references": ["Event-Driven Trigger Payload Contract Guard"],
     "cost_classification": "local_free",
     "security_classification": "local_compute",
     "input_schema": {
         "type": "object",
-        "required": ["paths", "include_globs"],
+        "required": ["event_payload", "required_paths"],
         "properties": {
-            "paths": {"type": "array", "items": {"type": "string"}},
-            "include_globs": {"type": "array", "minItems": 1, "items": {"type": "string"}},
-            "exclude_globs": {"type": "array", "items": {"type": "string"}},
+            "event_payload": {"type": "object", "minProperties": 1},
+            "required_paths": {"type": "array", "minItems": 1, "items": {"type": "string"}},
         },
     },
     "output_schema": {
         "type": "object",
-        "required": ["matched_paths", "excluded_paths"],
-        "properties": {
-            "matched_paths": {"type": "array", "items": {"type": "string"}},
-            "excluded_paths": {"type": "array", "items": {"type": "string"}},
-        },
+        "required": ["valid", "missing_paths"],
+        "properties": {"valid": {"type": "boolean"}, "missing_paths": {"type": "array"}},
     },
 })
-def glob_match(
-    paths: list[str], include_globs: list[str], exclude_globs: list[str] | None = None
-) -> dict[str, Any]:
-    """Filter file event paths against include/exclude patterns."""
-    matched: list[str] = []
-    excluded: list[str] = []
-    exc = exclude_globs or []
-    for p in paths:
-        norm = p.replace("\\", "/")
-        inc_ok = any(fnmatch.fnmatch(norm, g) for g in include_globs)
-        exc_hit = any(fnmatch.fnmatch(norm, g) for g in exc)
-        if inc_ok and not exc_hit:
-            matched.append(p)
-        else:
-            excluded.append(p)
-    return {"matched_paths": matched, "excluded_paths": excluded}
+def event_schema_required_check(event_payload: dict[str, Any], required_paths: list[str]) -> dict[str, Any]:
+    """Verify nested trigger event payload contains all required dot-path keys."""
+    if not event_payload or not required_paths:
+        raise ValueError("event_payload and required_paths must be non-empty.")
+    missing: list[str] = []
+    for path in required_paths:
+        cur: Any = event_payload
+        found = True
+        for part in str(path).split("."):
+            if isinstance(cur, dict) and part in cur and cur[part] is not None:
+                cur = cur[part]
+            else:
+                found = False
+                break
+        if not found:
+            missing.append(path)
+    return {"valid": len(missing) == 0, "missing_paths": missing}
 
 
 @capability_tool({

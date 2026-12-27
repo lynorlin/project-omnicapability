@@ -21,6 +21,8 @@ input_schema:
   properties:
     template:
       type: string
+      minLength: 1
+      pattern: \S
     variables:
       type: object
     html_escape:

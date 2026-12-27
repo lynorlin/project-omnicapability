@@ -21,8 +21,12 @@ input_schema:
   properties:
     robots_txt:
       type: string
+      minLength: 1
+      pattern: \S
     test_path:
       type: string
+      minLength: 1
+      pattern: \S
     user_agent:
       type: string
 output_schema:

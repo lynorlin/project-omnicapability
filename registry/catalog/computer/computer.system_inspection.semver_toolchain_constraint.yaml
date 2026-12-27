@@ -22,9 +22,11 @@ input_schema:
     version:
       type: string
       minLength: 3
+      pattern: \S
     min_version:
       type: string
       minLength: 3
+      pattern: \S
     max_exclusive:
       type: string
 output_schema:

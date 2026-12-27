@@ -22,9 +22,11 @@ input_schema:
     input_path:
       type: string
       minLength: 1
+      pattern: \S
     output_path:
       type: string
       minLength: 1
+      pattern: \S
     target_peak_dbfs:
       type: number
       minimum: -24.0

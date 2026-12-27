@@ -11,6 +11,7 @@ from PIL import Image
 from core.schema import ToolSpec, validate_json_schema
 from core.verification.verifier import verify_registry
 from factory.pipeline import ToolFactory
+from registry.fingerprint import check_potential_duplicate
 from sdk.client import OmniClient
 
 
@@ -420,10 +421,10 @@ class TestPhase11Ecosystem(unittest.TestCase):
         self.assertAlmostEqual(stj["grand_total"], 108.0)
         self._neg("business.invoicing_ops.sales_tax_jurisdiction_split", {"lines": []})
 
-        nrr = self._ok("business.planning_analytics.cohort_nrr_bridge_decompose", {"starting_arr": 1000.0, "expansion": 200.0, "contraction": 50.0, "churn": 50.0})
-        self.assertAlmostEqual(nrr["nrr_pct"], 110.0)
-        self.assertAlmostEqual(nrr["grr_pct"], 90.0)
-        self._neg("business.planning_analytics.cohort_nrr_bridge_decompose", {"starting_arr": 0.0, "expansion": 0, "contraction": 0, "churn": 0})
+        asc = self._ok("business.planning_analytics.deferred_revenue_asc606_schedule", {"contract_total_usd": 12000.0, "term_months": 12, "elapsed_months": 3})
+        self.assertAlmostEqual(asc["monthly_recognized_usd"], 1000.0)
+        self.assertAlmostEqual(asc["remaining_deferred_usd"], 9000.0)
+        self._neg("business.planning_analytics.deferred_revenue_asc606_schedule", {"contract_total_usd": 0.0, "term_months": 12, "elapsed_months": 0})
 
         wcr = self._ok("business.financial_modeling.working_capital_runway_delta", {"annual_revenue": 365000.0, "annual_cogs": 182500.0, "dso_reduction_days": 10.0, "dpo_extension_days": 6.0})
         self.assertAlmostEqual(wcr["total_cash_unlocked"], 13000.0)
@@ -562,6 +563,53 @@ class TestPhase11Ecosystem(unittest.TestCase):
         self.assertEqual(ism["count"], 2)
         self.assertEqual(ism["selected_ids"], ["j2", "j3"])
         self._neg("reasoning.constraints_lp.interval_scheduling_max_weight_count", {"intervals": [{"id": "bad", "start": 5, "end": 2}]})
+
+    def test_round1_refinements_security_dedup_and_guards(self) -> None:
+        # 1. Cross-subcategory same-department duplicate detection
+        a = ToolSpec(
+            tool_id="research.citation.bibtex_demo",
+            name="BibTeX Citation Parser & Auditor",
+            category="research",
+            subcategory="citation",
+            description="Parse BibTeX bibliography entries into metadata records.",
+            input_schema={"type": "object", "required": ["bibtex"], "properties": {"bibtex": {"type": "string", "minLength": 5}}},
+            output_schema={"type": "object", "required": ["entries"], "properties": {"entries": {"type": "array"}}},
+        )
+        b = a.model_copy(update={"tool_id": "research.citations_literature.bibtex_demo_dup", "subcategory": "citations_literature"})
+        is_dup, matched, score = check_potential_duplicate(b, [a])
+        self.assertTrue(is_dup)
+        self.assertEqual(matched, a.tool_id)
+        self.assertGreaterEqual(score, 0.88)
+
+        # 2. Blank / whitespace path & string rejection (no CWD aliasing or IndexError)
+        for tid, args in (
+            ("software.code.ast_symbols", {"source": "          "}),
+            ("documents.files.find_duplicates", {"directory": "          "}),
+            ("documents.files.tree_snapshot", {"directory": "          "}),
+            ("cybersecurity.integrity.merkle_manifest", {"directory": "          "}),
+            ("cybersecurity.headers.cookie_set_parse", {"set_cookie_header": "   ;  "}),
+        ):
+            self._neg(tid, args)
+
+        # Direct Python call on path scanners must reject blank strings (no Windows CWD resolution)
+        from capabilities.documents.tools import find_duplicates
+        from capabilities.cybersecurity.tools import merkle_manifest
+        with self.assertRaises(ValueError):
+            find_duplicates("   ")
+        with self.assertRaises(ValueError):
+            merkle_manifest("   ")
+
+        # Raw byte checksum tools legitimately hash spaces
+        chk = self._ok("computer.system.checksum_fnv1a_adler", {"payload": "   "})
+        self.assertIn("fnv1a_64", chk)
+
+        # 3. Hardened empty-collection & secondary-arg crash guards
+        self._neg("agents.config.manifest_validate", {"manifest": {}})
+        self._neg("ai_ml.data.dedup_records", {"texts": []})
+        self._neg("data_science.tabular.json_flatten", {"data": {}})
+        self._neg("productivity.finance.subscription_audit", {"subscriptions": []})
+        self._neg("automation.workflow.topo_wave_duration", {"waves": [["missing_task"]], "durations_s": {"other": 1.0}, "max_workers": 2})
+        self._neg("game.roblox_tools.instance_attribute_schema_check", {"attributes": {"hp": 10}, "schema": {"hp": "not_a_dict"}})
 
     def test_1102_verified_and_55_per_department_milestone(self) -> None:
         rep = verify_registry(self.client.registry)

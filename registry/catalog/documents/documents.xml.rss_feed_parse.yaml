@@ -21,6 +21,7 @@ input_schema:
     xml_text:
       type: string
       minLength: 15
+      pattern: \S
 output_schema:
   type: object
   required:

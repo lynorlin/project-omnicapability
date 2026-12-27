@@ -4,13 +4,13 @@
     "total_registered": 1103,
     "completion_vs_50k_pct": 2.204,
     "departments_exercised": 20,
-    "negative_cases_blocked": 5488,
+    "negative_cases_blocked": 6083,
     "negative_unexpected_successes": 0,
-    "negative_sweep_ms": 20025.52,
-    "static_prompt_tokens_est": 101164,
-    "dynamic_top5_tokens_est": 356,
-    "token_savings_pct": 99.65,
-    "discovery_latency_ms": 91.57,
+    "negative_sweep_ms": 16668.31,
+    "static_prompt_tokens_est": 103707,
+    "dynamic_top5_tokens_est": 376,
+    "token_savings_pct": 99.64,
+    "discovery_latency_ms": 71.28,
     "bundles_verified_counts": {
       "core": 110,
       "software_engineering": 276,
@@ -79,9 +79,10 @@
   "department_executions": {
     "software": {
       "tool_id": "software.code.python_nesting_depth_audit",
-      "duration_ms": 7.546,
+      "duration_ms": 8.02,
       "output": {
         "depths_by_function": {
+          "_harden_input_schema": 3,
           "capability_tool": 0,
           "load_handler_from_path": 1,
           "__init__": 0,
@@ -98,16 +99,16 @@
     },
     "ai_ml": {
       "tool_id": "ai_ml.data.char_vocab_entropy",
-      "duration_ms": 1.467,
+      "duration_ms": 1.597,
       "output": {
-        "bits_per_char": 4.7772,
-        "vocab_size": 67,
+        "bits_per_char": 4.767,
+        "vocab_size": 75,
         "non_ascii_pct": 0.0
       }
     },
     "agents": {
       "tool_id": "agents.planning.dag_ready_frontier",
-      "duration_ms": 0.444,
+      "duration_ms": 0.455,
       "output": {
         "ready_ids": [
           "verify"
@@ -118,7 +119,7 @@
     },
     "automation": {
       "tool_id": "automation.workflow.topo_wave_duration",
-      "duration_ms": 0.625,
+      "duration_ms": 0.72,
       "output": {
         "sequential_seconds": 16.5,
         "parallel_seconds": 15.6,
@@ -127,7 +128,7 @@
     },
     "business": {
       "tool_id": "business.finance.saas_quick_ratio",
-      "duration_ms": 0.449,
+      "duration_ms": 0.472,
       "output": {
         "quick_ratio": 6.0,
         "net_mrr_change": 22500,
@@ -136,7 +137,7 @@
     },
     "communication": {
       "tool_id": "communication.readability_clarity.flesch_reading_ease_grade",
-      "duration_ms": 0.847,
+      "duration_ms": 0.735,
       "output": {
         "reading_ease": 24.53,
         "band": "academic"
@@ -144,7 +145,7 @@
     },
     "computer": {
       "tool_id": "computer.system.cpu_core_topology_probe",
-      "duration_ms": 0.774,
+      "duration_ms": 0.497,
       "output": {
         "logical_cpus": 12,
         "pointer_bits": 64,
@@ -154,7 +155,7 @@
     },
     "cybersecurity": {
       "tool_id": "cybersecurity.static_secrets.weak_hash_call_ast_scan",
-      "duration_ms": 7.973,
+      "duration_ms": 6.092,
       "output": {
         "findings": [],
         "clean": true
@@ -162,7 +163,7 @@
     },
     "data_science": {
       "tool_id": "data_science.statistics.iqr_fence_outlier_filter",
-      "duration_ms": 1.263,
+      "duration_ms": 9.967,
       "output": {
         "lower_fence": 55.0,
         "upper_fence": 55.0,
@@ -174,7 +175,7 @@
     },
     "design": {
       "tool_id": "design.image_processing.image_histogram_entropy_pil",
-      "duration_ms": 3.718,
+      "duration_ms": 9.663,
       "output": {
         "luminance_entropy_bits": 1.4852,
         "unique_levels": 3
@@ -182,7 +183,7 @@
     },
     "devops": {
       "tool_id": "devops.cicd_observability.dora_metrics_tier_classify",
-      "duration_ms": 1.147,
+      "duration_ms": 0.735,
       "output": {
         "overall_tier": "elite",
         "dimension_tiers": {
@@ -195,7 +196,7 @@
     },
     "documents": {
       "tool_id": "documents.text.reading_level_word_stats",
-      "duration_ms": 0.945,
+      "duration_ms": 0.97,
       "output": {
         "heading_count": 10,
         "code_fence_count": 1,
@@ -205,7 +206,7 @@
     },
     "game_development": {
       "tool_id": "game.world_generation.bresenham_line_of_sight",
-      "duration_ms": 0.748,
+      "duration_ms": 0.5,
       "output": {
         "line_of_sight": true,
         "ray_cells": [
@@ -243,7 +244,7 @@
     },
     "gaming": {
       "tool_id": "gaming.performance_telemetry.vram_frame_budget_split",
-      "duration_ms": 1.11,
+      "duration_ms": 0.657,
       "output": {
         "framebuffer_mb": 94.92,
         "texture_pool_gb": 4.107,
@@ -252,7 +253,7 @@
     },
     "mathematics": {
       "tool_id": "math.linear_algebra.power_iteration_eigen",
-      "duration_ms": 2.576,
+      "duration_ms": 2.874,
       "output": {
         "dominant_eigenvalue": 4.618034,
         "eigenvector": [
@@ -263,7 +264,7 @@
     },
     "multimedia": {
       "tool_id": "multimedia.audio_dsp.dynamic_range_crest_factor",
-      "duration_ms": 46.562,
+      "duration_ms": 25.473,
       "output": {
         "crest_factor_db": 6.114,
         "peak_linear": 0.89896,
@@ -272,7 +273,7 @@
     },
     "productivity": {
       "tool_id": "productivity.writing.markdown_heading_slugs",
-      "duration_ms": 1.273,
+      "duration_ms": 1.211,
       "output": {
         "headings": [
           {
@@ -331,7 +332,7 @@
     },
     "reasoning": {
       "tool_id": "reasoning.search_graphs.kahns_cycle_witness_extract",
-      "duration_ms": 0.539,
+      "duration_ms": 0.596,
       "output": {
         "is_dag": true,
         "cycle_witness": []
@@ -339,7 +340,7 @@
     },
     "research": {
       "tool_id": "research.knowledge.tf_idf_cosine_pairs",
-      "duration_ms": 0.638,
+      "duration_ms": 0.747,
       "output": {
         "similarity_matrix": [
           [
@@ -367,7 +368,7 @@
     },
     "web_development": {
       "tool_id": "web.perf.lcp_ttfb_budget_audit",
-      "duration_ms": 0.826,
+      "duration_ms": 0.519,
       "output": {
         "lcp_ms": 800,
         "rating": "good",

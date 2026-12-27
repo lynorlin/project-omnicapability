@@ -26,9 +26,11 @@ input_schema:
     group_key:
       type: string
       minLength: 1
+      pattern: \S
     sum_field:
       type: string
       minLength: 1
+      pattern: \S
 output_schema:
   type: object
   required:

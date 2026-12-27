@@ -1,41 +1,36 @@
-tool_id: multimedia.video_planning.frame_timecode_smpte_convert
-name: Frame Number <-> Non-Drop SMPTE HH:MM:SS:FF Timecode Converter
+tool_id: multimedia.video_planning.drop_frame_2997_timecode
+name: SMPTE ST 12-1 29.97fps NTSC Drop-Frame HH:MM:SS;FF Converter
 version: 1.0.0
 category: multimedia
 subcategory: video_planning
-description: Convert integer frame indices into non-drop SMPTE HH:MM:SS:FF timecodes
-  and total seconds for any integer fps.
+description: Convert frame index to broadcast 29.97fps NTSC drop-frame timecode skipping
+  2 frame labels every non-10th minute.
 capability_type: native
 implementation_status: verified
 verification_status: verified
 source_references:
-- SMPTE ST 12-1 Non-Drop Timecode
-implementation_path: capabilities.multimedia.tools_phase10:frame_timecode_smpte_convert
+- SMPTE ST 12-1 29.97 DF Broadcast Timecode Algorithm
+implementation_path: capabilities.multimedia.tools_phase10:drop_frame_2997_timecode
 supported_platforms:
 - cross_platform
 input_schema:
   type: object
   required:
   - frame_index
-  - fps
   properties:
     frame_index:
       type: integer
       minimum: 0
-    fps:
-      type: integer
-      minimum: 1
-      maximum: 240
 output_schema:
   type: object
   required:
-  - timecode
-  - seconds
+  - drop_frame_tc
+  - dropped_frame_labels
   properties:
-    timecode:
+    drop_frame_tc:
       type: string
-    seconds:
-      type: number
+    dropped_frame_labels:
+      type: integer
 dependencies: []
 hardware_requirements: {}
 network_requirements:
@@ -64,4 +59,4 @@ benchmark_results: {}
 known_limitations: []
 maintainer: omnicapability-core
 documentation_path: ''
-capability_fingerprint: 2b46e74d303b345a5bba65e486d1cd242e9c90c36b2fe7b7e425b104abbd07f2
+capability_fingerprint: f5d60b7a6c3beff5decd4d80fba3f51369b5a796441077ad8e83fffc31b9500d

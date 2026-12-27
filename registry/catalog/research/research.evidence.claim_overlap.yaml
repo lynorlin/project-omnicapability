@@ -22,9 +22,11 @@ input_schema:
     claim_a:
       type: string
       minLength: 3
+      pattern: \S
     claim_b:
       type: string
       minLength: 3
+      pattern: \S
 output_schema:
   type: object
   required:

@@ -22,6 +22,7 @@ input_schema:
     codeowners_text:
       type: string
       minLength: 3
+      pattern: \S
     paths:
       type: array
       minItems: 1

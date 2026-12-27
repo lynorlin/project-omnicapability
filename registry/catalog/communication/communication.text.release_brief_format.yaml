@@ -23,6 +23,7 @@ input_schema:
     version:
       type: string
       minLength: 1
+      pattern: \S
     added:
       type: array
       items:

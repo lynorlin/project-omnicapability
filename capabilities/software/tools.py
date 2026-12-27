@@ -201,7 +201,7 @@ def unused_imports(source: str) -> dict[str, Any]:
         "type": "object",
         "required": ["files"],
         "properties": {
-            "files": {"type": "object", "additionalProperties": {"type": "string"}}
+            "files": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "string"}}
         },
     },
     "output_schema": {
@@ -264,7 +264,7 @@ def dependency_graph(files: dict[str, str]) -> dict[str, Any]:
         "type": "object",
         "required": ["files"],
         "properties": {
-            "files": {"type": "object", "additionalProperties": {"type": "string"}},
+            "files": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "string"}},
             "window_lines": {"type": "integer", "minimum": 2, "maximum": 30},
         },
     },

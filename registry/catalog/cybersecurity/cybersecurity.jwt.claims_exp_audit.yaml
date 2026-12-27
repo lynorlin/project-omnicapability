@@ -23,6 +23,7 @@ input_schema:
     alg:
       type: string
       minLength: 1
+      pattern: \S
     claims:
       type: object
     now_epoch:

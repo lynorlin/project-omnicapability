@@ -21,6 +21,7 @@ input_schema:
     text:
       type: string
       minLength: 1
+      pattern: \S
     target:
       type: string
       enum:

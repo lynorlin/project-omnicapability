@@ -21,6 +21,8 @@ input_schema:
   properties:
     start_node:
       type: string
+      minLength: 1
+      pattern: \S
     nodes:
       type: object
       additionalProperties:

@@ -32,8 +32,12 @@ input_schema:
       type: integer
     title:
       type: string
+      minLength: 1
+      pattern: \S
     venue:
       type: string
+      minLength: 1
+      pattern: \S
     doi:
       type: string
     style:

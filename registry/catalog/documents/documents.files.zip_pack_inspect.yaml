@@ -22,6 +22,7 @@ input_schema:
     archive_path:
       type: string
       minLength: 1
+      pattern: \S
     mode:
       type: string
       enum:

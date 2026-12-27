@@ -27,8 +27,12 @@ input_schema:
       minItems: 1
     group_key:
       type: string
+      minLength: 1
+      pattern: \S
     value_key:
       type: string
+      minLength: 1
+      pattern: \S
 output_schema:
   type: object
   required:

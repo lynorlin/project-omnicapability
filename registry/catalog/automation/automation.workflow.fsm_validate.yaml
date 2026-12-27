@@ -24,6 +24,7 @@ input_schema:
     initial_state:
       type: string
       minLength: 1
+      pattern: \S
     terminal_states:
       type: array
       minItems: 1

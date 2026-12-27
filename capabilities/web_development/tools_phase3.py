@@ -202,7 +202,7 @@ def asset_bundle_budget(assets: list[dict[str, Any]], max_total_kb: float) -> di
     "input_schema": {
         "type": "object",
         "required": ["page_clusters"],
-        "properties": {"page_clusters": {"type": "object"}},
+        "properties": {"page_clusters": {"type": "object", "minProperties": 1}},
     },
     "output_schema": {
         "type": "object",

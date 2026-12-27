@@ -22,9 +22,11 @@ input_schema:
     baseline_path:
       type: string
       minLength: 1
+      pattern: \S
     candidate_path:
       type: string
       minLength: 1
+      pattern: \S
 output_schema:
   type: object
   required:

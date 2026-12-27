@@ -23,10 +23,12 @@ input_schema:
       type: string
       minLength: 7
       maxLength: 7
+      pattern: \S
     hex_b:
       type: string
       minLength: 7
       maxLength: 7
+      pattern: \S
 output_schema:
   type: object
   required:

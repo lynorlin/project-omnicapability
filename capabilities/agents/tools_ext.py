@@ -75,6 +75,7 @@ def htn_expand(root_task: str, methods: dict[str, list[str]], max_depth: int = 1
         "properties": {
             "episodes": {
                 "type": "array",
+                "minItems": 1,
                 "items": {
                     "type": "object",
                     "required": ["summary"],
@@ -179,7 +180,7 @@ def specialist_match(required_skills: list[str], agents: list[dict[str, Any]]) -
         "type": "object",
         "required": ["agent_outputs"],
         "properties": {
-            "agent_outputs": {"type": "object", "additionalProperties": {"type": "object"}}
+            "agent_outputs": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "object"}}
         },
     },
     "output_schema": {

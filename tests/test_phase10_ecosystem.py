@@ -153,9 +153,10 @@ class TestPhase10Ecosystem(unittest.TestCase):
         self.assertAlmostEqual(arb["over_90_pct"], 33.33)
         self._neg("business.invoicing_ops.aging_receivables_buckets", {"invoices": []})
 
-        smn = self._ok("business.planning_analytics.saas_magic_number_eval", {"curr_q_rev": 150000, "prev_q_rev": 100000, "prev_q_sm_spend": 200000})
-        self.assertAlmostEqual(smn["magic_number"], 1.0)
-        self._neg("business.planning_analytics.saas_magic_number_eval", {"curr_q_rev": 10, "prev_q_rev": 5, "prev_q_sm_spend": 0})
+        aem = self._ok("business.planning_analytics.arpu_expansion_mix_shift", {"prev_customers": 100, "prev_arpu": 50.0, "curr_customers": 110, "curr_arpu": 55.0})
+        self.assertAlmostEqual(aem["mrr_delta"], 1050.0)
+        self.assertAlmostEqual(aem["volume_effect"], 500.0)
+        self._neg("business.planning_analytics.arpu_expansion_mix_shift", {"prev_customers": 0, "prev_arpu": 50.0, "curr_customers": 10, "curr_arpu": 50.0})
 
         ctd = self._ok("business.financial_modeling.cap_table_dilution_round", {"pre_money_usd": 8000000, "new_investment_usd": 2000000, "founder_ownership_pct": 60.0})
         self.assertAlmostEqual(ctd["investor_pct"], 20.0)
@@ -251,10 +252,10 @@ class TestPhase10Ecosystem(unittest.TestCase):
         self.assertEqual(mad["outlier_indices"], [5])
         self._neg("data_science.statistics_outliers.mahalanobis_1d_robust_mad", {"values": [1, 2]})
 
-        jfd = self._ok("data_science.tabular_formats.json_flatten_dotpath", {"payload": {"user": {"name": "Ada", "roles": ["admin"]}}})
-        self.assertEqual(jfd["flattened"]["user.name"], "Ada")
-        self.assertEqual(jfd["flattened"]["user.roles[0]"], "admin")
-        self._neg("data_science.tabular_formats.json_flatten_dotpath", {"payload": {}})
+        jud = self._ok("data_science.tabular_formats.json_unflatten_dotpath", {"flat_map": {"user.name": "Ada", "user.tier": "pro"}})
+        self.assertEqual(jud["nested"]["user"]["name"], "Ada")
+        self.assertEqual(jud["top_level_keys"], ["user"])
+        self._neg("data_science.tabular_formats.json_unflatten_dotpath", {"flat_map": {}})
 
         edw = self._ok("data_science.forecasting_ml.exponential_decay_weights", {"n_observations": 5, "decay_lambda": 0.5})
         self.assertAlmostEqual(sum(edw["weights"]), 1.0, places=4)
@@ -389,9 +390,10 @@ class TestPhase10Ecosystem(unittest.TestCase):
         self.assertEqual(gpw["most_efficient_label"], "undervolt")
         self._neg("gaming.performance_telemetry.gpu_power_perf_per_watt", {"samples": []})
 
-        arf = self._ok("gaming.performance_telemetry.aspect_ratio_fov_convert", {"hfov_source_deg": 90.0, "source_aspect": 16.0 / 9.0, "target_aspect": 21.0 / 9.0})
-        self.assertGreater(arf["hfov_target_deg"], 90.0)
-        self._neg("gaming.performance_telemetry.aspect_ratio_fov_convert", {"hfov_source_deg": 180.0, "source_aspect": 1.77, "target_aspect": 2.33})
+        dlb = self._ok("gaming.performance_telemetry.display_dsc_link_bandwidth", {"width": 3840, "height": 2160, "refresh_hz": 144.0, "bpc": 10, "link_gbps": 25.92})
+        self.assertTrue(dlb["requires_dsc"])
+        self.assertTrue(dlb["fits_with_dsc_3to1"])
+        self._neg("gaming.performance_telemetry.display_dsc_link_bandwidth", {"width": 3840, "height": 2160, "refresh_hz": 144.0, "bpc": 9, "link_gbps": 25.92})
 
         # 15. Mathematics (5)
         pse = self._ok("math.symbolic_calculus.prime_sieve_eratosthenes", {"limit": 30})
@@ -423,9 +425,10 @@ class TestPhase10Ecosystem(unittest.TestCase):
         self.assertAlmostEqual(rla["crest_factor_db"], 0.0, places=2)
         self._neg("multimedia.audio_dsp.rms_loudness_lufs_approx", {"samples": []})
 
-        fts = self._ok("multimedia.video_planning.frame_timecode_smpte_convert", {"frame_index": 1800, "fps": 30})
-        self.assertEqual(fts["timecode"], "00:01:00:00")
-        self._neg("multimedia.video_planning.frame_timecode_smpte_convert", {"frame_index": -1, "fps": 30})
+        df = self._ok("multimedia.video_planning.drop_frame_2997_timecode", {"frame_index": 1800})
+        self.assertEqual(df["drop_frame_tc"], "00:01:00;02")
+        self.assertEqual(df["dropped_frame_labels"], 2)
+        self._neg("multimedia.video_planning.drop_frame_2997_timecode", {"frame_index": -1})
 
         scs = self._ok("multimedia.subtitles_captions.srt_cue_split_merge_check", {"srt_text": "1\n00:00:01,000 --> 00:00:03,000\nHello world\n\n2\n00:00:02,500 --> 00:00:04,000\nOverlap\n"})
         self.assertFalse(scs["clean"])
@@ -467,15 +470,14 @@ class TestPhase10Ecosystem(unittest.TestCase):
         self._neg("productivity.time_tasks.meeting_cost_calculator", {"attendee_count": 0, "duration_minutes": 30, "avg_hourly_rate": 50})
 
         # 18. Reasoning (5)
-        dsp = self._ok("reasoning.search_graphs.dijkstra_shortest_path", {"edges": [{"from": "S", "to": "A", "weight": 2}, {"from": "A", "to": "T", "weight": 3}, {"from": "S", "to": "T", "weight": 10}], "source": "S", "target": "T"})
-        self.assertTrue(dsp["reachable"])
-        self.assertEqual(dsp["path"], ["S", "A", "T"])
-        self.assertAlmostEqual(dsp["total_cost"], 5.0)
-        self._neg("reasoning.search_graphs.dijkstra_shortest_path", {"edges": [{"from": "A", "to": "B", "weight": -1}], "source": "A", "target": "B"})
+        etd = self._ok("reasoning.search_graphs.eulerian_trail_degree_check", {"edges": [["A", "B"], ["B", "C"], ["C", "A"]]})
+        self.assertEqual(etd["classification"], "eulerian_circuit")
+        self.assertTrue(etd["is_connected"])
+        self._neg("reasoning.search_graphs.eulerian_trail_degree_check", {"edges": []})
 
-        k01 = self._ok("reasoning.constraints_lp.knapsack_zero_one_dp", {"items": [{"name": "laptop", "weight": 3, "value": 4}, {"name": "cam", "weight": 2, "value": 3}, {"name": "book", "weight": 1, "value": 1}], "capacity": 4})
-        self.assertEqual(k01["max_value"], 5.0)
-        self._neg("reasoning.constraints_lp.knapsack_zero_one_dp", {"items": [], "capacity": 5})
+        fkg = self._ok("reasoning.constraints_lp.fractional_knapsack_greedy", {"items": [{"name": "gold", "weight": 2, "value": 10}, {"name": "silver", "weight": 4, "value": 12}], "capacity": 4})
+        self.assertAlmostEqual(fkg["max_fractional_value"], 16.0)
+        self._neg("reasoning.constraints_lp.fractional_knapsack_greedy", {"items": [], "capacity": 4})
 
         ecm = self._ok("reasoning.probabilistic_decision.entropy_conditional_mi", {"joint_matrix": [[0.5, 0.0], [0.0, 0.5]]})
         self.assertAlmostEqual(ecm["h_x_bits"], 1.0)
@@ -502,9 +504,9 @@ class TestPhase10Ecosystem(unittest.TestCase):
         self.assertEqual(bvt["highest_tier"], "Create")
         self._neg("research.learning_pedagogy.bloom_verb_taxonomy_tag", {"objective": "ok"})
 
-        cd2 = self._ok("research.knowledge_synthesis.cohens_d_two_sample", {"group_a": [10.0, 11.0, 9.0], "group_b": [15.0, 16.0, 14.0]})
-        self.assertEqual(cd2["magnitude"], "large")
-        self._neg("research.knowledge_synthesis.cohens_d_two_sample", {"group_a": [1.0, 1.0], "group_b": [1.0, 1.0]})
+        fkm = self._ok("research.knowledge_synthesis.fleiss_kappa_multirater", {"count_matrix": [[5, 0], [0, 5], [5, 0]]})
+        self.assertAlmostEqual(fkm["fleiss_kappa"], 1.0)
+        self._neg("research.knowledge_synthesis.fleiss_kappa_multirater", {"count_matrix": [[1]]})
 
         apa = self._ok("research.citations_literature.apa_in_text_cite_format", {"authors": ["Turing", "Shannon"], "year": 1950, "page": "44"})
         self.assertEqual(apa["parenthetical"], "(Turing & Shannon, 1950, p. 44)")

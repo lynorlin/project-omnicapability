@@ -22,9 +22,11 @@ input_schema:
     candidate:
       type: string
       minLength: 1
+      pattern: \S
     reference:
       type: string
       minLength: 1
+      pattern: \S
 output_schema:
   type: object
   required:

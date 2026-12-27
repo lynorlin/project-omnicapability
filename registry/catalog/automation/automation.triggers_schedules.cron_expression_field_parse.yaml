@@ -21,6 +21,7 @@ input_schema:
     cron_expr:
       type: string
       minLength: 9
+      pattern: \S
 output_schema:
   type: object
   required:

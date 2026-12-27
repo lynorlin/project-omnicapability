@@ -21,6 +21,7 @@ input_schema:
     csp_header:
       type: string
       minLength: 5
+      pattern: \S
 output_schema:
   type: object
   required:

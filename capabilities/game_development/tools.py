@@ -392,6 +392,7 @@ def luau_audit(luau_source: str) -> dict[str, Any]:
         "properties": {
             "elements": {
                 "type": "array",
+                "minItems": 1,
                 "items": {
                     "type": "object",
                     "required": ["name", "size_scale", "size_offset"],

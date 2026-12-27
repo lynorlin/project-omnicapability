@@ -26,7 +26,7 @@ from core.runtime.engine import capability_tool
     "input_schema": {
         "type": "object",
         "required": ["manifest"],
-        "properties": {"manifest": {"type": "object"}},
+        "properties": {"manifest": {"type": "object", "minProperties": 1}},
     },
     "output_schema": {
         "type": "object",

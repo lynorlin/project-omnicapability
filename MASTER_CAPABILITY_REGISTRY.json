@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-27T11:31:10.687494+00:00",
+  "generated_at": "2026-12-27T17:01:20.381443+00:00",
   "summary": {
     "total_registered": 1103,
     "verified_countable": 1102,
@@ -92,6 +92,7 @@
         "properties": {
           "findings": {
             "type": "array",
+            "minItems": 1,
             "items": {
               "type": "object",
               "required": [
@@ -1098,7 +1099,8 @@
         "properties": {
           "text": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           },
           "chunk_words": {
             "type": "integer",
@@ -1661,7 +1663,8 @@
         "properties": {
           "target_goal": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "dependencies": {
             "type": "object"
@@ -2034,15 +2037,18 @@
         "properties": {
           "from_agent": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "to_agent": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "goal": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "completed_steps": {
             "type": "array",
@@ -2237,7 +2243,8 @@
         ],
         "properties": {
           "manifest": {
-            "type": "object"
+            "type": "object",
+            "minProperties": 1
           }
         }
       },
@@ -2782,6 +2789,7 @@
         "properties": {
           "episodes": {
             "type": "array",
+            "minItems": 1,
             "items": {
               "type": "object",
               "required": [
@@ -3958,7 +3966,9 @@
         ],
         "properties": {
           "root_task": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "methods": {
             "type": "object",
@@ -4157,7 +4167,8 @@
         "properties": {
           "review_text": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -4254,7 +4265,8 @@
         "properties": {
           "objective": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -4950,7 +4962,9 @@
         ],
         "properties": {
           "content": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -5031,11 +5045,13 @@
         "properties": {
           "workspace_root": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "candidate_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -5123,7 +5139,8 @@
         "properties": {
           "url": {
             "type": "string",
-            "minLength": 8
+            "minLength": 8,
+            "pattern": "\\S"
           },
           "allowed_hosts": {
             "type": "array",
@@ -5214,6 +5231,7 @@
         "properties": {
           "agent_outputs": {
             "type": "object",
+            "minProperties": 1,
             "additionalProperties": {
               "type": "object"
             }
@@ -5652,7 +5670,8 @@
         "properties": {
           "corpus": {
             "type": "string",
-            "minLength": 10
+            "minLength": 10,
+            "pattern": "\\S"
           },
           "num_merges": {
             "type": "integer",
@@ -5745,7 +5764,8 @@
         "properties": {
           "text": {
             "type": "string",
-            "minLength": 2
+            "minLength": 2,
+            "pattern": "\\S"
           }
         }
       },
@@ -6115,6 +6135,7 @@
         "properties": {
           "texts": {
             "type": "array",
+            "minItems": 1,
             "items": {
               "type": "string"
             }
@@ -6202,7 +6223,8 @@
         "properties": {
           "jsonl_text": {
             "type": "string",
-            "minLength": 2
+            "minLength": 2,
+            "pattern": "\\S"
           }
         }
       },
@@ -6287,11 +6309,13 @@
         "properties": {
           "text_a": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           },
           "text_b": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           },
           "k": {
             "type": "integer",
@@ -6375,7 +6399,9 @@
         ],
         "properties": {
           "text": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -6811,7 +6837,8 @@
         "properties": {
           "template": {
             "type": "string",
-            "minLength": 4
+            "minLength": 4,
+            "pattern": "\\S"
           },
           "variables": {
             "type": "object"
@@ -6991,11 +7018,13 @@
         "properties": {
           "reference": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "hypothesis": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -7642,11 +7671,13 @@
         "properties": {
           "candidate": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "reference": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -10893,7 +10924,8 @@
           },
           "join_key": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "how": {
             "type": "string",
@@ -11068,7 +11100,9 @@
         ],
         "properties": {
           "template": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "variables": {
             "type": "object"
@@ -11351,6 +11385,7 @@
         "properties": {
           "jobs": {
             "type": "array",
+            "minItems": 1,
             "items": {
               "type": "object",
               "required": [
@@ -12218,7 +12253,8 @@
         "properties": {
           "task_key": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "attempt": {
             "type": "integer",
@@ -12410,7 +12446,8 @@
         "properties": {
           "schema_version": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "handlers_by_major": {
             "type": "object"
@@ -12476,59 +12513,73 @@
       "capability_fingerprint": "295a83b8bc13f6c9ed5ef6a7996dd1070d5bd1bb817f54fde1d7156e96fa13b4"
     },
     {
-      "tool_id": "automation.schedule.cron_next",
-      "name": "Cron Expression Next-Run Evaluator",
+      "tool_id": "automation.schedule.maintenance_window_allow",
+      "name": "UTC Recurring Maintenance Window Schedule Gate",
       "version": "1.0.0",
       "category": "automation",
       "subcategory": "scheduling",
-      "description": "Validate a 5-field cron expression and compute the next N UTC execution timestamps starting from an ISO instant.",
+      "description": "Evaluate whether a target UTC ISO timestamp falls inside an allowed weekday and hour-of-day maintenance window.",
       "capability_type": "native",
       "implementation_status": "verified",
       "verification_status": "verified",
       "source_references": [
-        "POSIX 5-Field Cron Semantics"
+        "Change-Freeze & Maintenance Window Access Control"
       ],
-      "implementation_path": "capabilities.automation.tools_ext2:cron_next",
+      "implementation_path": "capabilities.automation.tools_ext2:maintenance_window_allow",
       "supported_platforms": [
         "cross_platform"
       ],
       "input_schema": {
         "type": "object",
         "required": [
-          "cron_expr",
-          "start_iso"
+          "timestamp_iso",
+          "allowed_weekdays",
+          "start_hour_utc",
+          "end_hour_utc"
         ],
         "properties": {
-          "cron_expr": {
+          "timestamp_iso": {
             "type": "string",
-            "minLength": 5
+            "minLength": 10,
+            "pattern": "\\S"
           },
-          "start_iso": {
-            "type": "string",
-            "minLength": 10
+          "allowed_weekdays": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 6
+            }
           },
-          "count": {
+          "start_hour_utc": {
             "type": "integer",
-            "minimum": 1,
-            "maximum": 10
+            "minimum": 0,
+            "maximum": 23
+          },
+          "end_hour_utc": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 23
           }
         }
       },
       "output_schema": {
         "type": "object",
         "required": [
-          "cron_expr",
-          "next_runs"
+          "allowed",
+          "weekday_iso",
+          "hour_utc"
         ],
         "properties": {
-          "cron_expr": {
-            "type": "string"
+          "allowed": {
+            "type": "boolean"
           },
-          "next_runs": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
+          "weekday_iso": {
+            "type": "integer"
+          },
+          "hour_utc": {
+            "type": "integer"
           }
         }
       },
@@ -12566,7 +12617,7 @@
       "known_limitations": [],
       "maintainer": "omnicapability-core",
       "documentation_path": "",
-      "capability_fingerprint": "efb6164cdc128a597015ce688501a27ca8e4797eedb365f85b47ca71da874059"
+      "capability_fingerprint": "fbb14babd4e688e0efb5fb2655a2de1fe92961b6844b4388c33eb94057e36037"
     },
     {
       "tool_id": "automation.schedule.sla_window_check",
@@ -12595,11 +12646,13 @@
         "properties": {
           "scheduled_iso": {
             "type": "string",
-            "minLength": 10
+            "minLength": 10,
+            "pattern": "\\S"
           },
           "completed_iso": {
             "type": "string",
-            "minLength": 10
+            "minLength": 10,
+            "pattern": "\\S"
           },
           "max_delay_minutes": {
             "type": "number",
@@ -12938,44 +12991,36 @@
       "capability_fingerprint": "7c9e5cd8acb91b6f3c9e4a7526f0ebf647dbfddc53158ea95a62d076ca10bc5b"
     },
     {
-      "tool_id": "automation.trigger.glob_match",
-      "name": "File-Watch Include/Exclude Path Filter",
+      "tool_id": "automation.trigger.event_schema_required_check",
+      "name": "Inbound Automation Event Required Dot-Path Field Validator",
       "version": "1.0.0",
       "category": "automation",
       "subcategory": "triggers_webhooks",
-      "description": "Evaluate candidate file paths against include and exclude glob rules for file-triggered workflows.",
+      "description": "Validate nested trigger event dictionaries against required dot-separated field paths before workflow dispatch.",
       "capability_type": "native",
       "implementation_status": "verified",
       "verification_status": "verified",
       "source_references": [
-        "POSIX fnmatch Glob Filtering"
+        "Event-Driven Trigger Payload Contract Guard"
       ],
-      "implementation_path": "capabilities.automation.tools_ext2:glob_match",
+      "implementation_path": "capabilities.automation.tools_ext2:event_schema_required_check",
       "supported_platforms": [
         "cross_platform"
       ],
       "input_schema": {
         "type": "object",
         "required": [
-          "paths",
-          "include_globs"
+          "event_payload",
+          "required_paths"
         ],
         "properties": {
-          "paths": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
+          "event_payload": {
+            "type": "object",
+            "minProperties": 1
           },
-          "include_globs": {
+          "required_paths": {
             "type": "array",
             "minItems": 1,
-            "items": {
-              "type": "string"
-            }
-          },
-          "exclude_globs": {
-            "type": "array",
             "items": {
               "type": "string"
             }
@@ -12985,21 +13030,15 @@
       "output_schema": {
         "type": "object",
         "required": [
-          "matched_paths",
-          "excluded_paths"
+          "valid",
+          "missing_paths"
         ],
         "properties": {
-          "matched_paths": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
+          "valid": {
+            "type": "boolean"
           },
-          "excluded_paths": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
+          "missing_paths": {
+            "type": "array"
           }
         }
       },
@@ -13037,7 +13076,7 @@
       "known_limitations": [],
       "maintainer": "omnicapability-core",
       "documentation_path": "",
-      "capability_fingerprint": "5a2d2728815c4a116a6a8130e5afc5ae5428dbfaad55e8eb1463933d4d3de5a7"
+      "capability_fingerprint": "f5b7a1267096b918415ad62b12b3082191bdc3cdc41046808abb1cdfa23e885d"
     },
     {
       "tool_id": "automation.triggers.cron_next_runs",
@@ -13065,10 +13104,13 @@
         "properties": {
           "cron_expr": {
             "type": "string",
-            "minLength": 9
+            "minLength": 9,
+            "pattern": "\\S"
           },
           "start_iso": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "count": {
             "type": "integer",
@@ -13338,7 +13380,8 @@
         "properties": {
           "seed_key": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "attempts": {
             "type": "integer",
@@ -13516,7 +13559,8 @@
         "properties": {
           "cron_expr": {
             "type": "string",
-            "minLength": 9
+            "minLength": 9,
+            "pattern": "\\S"
           }
         }
       },
@@ -13600,7 +13644,8 @@
         "properties": {
           "cron_expr": {
             "type": "string",
-            "minLength": 9
+            "minLength": 9,
+            "pattern": "\\S"
           }
         }
       },
@@ -13944,53 +13989,58 @@
       "capability_fingerprint": "62f64f97f3fecd9b776b5c02736ce709d9ff3c2ecfc4795c26eca4b41bf36665"
     },
     {
-      "tool_id": "automation.webhook.hmac_verify",
-      "name": "Webhook HMAC-SHA256 Signer & Verifier",
+      "tool_id": "automation.webhook.dead_letter_replay_batch",
+      "name": "Webhook Dead-Letter Queue HTTP Status Replay Classifier",
       "version": "1.0.0",
       "category": "automation",
       "subcategory": "triggers_webhooks",
-      "description": "Compute and constant-time verify an HMAC-SHA256 webhook signature over a raw payload body.",
+      "description": "Partition dead-lettered webhook delivery records into retryable transient vs terminal failure queues ordered by age.",
       "capability_type": "native",
       "implementation_status": "verified",
       "verification_status": "verified",
       "source_references": [
-        "RFC 2104 HMAC Constant-Time Verification"
+        "Webhook DLQ Transient vs Terminal Triage"
       ],
-      "implementation_path": "capabilities.automation.tools_ext2:hmac_verify",
+      "implementation_path": "capabilities.automation.tools_ext2:dead_letter_replay_batch",
       "supported_platforms": [
         "cross_platform"
       ],
       "input_schema": {
         "type": "object",
         "required": [
-          "payload",
-          "secret"
+          "records"
         ],
         "properties": {
-          "payload": {
-            "type": "string"
+          "records": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "delivery_id",
+                "http_status",
+                "attempts"
+              ]
+            }
           },
-          "secret": {
-            "type": "string",
-            "minLength": 1
-          },
-          "expected_hex": {
-            "type": "string"
+          "max_attempts": {
+            "type": "integer",
+            "minimum": 1
           }
         }
       },
       "output_schema": {
         "type": "object",
         "required": [
-          "signature_hex",
-          "verified"
+          "replay_ids",
+          "terminal_ids"
         ],
         "properties": {
-          "signature_hex": {
-            "type": "string"
+          "replay_ids": {
+            "type": "array"
           },
-          "verified": {
-            "type": "boolean"
+          "terminal_ids": {
+            "type": "array"
           }
         }
       },
@@ -14028,7 +14078,7 @@
       "known_limitations": [],
       "maintainer": "omnicapability-core",
       "documentation_path": "",
-      "capability_fingerprint": "a657bccbdd8e2520a601e97e253d130d1002f6dadffba5ff92283f9c737a9be2"
+      "capability_fingerprint": "ae0e55a645fb867da658e15f62070c8bd4539c06e3c95bf3894bd2698dec9f9a"
     },
     {
       "tool_id": "automation.workflow.compensating_rollback_order",
@@ -14229,6 +14279,7 @@
         "properties": {
           "dependencies": {
             "type": "object",
+            "minProperties": 1,
             "additionalProperties": {
               "type": "array",
               "items": {
@@ -14320,11 +14371,13 @@
           },
           "group_key": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "sum_field": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -14407,7 +14460,8 @@
         "properties": {
           "initial_state": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "terminal_states": {
             "type": "array",
@@ -14514,7 +14568,9 @@
         ],
         "properties": {
           "action": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "payload": {
             "type": "object"
@@ -14683,6 +14739,7 @@
         "properties": {
           "steps": {
             "type": "array",
+            "minItems": 1,
             "items": {
               "type": "object",
               "required": [
@@ -14788,7 +14845,8 @@
             "minItems": 1
           },
           "durations_s": {
-            "type": "object"
+            "type": "object",
+            "minProperties": 1
           },
           "max_workers": {
             "type": "integer",
@@ -15316,7 +15374,8 @@
         "properties": {
           "run_id": {
             "type": "string",
-            "minLength": 2
+            "minLength": 2,
+            "pattern": "\\S"
           },
           "items": {
             "type": "array",
@@ -15405,7 +15464,8 @@
         "properties": {
           "event_topic": {
             "type": "string",
-            "minLength": 2
+            "minLength": 2,
+            "pattern": "\\S"
           },
           "subscriptions": {
             "type": "array",
@@ -15498,7 +15558,8 @@
         "properties": {
           "secret": {
             "type": "string",
-            "minLength": 4
+            "minLength": 4,
+            "pattern": "\\S"
           },
           "timestamp_epoch": {
             "type": "integer",
@@ -15506,7 +15567,8 @@
           },
           "payload": {
             "type": "string",
-            "minLength": 2
+            "minLength": 2,
+            "pattern": "\\S"
           }
         }
       },
@@ -15677,6 +15739,7 @@
         "properties": {
           "cohorts": {
             "type": "object",
+            "minProperties": 1,
             "additionalProperties": {
               "type": "array",
               "items": {
@@ -20018,6 +20081,105 @@
       "capability_fingerprint": "18758e1baaed1e2c4a1ad58cc9e45c3328c7f387fb279a27e200727fac47fdd8"
     },
     {
+      "tool_id": "business.planning_analytics.arpu_expansion_mix_shift",
+      "name": "MRR Growth Decomposition: Customer Volume vs ARPU Mix Effect",
+      "version": "1.0.0",
+      "category": "business",
+      "subcategory": "planning_analytics",
+      "description": "Decompose total MRR change across periods into customer-count volume delta and per-account ARPU expansion/mix effect.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "SaaS Price-Volume Mix Revenue Decomposition"
+      ],
+      "implementation_path": "capabilities.business.tools_phase10:arpu_expansion_mix_shift",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "prev_customers",
+          "prev_arpu",
+          "curr_customers",
+          "curr_arpu"
+        ],
+        "properties": {
+          "prev_customers": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "prev_arpu": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "curr_customers": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "curr_arpu": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "mrr_delta",
+          "volume_effect",
+          "arpu_mix_effect"
+        ],
+        "properties": {
+          "mrr_delta": {
+            "type": "number"
+          },
+          "volume_effect": {
+            "type": "number"
+          },
+          "arpu_mix_effect": {
+            "type": "number"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "24fef781598cf62648f470165d1846b6a055479fae5029741832f38e42595e8f"
+    },
+    {
       "tool_id": "business.planning_analytics.cohort_ltv_cac_sensitivity",
       "name": "SaaS LTV:CAC Ratio Churn vs CAC Sensitivity Matrix",
       "version": "1.0.0",
@@ -20117,45 +20279,40 @@
       "capability_fingerprint": "8108b021bf4267d59de265d5c12462174c4acdf8eb0ad4f66e199dd915fcc838"
     },
     {
-      "tool_id": "business.planning_analytics.cohort_nrr_bridge_decompose",
-      "name": "B2B SaaS ARR Expansion / Contraction / Churn NRR Bridge",
+      "tool_id": "business.planning_analytics.deferred_revenue_asc606_schedule",
+      "name": "ASC 606 Prepaid Contract Deferred-to-Recognized Revenue Schedule",
       "version": "1.0.0",
       "category": "business",
       "subcategory": "planning_analytics",
-      "description": "Compute Net Revenue Retention (NRR %) and Gross Revenue Retention (GRR %) from an ARR waterfall bridge.",
+      "description": "Compute monthly recognized SaaS revenue and ending deferred revenue liability over a prepaid contract term.",
       "capability_type": "native",
       "implementation_status": "verified",
       "verification_status": "verified",
       "source_references": [
-        "B2B SaaS ARR Retention Waterfall Accounting"
+        "FASB ASC 606 Ratable Performance-Obligation Revenue Recognition"
       ],
-      "implementation_path": "capabilities.business.tools_phase11:cohort_nrr_bridge_decompose",
+      "implementation_path": "capabilities.business.tools_phase11:deferred_revenue_asc606_schedule",
       "supported_platforms": [
         "cross_platform"
       ],
       "input_schema": {
         "type": "object",
         "required": [
-          "starting_arr",
-          "expansion",
-          "contraction",
-          "churn"
+          "contract_total_usd",
+          "term_months",
+          "elapsed_months"
         ],
         "properties": {
-          "starting_arr": {
+          "contract_total_usd": {
             "type": "number",
             "exclusiveMinimum": 0
           },
-          "expansion": {
-            "type": "number",
-            "minimum": 0
+          "term_months": {
+            "type": "integer",
+            "minimum": 1
           },
-          "contraction": {
-            "type": "number",
-            "minimum": 0
-          },
-          "churn": {
-            "type": "number",
+          "elapsed_months": {
+            "type": "integer",
             "minimum": 0
           }
         }
@@ -20163,18 +20320,18 @@
       "output_schema": {
         "type": "object",
         "required": [
-          "ending_arr",
-          "nrr_pct",
-          "grr_pct"
+          "monthly_recognized_usd",
+          "cumulative_recognized_usd",
+          "remaining_deferred_usd"
         ],
         "properties": {
-          "ending_arr": {
+          "monthly_recognized_usd": {
             "type": "number"
           },
-          "nrr_pct": {
+          "cumulative_recognized_usd": {
             "type": "number"
           },
-          "grr_pct": {
+          "remaining_deferred_usd": {
             "type": "number"
           }
         }
@@ -20213,7 +20370,7 @@
       "known_limitations": [],
       "maintainer": "omnicapability-core",
       "documentation_path": "",
-      "capability_fingerprint": "f708e7c6da657e418566aeaa2a4ad03eb995681c5485c186e81863ba2df55cbf"
+      "capability_fingerprint": "d1eb56c78963f3f7acf6ce80dcdc3ddeddb553a258eb3ee4fce50408c5e7b355"
     },
     {
       "tool_id": "business.planning_analytics.gross_margin_mix_bridge",
@@ -20401,96 +20558,6 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "11abcd1075f8b93524669d17be55f6b585b54ae0fde9539834471d55adb89b1e"
-    },
-    {
-      "tool_id": "business.planning_analytics.saas_magic_number_eval",
-      "name": "Quarterly SaaS Sales Efficiency Magic Number Verifier",
-      "version": "1.0.0",
-      "category": "business",
-      "subcategory": "planning_analytics",
-      "description": "Compute annualized net new ARR divided by prior-quarter sales & marketing spend scoring GTM efficiency.",
-      "capability_type": "native",
-      "implementation_status": "verified",
-      "verification_status": "verified",
-      "source_references": [
-        "Scale Venture Partners SaaS Magic Number Formula"
-      ],
-      "implementation_path": "capabilities.business.tools_phase10:saas_magic_number_eval",
-      "supported_platforms": [
-        "cross_platform"
-      ],
-      "input_schema": {
-        "type": "object",
-        "required": [
-          "curr_q_rev",
-          "prev_q_rev",
-          "prev_q_sm_spend"
-        ],
-        "properties": {
-          "curr_q_rev": {
-            "type": "number",
-            "minimum": 0
-          },
-          "prev_q_rev": {
-            "type": "number",
-            "minimum": 0
-          },
-          "prev_q_sm_spend": {
-            "type": "number",
-            "minimum": 1
-          }
-        }
-      },
-      "output_schema": {
-        "type": "object",
-        "required": [
-          "magic_number",
-          "gtm_verdict"
-        ],
-        "properties": {
-          "magic_number": {
-            "type": "number"
-          },
-          "gtm_verdict": {
-            "type": "string"
-          }
-        }
-      },
-      "dependencies": [],
-      "hardware_requirements": {},
-      "network_requirements": {
-        "requires_network": false
-      },
-      "authentication_requirements": {
-        "required": false
-      },
-      "permissions": [
-        "none"
-      ],
-      "side_effects": [],
-      "cost_classification": "local_free",
-      "license": "Apache-2.0",
-      "security_classification": "local_compute",
-      "execution_mode": "in_process",
-      "timeout_seconds": 30,
-      "retry_policy": {
-        "max_retries": 0,
-        "backoff_seconds": 0.5
-      },
-      "cache_policy": {
-        "cacheable": false,
-        "ttl_seconds": 0
-      },
-      "concurrency_policy": {
-        "max_concurrent": 8,
-        "thread_safe": true
-      },
-      "test_cases": [],
-      "benchmark_results": {},
-      "known_limitations": [],
-      "maintainer": "omnicapability-core",
-      "documentation_path": "",
-      "capability_fingerprint": "e177ea1eadc45d589a944542ff2d3dc214b966727aada1e6d17c72bc1c8383a1"
     },
     {
       "tool_id": "business.planning_analytics.tam_sam_som_funnel",
@@ -20816,6 +20883,7 @@
         "properties": {
           "deals": {
             "type": "array",
+            "minItems": 1,
             "items": {
               "type": "object",
               "required": [
@@ -21001,11 +21069,13 @@
         "properties": {
           "text_hex": {
             "type": "string",
-            "minLength": 6
+            "minLength": 6,
+            "pattern": "\\S"
           },
           "bg_hex": {
             "type": "string",
-            "minLength": 6
+            "minLength": 6,
+            "pattern": "\\S"
           }
         }
       },
@@ -21094,7 +21164,8 @@
         "properties": {
           "role": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "attributes": {
             "type": "array",
@@ -21184,7 +21255,8 @@
         "properties": {
           "html": {
             "type": "string",
-            "minLength": 3
+            "minLength": 3,
+            "pattern": "\\S"
           }
         }
       },
@@ -21269,7 +21341,8 @@
         "properties": {
           "html": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -21440,7 +21513,8 @@
         "properties": {
           "html": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -21520,7 +21594,8 @@
         "properties": {
           "html": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -21602,7 +21677,8 @@
         "properties": {
           "html": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -21688,7 +21764,8 @@
         "properties": {
           "html": {
             "type": "string",
-            "minLength": 10
+            "minLength": 10,
+            "pattern": "\\S"
           }
         }
       },
@@ -21774,7 +21851,8 @@
         "properties": {
           "html": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -21863,7 +21941,8 @@
         "properties": {
           "html": {
             "type": "string",
-            "minLength": 8
+            "minLength": 8,
+            "pattern": "\\S"
           }
         }
       },
@@ -21949,7 +22028,8 @@
         "properties": {
           "html": {
             "type": "string",
-            "minLength": 8
+            "minLength": 8,
+            "pattern": "\\S"
           }
         }
       },
@@ -22031,7 +22111,8 @@
         "properties": {
           "tag": {
             "type": "string",
-            "minLength": 2
+            "minLength": 2,
+            "pattern": "\\S"
           }
         }
       },
@@ -22115,7 +22196,8 @@
         "properties": {
           "text": {
             "type": "string",
-            "minLength": 8
+            "minLength": 8,
+            "pattern": "\\S"
           }
         }
       },
@@ -22195,7 +22277,8 @@
         "properties": {
           "css": {
             "type": "string",
-            "minLength": 8
+            "minLength": 8,
+            "pattern": "\\S"
           }
         }
       },
@@ -22279,7 +22362,8 @@
         "properties": {
           "html": {
             "type": "string",
-            "minLength": 6
+            "minLength": 6,
+            "pattern": "\\S"
           }
         }
       },
@@ -22371,7 +22455,8 @@
         "properties": {
           "html": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -22461,7 +22546,8 @@
         "properties": {
           "html": {
             "type": "string",
-            "minLength": 10
+            "minLength": 10,
+            "pattern": "\\S"
           }
         }
       },
@@ -22547,7 +22633,8 @@
         "properties": {
           "html": {
             "type": "string",
-            "minLength": 8
+            "minLength": 8,
+            "pattern": "\\S"
           }
         }
       },
@@ -22633,7 +22720,8 @@
         "properties": {
           "vtt_text": {
             "type": "string",
-            "minLength": 6
+            "minLength": 6,
+            "pattern": "\\S"
           }
         }
       },
@@ -22721,7 +22809,8 @@
         "properties": {
           "text": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -22805,7 +22894,8 @@
         "properties": {
           "text": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -22984,7 +23074,8 @@
         "properties": {
           "text": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -23064,10 +23155,14 @@
         ],
         "properties": {
           "source_text": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "translated_text": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -23152,7 +23247,8 @@
         "properties": {
           "text": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           },
           "familiar_words": {
             "type": "array",
@@ -23239,7 +23335,8 @@
         "properties": {
           "text": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -23327,7 +23424,8 @@
         "properties": {
           "text": {
             "type": "string",
-            "minLength": 10
+            "minLength": 10,
+            "pattern": "\\S"
           }
         }
       },
@@ -23411,7 +23509,8 @@
         "properties": {
           "text": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -23495,7 +23594,8 @@
         "properties": {
           "text": {
             "type": "string",
-            "minLength": 8
+            "minLength": 8,
+            "pattern": "\\S"
           }
         }
       },
@@ -23580,7 +23680,8 @@
         "properties": {
           "text": {
             "type": "string",
-            "minLength": 10
+            "minLength": 10,
+            "pattern": "\\S"
           }
         }
       },
@@ -23664,7 +23765,8 @@
         "properties": {
           "text": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -23752,7 +23854,8 @@
         "properties": {
           "text": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -23832,7 +23935,8 @@
         "properties": {
           "text": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -23912,7 +24016,8 @@
         "properties": {
           "text": {
             "type": "string",
-            "minLength": 10
+            "minLength": 10,
+            "pattern": "\\S"
           }
         }
       },
@@ -23992,7 +24097,8 @@
         "properties": {
           "text": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -24072,7 +24178,8 @@
         "properties": {
           "text": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -24152,7 +24259,8 @@
         "properties": {
           "markdown": {
             "type": "string",
-            "minLength": 8
+            "minLength": 8,
+            "pattern": "\\S"
           }
         }
       },
@@ -24236,7 +24344,8 @@
         "properties": {
           "text": {
             "type": "string",
-            "minLength": 10
+            "minLength": 10,
+            "pattern": "\\S"
           },
           "max_words": {
             "type": "integer",
@@ -24321,7 +24430,8 @@
         "properties": {
           "text": {
             "type": "string",
-            "minLength": 10
+            "minLength": 10,
+            "pattern": "\\S"
           }
         }
       },
@@ -24401,7 +24511,8 @@
         "properties": {
           "text": {
             "type": "string",
-            "minLength": 10
+            "minLength": 10,
+            "pattern": "\\S"
           },
           "max_words_per_para": {
             "type": "integer",
@@ -24489,7 +24600,8 @@
         "properties": {
           "text": {
             "type": "string",
-            "minLength": 8
+            "minLength": 8,
+            "pattern": "\\S"
           }
         }
       },
@@ -24569,7 +24681,8 @@
         "properties": {
           "text": {
             "type": "string",
-            "minLength": 4
+            "minLength": 4,
+            "pattern": "\\S"
           }
         }
       },
@@ -24653,7 +24766,8 @@
         "properties": {
           "notes": {
             "type": "string",
-            "minLength": 3
+            "minLength": 3,
+            "pattern": "\\S"
           }
         }
       },
@@ -24733,7 +24847,8 @@
         "properties": {
           "text": {
             "type": "string",
-            "minLength": 2
+            "minLength": 2,
+            "pattern": "\\S"
           },
           "known_common": {
             "type": "array",
@@ -24825,7 +24940,8 @@
         "properties": {
           "text": {
             "type": "string",
-            "minLength": 10
+            "minLength": 10,
+            "pattern": "\\S"
           },
           "max_sentences": {
             "type": "integer",
@@ -24913,7 +25029,8 @@
         "properties": {
           "markdown": {
             "type": "string",
-            "minLength": 2
+            "minLength": 2,
+            "pattern": "\\S"
           }
         }
       },
@@ -24997,7 +25114,8 @@
         "properties": {
           "text": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -25087,7 +25205,8 @@
         "properties": {
           "version": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "added": {
             "type": "array",
@@ -25185,7 +25304,8 @@
         "properties": {
           "text": {
             "type": "string",
-            "minLength": 2
+            "minLength": 2,
+            "pattern": "\\S"
           }
         }
       },
@@ -25269,7 +25389,8 @@
         "properties": {
           "iso_date": {
             "type": "string",
-            "minLength": 10
+            "minLength": 10,
+            "pattern": "\\S"
           }
         }
       },
@@ -25359,11 +25480,13 @@
         "properties": {
           "source_text": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "translated_text": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "protected_terms": {
             "type": "array",
@@ -25459,7 +25582,8 @@
         "properties": {
           "text": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -25543,7 +25667,8 @@
         "properties": {
           "text": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -25632,7 +25757,8 @@
         "properties": {
           "template": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "variables": {
             "type": "object"
@@ -25718,7 +25844,8 @@
         "properties": {
           "log_text": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -25802,7 +25929,8 @@
         "properties": {
           "netstat_text": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -25882,7 +26010,8 @@
         "properties": {
           "root_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -25966,7 +26095,8 @@
         "properties": {
           "root_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -26049,7 +26179,8 @@
         ],
         "properties": {
           "env_map": {
-            "type": "object"
+            "type": "object",
+            "minProperties": 1
           }
         }
       },
@@ -26139,7 +26270,8 @@
         "properties": {
           "root_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "max_files": {
             "type": "integer",
@@ -26311,7 +26443,8 @@
         "properties": {
           "directory": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "extension": {
             "type": "string"
@@ -26399,7 +26532,8 @@
         "properties": {
           "directory": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -26475,10 +26609,14 @@
         ],
         "properties": {
           "source_dir": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "backup_dir": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -26558,7 +26696,8 @@
         "properties": {
           "root_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "top_n": {
             "type": "integer",
@@ -26643,7 +26782,8 @@
         "properties": {
           "root_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "max_age_hours": {
             "type": "number",
@@ -26727,7 +26867,8 @@
         "properties": {
           "directory": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -26811,7 +26952,8 @@
         "properties": {
           "root_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -26891,7 +27033,8 @@
         "properties": {
           "root_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -26971,7 +27114,8 @@
         "properties": {
           "file_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -27230,7 +27374,8 @@
         "properties": {
           "root_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "max_depth": {
             "type": "integer",
@@ -27320,7 +27465,8 @@
           "octal_mode": {
             "type": "string",
             "minLength": 3,
-            "maxLength": 4
+            "maxLength": 4,
+            "pattern": "\\S"
           }
         }
       },
@@ -27400,7 +27546,8 @@
         "properties": {
           "root_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -27480,7 +27627,8 @@
         "properties": {
           "root_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "top_n": {
             "type": "integer",
@@ -27569,7 +27717,8 @@
         "properties": {
           "root_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -27746,7 +27895,8 @@
         "properties": {
           "root_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -27825,7 +27975,9 @@
         ],
         "properties": {
           "payload": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -27911,7 +28063,8 @@
         "properties": {
           "hostname": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -27998,7 +28151,8 @@
         "properties": {
           "ip_address": {
             "type": "string",
-            "minLength": 2
+            "minLength": 2,
+            "pattern": "\\S"
           }
         }
       },
@@ -28087,7 +28241,8 @@
         "properties": {
           "host": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "port": {
             "type": "integer",
@@ -28185,7 +28340,8 @@
         "properties": {
           "url": {
             "type": "string",
-            "minLength": 4
+            "minLength": 4,
+            "pattern": "\\S"
           }
         }
       },
@@ -28594,7 +28750,8 @@
         "properties": {
           "mac": {
             "type": "string",
-            "minLength": 12
+            "minLength": 12,
+            "pattern": "\\S"
           }
         }
       },
@@ -28842,7 +28999,8 @@
         "properties": {
           "cidr": {
             "type": "string",
-            "minLength": 3
+            "minLength": 3,
+            "pattern": "\\S"
           }
         }
       },
@@ -29010,7 +29168,8 @@
         "properties": {
           "directory": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -29339,7 +29498,9 @@
         ],
         "properties": {
           "payload": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -29570,6 +29731,105 @@
       "capability_fingerprint": "d20dc3b2c4974e4ea4065c99055f74ef830c1c538c75b0d709e09a34120d7c0c"
     },
     {
+      "tool_id": "computer.system_inspection.cpu_load_average_saturation",
+      "name": "POSIX 1m/5m/15m Load Average Core Saturation & Trend Classifier",
+      "version": "1.0.0",
+      "category": "computer",
+      "subcategory": "system_inspection",
+      "description": "Normalize POSIX 1/5/15-minute load averages by logical CPU cores to classify saturation & workload trend.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "POSIX Load Average Per-Core Runqueue Normalization"
+      ],
+      "implementation_path": "capabilities.computer.tools_phase9:cpu_load_average_saturation",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "load_1m",
+          "load_5m",
+          "load_15m",
+          "logical_cores"
+        ],
+        "properties": {
+          "load_1m": {
+            "type": "number",
+            "minimum": 0
+          },
+          "load_5m": {
+            "type": "number",
+            "minimum": 0
+          },
+          "load_15m": {
+            "type": "number",
+            "minimum": 0
+          },
+          "logical_cores": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "load_per_core_1m",
+          "status",
+          "trend"
+        ],
+        "properties": {
+          "load_per_core_1m": {
+            "type": "number"
+          },
+          "status": {
+            "type": "string"
+          },
+          "trend": {
+            "type": "string"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "3bd9927f13dca28fceeee5f3da341fa89c68c6d0f404418e72943da80e7747b1"
+    },
+    {
       "tool_id": "computer.system_inspection.env_var_duplicate_path_check",
       "name": "OS PATH String Duplicate & Empty-Segment Cleaner",
       "version": "1.0.0",
@@ -29594,7 +29854,8 @@
         "properties": {
           "path_string": {
             "type": "string",
-            "minLength": 2
+            "minLength": 2,
+            "pattern": "\\S"
           },
           "sep": {
             "type": "string",
@@ -29657,90 +29918,6 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "38cb0acf45dcf1dc5c1d8b25639d996821cc3b1560ac8909595b6a418e709397"
-    },
-    {
-      "tool_id": "computer.system_inspection.ipv4_private_rfc1918_check",
-      "name": "IPv4 RFC1918 / CGNAT / Loopback Address Scope Classifier",
-      "version": "1.0.0",
-      "category": "computer",
-      "subcategory": "system_inspection",
-      "description": "Classify an IPv4 address string into loopback, rfc1918_private, link_local, cgnat_rfc6598, or public_routable.",
-      "capability_type": "native",
-      "implementation_status": "verified",
-      "verification_status": "verified",
-      "source_references": [
-        "RFC 1918, RFC 6598 CGNAT & RFC 6890 IPv4 Scope Registry"
-      ],
-      "implementation_path": "capabilities.computer.tools_phase9:ipv4_private_rfc1918_check",
-      "supported_platforms": [
-        "cross_platform"
-      ],
-      "input_schema": {
-        "type": "object",
-        "required": [
-          "ip_str"
-        ],
-        "properties": {
-          "ip_str": {
-            "type": "string",
-            "minLength": 7
-          }
-        }
-      },
-      "output_schema": {
-        "type": "object",
-        "required": [
-          "ip",
-          "scope",
-          "is_globally_routable"
-        ],
-        "properties": {
-          "ip": {
-            "type": "string"
-          },
-          "scope": {
-            "type": "string"
-          },
-          "is_globally_routable": {
-            "type": "boolean"
-          }
-        }
-      },
-      "dependencies": [],
-      "hardware_requirements": {},
-      "network_requirements": {
-        "requires_network": false
-      },
-      "authentication_requirements": {
-        "required": false
-      },
-      "permissions": [
-        "none"
-      ],
-      "side_effects": [],
-      "cost_classification": "local_free",
-      "license": "Apache-2.0",
-      "security_classification": "local_compute",
-      "execution_mode": "in_process",
-      "timeout_seconds": 30,
-      "retry_policy": {
-        "max_retries": 0,
-        "backoff_seconds": 0.5
-      },
-      "cache_policy": {
-        "cacheable": false,
-        "ttl_seconds": 0
-      },
-      "concurrency_policy": {
-        "max_concurrent": 8,
-        "thread_safe": true
-      },
-      "test_cases": [],
-      "benchmark_results": {},
-      "known_limitations": [],
-      "maintainer": "omnicapability-core",
-      "documentation_path": "",
-      "capability_fingerprint": "0e187f6338936167c9de31566554fab276eb767a8e8187b26ae8a8d2ce0e8d3a"
     },
     {
       "tool_id": "computer.system_inspection.memory_page_align_calc",
@@ -30117,11 +30294,13 @@
         "properties": {
           "version": {
             "type": "string",
-            "minLength": 3
+            "minLength": 3,
+            "pattern": "\\S"
           },
           "min_version": {
             "type": "string",
-            "minLength": 3
+            "minLength": 3,
+            "pattern": "\\S"
           },
           "max_exclusive": {
             "type": "string"
@@ -30579,7 +30758,8 @@
         "properties": {
           "secret_base32": {
             "type": "string",
-            "minLength": 8
+            "minLength": 8,
+            "pattern": "\\S"
           },
           "timestamp": {
             "type": "integer",
@@ -30666,7 +30846,8 @@
         "properties": {
           "pem_text": {
             "type": "string",
-            "minLength": 20
+            "minLength": 20,
+            "pattern": "\\S"
           }
         }
       },
@@ -30833,7 +31014,8 @@
         "properties": {
           "key_hex": {
             "type": "string",
-            "minLength": 4
+            "minLength": 4,
+            "pattern": "\\S"
           }
         }
       },
@@ -30922,11 +31104,13 @@
         "properties": {
           "password": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "salt_hex": {
             "type": "string",
-            "minLength": 8
+            "minLength": 8,
+            "pattern": "\\S"
           },
           "iterations": {
             "type": "integer",
@@ -31017,7 +31201,8 @@
         "properties": {
           "set_cookie_header": {
             "type": "string",
-            "minLength": 3
+            "minLength": 3,
+            "pattern": "\\S"
           }
         }
       },
@@ -31111,7 +31296,8 @@
         ],
         "properties": {
           "headers": {
-            "type": "object"
+            "type": "object",
+            "minProperties": 1
           }
         }
       },
@@ -31196,7 +31382,8 @@
         "properties": {
           "octal_mode": {
             "type": "string",
-            "minLength": 3
+            "minLength": 3,
+            "pattern": "\\S"
           },
           "sensitivity": {
             "type": "string",
@@ -31288,7 +31475,8 @@
         "properties": {
           "directory": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -31646,7 +31834,8 @@
         "properties": {
           "root_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "expected_hashes": {
             "type": "object"
@@ -31735,7 +31924,8 @@
         "properties": {
           "alg": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "claims": {
             "type": "object"
@@ -31836,6 +32026,7 @@
         "properties": {
           "log_lines": {
             "type": "array",
+            "minItems": 1,
             "items": {
               "type": "string"
             }
@@ -32006,11 +32197,13 @@
         "properties": {
           "spf_record": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           },
           "dmarc_record": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -32191,7 +32384,8 @@
         "properties": {
           "cidr": {
             "type": "string",
-            "minLength": 3
+            "minLength": 3,
+            "pattern": "\\S"
           }
         }
       },
@@ -32285,7 +32479,8 @@
         "properties": {
           "url": {
             "type": "string",
-            "minLength": 4
+            "minLength": 4,
+            "pattern": "\\S"
           }
         }
       },
@@ -32452,7 +32647,8 @@
         "properties": {
           "csp_header": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -32536,7 +32732,8 @@
         "properties": {
           "header_value": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -32624,7 +32821,8 @@
         "properties": {
           "candidate": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -32708,6 +32906,7 @@
         "properties": {
           "roles": {
             "type": "object",
+            "minProperties": 1,
             "additionalProperties": {
               "type": "array",
               "items": {
@@ -33209,7 +33408,8 @@
         "properties": {
           "sshd_config": {
             "type": "string",
-            "minLength": 10
+            "minLength": 10,
+            "pattern": "\\S"
           }
         }
       },
@@ -33265,37 +33465,35 @@
       "capability_fingerprint": "ad31ac127691b490831e7f010d1533309d63b7462aaf00927a50147a8096c9c6"
     },
     {
-      "tool_id": "cybersecurity.policy_config.tls_cipher_suite_lint",
-      "name": "TLS Protocol & Cipher Suite Weak-Crypto Deprecation Linter",
+      "tool_id": "cybersecurity.policy_config.x509_san_hostname_match",
+      "name": "RFC 6125 X.509 SAN Wildcard DNS Hostname Matcher",
       "version": "1.0.0",
       "category": "cybersecurity",
       "subcategory": "policy_config",
-      "description": "Audit configured TLS versions & cipher strings rejecting SSLv3, TLSv1.0, TLSv1.1, RC4, 3DES, CBC, and NULL suites.",
+      "description": "Verify whether a target FQDN matches X.509 Subject Alternative Name DNS patterns obeying single-label wildcard rules.",
       "capability_type": "native",
       "implementation_status": "verified",
       "verification_status": "verified",
       "source_references": [
-        "RFC 8996 Deprecating TLS 1.0 & 1.1 / Mozilla Intermediate TLS"
+        "RFC 6125 Representation and Verification of Domain-Based Application Service Identity"
       ],
-      "implementation_path": "capabilities.cybersecurity.tools_phase9:tls_cipher_suite_lint",
+      "implementation_path": "capabilities.cybersecurity.tools_phase9:x509_san_hostname_match",
       "supported_platforms": [
         "cross_platform"
       ],
       "input_schema": {
         "type": "object",
         "required": [
-          "protocols",
-          "ciphers"
+          "hostname",
+          "san_dns_names"
         ],
         "properties": {
-          "protocols": {
-            "type": "array",
-            "minItems": 1,
-            "items": {
-              "type": "string"
-            }
+          "hostname": {
+            "type": "string",
+            "minLength": 3,
+            "pattern": "\\S"
           },
-          "ciphers": {
+          "san_dns_names": {
             "type": "array",
             "minItems": 1,
             "items": {
@@ -33307,15 +33505,18 @@
       "output_schema": {
         "type": "object",
         "required": [
-          "weak_items",
-          "compliant"
+          "matches",
+          "matched_san"
         ],
         "properties": {
-          "weak_items": {
-            "type": "array"
-          },
-          "compliant": {
+          "matches": {
             "type": "boolean"
+          },
+          "matched_san": {
+            "type": [
+              "string",
+              "null"
+            ]
           }
         }
       },
@@ -33353,7 +33554,7 @@
       "known_limitations": [],
       "maintainer": "omnicapability-core",
       "documentation_path": "",
-      "capability_fingerprint": "994efdb72c0b66d3675357f75f92cd3144ab01e79579f4d0e9723413a73ec147"
+      "capability_fingerprint": "344af66926b9954d3d299f506fa51a897a74e35a6d6d96378e7b78a3b9d80542"
     },
     {
       "tool_id": "cybersecurity.privacy.pii_exposure_scan",
@@ -33380,7 +33581,8 @@
         "properties": {
           "text": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -33550,7 +33752,9 @@
         ],
         "properties": {
           "text": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -33630,7 +33834,8 @@
         "properties": {
           "value": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -33710,7 +33915,8 @@
         "properties": {
           "source": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -33790,7 +33996,8 @@
         "properties": {
           "text": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -33874,7 +34081,8 @@
         "properties": {
           "dotenv_text": {
             "type": "string",
-            "minLength": 4
+            "minLength": 4,
+            "pattern": "\\S"
           }
         }
       },
@@ -33954,7 +34162,8 @@
         "properties": {
           "text": {
             "type": "string",
-            "minLength": 7
+            "minLength": 7,
+            "pattern": "\\S"
           }
         }
       },
@@ -34034,7 +34243,8 @@
         "properties": {
           "text": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -34114,7 +34324,8 @@
         "properties": {
           "pem_text": {
             "type": "string",
-            "minLength": 20
+            "minLength": 20,
+            "pattern": "\\S"
           }
         }
       },
@@ -34198,7 +34409,8 @@
         "properties": {
           "source": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -34278,7 +34490,8 @@
         "properties": {
           "source": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -34358,7 +34571,8 @@
         "properties": {
           "source": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -34438,7 +34652,8 @@
         "properties": {
           "requirements_text": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -34521,7 +34736,8 @@
         ],
         "properties": {
           "dependencies": {
-            "type": "object"
+            "type": "object",
+            "minProperties": 1
           }
         }
       },
@@ -34601,7 +34817,8 @@
         "properties": {
           "requirements_text": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -34685,7 +34902,9 @@
         ],
         "properties": {
           "project_name": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "dependencies": {
             "type": "array",
@@ -34876,7 +35095,9 @@
         ],
         "properties": {
           "component_name": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "internet_facing": {
             "type": "boolean"
@@ -36271,7 +36492,8 @@
         "properties": {
           "sql": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -36359,7 +36581,8 @@
           },
           "sql": {
             "type": "string",
-            "minLength": 6
+            "minLength": 6,
+            "pattern": "\\S"
           }
         }
       },
@@ -38570,7 +38793,8 @@
         "properties": {
           "csv_text": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -38649,7 +38873,8 @@
         ],
         "properties": {
           "data": {
-            "type": "object"
+            "type": "object",
+            "minProperties": 1
           },
           "separator": {
             "type": "string"
@@ -38824,10 +39049,14 @@
             "minItems": 1
           },
           "group_key": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "value_key": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -38903,7 +39132,8 @@
         "properties": {
           "xml_text": {
             "type": "string",
-            "minLength": 3
+            "minLength": 3,
+            "pattern": "\\S"
           }
         }
       },
@@ -38984,7 +39214,8 @@
         "properties": {
           "csv_text": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           },
           "expected_types": {
             "type": "object"
@@ -39071,7 +39302,8 @@
         "properties": {
           "sample_text": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -39210,45 +39442,46 @@
       "capability_fingerprint": "aea5ebb652490c84677c8ab1e02bbda0d85587d2ae7dfd2b3844662c9710c605"
     },
     {
-      "tool_id": "data_science.tabular_formats.json_flatten_dotpath",
-      "name": "Arbitrary Nested JSON Object Dotted-Path Flattener",
+      "tool_id": "data_science.tabular_formats.json_unflatten_dotpath",
+      "name": "Flat Dotted-Key Dictionary to Nested JSON Structure Inverter",
       "version": "1.0.0",
       "category": "data_science",
       "subcategory": "tabular_formats",
-      "description": "Flatten deeply nested JSON dicts and indexed arrays into single-level dotted key dictionaries cleanly.",
+      "description": "Reconstruct nested hierarchical JSON dictionaries cleanly from flat dot-separated key-value dictionaries.",
       "capability_type": "native",
       "implementation_status": "verified",
       "verification_status": "verified",
       "source_references": [
-        "Tabular Dotted-Path ETL Flattening"
+        "Hierarchical Key Unflattening Transformation"
       ],
-      "implementation_path": "capabilities.data_science.tools_phase10:json_flatten_dotpath",
+      "implementation_path": "capabilities.data_science.tools_phase10:json_unflatten_dotpath",
       "supported_platforms": [
         "cross_platform"
       ],
       "input_schema": {
         "type": "object",
         "required": [
-          "payload"
+          "flat_map"
         ],
         "properties": {
-          "payload": {
-            "type": "object"
+          "flat_map": {
+            "type": "object",
+            "minProperties": 1
           }
         }
       },
       "output_schema": {
         "type": "object",
         "required": [
-          "flattened",
-          "leaf_count"
+          "nested",
+          "top_level_keys"
         ],
         "properties": {
-          "flattened": {
+          "nested": {
             "type": "object"
           },
-          "leaf_count": {
-            "type": "integer"
+          "top_level_keys": {
+            "type": "array"
           }
         }
       },
@@ -39286,7 +39519,7 @@
       "known_limitations": [],
       "maintainer": "omnicapability-core",
       "documentation_path": "",
-      "capability_fingerprint": "4734c84ffac85109b74d6f98f14b74307b16615af969e0b12157fd5ed3f076e8"
+      "capability_fingerprint": "86cd1d505528ced408b3996b1150cd60e7e526df8fcabdf4d189ae47f386c19a"
     },
     {
       "tool_id": "data_science.tabular_formats.jsonl_schema_field_coverage",
@@ -39313,7 +39546,8 @@
         "properties": {
           "jsonl_text": {
             "type": "string",
-            "minLength": 2
+            "minLength": 2,
+            "pattern": "\\S"
           }
         }
       },
@@ -40110,11 +40344,13 @@
         "properties": {
           "fg_hex": {
             "type": "string",
-            "minLength": 6
+            "minLength": 6,
+            "pattern": "\\S"
           },
           "bg_hex": {
             "type": "string",
-            "minLength": 6
+            "minLength": 6,
+            "pattern": "\\S"
           }
         }
       },
@@ -40200,18 +40436,21 @@
         "properties": {
           "output_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "eyebrow": {
             "type": "string"
           },
           "title": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "subtitle": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "metrics": {
             "type": "array",
@@ -40310,11 +40549,13 @@
         "properties": {
           "output_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "title": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "labels": {
             "type": "array",
@@ -40517,7 +40758,9 @@
         ],
         "properties": {
           "hex_color": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "mode": {
             "type": "string",
@@ -40600,7 +40843,9 @@
         ],
         "properties": {
           "hex_color": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -40683,12 +40928,14 @@
           "start_hex": {
             "type": "string",
             "minLength": 7,
-            "maxLength": 7
+            "maxLength": 7,
+            "pattern": "\\S"
           },
           "end_hex": {
             "type": "string",
             "minLength": 7,
-            "maxLength": 7
+            "maxLength": 7,
+            "pattern": "\\S"
           },
           "steps": {
             "type": "integer",
@@ -40776,7 +41023,9 @@
         ],
         "properties": {
           "base_hex": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "harmony": {
             "type": "string",
@@ -40946,7 +41195,8 @@
         "properties": {
           "base_hex": {
             "type": "string",
-            "minLength": 6
+            "minLength": 6,
+            "pattern": "\\S"
           }
         }
       },
@@ -41026,10 +41276,14 @@
         ],
         "properties": {
           "foreground": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "background": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -41210,12 +41464,14 @@
           "hex_a": {
             "type": "string",
             "minLength": 7,
-            "maxLength": 7
+            "maxLength": 7,
+            "pattern": "\\S"
           },
           "hex_b": {
             "type": "string",
             "minLength": 7,
-            "maxLength": 7
+            "maxLength": 7,
+            "pattern": "\\S"
           }
         }
       },
@@ -41375,7 +41631,8 @@
           "seed_hex": {
             "type": "string",
             "minLength": 7,
-            "maxLength": 7
+            "maxLength": 7,
+            "pattern": "\\S"
           }
         }
       },
@@ -41460,7 +41717,8 @@
           "hex_color": {
             "type": "string",
             "minLength": 7,
-            "maxLength": 7
+            "maxLength": 7,
+            "pattern": "\\S"
           }
         }
       },
@@ -41546,7 +41804,8 @@
           "seed_hex": {
             "type": "string",
             "minLength": 7,
-            "maxLength": 7
+            "maxLength": 7,
+            "pattern": "\\S"
           },
           "steps": {
             "type": "integer",
@@ -41805,11 +42064,13 @@
         "properties": {
           "control_hex": {
             "type": "string",
-            "minLength": 7
+            "minLength": 7,
+            "pattern": "\\S"
           },
           "surface_hex": {
             "type": "string",
-            "minLength": 7
+            "minLength": 7,
+            "pattern": "\\S"
           }
         }
       },
@@ -42068,7 +42329,8 @@
         "properties": {
           "image_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -42154,7 +42416,8 @@
         "properties": {
           "image_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "num_colors": {
             "type": "integer",
@@ -42240,7 +42503,8 @@
         "properties": {
           "image_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -42327,7 +42591,8 @@
         "properties": {
           "image_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -42417,7 +42682,8 @@
         "properties": {
           "input_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "output_path": {
             "type": "string"
@@ -42516,11 +42782,13 @@
         "properties": {
           "baseline_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "candidate_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -42700,7 +42968,8 @@
         "properties": {
           "image_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -42784,7 +43053,8 @@
         "properties": {
           "image_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "max_w": {
             "type": "integer",
@@ -42874,7 +43144,8 @@
         "properties": {
           "image_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -43160,11 +43431,13 @@
         "properties": {
           "label": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "status": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "accent_hex": {
             "type": "string"
@@ -43341,7 +43614,8 @@
         "properties": {
           "css_text": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -43519,7 +43793,8 @@
         ],
         "properties": {
           "tokens": {
-            "type": "object"
+            "type": "object",
+            "minProperties": 1
           }
         }
       },
@@ -43698,7 +43973,8 @@
         "properties": {
           "font_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -44051,11 +44327,13 @@
         "properties": {
           "label": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "value": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "accent_bg": {
             "type": "string"
@@ -44137,7 +44415,8 @@
         "properties": {
           "svg_text": {
             "type": "string",
-            "minLength": 10
+            "minLength": 10,
+            "pattern": "\\S"
           }
         }
       },
@@ -44223,7 +44502,8 @@
         "properties": {
           "svg": {
             "type": "string",
-            "minLength": 10
+            "minLength": 10,
+            "pattern": "\\S"
           }
         }
       },
@@ -44311,7 +44591,8 @@
         "properties": {
           "svg_text": {
             "type": "string",
-            "minLength": 10
+            "minLength": 10,
+            "pattern": "\\S"
           }
         }
       },
@@ -44400,7 +44681,8 @@
         "properties": {
           "shadow_css": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -44746,7 +45028,8 @@
         "properties": {
           "path_d": {
             "type": "string",
-            "minLength": 4
+            "minLength": 4,
+            "pattern": "\\S"
           }
         }
       },
@@ -44826,7 +45109,8 @@
         "properties": {
           "svg_text": {
             "type": "string",
-            "minLength": 10
+            "minLength": 10,
+            "pattern": "\\S"
           }
         }
       },
@@ -45768,7 +46052,8 @@
         "properties": {
           "workflow_yaml": {
             "type": "string",
-            "minLength": 10
+            "minLength": 10,
+            "pattern": "\\S"
           }
         }
       },
@@ -45936,7 +46221,8 @@
         "properties": {
           "yaml_text": {
             "type": "string",
-            "minLength": 2
+            "minLength": 2,
+            "pattern": "\\S"
           },
           "forbidden_keys": {
             "type": "array",
@@ -46668,7 +46954,8 @@
         "properties": {
           "compose_yaml": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -46748,7 +47035,8 @@
         "properties": {
           "dockerfile": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -46829,7 +47117,8 @@
         "properties": {
           "values_yaml": {
             "type": "string",
-            "minLength": 4
+            "minLength": 4,
+            "pattern": "\\S"
           },
           "required_paths": {
             "type": "array",
@@ -47009,7 +47298,8 @@
         "properties": {
           "image_ref": {
             "type": "string",
-            "minLength": 2
+            "minLength": 2,
+            "pattern": "\\S"
           }
         }
       },
@@ -47183,7 +47473,8 @@
         "properties": {
           "dockerfile_text": {
             "type": "string",
-            "minLength": 10
+            "minLength": 10,
+            "pattern": "\\S"
           }
         }
       },
@@ -47440,7 +47731,8 @@
         "properties": {
           "container_yaml": {
             "type": "string",
-            "minLength": 10
+            "minLength": 10,
+            "pattern": "\\S"
           }
         }
       },
@@ -47526,7 +47818,8 @@
         "properties": {
           "manifest_yaml": {
             "type": "string",
-            "minLength": 15
+            "minLength": 15,
+            "pattern": "\\S"
           }
         }
       },
@@ -47611,19 +47904,23 @@
         "properties": {
           "cpu_request": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "cpu_limit": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "memory_request": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "memory_limit": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -47801,7 +48098,8 @@
         "properties": {
           "dockerfile_text": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -47971,7 +48269,8 @@
         "properties": {
           "hcl_text": {
             "type": "string",
-            "minLength": 10
+            "minLength": 10,
+            "pattern": "\\S"
           }
         }
       },
@@ -48055,7 +48354,8 @@
         "properties": {
           "hcl_text": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -48445,7 +48745,8 @@
         "properties": {
           "manifest_yaml": {
             "type": "string",
-            "minLength": 10
+            "minLength": 10,
+            "pattern": "\\S"
           }
         }
       },
@@ -48525,7 +48826,8 @@
         "properties": {
           "unit_text": {
             "type": "string",
-            "minLength": 10
+            "minLength": 10,
+            "pattern": "\\S"
           }
         }
       },
@@ -48701,7 +49003,8 @@
         "properties": {
           "jsonl_text": {
             "type": "string",
-            "minLength": 2
+            "minLength": 2,
+            "pattern": "\\S"
           }
         }
       },
@@ -48785,7 +49088,8 @@
         "properties": {
           "nginx_conf": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -48954,7 +49258,8 @@
         "properties": {
           "metric_name": {
             "type": "string",
-            "minLength": 2
+            "minLength": 2,
+            "pattern": "\\S"
           },
           "metric_type": {
             "type": "string",
@@ -49251,10 +49556,14 @@
         ],
         "properties": {
           "template_text": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "actual_text": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -49334,6 +49643,7 @@
         "properties": {
           "bindings": {
             "type": "array",
+            "minItems": 1,
             "items": {
               "type": "object",
               "required": [
@@ -49522,11 +49832,13 @@
         "properties": {
           "version": {
             "type": "string",
-            "pattern": "^\\d+\\.\\d+\\.\\d+$"
+            "pattern": "^\\d+\\.\\d+\\.\\d+$",
+            "minLength": 1
           },
           "constraint": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -49967,7 +50279,8 @@
         "properties": {
           "zip_hex": {
             "type": "string",
-            "minLength": 20
+            "minLength": 20,
+            "pattern": "\\S"
           }
         }
       },
@@ -50131,7 +50444,8 @@
         "properties": {
           "csv_text": {
             "type": "string",
-            "minLength": 3
+            "minLength": 3,
+            "pattern": "\\S"
           }
         }
       },
@@ -50211,7 +50525,8 @@
         "properties": {
           "csv_text": {
             "type": "string",
-            "minLength": 3
+            "minLength": 3,
+            "pattern": "\\S"
           }
         }
       },
@@ -50299,7 +50614,8 @@
         "properties": {
           "text": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "target": {
             "type": "string",
@@ -50394,7 +50710,8 @@
         "properties": {
           "ini_text": {
             "type": "string",
-            "minLength": 3
+            "minLength": 3,
+            "pattern": "\\S"
           }
         }
       },
@@ -50474,7 +50791,8 @@
         "properties": {
           "jsonl_text": {
             "type": "string",
-            "minLength": 2
+            "minLength": 2,
+            "pattern": "\\S"
           }
         }
       },
@@ -50558,7 +50876,8 @@
         "properties": {
           "root_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -50638,7 +50957,8 @@
         "properties": {
           "toml_text": {
             "type": "string",
-            "minLength": 3
+            "minLength": 3,
+            "pattern": "\\S"
           }
         }
       },
@@ -50723,7 +51043,8 @@
         "properties": {
           "csv_text": {
             "type": "string",
-            "minLength": 3
+            "minLength": 3,
+            "pattern": "\\S"
           },
           "columns": {
             "type": "array",
@@ -50817,7 +51138,8 @@
         "properties": {
           "csv_text": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -50897,7 +51219,8 @@
         "properties": {
           "jsonl_text": {
             "type": "string",
-            "minLength": 2
+            "minLength": 2,
+            "pattern": "\\S"
           }
         }
       },
@@ -50981,7 +51304,8 @@
         "properties": {
           "tsv_text": {
             "type": "string",
-            "minLength": 3
+            "minLength": 3,
+            "pattern": "\\S"
           }
         }
       },
@@ -51062,7 +51386,8 @@
         "properties": {
           "content": {
             "type": "string",
-            "minLength": 2
+            "minLength": 2,
+            "pattern": "\\S"
           },
           "target_format": {
             "type": "string",
@@ -51159,10 +51484,14 @@
             "minItems": 1
           },
           "pattern": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "replacement": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -51330,7 +51659,8 @@
         "properties": {
           "root_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "manifest": {
             "type": "object"
@@ -51427,7 +51757,8 @@
         "properties": {
           "directory": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -51690,7 +52021,8 @@
         "properties": {
           "directory": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "max_depth": {
             "type": "integer",
@@ -51776,7 +52108,8 @@
         "properties": {
           "archive_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "mode": {
             "type": "string",
@@ -51874,7 +52207,8 @@
         "properties": {
           "markdown": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -51957,7 +52291,9 @@
         ],
         "properties": {
           "markdown": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -52037,7 +52373,8 @@
         "properties": {
           "markdown": {
             "type": "string",
-            "minLength": 3
+            "minLength": 3,
+            "pattern": "\\S"
           }
         }
       },
@@ -52122,7 +52459,8 @@
         "properties": {
           "markdown": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "properties": {
             "type": "object"
@@ -52209,7 +52547,9 @@
         ],
         "properties": {
           "markdown": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -52379,7 +52719,9 @@
         ],
         "properties": {
           "markdown": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -52459,7 +52801,8 @@
         "properties": {
           "markdown": {
             "type": "string",
-            "minLength": 8
+            "minLength": 8,
+            "pattern": "\\S"
           }
         }
       },
@@ -52542,7 +52885,9 @@
         ],
         "properties": {
           "markdown": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -52618,7 +52963,8 @@
         "properties": {
           "markdown": {
             "type": "string",
-            "minLength": 8
+            "minLength": 8,
+            "pattern": "\\S"
           }
         }
       },
@@ -52698,7 +53044,8 @@
         "properties": {
           "markdown": {
             "type": "string",
-            "minLength": 6
+            "minLength": 6,
+            "pattern": "\\S"
           }
         }
       },
@@ -52783,7 +53130,8 @@
         "properties": {
           "text": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           },
           "canonical_terms": {
             "type": "array",
@@ -52870,7 +53218,8 @@
         "properties": {
           "markdown": {
             "type": "string",
-            "minLength": 3
+            "minLength": 3,
+            "pattern": "\\S"
           }
         }
       },
@@ -52950,7 +53299,8 @@
         "properties": {
           "html": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -53034,7 +53384,8 @@
         "properties": {
           "markdown": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -53118,7 +53469,8 @@
         "properties": {
           "markdown": {
             "type": "string",
-            "minLength": 3
+            "minLength": 3,
+            "pattern": "\\S"
           }
         }
       },
@@ -53202,7 +53554,8 @@
         "properties": {
           "markdown": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -53287,11 +53640,13 @@
         "properties": {
           "markdown": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           },
           "base_dir": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -53375,7 +53730,8 @@
         "properties": {
           "markdown": {
             "type": "string",
-            "minLength": 2
+            "minLength": 2,
+            "pattern": "\\S"
           },
           "max_depth": {
             "type": "integer",
@@ -53460,7 +53816,8 @@
         "properties": {
           "markdown": {
             "type": "string",
-            "minLength": 2
+            "minLength": 2,
+            "pattern": "\\S"
           }
         }
       },
@@ -53542,11 +53899,13 @@
         "properties": {
           "output_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "title": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "sections": {
             "type": "array",
@@ -53649,7 +54008,8 @@
         "properties": {
           "output_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "slides": {
             "type": "array",
@@ -53752,7 +54112,8 @@
         "properties": {
           "pptx_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -53837,11 +54198,13 @@
         "properties": {
           "output_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "sheet_name": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "headers": {
             "type": "array",
@@ -53936,7 +54299,8 @@
         "properties": {
           "xlsx_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -54025,7 +54389,8 @@
         "properties": {
           "diff_text": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -54116,7 +54481,9 @@
         ],
         "properties": {
           "content": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "edits": {
             "type": "array",
@@ -54216,7 +54583,8 @@
         "properties": {
           "markdown": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -54304,7 +54672,9 @@
         ],
         "properties": {
           "text": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "terms": {
             "type": "array",
@@ -54396,7 +54766,8 @@
         "properties": {
           "text": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "width": {
             "type": "integer",
@@ -54481,7 +54852,8 @@
         "properties": {
           "html": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -54563,7 +54935,8 @@
         "properties": {
           "xml_text": {
             "type": "string",
-            "minLength": 15
+            "minLength": 15,
+            "pattern": "\\S"
           }
         }
       },
@@ -54646,11 +55019,13 @@
         "properties": {
           "xml_text": {
             "type": "string",
-            "minLength": 3
+            "minLength": 3,
+            "pattern": "\\S"
           },
           "xpath": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -54818,7 +55193,8 @@
         "properties": {
           "obj_text": {
             "type": "string",
-            "minLength": 3
+            "minLength": 3,
+            "pattern": "\\S"
           }
         }
       },
@@ -55682,7 +56058,8 @@
         "properties": {
           "target_item": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "quantity": {
             "type": "integer",
@@ -55863,7 +56240,9 @@
         ],
         "properties": {
           "start_node": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "nodes": {
             "type": "object",
@@ -57464,7 +57843,8 @@
         "properties": {
           "key": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "payload": {}
         }
@@ -57639,7 +58019,8 @@
         "properties": {
           "luau_source": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -57812,7 +58193,8 @@
         "properties": {
           "project_name": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -57982,6 +58364,7 @@
         "properties": {
           "elements": {
             "type": "array",
+            "minItems": 1,
             "items": {
               "type": "object",
               "required": [
@@ -58086,7 +58469,8 @@
             "type": "object"
           },
           "schema": {
-            "type": "object"
+            "type": "object",
+            "minProperties": 1
           }
         }
       },
@@ -58166,7 +58550,8 @@
         "properties": {
           "luau_source": {
             "type": "string",
-            "minLength": 4
+            "minLength": 4,
+            "pattern": "\\S"
           }
         }
       },
@@ -59966,10 +60351,14 @@
         ],
         "properties": {
           "before_ini": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "after_ini": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -60209,6 +60598,87 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "436fd4b9a9e5af0836913f367471f3caa486620e60307c360f95fd1d1d773e98"
+    },
+    {
+      "tool_id": "gaming.display.hdr_nits_pq_eotf_nits",
+      "name": "SMPTE ST 2084 HDR10 PQ Signal <-> Display Nits Converter",
+      "version": "1.0.0",
+      "category": "gaming",
+      "subcategory": "telemetry_perf",
+      "description": "Convert HDR10 ST 2084 Perceptual Quantizer signal [0..1] into absolute luminance cd/m^2 nits (up to 10,000).",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "SMPTE ST 2084 HDR10 Perceptual Quantizer EOTF"
+      ],
+      "implementation_path": "capabilities.gaming.tools_ext2:hdr_nits_pq_eotf_nits",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "pq_signal"
+        ],
+        "properties": {
+          "pq_signal": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "luminance_nits",
+          "hdr_tier"
+        ],
+        "properties": {
+          "luminance_nits": {
+            "type": "number"
+          },
+          "hdr_tier": {
+            "type": "string"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "9e56a01fa0eb25db58c618a1c51733142be8d3ca2d556b361efca3f2865f8377"
     },
     {
       "tool_id": "gaming.display.input_to_photon_budget",
@@ -61178,99 +61648,6 @@
       "capability_fingerprint": "3bf06b51b07c43033c176650b058ba0c2f3cec0fc2239c45a8ad3251a438d04a"
     },
     {
-      "tool_id": "gaming.input.edpi_cm360",
-      "name": "Mouse eDPI & cm/360 Sensitivity Converter",
-      "version": "1.0.0",
-      "category": "gaming",
-      "subcategory": "peripherals",
-      "description": "Compute effective DPI (eDPI) and physical centimeters per 360-degree turn from mouse DPI, in-game sensitivity, and yaw.",
-      "capability_type": "native",
-      "implementation_status": "verified",
-      "verification_status": "verified",
-      "source_references": [
-        "FPS Angular Yaw Kinematics"
-      ],
-      "implementation_path": "capabilities.gaming.tools_ext2:edpi_cm360",
-      "supported_platforms": [
-        "cross_platform"
-      ],
-      "input_schema": {
-        "type": "object",
-        "required": [
-          "dpi",
-          "sensitivity"
-        ],
-        "properties": {
-          "dpi": {
-            "type": "number",
-            "minimum": 50
-          },
-          "sensitivity": {
-            "type": "number",
-            "minimum": 0.01
-          },
-          "yaw_deg_per_count": {
-            "type": "number",
-            "minimum": 0.001
-          }
-        }
-      },
-      "output_schema": {
-        "type": "object",
-        "required": [
-          "edpi",
-          "cm_per_360",
-          "inches_per_360"
-        ],
-        "properties": {
-          "edpi": {
-            "type": "number"
-          },
-          "cm_per_360": {
-            "type": "number"
-          },
-          "inches_per_360": {
-            "type": "number"
-          }
-        }
-      },
-      "dependencies": [],
-      "hardware_requirements": {},
-      "network_requirements": {
-        "requires_network": false
-      },
-      "authentication_requirements": {
-        "required": false
-      },
-      "permissions": [
-        "none"
-      ],
-      "side_effects": [],
-      "cost_classification": "local_free",
-      "license": "Apache-2.0",
-      "security_classification": "local_compute",
-      "execution_mode": "in_process",
-      "timeout_seconds": 30,
-      "retry_policy": {
-        "max_retries": 0,
-        "backoff_seconds": 0.5
-      },
-      "cache_policy": {
-        "cacheable": false,
-        "ttl_seconds": 0
-      },
-      "concurrency_policy": {
-        "max_concurrent": 8,
-        "thread_safe": true
-      },
-      "test_cases": [],
-      "benchmark_results": {},
-      "known_limitations": [],
-      "maintainer": "omnicapability-core",
-      "documentation_path": "",
-      "capability_fingerprint": "1e012b37c97141e140b7b27e666c36878b0b3c19ef100d9e8c4bd11b95dffa79"
-    },
-    {
       "tool_id": "gaming.input.mouse_edpi_cm360",
       "name": "Mouse eDPI & cm/360° Sensitivity Converter",
       "version": "1.0.0",
@@ -61750,7 +62127,8 @@
         "properties": {
           "save_payload": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -61835,11 +62213,13 @@
         "properties": {
           "slot_a_text": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "slot_b_text": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -62017,6 +62397,7 @@
         "properties": {
           "mods": {
             "type": "array",
+            "minItems": 1,
             "items": {
               "type": "object",
               "required": [
@@ -63865,57 +64246,74 @@
       "capability_fingerprint": "1e5f9f255eeb59511c171a427b9fa3afd9949422a93cdebb9ee67d7432397a4e"
     },
     {
-      "tool_id": "gaming.performance_telemetry.aspect_ratio_fov_convert",
-      "name": "Vertical/Horizontal FOV & Ultrawide Aspect Ratio Converter",
+      "tool_id": "gaming.performance_telemetry.display_dsc_link_bandwidth",
+      "name": "DisplayPort/HDMI Raw Link Gbps vs DSC 3:1 Compression Sufficiency",
       "version": "1.0.0",
       "category": "gaming",
       "subcategory": "performance_telemetry",
-      "description": "Convert horizontal field-of-view (degrees) across arbitrary aspect ratios preserving Hor+ vertical FOV.",
+      "description": "Compute uncompressed CVT-RB pixel bitrate Gbps against DisplayPort 1.4/2.1 or HDMI 2.1 link rates and DSC need.",
       "capability_type": "native",
       "implementation_status": "verified",
       "verification_status": "verified",
       "source_references": [
-        "3D Projection Hor+ Field of View Trigonometry"
+        "VESA DisplayPort / Display Stream Compression (DSC 1.2) Bandwidth"
       ],
-      "implementation_path": "capabilities.gaming.tools_phase10:aspect_ratio_fov_convert",
+      "implementation_path": "capabilities.gaming.tools_phase10:display_dsc_link_bandwidth",
       "supported_platforms": [
         "cross_platform"
       ],
       "input_schema": {
         "type": "object",
         "required": [
-          "hfov_source_deg",
-          "source_aspect",
-          "target_aspect"
+          "width",
+          "height",
+          "refresh_hz",
+          "bpc",
+          "link_gbps"
         ],
         "properties": {
-          "hfov_source_deg": {
-            "type": "number",
-            "minimum": 10.1,
-            "maximum": 174.9
+          "width": {
+            "type": "integer",
+            "minimum": 640
           },
-          "source_aspect": {
-            "type": "number",
-            "minimum": 0.51
+          "height": {
+            "type": "integer",
+            "minimum": 480
           },
-          "target_aspect": {
+          "refresh_hz": {
             "type": "number",
-            "minimum": 0.51
+            "exclusiveMinimum": 0
+          },
+          "bpc": {
+            "type": "integer",
+            "enum": [
+              8,
+              10,
+              12
+            ]
+          },
+          "link_gbps": {
+            "type": "number",
+            "exclusiveMinimum": 0
           }
         }
       },
       "output_schema": {
         "type": "object",
         "required": [
-          "vfov_deg",
-          "hfov_target_deg"
+          "raw_gbps",
+          "requires_dsc",
+          "fits_with_dsc_3to1"
         ],
         "properties": {
-          "vfov_deg": {
+          "raw_gbps": {
             "type": "number"
           },
-          "hfov_target_deg": {
-            "type": "number"
+          "requires_dsc": {
+            "type": "boolean"
+          },
+          "fits_with_dsc_3to1": {
+            "type": "boolean"
           }
         }
       },
@@ -63953,7 +64351,7 @@
       "known_limitations": [],
       "maintainer": "omnicapability-core",
       "documentation_path": "",
-      "capability_fingerprint": "35c0d26204ec86f044d0692edfba29e833928e96c21a75c1debc575a7068178d"
+      "capability_fingerprint": "21ffe2856d245fecb2780a4b8d0f7a26a226204639d051a26ee19e69610bf6e4"
     },
     {
       "tool_id": "gaming.performance_telemetry.display_refresh_frame_cap",
@@ -64859,10 +65257,14 @@
         ],
         "properties": {
           "baseline_dir": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "current_dir": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -64946,7 +65348,8 @@
         "properties": {
           "cache_dir": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -65128,7 +65531,8 @@
         "properties": {
           "expression": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "initial_x": {
             "type": "number"
@@ -65911,11 +66315,13 @@
           },
           "from_prefix": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "to_prefix": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -67247,7 +67653,8 @@
         "properties": {
           "expression": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "lower": {
             "type": "number"
@@ -68959,10 +69366,14 @@
         ],
         "properties": {
           "expression": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "variable": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "operation": {
             "type": "string",
@@ -69147,11 +69558,13 @@
         "properties": {
           "expression": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "variable": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -69322,7 +69735,8 @@
         "properties": {
           "expression": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "x0": {
             "type": "number"
@@ -70115,10 +70529,14 @@
             "type": "number"
           },
           "from_unit": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "to_unit": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -70198,7 +70616,8 @@
         "properties": {
           "wav_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "clip_threshold": {
             "type": "number",
@@ -70294,7 +70713,8 @@
         "properties": {
           "wav_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -70384,11 +70804,13 @@
         "properties": {
           "input_wav": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "output_wav": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "fade_in_ms": {
             "type": "number",
@@ -70585,11 +71007,13 @@
         "properties": {
           "input_wav": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "output_wav": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "target_sample_rate": {
             "type": "integer",
@@ -70686,7 +71110,8 @@
         "properties": {
           "wav_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "threshold_dbfs": {
             "type": "number",
@@ -70778,7 +71203,8 @@
         "properties": {
           "wav_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -70861,7 +71287,8 @@
         "properties": {
           "wav_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -70948,7 +71375,8 @@
         "properties": {
           "wav_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -71043,7 +71471,8 @@
         "properties": {
           "output_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "frequency_hz": {
             "type": "number",
@@ -71152,11 +71581,13 @@
         "properties": {
           "input_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "output_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "target_peak_dbfs": {
             "type": "number",
@@ -71242,7 +71673,8 @@
         "properties": {
           "wav_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "threshold_dbfs": {
             "type": "number",
@@ -71330,11 +71762,13 @@
         "properties": {
           "input_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "output_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "start_sec": {
             "type": "number",
@@ -71423,7 +71857,8 @@
         "properties": {
           "wav_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -71510,7 +71945,8 @@
         "properties": {
           "wav_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -71593,7 +72029,8 @@
         "properties": {
           "wav_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -72127,7 +72564,8 @@
         "properties": {
           "wav_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -72226,7 +72664,8 @@
           },
           "output_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "columns": {
             "type": "integer",
@@ -72334,11 +72773,13 @@
         "properties": {
           "input_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "output_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "aspect_ratio": {
             "type": "string",
@@ -72434,11 +72875,13 @@
         "properties": {
           "image_a": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "image_b": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -72529,11 +72972,13 @@
         "properties": {
           "input_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "output_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -72624,7 +73069,8 @@
         "properties": {
           "image_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "blur_threshold": {
             "type": "number",
@@ -72712,15 +73158,18 @@
         "properties": {
           "input_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "output_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "label": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -72807,7 +73256,8 @@
         "properties": {
           "srt_text": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           },
           "max_cps": {
             "type": "number",
@@ -72899,7 +73349,8 @@
         "properties": {
           "transcript": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -72983,7 +73434,8 @@
         "properties": {
           "srt_text": {
             "type": "string",
-            "minLength": 12
+            "minLength": 12,
+            "pattern": "\\S"
           }
         }
       },
@@ -73071,7 +73523,8 @@
         "properties": {
           "srt_text": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -73152,7 +73605,8 @@
         "properties": {
           "srt_text": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           },
           "offset_ms": {
             "type": "integer"
@@ -73235,7 +73689,8 @@
         "properties": {
           "srt_text": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           },
           "shift_ms": {
             "type": "integer"
@@ -73314,7 +73769,8 @@
         "properties": {
           "vtt_text": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -73394,7 +73850,8 @@
         "properties": {
           "vtt_text": {
             "type": "string",
-            "minLength": 10
+            "minLength": 10,
+            "pattern": "\\S"
           }
         }
       },
@@ -73474,7 +73931,8 @@
         "properties": {
           "srt_text": {
             "type": "string",
-            "minLength": 10
+            "minLength": 10,
+            "pattern": "\\S"
           },
           "max_chars_per_line": {
             "type": "integer",
@@ -73562,7 +74020,8 @@
         "properties": {
           "srt_text": {
             "type": "string",
-            "minLength": 12
+            "minLength": 12,
+            "pattern": "\\S"
           }
         }
       },
@@ -73646,7 +74105,8 @@
         "properties": {
           "caption_text": {
             "type": "string",
-            "minLength": 10
+            "minLength": 10,
+            "pattern": "\\S"
           }
         }
       },
@@ -73726,7 +74186,8 @@
         "properties": {
           "vtt_text": {
             "type": "string",
-            "minLength": 6
+            "minLength": 6,
+            "pattern": "\\S"
           }
         }
       },
@@ -74111,7 +74572,8 @@
         "properties": {
           "output_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "width": {
             "type": "integer",
@@ -74213,11 +74675,13 @@
         "properties": {
           "input_file": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "output_file": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "preset_mode": {
             "type": "string",
@@ -74782,7 +75246,8 @@
         "properties": {
           "cube_text": {
             "type": "string",
-            "minLength": 15
+            "minLength": 15,
+            "pattern": "\\S"
           }
         }
       },
@@ -74880,15 +75345,18 @@
           },
           "color_primaries": {
             "type": "string",
-            "minLength": 3
+            "minLength": 3,
+            "pattern": "\\S"
           },
           "color_trc": {
             "type": "string",
-            "minLength": 3
+            "minLength": 3,
+            "pattern": "\\S"
           },
           "colorspace": {
             "type": "string",
-            "minLength": 3
+            "minLength": 3,
+            "pattern": "\\S"
           }
         }
       },
@@ -74944,52 +75412,46 @@
       "capability_fingerprint": "0db4191521517f0178ca5eccfb59cdeed36d2ebd2b068be52e91aba0e490852f"
     },
     {
-      "tool_id": "multimedia.video_planning.frame_timecode_smpte_convert",
-      "name": "Frame Number <-> Non-Drop SMPTE HH:MM:SS:FF Timecode Converter",
+      "tool_id": "multimedia.video_planning.drop_frame_2997_timecode",
+      "name": "SMPTE ST 12-1 29.97fps NTSC Drop-Frame HH:MM:SS;FF Converter",
       "version": "1.0.0",
       "category": "multimedia",
       "subcategory": "video_planning",
-      "description": "Convert integer frame indices into non-drop SMPTE HH:MM:SS:FF timecodes and total seconds for any integer fps.",
+      "description": "Convert frame index to broadcast 29.97fps NTSC drop-frame timecode skipping 2 frame labels every non-10th minute.",
       "capability_type": "native",
       "implementation_status": "verified",
       "verification_status": "verified",
       "source_references": [
-        "SMPTE ST 12-1 Non-Drop Timecode"
+        "SMPTE ST 12-1 29.97 DF Broadcast Timecode Algorithm"
       ],
-      "implementation_path": "capabilities.multimedia.tools_phase10:frame_timecode_smpte_convert",
+      "implementation_path": "capabilities.multimedia.tools_phase10:drop_frame_2997_timecode",
       "supported_platforms": [
         "cross_platform"
       ],
       "input_schema": {
         "type": "object",
         "required": [
-          "frame_index",
-          "fps"
+          "frame_index"
         ],
         "properties": {
           "frame_index": {
             "type": "integer",
             "minimum": 0
-          },
-          "fps": {
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 240
           }
         }
       },
       "output_schema": {
         "type": "object",
         "required": [
-          "timecode",
-          "seconds"
+          "drop_frame_tc",
+          "dropped_frame_labels"
         ],
         "properties": {
-          "timecode": {
+          "drop_frame_tc": {
             "type": "string"
           },
-          "seconds": {
-            "type": "number"
+          "dropped_frame_labels": {
+            "type": "integer"
           }
         }
       },
@@ -75027,7 +75489,7 @@
       "known_limitations": [],
       "maintainer": "omnicapability-core",
       "documentation_path": "",
-      "capability_fingerprint": "2b46e74d303b345a5bba65e486d1cd242e9c90c36b2fe7b7e425b104abbd07f2"
+      "capability_fingerprint": "f5d60b7a6c3beff5decd4d80fba3f51369b5a796441077ad8e83fffc31b9500d"
     },
     {
       "tool_id": "multimedia.video_planning.gop_segment_hls_calc",
@@ -76003,6 +76465,7 @@
         "properties": {
           "subscriptions": {
             "type": "array",
+            "minItems": 1,
             "items": {
               "type": "object",
               "required": [
@@ -76498,7 +76961,8 @@
         "properties": {
           "markdown": {
             "type": "string",
-            "minLength": 4
+            "minLength": 4,
+            "pattern": "\\S"
           }
         }
       },
@@ -76578,7 +77042,8 @@
         "properties": {
           "markdown": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -77611,10 +78076,13 @@
         "properties": {
           "summary": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "start_iso": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "duration_minutes": {
             "type": "integer",
@@ -77697,7 +78165,8 @@
         "properties": {
           "ics_text": {
             "type": "string",
-            "minLength": 15
+            "minLength": 15,
+            "pattern": "\\S"
           }
         }
       },
@@ -77787,7 +78256,8 @@
           },
           "start_hour_min": {
             "type": "string",
-            "minLength": 4
+            "minLength": 4,
+            "pattern": "\\S"
           }
         }
       },
@@ -77983,7 +78453,9 @@
         ],
         "properties": {
           "iso_time": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "from_offset_hours": {
             "type": "number",
@@ -78468,7 +78940,9 @@
         ],
         "properties": {
           "markdown": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -78551,7 +79025,9 @@
         ],
         "properties": {
           "text": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "case_sensitive": {
             "type": "boolean"
@@ -78638,7 +79114,8 @@
         "properties": {
           "text": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "top_k": {
             "type": "integer",
@@ -78811,11 +79288,13 @@
         "properties": {
           "start_date": {
             "type": "string",
-            "minLength": 10
+            "minLength": 10,
+            "pattern": "\\S"
           },
           "end_date": {
             "type": "string",
-            "minLength": 10
+            "minLength": 10,
+            "pattern": "\\S"
           },
           "holidays": {
             "type": "array",
@@ -78881,62 +79360,61 @@
       "capability_fingerprint": "2f8f4fdd963a34eff7b50181d62c9f3e905c37d87de1cb6308b5102c841525ec"
     },
     {
-      "tool_id": "productivity.time_tasks.eisenhower_matrix_bucket",
-      "name": "Eisenhower Importance vs Urgency 4-Quadrant Task Sorter",
+      "tool_id": "productivity.time_tasks.focus_context_switch_penalty",
+      "name": "Multitasking Context-Switch Throughput & Focus Loss Estimator",
       "version": "1.0.0",
       "category": "productivity",
       "subcategory": "time_tasks",
-      "description": "Classify personal/team tasks (importance >=3, urgency >=3) cleanly into do_now, schedule, delegate, or eliminate.",
+      "description": "Compute net deep-work minutes lost to task switching penalties across concurrent daily workstreams.",
       "capability_type": "native",
       "implementation_status": "verified",
       "verification_status": "verified",
       "source_references": [
-        "Eisenhower Decision Matrix 4-Quadrant Triage"
+        "Weinberg Quality Software Management Context-Switch Loss Model"
       ],
-      "implementation_path": "capabilities.productivity.tools_phase9:eisenhower_matrix_bucket",
+      "implementation_path": "capabilities.productivity.tools_phase9:focus_context_switch_penalty",
       "supported_platforms": [
         "cross_platform"
       ],
       "input_schema": {
         "type": "object",
         "required": [
-          "tasks"
+          "work_hours",
+          "concurrent_projects",
+          "interruptions_per_day"
         ],
         "properties": {
-          "tasks": {
-            "type": "array",
-            "minItems": 1,
-            "items": {
-              "type": "object",
-              "required": [
-                "title",
-                "importance",
-                "urgency"
-              ]
-            }
+          "work_hours": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "concurrent_projects": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          },
+          "interruptions_per_day": {
+            "type": "integer",
+            "minimum": 0
           }
         }
       },
       "output_schema": {
         "type": "object",
         "required": [
-          "do_now",
-          "schedule",
-          "delegate",
-          "eliminate"
+          "effective_focus_pct",
+          "lost_minutes_daily",
+          "net_focus_minutes"
         ],
         "properties": {
-          "do_now": {
-            "type": "array"
+          "effective_focus_pct": {
+            "type": "number"
           },
-          "schedule": {
-            "type": "array"
+          "lost_minutes_daily": {
+            "type": "number"
           },
-          "delegate": {
-            "type": "array"
-          },
-          "eliminate": {
-            "type": "array"
+          "net_focus_minutes": {
+            "type": "number"
           }
         }
       },
@@ -78974,7 +79452,7 @@
       "known_limitations": [],
       "maintainer": "omnicapability-core",
       "documentation_path": "",
-      "capability_fingerprint": "f41ec3dcc295e488b883a1853b9459dd339683c87086024d4f0059e5e0b83357"
+      "capability_fingerprint": "6744de1a18efa42643f07e18c53acda3f5ab92e1cd0c091fbd621d84e373440c"
     },
     {
       "tool_id": "productivity.time_tasks.meeting_cost_calculator",
@@ -79659,7 +80137,8 @@
         "properties": {
           "markdown": {
             "type": "string",
-            "minLength": 3
+            "minLength": 3,
+            "pattern": "\\S"
           }
         }
       },
@@ -79739,7 +80218,8 @@
         "properties": {
           "text": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -79828,11 +80308,13 @@
         "properties": {
           "resume_text": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           },
           "job_description": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -80185,7 +80667,8 @@
         "properties": {
           "date_iso": {
             "type": "string",
-            "minLength": 10
+            "minLength": 10,
+            "pattern": "\\S"
           },
           "top_priorities": {
             "type": "array",
@@ -80278,7 +80761,8 @@
         "properties": {
           "text": {
             "type": "string",
-            "minLength": 2
+            "minLength": 2,
+            "pattern": "\\S"
           },
           "wpm": {
             "type": "integer",
@@ -80993,6 +81477,91 @@
       "capability_fingerprint": "e2d1e0c6621c67d3b8c703e6c5aba19c53e3ad24a43b7ed84bd697134607d4e7"
     },
     {
+      "tool_id": "reasoning.constraints_lp.fractional_knapsack_greedy",
+      "name": "Continuous Fractional Knapsack Value-Density Upper-Bound Solver",
+      "version": "1.0.0",
+      "category": "reasoning",
+      "subcategory": "constraints_lp",
+      "description": "Solve LP relaxation continuous Fractional Knapsack via greedy value/weight sorting with exact split item fraction.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Dantzig Fractional Knapsack LP Relaxation Optimal Greedy"
+      ],
+      "implementation_path": "capabilities.reasoning.tools_phase10:fractional_knapsack_greedy",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "items",
+          "capacity"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "minItems": 1
+          },
+          "capacity": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "max_fractional_value",
+          "allocations"
+        ],
+        "properties": {
+          "max_fractional_value": {
+            "type": "number"
+          },
+          "allocations": {
+            "type": "array"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "0d3d502f9896b9b51aaa0b0ff3d3397451b241feefffb66c1300d7fb675beb20"
+    },
+    {
       "tool_id": "reasoning.constraints_lp.graph_2color_bipartite",
       "name": "BFS Undirected Graph 2-Colorability & Bipartite Partition Solver",
       "version": "1.0.0",
@@ -81251,96 +81820,6 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "068820a699c992502dac4b0360eaa04a33a57b64ba491b8068d56075d0a55f64"
-    },
-    {
-      "tool_id": "reasoning.constraints_lp.knapsack_zero_one_dp",
-      "name": "Exact 0/1 Knapsack Dynamic Programming Optimizer",
-      "version": "1.0.0",
-      "category": "reasoning",
-      "subcategory": "constraints_lp",
-      "description": "Solve integer-weight 0/1 knapsack maximization exactly via dynamic programming with item reconstruction.",
-      "capability_type": "native",
-      "implementation_status": "verified",
-      "verification_status": "verified",
-      "source_references": [
-        "0/1 Knapsack Combinatorial Optimization"
-      ],
-      "implementation_path": "capabilities.reasoning.tools_phase10:knapsack_zero_one_dp",
-      "supported_platforms": [
-        "cross_platform"
-      ],
-      "input_schema": {
-        "type": "object",
-        "required": [
-          "items",
-          "capacity"
-        ],
-        "properties": {
-          "items": {
-            "type": "array",
-            "minItems": 1
-          },
-          "capacity": {
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 5000
-          }
-        }
-      },
-      "output_schema": {
-        "type": "object",
-        "required": [
-          "max_value",
-          "total_weight",
-          "selected_names"
-        ],
-        "properties": {
-          "max_value": {
-            "type": "number"
-          },
-          "total_weight": {
-            "type": "integer"
-          },
-          "selected_names": {
-            "type": "array"
-          }
-        }
-      },
-      "dependencies": [],
-      "hardware_requirements": {},
-      "network_requirements": {
-        "requires_network": false
-      },
-      "authentication_requirements": {
-        "required": false
-      },
-      "permissions": [
-        "none"
-      ],
-      "side_effects": [],
-      "cost_classification": "local_free",
-      "license": "Apache-2.0",
-      "security_classification": "local_compute",
-      "execution_mode": "in_process",
-      "timeout_seconds": 30,
-      "retry_policy": {
-        "max_retries": 0,
-        "backoff_seconds": 0.5
-      },
-      "cache_policy": {
-        "cacheable": false,
-        "ttl_seconds": 0
-      },
-      "concurrency_policy": {
-        "max_concurrent": 8,
-        "thread_safe": true
-      },
-      "test_cases": [],
-      "benchmark_results": {},
-      "known_limitations": [],
-      "maintainer": "omnicapability-core",
-      "documentation_path": "",
-      "capability_fingerprint": "22eeeeebcfe26ecc99073a2c7579b64832a61f041a1fbb538a31187f084a329e"
     },
     {
       "tool_id": "reasoning.decision.borda_rank_aggregate",
@@ -81975,7 +82454,8 @@
           },
           "source": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -82443,10 +82923,14 @@
             }
           },
           "source": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "sink": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -82634,6 +83118,7 @@
         "properties": {
           "adjacency": {
             "type": "object",
+            "minProperties": 1,
             "additionalProperties": {
               "type": "array",
               "items": {
@@ -82823,7 +83308,8 @@
           },
           "formula": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -84314,11 +84800,13 @@
         "properties": {
           "start": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "goal": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "edges": {
             "type": "object"
@@ -84443,10 +84931,14 @@
             }
           },
           "source": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "target": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -84534,11 +85026,13 @@
         "properties": {
           "source_text": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "target_text": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -84617,7 +85111,8 @@
         ],
         "properties": {
           "tree": {
-            "type": "object"
+            "type": "object",
+            "minProperties": 1
           },
           "maximizing": {
             "type": "boolean"
@@ -84683,100 +85178,6 @@
       "capability_fingerprint": "ff8711e6214fe730871c92a6d6dd922738722e361b9e860da7112f48d802cf9c"
     },
     {
-      "tool_id": "reasoning.search_graphs.dijkstra_shortest_path",
-      "name": "Weighted Directed Graph Dijkstra Shortest-Path Solver",
-      "version": "1.0.0",
-      "category": "reasoning",
-      "subcategory": "search_graphs",
-      "description": "Compute shortest non-negative weighted path and total cost from source to target node.",
-      "capability_type": "native",
-      "implementation_status": "verified",
-      "verification_status": "verified",
-      "source_references": [
-        "Dijkstra (1959) Single-Source Shortest Path"
-      ],
-      "implementation_path": "capabilities.reasoning.tools_phase10:dijkstra_shortest_path",
-      "supported_platforms": [
-        "cross_platform"
-      ],
-      "input_schema": {
-        "type": "object",
-        "required": [
-          "edges",
-          "source",
-          "target"
-        ],
-        "properties": {
-          "edges": {
-            "type": "array",
-            "minItems": 1
-          },
-          "source": {
-            "type": "string",
-            "minLength": 1
-          },
-          "target": {
-            "type": "string",
-            "minLength": 1
-          }
-        }
-      },
-      "output_schema": {
-        "type": "object",
-        "required": [
-          "reachable",
-          "total_cost",
-          "path"
-        ],
-        "properties": {
-          "reachable": {
-            "type": "boolean"
-          },
-          "total_cost": {
-            "type": "number"
-          },
-          "path": {
-            "type": "array"
-          }
-        }
-      },
-      "dependencies": [],
-      "hardware_requirements": {},
-      "network_requirements": {
-        "requires_network": false
-      },
-      "authentication_requirements": {
-        "required": false
-      },
-      "permissions": [
-        "none"
-      ],
-      "side_effects": [],
-      "cost_classification": "local_free",
-      "license": "Apache-2.0",
-      "security_classification": "local_compute",
-      "execution_mode": "in_process",
-      "timeout_seconds": 30,
-      "retry_policy": {
-        "max_retries": 0,
-        "backoff_seconds": 0.5
-      },
-      "cache_policy": {
-        "cacheable": false,
-        "ttl_seconds": 0
-      },
-      "concurrency_policy": {
-        "max_concurrent": 8,
-        "thread_safe": true
-      },
-      "test_cases": [],
-      "benchmark_results": {},
-      "known_limitations": [],
-      "maintainer": "omnicapability-core",
-      "documentation_path": "",
-      "capability_fingerprint": "dc023f613cb84a1bfc48969f39b15021fe21e80e6be2af8d90a48df95131ef73"
-    },
-    {
       "tool_id": "reasoning.search_graphs.edit_distance_similarity",
       "name": "Normalized Levenshtein Similarity & Common Prefix Scorer",
       "version": "1.0.0",
@@ -84802,11 +85203,13 @@
         "properties": {
           "str_a": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "str_b": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -84864,6 +85267,90 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "d3d98e39ddc10a7be2d7584e7b8114a0c3ad273df2f729266b8cdd3bbceb96e9"
+    },
+    {
+      "tool_id": "reasoning.search_graphs.eulerian_trail_degree_check",
+      "name": "Undirected Graph Eulerian Circuit vs Eulerian Trail Parity Solver",
+      "version": "1.0.0",
+      "category": "reasoning",
+      "subcategory": "search_graphs",
+      "description": "Classify undirected multigraph connectivity and odd-degree vertices into eulerian_circuit, eulerian_trail, or none.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Euler (1736) Königsberg Bridges Degree Parity Theorem"
+      ],
+      "implementation_path": "capabilities.reasoning.tools_phase10:eulerian_trail_degree_check",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "edges"
+        ],
+        "properties": {
+          "edges": {
+            "type": "array",
+            "minItems": 1
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "classification",
+          "odd_degree_nodes",
+          "is_connected"
+        ],
+        "properties": {
+          "classification": {
+            "type": "string"
+          },
+          "odd_degree_nodes": {
+            "type": "array"
+          },
+          "is_connected": {
+            "type": "boolean"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "993b37c2ac0a05dcd3be7f19f3da12306a86519b16c5937b400361e90615f96a"
     },
     {
       "tool_id": "reasoning.search_graphs.kahns_cycle_witness_extract",
@@ -85519,7 +86006,8 @@
         "properties": {
           "authors": {
             "type": "string",
-            "minLength": 2
+            "minLength": 2,
+            "pattern": "\\S"
           },
           "year": {
             "type": "integer",
@@ -85528,11 +86016,13 @@
           },
           "title": {
             "type": "string",
-            "minLength": 2
+            "minLength": 2,
+            "pattern": "\\S"
           },
           "venue": {
             "type": "string",
-            "minLength": 2
+            "minLength": 2,
+            "pattern": "\\S"
           },
           "doi": {
             "type": "string"
@@ -85611,7 +86101,8 @@
         "properties": {
           "bibtex": {
             "type": "string",
-            "minLength": 10
+            "minLength": 10,
+            "pattern": "\\S"
           }
         }
       },
@@ -85671,93 +86162,6 @@
       "capability_fingerprint": "dfa095b0eab9c80ecf9bcbcbb55055013a8c75d21e5031332eaca8d4cea21a81"
     },
     {
-      "tool_id": "research.citation.bibtex_parse",
-      "name": "BibTeX Citation Parser & Completeness Auditor",
-      "version": "1.0.0",
-      "category": "research",
-      "subcategory": "citations",
-      "description": "Parse BibTeX entries into structured citation dictionaries and report missing standard bibliographic fields.",
-      "capability_type": "native",
-      "implementation_status": "verified",
-      "verification_status": "verified",
-      "source_references": [
-        "BibTeX Format Specification"
-      ],
-      "implementation_path": "capabilities.research.tools_ext2:bibtex_parse",
-      "supported_platforms": [
-        "cross_platform"
-      ],
-      "input_schema": {
-        "type": "object",
-        "required": [
-          "bibtex"
-        ],
-        "properties": {
-          "bibtex": {
-            "type": "string",
-            "minLength": 10
-          }
-        }
-      },
-      "output_schema": {
-        "type": "object",
-        "required": [
-          "entry_count",
-          "entries",
-          "incomplete_keys"
-        ],
-        "properties": {
-          "entry_count": {
-            "type": "integer"
-          },
-          "entries": {
-            "type": "array"
-          },
-          "incomplete_keys": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        }
-      },
-      "dependencies": [],
-      "hardware_requirements": {},
-      "network_requirements": {
-        "requires_network": false
-      },
-      "authentication_requirements": {
-        "required": false
-      },
-      "permissions": [
-        "none"
-      ],
-      "side_effects": [],
-      "cost_classification": "local_free",
-      "license": "Apache-2.0",
-      "security_classification": "local_compute",
-      "execution_mode": "in_process",
-      "timeout_seconds": 30,
-      "retry_policy": {
-        "max_retries": 0,
-        "backoff_seconds": 0.5
-      },
-      "cache_policy": {
-        "cacheable": false,
-        "ttl_seconds": 0
-      },
-      "concurrency_policy": {
-        "max_concurrent": 8,
-        "thread_safe": true
-      },
-      "test_cases": [],
-      "benchmark_results": {},
-      "known_limitations": [],
-      "maintainer": "omnicapability-core",
-      "documentation_path": "",
-      "capability_fingerprint": "bd7ced317bf7cd772b7521f30d47bc42448fe105809b89470cca0fe5e0840e7d"
-    },
-    {
       "tool_id": "research.citation.id_extract",
       "name": "DOI, arXiv & PMID Identifier Extractor",
       "version": "1.0.0",
@@ -85782,7 +86186,8 @@
         "properties": {
           "text": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -85849,6 +86254,102 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "1e49ff3cc57e678b150770d52d16f6e6b8744b074668f8677408635f1aa79002"
+    },
+    {
+      "tool_id": "research.citation.journal_volume_page_parse",
+      "name": "Academic Journal Volume, Issue & Page-Range Extractor",
+      "version": "1.0.0",
+      "category": "research",
+      "subcategory": "citations",
+      "description": "Parse structured volume, issue, start page, end page, and page extent from citation strings like '14(2): 105-128'.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Bibliographic Volume/Issue/Pagination Parsing"
+      ],
+      "implementation_path": "capabilities.research.tools_ext2:journal_volume_page_parse",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "citation_ref"
+        ],
+        "properties": {
+          "citation_ref": {
+            "type": "string",
+            "minLength": 5,
+            "pattern": "\\S"
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "volume",
+          "issue",
+          "page_start",
+          "page_end",
+          "page_count"
+        ],
+        "properties": {
+          "volume": {
+            "type": "string"
+          },
+          "issue": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "page_start": {
+            "type": "integer"
+          },
+          "page_end": {
+            "type": "integer"
+          },
+          "page_count": {
+            "type": "integer"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "a71d9a273449c6cff18d13b416a22ea40eefbfcd0d4ee7aa79a4ef0d32ad05a3"
     },
     {
       "tool_id": "research.citation.ris_export_format",
@@ -85977,10 +86478,14 @@
             "type": "integer"
           },
           "title": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "venue": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "doi": {
             "type": "string"
@@ -86066,7 +86571,8 @@
         "properties": {
           "bibtex": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -86147,7 +86653,8 @@
         "properties": {
           "claim": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           },
           "sources": {
             "type": "array",
@@ -86247,7 +86754,9 @@
         ],
         "properties": {
           "doi": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -86335,7 +86844,8 @@
         "properties": {
           "ris_text": {
             "type": "string",
-            "minLength": 15
+            "minLength": 15,
+            "pattern": "\\S"
           }
         }
       },
@@ -86503,7 +87013,8 @@
         "properties": {
           "arxiv_id": {
             "type": "string",
-            "minLength": 7
+            "minLength": 7,
+            "pattern": "\\S"
           }
         }
       },
@@ -86591,7 +87102,8 @@
         "properties": {
           "author_field": {
             "type": "string",
-            "minLength": 3
+            "minLength": 3,
+            "pattern": "\\S"
           }
         }
       },
@@ -86759,7 +87271,8 @@
         "properties": {
           "doi_input": {
             "type": "string",
-            "minLength": 7
+            "minLength": 7,
+            "pattern": "\\S"
           }
         }
       },
@@ -86843,7 +87356,8 @@
         "properties": {
           "isbn": {
             "type": "string",
-            "minLength": 10
+            "minLength": 10,
+            "pattern": "\\S"
           }
         }
       },
@@ -86927,7 +87441,8 @@
         "properties": {
           "orcid": {
             "type": "string",
-            "minLength": 16
+            "minLength": 16,
+            "pattern": "\\S"
           }
         }
       },
@@ -87099,7 +87614,8 @@
         "properties": {
           "objective_text": {
             "type": "string",
-            "minLength": 3
+            "minLength": 3,
+            "pattern": "\\S"
           }
         }
       },
@@ -87276,11 +87792,13 @@
         "properties": {
           "claim_a": {
             "type": "string",
-            "minLength": 3
+            "minLength": 3,
+            "pattern": "\\S"
           },
           "claim_b": {
             "type": "string",
-            "minLength": 3
+            "minLength": 3,
+            "pattern": "\\S"
           }
         }
       },
@@ -87464,7 +87982,8 @@
         "properties": {
           "text": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           },
           "concepts": {
             "type": "array",
@@ -87551,7 +88070,9 @@
         ],
         "properties": {
           "text": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "concepts": {
             "type": "array",
@@ -87634,7 +88155,8 @@
         "properties": {
           "text": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -87803,7 +88325,8 @@
         "properties": {
           "query": {
             "type": "string",
-            "minLength": 2
+            "minLength": 2,
+            "pattern": "\\S"
           },
           "passages": {
             "type": "array",
@@ -87865,95 +88388,6 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "748642c891fcb02ea32e00ce0a831058ef3e0887f06a24f3ad9b8a39c8be6dfe"
-    },
-    {
-      "tool_id": "research.knowledge_synthesis.cohens_d_two_sample",
-      "name": "Two-Sample Pooled Cohen's d & Hedges' g Effect Size Calculator",
-      "version": "1.0.0",
-      "category": "research",
-      "subcategory": "knowledge_synthesis",
-      "description": "Compute pooled standard deviation, Cohen's d, Hedges' g small-sample bias correction, and qualitative magnitude.",
-      "capability_type": "native",
-      "implementation_status": "verified",
-      "verification_status": "verified",
-      "source_references": [
-        "Cohen (1988) Statistical Power Analysis"
-      ],
-      "implementation_path": "capabilities.research.tools_phase10:cohens_d_two_sample",
-      "supported_platforms": [
-        "cross_platform"
-      ],
-      "input_schema": {
-        "type": "object",
-        "required": [
-          "group_a",
-          "group_b"
-        ],
-        "properties": {
-          "group_a": {
-            "type": "array",
-            "minItems": 2
-          },
-          "group_b": {
-            "type": "array",
-            "minItems": 2
-          }
-        }
-      },
-      "output_schema": {
-        "type": "object",
-        "required": [
-          "cohens_d",
-          "hedges_g",
-          "magnitude"
-        ],
-        "properties": {
-          "cohens_d": {
-            "type": "number"
-          },
-          "hedges_g": {
-            "type": "number"
-          },
-          "magnitude": {
-            "type": "string"
-          }
-        }
-      },
-      "dependencies": [],
-      "hardware_requirements": {},
-      "network_requirements": {
-        "requires_network": false
-      },
-      "authentication_requirements": {
-        "required": false
-      },
-      "permissions": [
-        "none"
-      ],
-      "side_effects": [],
-      "cost_classification": "local_free",
-      "license": "Apache-2.0",
-      "security_classification": "local_compute",
-      "execution_mode": "in_process",
-      "timeout_seconds": 30,
-      "retry_policy": {
-        "max_retries": 0,
-        "backoff_seconds": 0.5
-      },
-      "cache_policy": {
-        "cacheable": false,
-        "ttl_seconds": 0
-      },
-      "concurrency_policy": {
-        "max_concurrent": 8,
-        "thread_safe": true
-      },
-      "test_cases": [],
-      "benchmark_results": {},
-      "known_limitations": [],
-      "maintainer": "omnicapability-core",
-      "documentation_path": "",
-      "capability_fingerprint": "1c1158353256408413f6eda2312892713de85ad1c6a8531800eb12cd1cd3a782"
     },
     {
       "tool_id": "research.knowledge_synthesis.fixed_effect_meta_analysis",
@@ -88049,6 +88483,90 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "1c1de23a01d9f7e6147d28ca55f1043370c33f56dc5f317fcad4cfee519eace7"
+    },
+    {
+      "tool_id": "research.knowledge_synthesis.fleiss_kappa_multirater",
+      "name": "Multi-Rater Fleiss' Kappa Nominal Inter-Annotator Agreement",
+      "version": "1.0.0",
+      "category": "research",
+      "subcategory": "knowledge_synthesis",
+      "description": "Compute Fleiss' Kappa agreement coefficient across N subjects rated independently by K raters into C categories.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Fleiss (1971) Measuring Nominal Scale Agreement Among Many Raters"
+      ],
+      "implementation_path": "capabilities.research.tools_phase10:fleiss_kappa_multirater",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "count_matrix"
+        ],
+        "properties": {
+          "count_matrix": {
+            "type": "array",
+            "minItems": 2
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "fleiss_kappa",
+          "observed_agreement",
+          "expected_agreement"
+        ],
+        "properties": {
+          "fleiss_kappa": {
+            "type": "number"
+          },
+          "observed_agreement": {
+            "type": "number"
+          },
+          "expected_agreement": {
+            "type": "number"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "2436b0446ab3cd2f7143b0e448bbc78b8ce2ff00960a5835d9bbf665b5024e66"
     },
     {
       "tool_id": "research.knowledge_synthesis.jaccard_keyword_cluster",
@@ -88259,6 +88777,7 @@
         "properties": {
           "prerequisites": {
             "type": "object",
+            "minProperties": 1,
             "additionalProperties": {
               "type": "array",
               "items": {
@@ -88345,7 +88864,8 @@
         "properties": {
           "correct_option": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "response_counts": {
             "type": "object"
@@ -88814,7 +89334,8 @@
         "properties": {
           "objective": {
             "type": "string",
-            "minLength": 4
+            "minLength": 4,
+            "pattern": "\\S"
           }
         }
       },
@@ -88894,7 +89415,8 @@
         "properties": {
           "markdown": {
             "type": "string",
-            "minLength": 8
+            "minLength": 8,
+            "pattern": "\\S"
           }
         }
       },
@@ -89139,7 +89661,8 @@
         "properties": {
           "text": {
             "type": "string",
-            "minLength": 15
+            "minLength": 15,
+            "pattern": "\\S"
           },
           "min_chars": {
             "type": "integer",
@@ -89313,6 +89836,7 @@
         "properties": {
           "claims": {
             "type": "array",
+            "minItems": 1,
             "items": {
               "type": "object",
               "required": [
@@ -90387,7 +90911,8 @@
         "properties": {
           "text": {
             "type": "string",
-            "minLength": 10
+            "minLength": 10,
+            "pattern": "\\S"
           },
           "max_sentences": {
             "type": "integer",
@@ -90472,7 +90997,8 @@
         "properties": {
           "help_text": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -90552,7 +91078,8 @@
         "properties": {
           "source": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -90639,7 +91166,9 @@
         ],
         "properties": {
           "source": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -90723,7 +91252,8 @@
         "properties": {
           "source": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -90807,6 +91337,7 @@
         "properties": {
           "files": {
             "type": "object",
+            "minProperties": 1,
             "additionalProperties": {
               "type": "string"
             }
@@ -90889,7 +91420,8 @@
         "properties": {
           "source": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -90977,6 +91509,7 @@
         "properties": {
           "files": {
             "type": "object",
+            "minProperties": 1,
             "additionalProperties": {
               "type": "string"
             }
@@ -91065,10 +91598,13 @@
         "properties": {
           "source": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "env_example_text": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -91161,7 +91697,8 @@
         "properties": {
           "source": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -91253,7 +91790,8 @@
         "properties": {
           "source": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -91350,7 +91888,8 @@
         "properties": {
           "source": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -91430,7 +91969,8 @@
         "properties": {
           "source": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -91510,7 +92050,8 @@
         "properties": {
           "source": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           },
           "max_allowed": {
             "type": "integer",
@@ -91599,7 +92140,8 @@
         "properties": {
           "source": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -91686,7 +92228,8 @@
         "properties": {
           "source": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -91770,7 +92313,8 @@
         "properties": {
           "source": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -91854,7 +92398,8 @@
         "properties": {
           "source": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -91934,7 +92479,8 @@
         "properties": {
           "source": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -92014,7 +92560,8 @@
         "properties": {
           "source": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -92173,7 +92720,8 @@
         "properties": {
           "source": {
             "type": "string",
-            "minLength": 10
+            "minLength": 10,
+            "pattern": "\\S"
           }
         }
       },
@@ -92257,7 +92805,8 @@
         "properties": {
           "source": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -92337,7 +92886,8 @@
         "properties": {
           "source": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -92417,7 +92967,8 @@
         "properties": {
           "source": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -92673,7 +93224,8 @@
         "properties": {
           "table_name": {
             "type": "string",
-            "minLength": 2
+            "minLength": 2,
+            "pattern": "\\S"
           },
           "columns": {
             "type": "object"
@@ -92844,7 +93396,8 @@
         "properties": {
           "prefix": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "routes": {
             "type": "array",
@@ -92941,7 +93494,8 @@
         "properties": {
           "class_name": {
             "type": "string",
-            "minLength": 2
+            "minLength": 2,
+            "pattern": "\\S"
           },
           "sample": {
             "type": "object"
@@ -93112,7 +93666,8 @@
         "properties": {
           "script": {
             "type": "string",
-            "minLength": 2
+            "minLength": 2,
+            "pattern": "\\S"
           },
           "shell": {
             "type": "string",
@@ -93199,7 +93754,8 @@
         "properties": {
           "source": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -93287,7 +93843,8 @@
         "properties": {
           "source": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -93375,7 +93932,8 @@
         "properties": {
           "source": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -93467,7 +94025,8 @@
         "properties": {
           "ddl_sql": {
             "type": "string",
-            "minLength": 10
+            "minLength": 10,
+            "pattern": "\\S"
           }
         }
       },
@@ -93545,7 +94104,8 @@
         "properties": {
           "version": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "commits": {
             "type": "array",
@@ -93632,7 +94192,8 @@
         "properties": {
           "codeowners_text": {
             "type": "string",
-            "minLength": 3
+            "minLength": 3,
+            "pattern": "\\S"
           },
           "paths": {
             "type": "array",
@@ -93802,7 +94363,8 @@
         "properties": {
           "gitignore_text": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -93886,7 +94448,8 @@
         "properties": {
           "license_text": {
             "type": "string",
-            "minLength": 10
+            "minLength": 10,
+            "pattern": "\\S"
           }
         }
       },
@@ -93968,7 +94531,8 @@
         "properties": {
           "current_version": {
             "type": "string",
-            "pattern": "^\\d+\\.\\d+\\.\\d+$"
+            "pattern": "^\\d+\\.\\d+\\.\\d+$",
+            "minLength": 1
           },
           "commits": {
             "type": "array",
@@ -94328,7 +94892,8 @@
         "properties": {
           "diff_text": {
             "type": "string",
-            "minLength": 10
+            "minLength": 10,
+            "pattern": "\\S"
           }
         }
       },
@@ -94509,7 +95074,8 @@
         "properties": {
           "coverage_xml": {
             "type": "string",
-            "minLength": 10
+            "minLength": 10,
+            "pattern": "\\S"
           },
           "min_line_pct": {
             "type": "number",
@@ -94679,7 +95245,8 @@
         "properties": {
           "xml_text": {
             "type": "string",
-            "minLength": 10
+            "minLength": 10,
+            "pattern": "\\S"
           }
         }
       },
@@ -94859,10 +95426,14 @@
         ],
         "properties": {
           "before": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "after": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "filename": {
             "type": "string"
@@ -95042,7 +95613,8 @@
         "properties": {
           "source": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -95207,7 +95779,8 @@
         "properties": {
           "traceback_text": {
             "type": "string",
-            "minLength": 15
+            "minLength": 15,
+            "pattern": "\\S"
           }
         }
       },
@@ -95294,7 +95867,8 @@
         "properties": {
           "sdl": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -95381,7 +95955,8 @@
         ],
         "properties": {
           "openapi_doc": {
-            "type": "object"
+            "type": "object",
+            "minProperties": 1
           }
         }
       },
@@ -95469,7 +96044,8 @@
           },
           "secret": {
             "type": "string",
-            "minLength": 4
+            "minLength": 4,
+            "pattern": "\\S"
           },
           "payload": {
             "type": "string"
@@ -95657,7 +96233,8 @@
         "properties": {
           "header": {
             "type": "string",
-            "minLength": 2
+            "minLength": 2,
+            "pattern": "\\S"
           }
         }
       },
@@ -95744,7 +96321,8 @@
         "properties": {
           "set_cookie_header": {
             "type": "string",
-            "minLength": 3
+            "minLength": 3,
+            "pattern": "\\S"
           }
         }
       },
@@ -95911,11 +96489,13 @@
         "properties": {
           "if_none_match": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "current_etag": {
             "type": "string",
-            "minLength": 3
+            "minLength": 3,
+            "pattern": "\\S"
           }
         }
       },
@@ -95995,7 +96575,8 @@
         "properties": {
           "token": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -96259,11 +96840,14 @@
         ],
         "properties": {
           "payload": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "secret": {
             "type": "string",
-            "minLength": 4
+            "minLength": 4,
+            "pattern": "\\S"
           },
           "timestamp_sec": {
             "type": "integer",
@@ -96362,7 +96946,8 @@
         "properties": {
           "html": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -96540,7 +97125,8 @@
         "properties": {
           "css_text": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           },
           "pairs": {
             "type": "array",
@@ -96807,7 +97393,8 @@
         ],
         "properties": {
           "tokens": {
-            "type": "object"
+            "type": "object",
+            "minProperties": 1
           },
           "prefix": {
             "type": "string"
@@ -96890,7 +97477,8 @@
         "properties": {
           "html": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -96971,7 +97559,8 @@
         "properties": {
           "html": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -97053,7 +97642,8 @@
         "properties": {
           "base_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "widths": {
             "type": "array",
@@ -97065,7 +97655,8 @@
           },
           "alt_text": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "ext": {
             "type": "string"
@@ -97236,7 +97827,8 @@
         "properties": {
           "html": {
             "type": "string",
-            "minLength": 8
+            "minLength": 8,
+            "pattern": "\\S"
           }
         }
       },
@@ -97318,7 +97910,8 @@
         "properties": {
           "html": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -97485,7 +98078,8 @@
         "properties": {
           "html": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -97569,7 +98163,8 @@
         "properties": {
           "html": {
             "type": "string",
-            "minLength": 8
+            "minLength": 8,
+            "pattern": "\\S"
           }
         }
       },
@@ -97656,11 +98251,13 @@
         "properties": {
           "srcset": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           },
           "sizes": {
             "type": "string",
-            "minLength": 3
+            "minLength": 3,
+            "pattern": "\\S"
           }
         }
       },
@@ -97744,7 +98341,8 @@
         "properties": {
           "html": {
             "type": "string",
-            "minLength": 10
+            "minLength": 10,
+            "pattern": "\\S"
           }
         }
       },
@@ -98026,11 +98624,13 @@
         "properties": {
           "request_origin": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "request_method": {
             "type": "string",
-            "minLength": 3
+            "minLength": 3,
+            "pattern": "\\S"
           },
           "allowed_origins": {
             "type": "array",
@@ -98316,7 +98916,8 @@
         "properties": {
           "html": {
             "type": "string",
-            "minLength": 10
+            "minLength": 10,
+            "pattern": "\\S"
           }
         }
       },
@@ -98400,7 +99001,8 @@
         ],
         "properties": {
           "page_clusters": {
-            "type": "object"
+            "type": "object",
+            "minProperties": 1
           }
         }
       },
@@ -98493,10 +99095,14 @@
             ]
           },
           "name": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "url": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "description": {
             "type": "string"
@@ -98579,7 +99185,8 @@
         "properties": {
           "html": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -98663,7 +99270,8 @@
         "properties": {
           "html": {
             "type": "string",
-            "minLength": 10
+            "minLength": 10,
+            "pattern": "\\S"
           }
         }
       },
@@ -98751,15 +99359,18 @@
         "properties": {
           "robots_txt": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           },
           "user_agent": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -98842,10 +99453,14 @@
         ],
         "properties": {
           "robots_txt": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "test_path": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "user_agent": {
             "type": "string"
@@ -99019,7 +99634,8 @@
         "properties": {
           "url": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -99099,7 +99715,8 @@
         "properties": {
           "css": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           },
           "budget_bytes": {
             "type": "integer",
@@ -99357,7 +99974,8 @@
         "properties": {
           "viewport_content": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -99441,7 +100059,9 @@
         ],
         "properties": {
           "token_scope_str": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "required_scopes": {
             "type": "array",
@@ -99528,7 +100148,8 @@
         "properties": {
           "header_value": {
             "type": "string",
-            "minLength": 4
+            "minLength": 4,
+            "pattern": "\\S"
           }
         }
       },
@@ -99787,10 +100408,13 @@
         "properties": {
           "idempotency_key": {
             "type": "string",
-            "minLength": 4
+            "minLength": 4,
+            "pattern": "\\S"
           },
           "request_body": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "stored_keys": {
             "type": "object"
@@ -99968,7 +100592,8 @@
         "properties": {
           "path_template": {
             "type": "string",
-            "minLength": 2
+            "minLength": 2,
+            "pattern": "\\S"
           },
           "declared_path_params": {
             "type": "array",

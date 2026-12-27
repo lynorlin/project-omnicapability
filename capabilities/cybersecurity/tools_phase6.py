@@ -124,8 +124,10 @@ def sudo_cmd_audit(commands: list[str]) -> dict[str, Any]:
 })
 def cookie_set_parse(set_cookie_header: str) -> dict[str, Any]:
     """Audit raw HTTP Set-Cookie header directives."""
+    if not set_cookie_header.strip():
+        raise ValueError("Set-Cookie header must not be blank.")
     parts = [p.strip() for p in set_cookie_header.split(";") if p.strip()]
-    if "=" not in parts[0]:
+    if not parts or "=" not in parts[0]:
         raise ValueError("Set-Cookie header missing name=value pair.")
     name = parts[0].split("=", 1)[0].strip()
     lower_attrs = [p.lower() for p in parts[1:]]
@@ -154,7 +156,7 @@ def cookie_set_parse(set_cookie_header: str) -> dict[str, Any]:
     "input_schema": {
         "type": "object",
         "required": ["dependencies"],
-        "properties": {"dependencies": {"type": "object"}},
+        "properties": {"dependencies": {"type": "object", "minProperties": 1}},
     },
     "output_schema": {
         "type": "object",

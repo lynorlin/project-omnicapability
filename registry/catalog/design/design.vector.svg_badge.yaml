@@ -22,9 +22,11 @@ input_schema:
     label:
       type: string
       minLength: 1
+      pattern: \S
     value:
       type: string
       minLength: 1
+      pattern: \S
     accent_bg:
       type: string
     accent_fg:

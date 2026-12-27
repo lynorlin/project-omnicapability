@@ -1,47 +1,45 @@
-tool_id: reasoning.search_graphs.dijkstra_shortest_path
-name: Weighted Directed Graph Dijkstra Shortest-Path Solver
+tool_id: cybersecurity.policy_config.x509_san_hostname_match
+name: RFC 6125 X.509 SAN Wildcard DNS Hostname Matcher
 version: 1.0.0
-category: reasoning
-subcategory: search_graphs
-description: Compute shortest non-negative weighted path and total cost from source
-  to target node.
+category: cybersecurity
+subcategory: policy_config
+description: Verify whether a target FQDN matches X.509 Subject Alternative Name DNS
+  patterns obeying single-label wildcard rules.
 capability_type: native
 implementation_status: verified
 verification_status: verified
 source_references:
-- Dijkstra (1959) Single-Source Shortest Path
-implementation_path: capabilities.reasoning.tools_phase10:dijkstra_shortest_path
+- RFC 6125 Representation and Verification of Domain-Based Application Service Identity
+implementation_path: capabilities.cybersecurity.tools_phase9:x509_san_hostname_match
 supported_platforms:
 - cross_platform
 input_schema:
   type: object
   required:
-  - edges
-  - source
-  - target
+  - hostname
+  - san_dns_names
   properties:
-    edges:
+    hostname:
+      type: string
+      minLength: 3
+      pattern: \S
+    san_dns_names:
       type: array
       minItems: 1
-    source:
-      type: string
-      minLength: 1
-    target:
-      type: string
-      minLength: 1
+      items:
+        type: string
 output_schema:
   type: object
   required:
-  - reachable
-  - total_cost
-  - path
+  - matches
+  - matched_san
   properties:
-    reachable:
+    matches:
       type: boolean
-    total_cost:
-      type: number
-    path:
-      type: array
+    matched_san:
+      type:
+      - string
+      - 'null'
 dependencies: []
 hardware_requirements: {}
 network_requirements:
@@ -70,4 +68,4 @@ benchmark_results: {}
 known_limitations: []
 maintainer: omnicapability-core
 documentation_path: ''
-capability_fingerprint: dc023f613cb84a1bfc48969f39b15021fe21e80e6be2af8d90a48df95131ef73
+capability_fingerprint: 344af66926b9954d3d299f506fa51a897a74e35a6d6d96378e7b78a3b9d80542

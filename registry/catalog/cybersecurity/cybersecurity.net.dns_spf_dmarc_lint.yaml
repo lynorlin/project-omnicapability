@@ -22,9 +22,11 @@ input_schema:
     spf_record:
       type: string
       minLength: 5
+      pattern: \S
     dmarc_record:
       type: string
       minLength: 5
+      pattern: \S
 output_schema:
   type: object
   required:

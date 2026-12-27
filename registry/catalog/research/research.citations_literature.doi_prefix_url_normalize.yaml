@@ -21,6 +21,7 @@ input_schema:
     doi_input:
       type: string
       minLength: 7
+      pattern: \S
 output_schema:
   type: object
   required:

@@ -1,50 +1,50 @@
-tool_id: business.planning_analytics.cohort_nrr_bridge_decompose
-name: B2B SaaS ARR Expansion / Contraction / Churn NRR Bridge
+tool_id: business.planning_analytics.arpu_expansion_mix_shift
+name: 'MRR Growth Decomposition: Customer Volume vs ARPU Mix Effect'
 version: 1.0.0
 category: business
 subcategory: planning_analytics
-description: Compute Net Revenue Retention (NRR %) and Gross Revenue Retention (GRR
-  %) from an ARR waterfall bridge.
+description: Decompose total MRR change across periods into customer-count volume
+  delta and per-account ARPU expansion/mix effect.
 capability_type: native
 implementation_status: verified
 verification_status: verified
 source_references:
-- B2B SaaS ARR Retention Waterfall Accounting
-implementation_path: capabilities.business.tools_phase11:cohort_nrr_bridge_decompose
+- SaaS Price-Volume Mix Revenue Decomposition
+implementation_path: capabilities.business.tools_phase10:arpu_expansion_mix_shift
 supported_platforms:
 - cross_platform
 input_schema:
   type: object
   required:
-  - starting_arr
-  - expansion
-  - contraction
-  - churn
+  - prev_customers
+  - prev_arpu
+  - curr_customers
+  - curr_arpu
   properties:
-    starting_arr:
+    prev_customers:
+      type: integer
+      minimum: 1
+    prev_arpu:
       type: number
       exclusiveMinimum: 0
-    expansion:
+    curr_customers:
+      type: integer
+      minimum: 1
+    curr_arpu:
       type: number
-      minimum: 0
-    contraction:
-      type: number
-      minimum: 0
-    churn:
-      type: number
-      minimum: 0
+      exclusiveMinimum: 0
 output_schema:
   type: object
   required:
-  - ending_arr
-  - nrr_pct
-  - grr_pct
+  - mrr_delta
+  - volume_effect
+  - arpu_mix_effect
   properties:
-    ending_arr:
+    mrr_delta:
       type: number
-    nrr_pct:
+    volume_effect:
       type: number
-    grr_pct:
+    arpu_mix_effect:
       type: number
 dependencies: []
 hardware_requirements: {}
@@ -74,4 +74,4 @@ benchmark_results: {}
 known_limitations: []
 maintainer: omnicapability-core
 documentation_path: ''
-capability_fingerprint: f708e7c6da657e418566aeaa2a4ad03eb995681c5485c186e81863ba2df55cbf
+capability_fingerprint: 24fef781598cf62648f470165d1846b6a055479fae5029741832f38e42595e8f

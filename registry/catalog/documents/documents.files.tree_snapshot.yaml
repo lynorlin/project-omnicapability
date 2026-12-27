@@ -21,6 +21,7 @@ input_schema:
     directory:
       type: string
       minLength: 1
+      pattern: \S
     max_depth:
       type: integer
       minimum: 1

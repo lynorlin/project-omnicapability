@@ -109,7 +109,7 @@ def dataset_split(
         "type": "object",
         "required": ["texts"],
         "properties": {
-            "texts": {"type": "array", "items": {"type": "string"}},
+            "texts": {"type": "array", "minItems": 1, "items": {"type": "string"}},
             "threshold": {"type": "number", "minimum": 0.1, "maximum": 1.0},
         },
     },

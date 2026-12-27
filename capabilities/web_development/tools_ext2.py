@@ -25,7 +25,7 @@ from core.runtime.engine import capability_tool
     "input_schema": {
         "type": "object",
         "required": ["openapi_doc"],
-        "properties": {"openapi_doc": {"type": "object"}},
+        "properties": {"openapi_doc": {"type": "object", "minProperties": 1}},
     },
     "output_schema": {
         "type": "object",

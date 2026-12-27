@@ -59,6 +59,47 @@ class ToolHandlerRegistry:
 GLOBAL_TOOL_HANDLERS = ToolHandlerRegistry()
 
 
+_RAW_WHITESPACE_EXEMPT_TOOLS = frozenset({
+    "computer.system.checksum_fnv1a_adler",
+    "cybersecurity.crypto.hmac_sign_verify",
+    "cybersecurity.web.sri_hash_generate",
+    "automation.triggers.webhook_hmac_verify",
+    "documents.archives_hashing.crc32_adler32_file_hash",
+})
+
+
+def _harden_input_schema(tool_id: str, schema: dict[str, Any]) -> dict[str, Any]:
+    """Ensure required string inputs (except raw byte/digest tools) reject blank/whitespace strings."""
+    if not isinstance(schema, dict):
+        return schema
+    props = schema.get("properties")
+    req = set(schema.get("required") or [])
+    if not isinstance(props, dict) or not req:
+        return schema
+    out = dict(schema)
+    new_props: dict[str, Any] = {}
+    exempt = tool_id in _RAW_WHITESPACE_EXEMPT_TOOLS
+    for key, pdef in props.items():
+        if (
+            not exempt
+            and key in req
+            and isinstance(pdef, dict)
+            and pdef.get("type") == "string"
+            and "enum" not in pdef
+            and not pdef.get("allow_whitespace_only", False)
+        ):
+            updated = dict(pdef)
+            if updated.get("minLength", 0) < 1:
+                updated["minLength"] = 1
+            if "pattern" not in updated:
+                updated["pattern"] = r"\S"
+            new_props[key] = updated
+        else:
+            new_props[key] = pdef
+    out["properties"] = new_props
+    return out
+
+
 def capability_tool(spec_data: dict[str, Any]) -> Callable[[Callable[..., dict[str, Any]]], Callable[..., dict[str, Any]]]:
     """Decorator to bind a ToolSpec directly to its executable Python implementation."""
 
@@ -66,6 +107,11 @@ def capability_tool(spec_data: dict[str, Any]) -> Callable[[Callable[..., dict[s
         spec_payload = dict(spec_data)
         if not spec_payload.get("implementation_path"):
             spec_payload["implementation_path"] = f"{fn.__module__}:{fn.__name__}"
+        if "input_schema" in spec_payload:
+            spec_payload["input_schema"] = _harden_input_schema(
+                str(spec_payload.get("tool_id", "")),
+                spec_payload["input_schema"],
+            )
         spec = ToolSpec(**spec_payload)
         GLOBAL_TOOL_HANDLERS.register(spec, fn)
         return fn

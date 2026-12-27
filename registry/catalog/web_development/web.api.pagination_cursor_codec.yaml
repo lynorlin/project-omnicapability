@@ -27,6 +27,7 @@ input_schema:
     secret:
       type: string
       minLength: 4
+      pattern: \S
     payload:
       type: string
     cursor:

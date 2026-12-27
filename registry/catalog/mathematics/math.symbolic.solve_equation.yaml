@@ -22,9 +22,11 @@ input_schema:
     expression:
       type: string
       minLength: 1
+      pattern: \S
     variable:
       type: string
       minLength: 1
+      pattern: \S
 output_schema:
   type: object
   required:

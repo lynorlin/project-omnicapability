@@ -171,14 +171,14 @@ class TestPhase3Ecosystem(unittest.TestCase):
         self.assertEqual(gd["missing_capabilities"], ["sat"])
         self._neg("agents.planning.gap_detect", {"required_capabilities": [], "available_capabilities": []})
 
-        cn = self._ok("automation.schedule.cron_next", {"cron_expr": "0 * * * *", "start_iso": "2026-01-01T10:15:00Z", "count": 2})
-        self.assertEqual(len(cn["next_runs"]), 2)
-        self._neg("automation.schedule.cron_next", {"cron_expr": "* *", "start_iso": "2026-01-01T00:00:00Z"})
+        mwa = self._ok("automation.schedule.maintenance_window_allow", {"timestamp_iso": "2026-01-05T03:00:00Z", "allowed_weekdays": [0, 6], "start_hour_utc": 2, "end_hour_utc": 5})
+        self.assertTrue(mwa["allowed"])
+        self._neg("automation.schedule.maintenance_window_allow", {"timestamp_iso": "   ", "allowed_weekdays": [], "start_hour_utc": 2, "end_hour_utc": 5})
 
-        hm = self._ok("automation.webhook.hmac_verify", {"payload": "body", "secret": "s3cr3t"})
-        hm2 = self._ok("automation.webhook.hmac_verify", {"payload": "body", "secret": "s3cr3t", "expected_hex": hm["signature_hex"]})
-        self.assertTrue(hm2["verified"])
-        self._neg("automation.webhook.hmac_verify", {"payload": "body", "secret": ""})
+        dlr = self._ok("automation.webhook.dead_letter_replay_batch", {"records": [{"delivery_id": "d1", "http_status": 503, "attempts": 2}, {"delivery_id": "d2", "http_status": 400, "attempts": 1}]})
+        self.assertEqual(dlr["replay_ids"], ["d1"])
+        self.assertEqual(dlr["terminal_ids"], ["d2"])
+        self._neg("automation.webhook.dead_letter_replay_batch", {"records": []})
 
         ic = self._ok("automation.reliability.idempotency_check", {"events": [{"idempotency_key": "k1"}, {"idempotency_key": "k2"}], "already_processed": ["k1"]})
         self.assertEqual(ic["accepted_keys"], ["k2"])
@@ -196,9 +196,10 @@ class TestPhase3Ecosystem(unittest.TestCase):
         self.assertEqual(cs["batch_count"], 3)
         self._neg("automation.batch.chunk_split", {"items": [1], "batch_size": 0})
 
-        gm = self._ok("automation.trigger.glob_match", {"paths": ["a/b.py", "a/__pycache__/c.pyc"], "include_globs": ["*.py"]})
-        self.assertEqual(gm["matched_paths"], ["a/b.py"])
-        self._neg("automation.trigger.glob_match", {"paths": [], "include_globs": []})
+        esc = self._ok("automation.trigger.event_schema_required_check", {"event_payload": {"repo": {"name": "omni"}}, "required_paths": ["repo.name", "actor.id"]})
+        self.assertFalse(esc["valid"])
+        self.assertEqual(esc["missing_paths"], ["actor.id"])
+        self._neg("automation.trigger.event_schema_required_check", {"event_payload": {}, "required_paths": []})
 
         fsm = self._ok("automation.workflow.fsm_validate", {"initial_state": "init", "terminal_states": ["done"], "transitions": {"init": {"go": "done"}}, "event_sequence": ["go"]})
         self.assertTrue(fsm["reached_terminal"])
@@ -213,9 +214,10 @@ class TestPhase3Ecosystem(unittest.TestCase):
         self._neg("automation.routing.event_filter", {"event": {}, "routes": []})
 
     def test_research_and_gaming_ext2(self) -> None:
-        bib = self._ok("research.citation.bibtex_parse", {"bibtex": "@article{smith2025,\n  author = {Smith},\n  title = {Paper},\n  year = {2025}\n}"})
-        self.assertEqual(bib["entry_count"], 1)
-        self._neg("research.citation.bibtex_parse", {"bibtex": "invalid bibtex string"})
+        jvp = self._ok("research.citation.journal_volume_page_parse", {"citation_ref": "Journal of Systems 14(2): 105-128"})
+        self.assertEqual(jvp["volume"], "14")
+        self.assertEqual(jvp["page_count"], 24)
+        self._neg("research.citation.journal_volume_page_parse", {"citation_ref": "invalid ref"})
 
         ids = self._ok("research.citation.id_extract", {"text": "See 10.1000/xyz123 and arXiv:2501.12345 and PMID:1234567"})
         self.assertEqual(ids["arxiv_ids"], ["2501.12345"])
@@ -265,9 +267,9 @@ class TestPhase3Ecosystem(unittest.TestCase):
         self.assertTrue(vb["fits_comfortably"])
         self._neg("gaming.gpu.vram_budget", {"width": 100, "height": 100, "texture_pool_mb": 0, "vram_gb": 1})
 
-        ed = self._ok("gaming.input.edpi_cm360", {"dpi": 800, "sensitivity": 1.0})
-        self.assertGreater(ed["cm_per_360"], 10.0)
-        self._neg("gaming.input.edpi_cm360", {"dpi": 10, "sensitivity": 1.0})
+        hn = self._ok("gaming.display.hdr_nits_pq_eotf_nits", {"pq_signal": 0.7518})
+        self.assertAlmostEqual(hn["luminance_nits"], 1000.0, delta=25.0)
+        self._neg("gaming.display.hdr_nits_pq_eotf_nits", {"pq_signal": 1.5})
 
         fv = self._ok("gaming.display.fov_convert", {"fov_degrees": 90, "aspect_width": 16, "aspect_height": 9, "direction": "h_to_v"})
         self.assertAlmostEqual(fv["vertical_fov_deg"], 58.716, places=2)

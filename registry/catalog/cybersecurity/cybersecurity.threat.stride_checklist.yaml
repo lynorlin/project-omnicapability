@@ -20,6 +20,8 @@ input_schema:
   properties:
     component_name:
       type: string
+      minLength: 1
+      pattern: \S
     internet_facing:
       type: boolean
     stores_secrets_or_pii:

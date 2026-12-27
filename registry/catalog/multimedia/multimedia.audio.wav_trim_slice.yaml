@@ -24,9 +24,11 @@ input_schema:
     input_path:
       type: string
       minLength: 1
+      pattern: \S
     output_path:
       type: string
       minLength: 1
+      pattern: \S
     start_sec:
       type: number
       minimum: 0

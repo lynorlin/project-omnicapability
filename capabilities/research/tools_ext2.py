@@ -12,48 +12,51 @@ from core.runtime.engine import capability_tool
 
 
 @capability_tool({
-    "tool_id": "research.citation.bibtex_parse",
-    "name": "BibTeX Citation Parser & Completeness Auditor",
+    "tool_id": "research.citation.journal_volume_page_parse",
+    "name": "Academic Journal Volume, Issue & Page-Range Extractor",
     "version": "1.0.0",
     "category": "research",
     "subcategory": "citations",
-    "description": "Parse BibTeX entries into structured citation dictionaries and report missing standard bibliographic fields.",
+    "description": "Parse structured volume, issue, start page, end page, and page extent from citation strings like '14(2): 105-128'.",
     "implementation_status": "verified",
     "verification_status": "verified",
-    "source_references": ["BibTeX Format Specification"],
+    "source_references": ["Bibliographic Volume/Issue/Pagination Parsing"],
     "cost_classification": "local_free",
     "security_classification": "local_compute",
     "input_schema": {
         "type": "object",
-        "required": ["bibtex"],
-        "properties": {"bibtex": {"type": "string", "minLength": 10}},
+        "required": ["citation_ref"],
+        "properties": {"citation_ref": {"type": "string", "minLength": 5}},
     },
     "output_schema": {
         "type": "object",
-        "required": ["entry_count", "entries", "incomplete_keys"],
+        "required": ["volume", "issue", "page_start", "page_end", "page_count"],
         "properties": {
-            "entry_count": {"type": "integer"},
-            "entries": {"type": "array"},
-            "incomplete_keys": {"type": "array", "items": {"type": "string"}},
+            "volume": {"type": "string"},
+            "issue": {"type": ["string", "null"]},
+            "page_start": {"type": "integer"},
+            "page_end": {"type": "integer"},
+            "page_count": {"type": "integer"},
         },
     },
 })
-def bibtex_parse(bibtex: str) -> dict[str, Any]:
-    """Extract BibTeX records and check required citation fields."""
-    pattern = re.compile(r"@(\w+)\s*\{\s*([^,]+)\s*,(.*?)\n\}", re.DOTALL)
-    field_pat = re.compile(r"(\w+)\s*=\s*(?:\{([^{}]*)\}|\"([^\"]*)\"|(\d+))")
-    entries: list[dict[str, Any]] = []
-    incomplete: list[str] = []
-    for entry_type, key, body in pattern.findall(bibtex):
-        fields: dict[str, str] = {}
-        for fk, v1, v2, v3 in field_pat.findall(body):
-            fields[fk.lower()] = (v1 or v2 or v3).strip()
-        if not all(req in fields for req in ("title", "author", "year")):
-            incomplete.append(key.strip())
-        entries.append({"type": entry_type.lower(), "key": key.strip(), "fields": fields})
-    if not entries:
-        raise ValueError("No valid BibTeX entries found.")
-    return {"entry_count": len(entries), "entries": entries, "incomplete_keys": incomplete}
+def journal_volume_page_parse(citation_ref: str) -> dict[str, Any]:
+    """Extract volume, optional issue, and pagination span from bibliographic citations."""
+    if not citation_ref.strip():
+        raise ValueError("citation_ref must not be blank.")
+    m = re.search(r"\b(\d+)(?:\((\w+)\))?\s*[,:]\s*(?:pp?\.\s*)?(\d+)\s*[-–]\s*(\d+)\b", citation_ref)
+    if not m:
+        raise ValueError("Could not parse volume/page-range pattern.")
+    p1, p2 = int(m.group(3)), int(m.group(4))
+    if p2 < p1:
+        raise ValueError("End page cannot precede start page.")
+    return {
+        "volume": m.group(1),
+        "issue": m.group(2),
+        "page_start": p1,
+        "page_end": p2,
+        "page_count": (p2 - p1) + 1,
+    }
 
 
 @capability_tool({

@@ -146,38 +146,41 @@ def vram_budget(
 
 
 @capability_tool({
-    "tool_id": "gaming.input.edpi_cm360",
-    "name": "Mouse eDPI & cm/360 Sensitivity Converter",
+    "tool_id": "gaming.display.hdr_nits_pq_eotf_nits",
+    "name": "SMPTE ST 2084 HDR10 PQ Signal <-> Display Nits Converter",
     "version": "1.0.0",
     "category": "gaming",
-    "subcategory": "peripherals",
-    "description": "Compute effective DPI (eDPI) and physical centimeters per 360-degree turn from mouse DPI, in-game sensitivity, and yaw.",
+    "subcategory": "telemetry_perf",
+    "description": "Convert HDR10 ST 2084 Perceptual Quantizer signal [0..1] into absolute luminance cd/m^2 nits (up to 10,000).",
     "implementation_status": "verified",
     "verification_status": "verified",
-    "source_references": ["FPS Angular Yaw Kinematics"],
+    "source_references": ["SMPTE ST 2084 HDR10 Perceptual Quantizer EOTF"],
     "cost_classification": "local_free",
     "security_classification": "local_compute",
     "input_schema": {
         "type": "object",
-        "required": ["dpi", "sensitivity"],
-        "properties": {
-            "dpi": {"type": "number", "minimum": 50},
-            "sensitivity": {"type": "number", "minimum": 0.01},
-            "yaw_deg_per_count": {"type": "number", "minimum": 0.001},
-        },
+        "required": ["pq_signal"],
+        "properties": {"pq_signal": {"type": "number", "minimum": 0.0, "maximum": 1.0}},
     },
     "output_schema": {
         "type": "object",
-        "required": ["edpi", "cm_per_360", "inches_per_360"],
-        "properties": {"edpi": {"type": "number"}, "cm_per_360": {"type": "number"}, "inches_per_360": {"type": "number"}},
+        "required": ["luminance_nits", "hdr_tier"],
+        "properties": {"luminance_nits": {"type": "number"}, "hdr_tier": {"type": "string"}},
     },
 })
-def edpi_cm360(dpi: float, sensitivity: float, yaw_deg_per_count: float = 0.022) -> dict[str, Any]:
-    """Calculate FPS sensitivity angular turn distances."""
-    counts_per_360 = 360.0 / (sensitivity * yaw_deg_per_count)
-    inches = counts_per_360 / dpi
-    cm = inches * 2.54
-    return {"edpi": round(dpi * sensitivity, 2), "cm_per_360": round(cm, 3), "inches_per_360": round(inches, 3)}
+def hdr_nits_pq_eotf_nits(pq_signal: float) -> dict[str, Any]:
+    """Evaluate exact SMPTE ST 2084 EOTF converting PQ [0,1] into display cd/m^2."""
+    m1 = 2610.0 / 16384.0
+    m2 = (2523.0 / 4096.0) * 128.0
+    c1 = 3424.0 / 4096.0
+    c2 = (2413.0 / 4096.0) * 32.0
+    c3 = (2392.0 / 4096.0) * 32.0
+    e_inv = pq_signal ** (1.0 / m2)
+    num = max(0.0, e_inv - c1)
+    den = max(1e-12, c2 - c3 * e_inv)
+    nits = 10000.0 * ((num / den) ** (1.0 / m1))
+    tier = "mastering_1000_plus" if nits >= 1000.0 else ("hdr_trueblack_400" if nits >= 400.0 else "sdr_highlight_range")
+    return {"luminance_nits": round(nits, 3), "hdr_tier": tier}
 
 
 @capability_tool({

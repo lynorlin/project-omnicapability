@@ -21,6 +21,7 @@ input_schema:
     source:
       type: string
       minLength: 5
+      pattern: \S
     max_allowed:
       type: integer
       minimum: 1

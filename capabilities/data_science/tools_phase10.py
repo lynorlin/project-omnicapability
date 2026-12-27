@@ -49,46 +49,44 @@ def mahalanobis_1d_robust_mad(values: list[float], threshold: float = 3.5) -> di
 
 
 @capability_tool({
-    "tool_id": "data_science.tabular_formats.json_flatten_dotpath",
-    "name": "Arbitrary Nested JSON Object Dotted-Path Flattener",
+    "tool_id": "data_science.tabular_formats.json_unflatten_dotpath",
+    "name": "Flat Dotted-Key Dictionary to Nested JSON Structure Inverter",
     "version": "1.0.0",
     "category": "data_science",
     "subcategory": "tabular_formats",
-    "description": "Flatten deeply nested JSON dicts and indexed arrays into single-level dotted key dictionaries cleanly.",
+    "description": "Reconstruct nested hierarchical JSON dictionaries cleanly from flat dot-separated key-value dictionaries.",
     "implementation_status": "verified",
     "verification_status": "verified",
-    "source_references": ["Tabular Dotted-Path ETL Flattening"],
+    "source_references": ["Hierarchical Key Unflattening Transformation"],
     "cost_classification": "local_free",
     "security_classification": "local_compute",
     "input_schema": {
         "type": "object",
-        "required": ["payload"],
-        "properties": {"payload": {"type": "object"}},
+        "required": ["flat_map"],
+        "properties": {"flat_map": {"type": "object", "minProperties": 1}},
     },
     "output_schema": {
         "type": "object",
-        "required": ["flattened", "leaf_count"],
-        "properties": {"flattened": {"type": "object"}, "leaf_count": {"type": "integer"}},
+        "required": ["nested", "top_level_keys"],
+        "properties": {"nested": {"type": "object"}, "top_level_keys": {"type": "array"}},
     },
 })
-def json_flatten_dotpath(payload: dict[str, Any]) -> dict[str, Any]:
-    """Flatten nested dicts/lists cleanly into scalar dotpath entries."""
-    if not payload:
-        raise ValueError("payload object must not be empty.")
-    out: dict[str, Any] = {}
-
-    def _walk(obj: Any, prefix: str) -> None:
-        if isinstance(obj, dict):
-            for k, v in obj.items():
-                _walk(v, f"{prefix}.{k}" if prefix else str(k))
-        elif isinstance(obj, list):
-            for i, v in enumerate(obj):
-                _walk(v, f"{prefix}[{i}]")
-        else:
-            out[prefix] = obj
-
-    _walk(payload, "")
-    return {"flattened": out, "leaf_count": len(out)}
+def json_unflatten_dotpath(flat_map: dict[str, Any]) -> dict[str, Any]:
+    """Unflatten dot-separated KV mappings back into nested JSON dicts."""
+    if not flat_map:
+        raise ValueError("flat_map must not be empty.")
+    root: dict[str, Any] = {}
+    for dotted_key, val in flat_map.items():
+        parts = [p for p in str(dotted_key).split(".") if p]
+        if not parts:
+            raise ValueError(f"Invalid empty dotted key: {dotted_key!r}")
+        cur = root
+        for seg in parts[:-1]:
+            if seg not in cur or not isinstance(cur[seg], dict):
+                cur[seg] = {}
+            cur = cur[seg]
+        cur[parts[-1]] = val
+    return {"nested": root, "top_level_keys": sorted(root.keys())}
 
 
 @capability_tool({

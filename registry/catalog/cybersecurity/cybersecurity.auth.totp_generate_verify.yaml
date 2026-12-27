@@ -22,6 +22,7 @@ input_schema:
     secret_base32:
       type: string
       minLength: 8
+      pattern: \S
     timestamp:
       type: integer
       minimum: 0

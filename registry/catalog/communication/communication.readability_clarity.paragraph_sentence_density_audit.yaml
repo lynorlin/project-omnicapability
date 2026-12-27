@@ -21,6 +21,7 @@ input_schema:
     text:
       type: string
       minLength: 10
+      pattern: \S
     max_words_per_para:
       type: integer
       minimum: 20

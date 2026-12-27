@@ -180,40 +180,46 @@ def empty_zero_tree_prune_dry(root_path: str) -> dict[str, Any]:
 
 
 @capability_tool({
-    "tool_id": "computer.system_inspection.ipv4_private_rfc1918_check",
-    "name": "IPv4 RFC1918 / CGNAT / Loopback Address Scope Classifier",
+    "tool_id": "computer.system_inspection.cpu_load_average_saturation",
+    "name": "POSIX 1m/5m/15m Load Average Core Saturation & Trend Classifier",
     "version": "1.0.0",
     "category": "computer",
     "subcategory": "system_inspection",
-    "description": "Classify an IPv4 address string into loopback, rfc1918_private, link_local, cgnat_rfc6598, or public_routable.",
+    "description": "Normalize POSIX 1/5/15-minute load averages by logical CPU cores to classify saturation & workload trend.",
     "implementation_status": "verified",
     "verification_status": "verified",
-    "source_references": ["RFC 1918, RFC 6598 CGNAT & RFC 6890 IPv4 Scope Registry"],
+    "source_references": ["POSIX Load Average Per-Core Runqueue Normalization"],
     "cost_classification": "local_free",
     "security_classification": "local_compute",
     "input_schema": {
         "type": "object",
-        "required": ["ip_str"],
-        "properties": {"ip_str": {"type": "string", "minLength": 7}},
+        "required": ["load_1m", "load_5m", "load_15m", "logical_cores"],
+        "properties": {
+            "load_1m": {"type": "number", "minimum": 0},
+            "load_5m": {"type": "number", "minimum": 0},
+            "load_15m": {"type": "number", "minimum": 0},
+            "logical_cores": {"type": "integer", "minimum": 1},
+        },
     },
     "output_schema": {
         "type": "object",
-        "required": ["ip", "scope", "is_globally_routable"],
-        "properties": {"ip": {"type": "string"}, "scope": {"type": "string"}, "is_globally_routable": {"type": "boolean"}},
+        "required": ["load_per_core_1m", "status", "trend"],
+        "properties": {"load_per_core_1m": {"type": "number"}, "status": {"type": "string"}, "trend": {"type": "string"}},
     },
 })
-def ipv4_private_rfc1918_check(ip_str: str) -> dict[str, Any]:
-    """Classify IPv4 address routing scope cleanly via ipaddress."""
-    addr = ipaddress.IPv4Address(ip_str.strip())
-    cgnat = ipaddress.IPv4Network("100.64.0.0/10")
-    if addr.is_loopback:
-        scope = "loopback"
-    elif addr.is_link_local:
-        scope = "link_local"
-    elif addr in cgnat:
-        scope = "cgnat_rfc6598"
-    elif addr.is_private:
-        scope = "rfc1918_private"
+def cpu_load_average_saturation(
+    load_1m: float,
+    load_5m: float,
+    load_15m: float,
+    logical_cores: int,
+) -> dict[str, Any]:
+    """Evaluate per-core CPU runqueue saturation and rising vs falling trend."""
+    per_core_1 = load_1m / logical_cores
+    status = "overloaded" if per_core_1 >= 1.25 else ("saturated" if per_core_1 >= 0.85 else "healthy")
+    if load_1m > load_5m > load_15m:
+        trend = "rising"
+    elif load_1m < load_5m < load_15m:
+        trend = "draining"
     else:
-        scope = "public_routable"
-    return {"ip": str(addr), "scope": scope, "is_globally_routable": scope == "public_routable"}
+        trend = "steady"
+    return {"load_per_core_1m": round(per_core_1, 3), "status": status, "trend": trend}

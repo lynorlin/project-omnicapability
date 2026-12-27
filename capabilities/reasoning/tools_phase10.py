@@ -11,126 +11,111 @@ from core.runtime.engine import capability_tool
 
 
 @capability_tool({
-    "tool_id": "reasoning.search_graphs.dijkstra_shortest_path",
-    "name": "Weighted Directed Graph Dijkstra Shortest-Path Solver",
+    "tool_id": "reasoning.search_graphs.eulerian_trail_degree_check",
+    "name": "Undirected Graph Eulerian Circuit vs Eulerian Trail Parity Solver",
     "version": "1.0.0",
     "category": "reasoning",
     "subcategory": "search_graphs",
-    "description": "Compute shortest non-negative weighted path and total cost from source to target node.",
+    "description": "Classify undirected multigraph connectivity and odd-degree vertices into eulerian_circuit, eulerian_trail, or none.",
     "implementation_status": "verified",
     "verification_status": "verified",
-    "source_references": ["Dijkstra (1959) Single-Source Shortest Path"],
+    "source_references": ["Euler (1736) Königsberg Bridges Degree Parity Theorem"],
     "cost_classification": "local_free",
     "security_classification": "local_compute",
     "input_schema": {
         "type": "object",
-        "required": ["edges", "source", "target"],
-        "properties": {
-            "edges": {"type": "array", "minItems": 1},
-            "source": {"type": "string", "minLength": 1},
-            "target": {"type": "string", "minLength": 1},
-        },
+        "required": ["edges"],
+        "properties": {"edges": {"type": "array", "minItems": 1}},
     },
     "output_schema": {
         "type": "object",
-        "required": ["reachable", "total_cost", "path"],
-        "properties": {"reachable": {"type": "boolean"}, "total_cost": {"type": "number"}, "path": {"type": "array"}},
+        "required": ["classification", "odd_degree_nodes", "is_connected"],
+        "properties": {"classification": {"type": "string"}, "odd_degree_nodes": {"type": "array"}, "is_connected": {"type": "boolean"}},
     },
 })
-def dijkstra_shortest_path(edges: list[dict[str, Any]], source: str, target: str) -> dict[str, Any]:
-    """Find minimum-weight path via priority-queue Dijkstra."""
-    src, dst = source.strip(), target.strip()
-    if not src or not dst:
-        raise ValueError("source and target must not be blank.")
-    adj: dict[str, list[tuple[str, float]]] = defaultdict(list)
-    for e in edges:
-        if not isinstance(e, dict) or not {"from", "to", "weight"} <= e.keys():
-            raise ValueError("Each edge requires from, to, weight.")
-        w = float(e["weight"])
-        if w < 0:
-            raise ValueError("Dijkstra requires non-negative edge weights.")
-        adj[str(e["from"])].append((str(e["to"]), w))
-    dist: dict[str, float] = {src: 0.0}
-    prev: dict[str, str] = {}
-    pq: list[tuple[float, str]] = [(0.0, src)]
-    while pq:
-        d, u = heapq.heappop(pq)
-        if d > dist.get(u, math.inf):
-            continue
-        if u == dst:
-            break
-        for v, w in adj[u]:
-            nd = d + w
-            if nd < dist.get(v, math.inf):
-                dist[v] = nd
-                prev[v] = u
-                heapq.heappush(pq, (nd, v))
-    if dst not in dist:
-        return {"reachable": False, "total_cost": -1.0, "path": []}
-    path = []
-    cur: str | None = dst
-    while cur is not None:
-        path.append(cur)
-        cur = prev.get(cur)
-    path.reverse()
-    return {"reachable": True, "total_cost": round(dist[dst], 6), "path": path}
+def eulerian_trail_degree_check(edges: list[list[str]]) -> dict[str, Any]:
+    """Determine Eulerian circuit or open trail existence by BFS connectivity + degree parity."""
+    if not edges:
+        raise ValueError("edges must not be empty.")
+    adj: dict[str, list[str]] = defaultdict(list)
+    deg: dict[str, int] = defaultdict(int)
+    for pair in edges:
+        if not isinstance(pair, (list, tuple)) or len(pair) != 2:
+            raise ValueError("Each edge must be [u, v].")
+        u, v = str(pair[0]), str(pair[1])
+        adj[u].append(v)
+        adj[v].append(u)
+        deg[u] += 1
+        deg[v] += 1
+    start = next(iter(adj))
+    seen = {start}
+    stack = [start]
+    while stack:
+        cur = stack.pop()
+        for nxt in adj[cur]:
+            if nxt not in seen:
+                seen.add(nxt)
+                stack.append(nxt)
+    connected = len(seen) == len(adj)
+    odd = sorted(n for n, d in deg.items() if d % 2 == 1)
+    if not connected:
+        cls = "disconnected"
+    elif len(odd) == 0:
+        cls = "eulerian_circuit"
+    elif len(odd) == 2:
+        cls = "eulerian_trail"
+    else:
+        cls = "none"
+    return {"classification": cls, "odd_degree_nodes": odd, "is_connected": connected}
 
 
 @capability_tool({
-    "tool_id": "reasoning.constraints_lp.knapsack_zero_one_dp",
-    "name": "Exact 0/1 Knapsack Dynamic Programming Optimizer",
+    "tool_id": "reasoning.constraints_lp.fractional_knapsack_greedy",
+    "name": "Continuous Fractional Knapsack Value-Density Upper-Bound Solver",
     "version": "1.0.0",
     "category": "reasoning",
     "subcategory": "constraints_lp",
-    "description": "Solve integer-weight 0/1 knapsack maximization exactly via dynamic programming with item reconstruction.",
+    "description": "Solve LP relaxation continuous Fractional Knapsack via greedy value/weight sorting with exact split item fraction.",
     "implementation_status": "verified",
     "verification_status": "verified",
-    "source_references": ["0/1 Knapsack Combinatorial Optimization"],
+    "source_references": ["Dantzig Fractional Knapsack LP Relaxation Optimal Greedy"],
     "cost_classification": "local_free",
     "security_classification": "local_compute",
     "input_schema": {
         "type": "object",
         "required": ["items", "capacity"],
-        "properties": {"items": {"type": "array", "minItems": 1}, "capacity": {"type": "integer", "minimum": 1, "maximum": 5000}},
+        "properties": {"items": {"type": "array", "minItems": 1}, "capacity": {"type": "number", "exclusiveMinimum": 0}},
     },
     "output_schema": {
         "type": "object",
-        "required": ["max_value", "total_weight", "selected_names"],
-        "properties": {"max_value": {"type": "number"}, "total_weight": {"type": "integer"}, "selected_names": {"type": "array"}},
+        "required": ["max_fractional_value", "allocations"],
+        "properties": {"max_fractional_value": {"type": "number"}, "allocations": {"type": "array"}},
     },
 })
-def knapsack_zero_one_dp(items: list[dict[str, Any]], capacity: int) -> dict[str, Any]:
-    """Solve exact 0/1 knapsack via 2D DP table."""
-    if not items:
-        raise ValueError("items must be non-empty.")
+def fractional_knapsack_greedy(items: list[dict[str, Any]], capacity: float) -> dict[str, Any]:
+    """Compute optimal fractional item allocations maximizing continuous knapsack value."""
+    if not items or capacity <= 0:
+        raise ValueError("items must be non-empty and capacity > 0.")
     parsed = []
     for it in items:
         if not isinstance(it, dict) or not {"name", "weight", "value"} <= it.keys():
             raise ValueError("Each item requires name, weight, value.")
-        w = int(it["weight"])
-        v = float(it["value"])
+        w, v = float(it["weight"]), float(it["value"])
         if w <= 0 or v < 0:
-            raise ValueError("Item weight must be > 0 and value >= 0.")
-        parsed.append((str(it["name"]), w, v))
-    n = len(parsed)
-    dp = [[0.0] * (capacity + 1) for _ in range(n + 1)]
-    for i in range(1, n + 1):
-        _, w, v = parsed[i - 1]
-        for c in range(capacity + 1):
-            dp[i][c] = dp[i - 1][c]
-            if w <= c:
-                dp[i][c] = max(dp[i][c], dp[i - 1][c - w] + v)
-    selected: list[str] = []
-    c = capacity
-    used_w = 0
-    for i in range(n, 0, -1):
-        if dp[i][c] != dp[i - 1][c]:
-            name, w, _ = parsed[i - 1]
-            selected.append(name)
-            c -= w
-            used_w += w
-    selected.reverse()
-    return {"max_value": round(dp[n][capacity], 4), "total_weight": used_w, "selected_names": selected}
+            raise ValueError("weight must be > 0 and value >= 0.")
+        parsed.append((str(it["name"]), w, v, v / w))
+    parsed.sort(key=lambda r: r[3], reverse=True)
+    rem = float(capacity)
+    tot_val = 0.0
+    allocs = []
+    for name, w, v, _ in parsed:
+        if rem <= 1e-12:
+            break
+        frac = min(1.0, rem / w)
+        tot_val += v * frac
+        rem -= w * frac
+        allocs.append({"name": name, "fraction": round(frac, 4), "value_taken": round(v * frac, 4)})
+    return {"max_fractional_value": round(tot_val, 4), "allocations": allocs}
 
 
 @capability_tool({

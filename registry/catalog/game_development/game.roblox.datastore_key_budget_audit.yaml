@@ -22,6 +22,7 @@ input_schema:
     key:
       type: string
       minLength: 1
+      pattern: \S
     payload: {}
 output_schema:
   type: object

@@ -23,6 +23,7 @@ input_schema:
       type: object
     schema:
       type: object
+      minProperties: 1
 output_schema:
   type: object
   required:

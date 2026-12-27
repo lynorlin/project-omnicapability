@@ -1,41 +1,45 @@
-tool_id: automation.webhook.hmac_verify
-name: Webhook HMAC-SHA256 Signer & Verifier
+tool_id: automation.webhook.dead_letter_replay_batch
+name: Webhook Dead-Letter Queue HTTP Status Replay Classifier
 version: 1.0.0
 category: automation
 subcategory: triggers_webhooks
-description: Compute and constant-time verify an HMAC-SHA256 webhook signature over
-  a raw payload body.
+description: Partition dead-lettered webhook delivery records into retryable transient
+  vs terminal failure queues ordered by age.
 capability_type: native
 implementation_status: verified
 verification_status: verified
 source_references:
-- RFC 2104 HMAC Constant-Time Verification
-implementation_path: capabilities.automation.tools_ext2:hmac_verify
+- Webhook DLQ Transient vs Terminal Triage
+implementation_path: capabilities.automation.tools_ext2:dead_letter_replay_batch
 supported_platforms:
 - cross_platform
 input_schema:
   type: object
   required:
-  - payload
-  - secret
+  - records
   properties:
-    payload:
-      type: string
-    secret:
-      type: string
-      minLength: 1
-    expected_hex:
-      type: string
+    records:
+      type: array
+      minItems: 1
+      items:
+        type: object
+        required:
+        - delivery_id
+        - http_status
+        - attempts
+    max_attempts:
+      type: integer
+      minimum: 1
 output_schema:
   type: object
   required:
-  - signature_hex
-  - verified
+  - replay_ids
+  - terminal_ids
   properties:
-    signature_hex:
-      type: string
-    verified:
-      type: boolean
+    replay_ids:
+      type: array
+    terminal_ids:
+      type: array
 dependencies: []
 hardware_requirements: {}
 network_requirements:
@@ -64,4 +68,4 @@ benchmark_results: {}
 known_limitations: []
 maintainer: omnicapability-core
 documentation_path: ''
-capability_fingerprint: a657bccbdd8e2520a601e97e253d130d1002f6dadffba5ff92283f9c737a9be2
+capability_fingerprint: ae0e55a645fb867da658e15f62070c8bd4539c06e3c95bf3894bd2698dec9f9a

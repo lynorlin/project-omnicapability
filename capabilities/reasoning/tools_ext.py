@@ -87,7 +87,7 @@ def topsis_rank(
     "input_schema": {
         "type": "object",
         "required": ["tree"],
-        "properties": {"tree": {"type": "object"}, "maximizing": {"type": "boolean"}},
+        "properties": {"tree": {"type": "object", "minProperties": 1}, "maximizing": {"type": "boolean"}},
     },
     "output_schema": {
         "type": "object",
@@ -269,7 +269,7 @@ def horn_forward_chain(facts: list[str], rules: list[dict[str, Any]], query: str
         "type": "object",
         "required": ["adjacency"],
         "properties": {
-            "adjacency": {"type": "object", "additionalProperties": {"type": "array", "items": {"type": "string"}}}
+            "adjacency": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "array", "items": {"type": "string"}}}
         },
     },
     "output_schema": {

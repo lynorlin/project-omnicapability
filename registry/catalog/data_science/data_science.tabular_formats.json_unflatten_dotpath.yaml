@@ -1,41 +1,36 @@
-tool_id: research.citation.bibtex_parse
-name: BibTeX Citation Parser & Completeness Auditor
+tool_id: data_science.tabular_formats.json_unflatten_dotpath
+name: Flat Dotted-Key Dictionary to Nested JSON Structure Inverter
 version: 1.0.0
-category: research
-subcategory: citations
-description: Parse BibTeX entries into structured citation dictionaries and report
-  missing standard bibliographic fields.
+category: data_science
+subcategory: tabular_formats
+description: Reconstruct nested hierarchical JSON dictionaries cleanly from flat dot-separated
+  key-value dictionaries.
 capability_type: native
 implementation_status: verified
 verification_status: verified
 source_references:
-- BibTeX Format Specification
-implementation_path: capabilities.research.tools_ext2:bibtex_parse
+- Hierarchical Key Unflattening Transformation
+implementation_path: capabilities.data_science.tools_phase10:json_unflatten_dotpath
 supported_platforms:
 - cross_platform
 input_schema:
   type: object
   required:
-  - bibtex
+  - flat_map
   properties:
-    bibtex:
-      type: string
-      minLength: 10
+    flat_map:
+      type: object
+      minProperties: 1
 output_schema:
   type: object
   required:
-  - entry_count
-  - entries
-  - incomplete_keys
+  - nested
+  - top_level_keys
   properties:
-    entry_count:
-      type: integer
-    entries:
+    nested:
+      type: object
+    top_level_keys:
       type: array
-    incomplete_keys:
-      type: array
-      items:
-        type: string
 dependencies: []
 hardware_requirements: {}
 network_requirements:
@@ -64,4 +59,4 @@ benchmark_results: {}
 known_limitations: []
 maintainer: omnicapability-core
 documentation_path: ''
-capability_fingerprint: bd7ced317bf7cd772b7521f30d47bc42448fe105809b89470cca0fe5e0840e7d
+capability_fingerprint: 86cd1d505528ced408b3996b1150cd60e7e526df8fcabdf4d189ae47f386c19a

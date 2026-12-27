@@ -21,6 +21,7 @@ input_schema:
     css:
       type: string
       minLength: 5
+      pattern: \S
     budget_bytes:
       type: integer
       minimum: 1024

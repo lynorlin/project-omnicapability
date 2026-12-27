@@ -24,6 +24,7 @@ input_schema:
     task_key:
       type: string
       minLength: 1
+      pattern: \S
     attempt:
       type: integer
       minimum: 0

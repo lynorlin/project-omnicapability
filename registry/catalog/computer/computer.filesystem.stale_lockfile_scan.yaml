@@ -21,6 +21,7 @@ input_schema:
     root_path:
       type: string
       minLength: 1
+      pattern: \S
     max_age_hours:
       type: number
       minimum: 0

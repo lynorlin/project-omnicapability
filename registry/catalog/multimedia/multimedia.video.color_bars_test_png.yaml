@@ -23,6 +23,7 @@ input_schema:
     output_path:
       type: string
       minLength: 1
+      pattern: \S
     width:
       type: integer
       minimum: 160

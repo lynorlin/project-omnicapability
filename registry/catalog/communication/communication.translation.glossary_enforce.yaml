@@ -23,9 +23,11 @@ input_schema:
     source_text:
       type: string
       minLength: 1
+      pattern: \S
     translated_text:
       type: string
       minLength: 1
+      pattern: \S
     protected_terms:
       type: array
       items:

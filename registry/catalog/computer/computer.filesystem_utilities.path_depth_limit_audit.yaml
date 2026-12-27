@@ -22,6 +22,7 @@ input_schema:
     root_path:
       type: string
       minLength: 1
+      pattern: \S
     max_depth:
       type: integer
       minimum: 1

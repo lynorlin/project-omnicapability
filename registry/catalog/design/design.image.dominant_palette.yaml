@@ -21,6 +21,7 @@ input_schema:
     image_path:
       type: string
       minLength: 1
+      pattern: \S
     num_colors:
       type: integer
       minimum: 1

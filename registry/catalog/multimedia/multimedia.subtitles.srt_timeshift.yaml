@@ -22,6 +22,7 @@ input_schema:
     srt_text:
       type: string
       minLength: 5
+      pattern: \S
     offset_ms:
       type: integer
 output_schema:

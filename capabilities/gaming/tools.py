@@ -236,6 +236,7 @@ def ping_jitter_stats(samples_ms: list[float | None]) -> dict[str, Any]:
         "properties": {
             "mods": {
                 "type": "array",
+                "minItems": 1,
                 "items": {
                     "type": "object",
                     "required": ["id"],

@@ -115,6 +115,9 @@ def vram_texture_budget(
     },
 })
 def save_manifest_diff(baseline_dir: str, current_dir: str) -> dict[str, Any]:
+    if not baseline_dir.strip() or not current_dir.strip():
+        raise ValueError("baseline_dir and current_dir must not be blank.")
+
     def scan(root: Path) -> dict[str, str]:
         return {
             p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()

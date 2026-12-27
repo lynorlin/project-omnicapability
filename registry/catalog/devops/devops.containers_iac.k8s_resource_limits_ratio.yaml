@@ -24,15 +24,19 @@ input_schema:
     cpu_request:
       type: string
       minLength: 1
+      pattern: \S
     cpu_limit:
       type: string
       minLength: 1
+      pattern: \S
     memory_request:
       type: string
       minLength: 1
+      pattern: \S
     memory_limit:
       type: string
       minLength: 1
+      pattern: \S
 output_schema:
   type: object
   required:

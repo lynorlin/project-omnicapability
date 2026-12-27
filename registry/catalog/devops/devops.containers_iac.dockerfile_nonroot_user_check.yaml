@@ -21,6 +21,7 @@ input_schema:
     dockerfile_text:
       type: string
       minLength: 10
+      pattern: \S
 output_schema:
   type: object
   required:

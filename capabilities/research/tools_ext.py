@@ -75,6 +75,7 @@ def apa_mla_format(
         "properties": {
             "claims": {
                 "type": "array",
+                "minItems": 1,
                 "items": {
                     "type": "object",
                     "required": ["source_id", "metric", "value"],
@@ -124,7 +125,7 @@ def contradiction_numeric(claims: list[dict[str, Any]], tolerance_pct: float = 5
         "type": "object",
         "required": ["prerequisites"],
         "properties": {
-            "prerequisites": {"type": "object", "additionalProperties": {"type": "array", "items": {"type": "string"}}}
+            "prerequisites": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "array", "items": {"type": "string"}}}
         },
     },
     "output_schema": {

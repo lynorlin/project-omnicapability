@@ -188,6 +188,8 @@ def redact_terms(text: str, terms: list[str], mask: str = "[REDACTED]") -> dict[
     },
 })
 def directory_tree_snapshot(directory: str, max_depth: int = 3) -> dict[str, Any]:
+    if not directory.strip():
+        raise ValueError("directory must not be blank.")
     root = Path(directory).resolve()
     if not root.is_dir():
         raise FileNotFoundError(f"Directory not found: {directory}")

@@ -138,7 +138,7 @@ def webhook_hmac_verify(payload: str, secret: str, signature: str = "") -> dict[
         "type": "object",
         "required": ["dependencies"],
         "properties": {
-            "dependencies": {"type": "object", "additionalProperties": {"type": "array", "items": {"type": "string"}}}
+            "dependencies": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "array", "items": {"type": "string"}}}
         },
     },
     "output_schema": {
@@ -285,6 +285,7 @@ def chunk_partition(items: list[Any], chunk_size: int) -> dict[str, Any]:
         "properties": {
             "jobs": {
                 "type": "array",
+                "minItems": 1,
                 "items": {
                     "type": "object",
                     "required": ["id", "priority", "wait_minutes"],

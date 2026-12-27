@@ -22,9 +22,11 @@ input_schema:
     start_date:
       type: string
       minLength: 10
+      pattern: \S
     end_date:
       type: string
       minLength: 10
+      pattern: \S
     holidays:
       type: array
       items:

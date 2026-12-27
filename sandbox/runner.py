@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-import concurrent.futures
 import json
 import os
 import subprocess
 import sys
+import threading
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -100,17 +100,30 @@ def run_callable_with_timeout(
     kwargs: dict[str, Any],
     timeout_seconds: int = 30,
 ) -> tuple[Any, float]:
-    """Execute a Python tool callable with explicit timeout enforcement and timing."""
+    """Execute a Python tool callable with explicit non-blocking timeout enforcement and timing."""
     start = time.perf_counter()
-    with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
-        future = pool.submit(fn, **kwargs)
+    if timeout_seconds <= 0:
+        raise SandboxTimeoutError(f"Tool callable timed out after {timeout_seconds}s")
+    done = threading.Event()
+    box: list[Any] = []
+    err: list[BaseException] = []
+
+    def _target() -> None:
         try:
-            result = future.result(timeout=timeout_seconds)
-        except concurrent.futures.TimeoutError as exc:
-            future.cancel()
-            raise SandboxTimeoutError(f"Tool callable timed out after {timeout_seconds}s") from exc
+            box.append(fn(**kwargs))
+        except BaseException as exc:
+            err.append(exc)
+        finally:
+            done.set()
+
+    worker = threading.Thread(target=_target, daemon=True)
+    worker.start()
+    if not done.wait(timeout=timeout_seconds):
+        raise SandboxTimeoutError(f"Tool callable timed out after {timeout_seconds}s")
+    if err:
+        raise err[0]
     duration_ms = round((time.perf_counter() - start) * 1000.0, 3)
-    return result, duration_ms
+    return box[0], duration_ms
 
 
 def run_python_worker_subprocess(

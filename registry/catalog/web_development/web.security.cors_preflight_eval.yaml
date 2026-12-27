@@ -24,9 +24,11 @@ input_schema:
     request_origin:
       type: string
       minLength: 1
+      pattern: \S
     request_method:
       type: string
       minLength: 3
+      pattern: \S
     allowed_origins:
       type: array
       items:

@@ -92,45 +92,49 @@ def bloom_verb_taxonomy_tag(objective: str) -> dict[str, Any]:
 
 
 @capability_tool({
-    "tool_id": "research.knowledge_synthesis.cohens_d_two_sample",
-    "name": "Two-Sample Pooled Cohen's d & Hedges' g Effect Size Calculator",
+    "tool_id": "research.knowledge_synthesis.fleiss_kappa_multirater",
+    "name": "Multi-Rater Fleiss' Kappa Nominal Inter-Annotator Agreement",
     "version": "1.0.0",
     "category": "research",
     "subcategory": "knowledge_synthesis",
-    "description": "Compute pooled standard deviation, Cohen's d, Hedges' g small-sample bias correction, and qualitative magnitude.",
+    "description": "Compute Fleiss' Kappa agreement coefficient across N subjects rated independently by K raters into C categories.",
     "implementation_status": "verified",
     "verification_status": "verified",
-    "source_references": ["Cohen (1988) Statistical Power Analysis"],
+    "source_references": ["Fleiss (1971) Measuring Nominal Scale Agreement Among Many Raters"],
     "cost_classification": "local_free",
     "security_classification": "local_compute",
     "input_schema": {
         "type": "object",
-        "required": ["group_a", "group_b"],
-        "properties": {"group_a": {"type": "array", "minItems": 2}, "group_b": {"type": "array", "minItems": 2}},
+        "required": ["count_matrix"],
+        "properties": {"count_matrix": {"type": "array", "minItems": 2}},
     },
     "output_schema": {
         "type": "object",
-        "required": ["cohens_d", "hedges_g", "magnitude"],
-        "properties": {"cohens_d": {"type": "number"}, "hedges_g": {"type": "number"}, "magnitude": {"type": "string"}},
+        "required": ["fleiss_kappa", "observed_agreement", "expected_agreement"],
+        "properties": {"fleiss_kappa": {"type": "number"}, "observed_agreement": {"type": "number"}, "expected_agreement": {"type": "number"}},
     },
 })
-def cohens_d_two_sample(group_a: list[float], group_b: list[float]) -> dict[str, Any]:
-    """Compute standardized mean difference effect sizes across two samples."""
-    a, b = [float(x) for x in group_a], [float(x) for x in group_b]
-    if len(a) < 2 or len(b) < 2:
-        raise ValueError("Both samples need >= 2 observations.")
-    ma, mb = sum(a) / len(a), sum(b) / len(b)
-    va = sum((x - ma) ** 2 for x in a) / (len(a) - 1)
-    vb = sum((x - mb) ** 2 for x in b) / (len(b) - 1)
-    pooled = math.sqrt(((len(a) - 1) * va + (len(b) - 1) * vb) / (len(a) + len(b) - 2))
-    if pooled == 0.0:
-        raise ValueError("Pooled standard deviation is zero.")
-    d = (mb - ma) / pooled
-    j = 1.0 - (3.0 / (4.0 * (len(a) + len(b)) - 9.0))
-    g = d * j
-    ad = abs(d)
-    mag = "large" if ad >= 0.8 else ("medium" if ad >= 0.5 else ("small" if ad >= 0.2 else "negligible"))
-    return {"cohens_d": round(d, 5), "hedges_g": round(g, 5), "magnitude": mag}
+def fleiss_kappa_multirater(count_matrix: list[list[int]]) -> dict[str, Any]:
+    """Compute Fleiss' Kappa from N x C category rating count matrix."""
+    n = len(count_matrix)
+    if n < 2 or not count_matrix[0]:
+        raise ValueError("count_matrix must have >= 2 subjects and >= 1 category.")
+    k_cols = len(count_matrix[0])
+    raters_per_subj = [sum(int(c) for c in row) for row in count_matrix]
+    k_r = raters_per_subj[0]
+    if k_r < 2 or any(r != k_r for r in raters_per_subj):
+        raise ValueError("Every subject row must sum to identical rater count >= 2.")
+    p_j = [sum(int(count_matrix[i][j]) for i in range(n)) / (n * k_r) for j in range(k_cols)]
+    pe = sum(p * p for p in p_j)
+    p_i = [
+        (sum(int(c) ** 2 for c in row) - k_r) / (k_r * (k_r - 1))
+        for row in count_matrix
+    ]
+    po = sum(p_i) / n
+    if math.isclose(1.0 - pe, 0.0):
+        raise ValueError("Expected agreement equals 1.0; kappa undefined.")
+    kappa = (po - pe) / (1.0 - pe)
+    return {"fleiss_kappa": round(kappa, 5), "observed_agreement": round(po, 5), "expected_agreement": round(pe, 5)}
 
 
 @capability_tool({

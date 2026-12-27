@@ -22,8 +22,12 @@ input_schema:
   properties:
     expression:
       type: string
+      minLength: 1
+      pattern: \S
     variable:
       type: string
+      minLength: 1
+      pattern: \S
     operation:
       type: string
       enum:

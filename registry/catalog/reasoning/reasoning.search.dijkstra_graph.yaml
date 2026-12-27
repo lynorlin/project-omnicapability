@@ -38,8 +38,12 @@ input_schema:
             minimum: 0
     source:
       type: string
+      minLength: 1
+      pattern: \S
     target:
       type: string
+      minLength: 1
+      pattern: \S
 output_schema:
   type: object
   required:

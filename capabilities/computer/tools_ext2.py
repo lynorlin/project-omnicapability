@@ -124,7 +124,7 @@ def python_inventory(check_packages: list[str] | None = None) -> dict[str, Any]:
     "input_schema": {
         "type": "object",
         "required": ["env_map"],
-        "properties": {"env_map": {"type": "object"}},
+        "properties": {"env_map": {"type": "object", "minProperties": 1}},
     },
     "output_schema": {
         "type": "object",

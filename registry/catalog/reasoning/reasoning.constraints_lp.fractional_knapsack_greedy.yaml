@@ -1,46 +1,40 @@
-tool_id: automation.schedule.cron_next
-name: Cron Expression Next-Run Evaluator
+tool_id: reasoning.constraints_lp.fractional_knapsack_greedy
+name: Continuous Fractional Knapsack Value-Density Upper-Bound Solver
 version: 1.0.0
-category: automation
-subcategory: scheduling
-description: Validate a 5-field cron expression and compute the next N UTC execution
-  timestamps starting from an ISO instant.
+category: reasoning
+subcategory: constraints_lp
+description: Solve LP relaxation continuous Fractional Knapsack via greedy value/weight
+  sorting with exact split item fraction.
 capability_type: native
 implementation_status: verified
 verification_status: verified
 source_references:
-- POSIX 5-Field Cron Semantics
-implementation_path: capabilities.automation.tools_ext2:cron_next
+- Dantzig Fractional Knapsack LP Relaxation Optimal Greedy
+implementation_path: capabilities.reasoning.tools_phase10:fractional_knapsack_greedy
 supported_platforms:
 - cross_platform
 input_schema:
   type: object
   required:
-  - cron_expr
-  - start_iso
+  - items
+  - capacity
   properties:
-    cron_expr:
-      type: string
-      minLength: 5
-    start_iso:
-      type: string
-      minLength: 10
-    count:
-      type: integer
-      minimum: 1
-      maximum: 10
+    items:
+      type: array
+      minItems: 1
+    capacity:
+      type: number
+      exclusiveMinimum: 0
 output_schema:
   type: object
   required:
-  - cron_expr
-  - next_runs
+  - max_fractional_value
+  - allocations
   properties:
-    cron_expr:
-      type: string
-    next_runs:
+    max_fractional_value:
+      type: number
+    allocations:
       type: array
-      items:
-        type: string
 dependencies: []
 hardware_requirements: {}
 network_requirements:
@@ -69,4 +63,4 @@ benchmark_results: {}
 known_limitations: []
 maintainer: omnicapability-core
 documentation_path: ''
-capability_fingerprint: efb6164cdc128a597015ce688501a27ca8e4797eedb365f85b47ca71da874059
+capability_fingerprint: 0d3d502f9896b9b51aaa0b0ff3d3397451b241feefffb66c1300d7fb675beb20

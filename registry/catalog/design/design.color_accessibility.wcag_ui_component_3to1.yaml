@@ -22,9 +22,11 @@ input_schema:
     control_hex:
       type: string
       minLength: 7
+      pattern: \S
     surface_hex:
       type: string
       minLength: 7
+      pattern: \S
 output_schema:
   type: object
   required:

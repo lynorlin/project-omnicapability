@@ -22,9 +22,11 @@ input_schema:
     fg_hex:
       type: string
       minLength: 6
+      pattern: \S
     bg_hex:
       type: string
       minLength: 6
+      pattern: \S
 output_schema:
   type: object
   required:

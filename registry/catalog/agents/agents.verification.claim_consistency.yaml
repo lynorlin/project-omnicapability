@@ -20,6 +20,7 @@ input_schema:
   properties:
     agent_outputs:
       type: object
+      minProperties: 1
       additionalProperties:
         type: object
 output_schema:

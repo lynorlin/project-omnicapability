@@ -97,7 +97,7 @@ def html_a11y_audit(html: str) -> dict[str, Any]:
     "input_schema": {
         "type": "object",
         "required": ["tokens"],
-        "properties": {"tokens": {"type": "object"}, "prefix": {"type": "string"}},
+        "properties": {"tokens": {"type": "object", "minProperties": 1}, "prefix": {"type": "string"}},
     },
     "output_schema": {
         "type": "object",

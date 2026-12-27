@@ -22,6 +22,7 @@ input_schema:
     expression:
       type: string
       minLength: 1
+      pattern: \S
     initial_x:
       type: number
     tol:

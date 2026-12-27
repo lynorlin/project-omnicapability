@@ -22,6 +22,7 @@ input_schema:
     correct_option:
       type: string
       minLength: 1
+      pattern: \S
     response_counts:
       type: object
 output_schema:

@@ -45,34 +45,38 @@ def rms_loudness_lufs_approx(samples: list[float]) -> dict[str, Any]:
 
 
 @capability_tool({
-    "tool_id": "multimedia.video_planning.frame_timecode_smpte_convert",
-    "name": "Frame Number <-> Non-Drop SMPTE HH:MM:SS:FF Timecode Converter",
+    "tool_id": "multimedia.video_planning.drop_frame_2997_timecode",
+    "name": "SMPTE ST 12-1 29.97fps NTSC Drop-Frame HH:MM:SS;FF Converter",
     "version": "1.0.0",
     "category": "multimedia",
     "subcategory": "video_planning",
-    "description": "Convert integer frame indices into non-drop SMPTE HH:MM:SS:FF timecodes and total seconds for any integer fps.",
+    "description": "Convert frame index to broadcast 29.97fps NTSC drop-frame timecode skipping 2 frame labels every non-10th minute.",
     "implementation_status": "verified",
     "verification_status": "verified",
-    "source_references": ["SMPTE ST 12-1 Non-Drop Timecode"],
+    "source_references": ["SMPTE ST 12-1 29.97 DF Broadcast Timecode Algorithm"],
     "cost_classification": "local_free",
     "security_classification": "local_compute",
     "input_schema": {
         "type": "object",
-        "required": ["frame_index", "fps"],
-        "properties": {"frame_index": {"type": "integer", "minimum": 0}, "fps": {"type": "integer", "minimum": 1, "maximum": 240}},
+        "required": ["frame_index"],
+        "properties": {"frame_index": {"type": "integer", "minimum": 0}},
     },
     "output_schema": {
         "type": "object",
-        "required": ["timecode", "seconds"],
-        "properties": {"timecode": {"type": "string"}, "seconds": {"type": "number"}},
+        "required": ["drop_frame_tc", "dropped_frame_labels"],
+        "properties": {"drop_frame_tc": {"type": "string"}, "dropped_frame_labels": {"type": "integer"}},
     },
 })
-def frame_timecode_smpte_convert(frame_index: int, fps: int) -> dict[str, Any]:
-    """Format a frame index as HH:MM:SS:FF non-drop SMPTE timecode."""
-    total_sec, ff = divmod(frame_index, fps)
-    hh, rem = divmod(total_sec, 3600)
-    mm, ss = divmod(rem, 60)
-    return {"timecode": f"{hh:02d}:{mm:02d}:{ss:02d}:{ff:02d}", "seconds": round(frame_index / fps, 4)}
+def drop_frame_2997_timecode(frame_index: int) -> dict[str, Any]:
+    """Compute exact 29.97fps drop-frame SMPTE HH:MM:SS;FF timecode."""
+    d, m = divmod(frame_index, 17982)
+    adjusted = frame_index + 18 * d + (2 * ((m - 2) // 1798) if m >= 2 else 0)
+    dropped = adjusted - frame_index
+    ff = adjusted % 30
+    ss = (adjusted // 30) % 60
+    mm = ((adjusted // 30) // 60) % 60
+    hh = ((adjusted // 30) // 3600) % 24
+    return {"drop_frame_tc": f"{hh:02d}:{mm:02d}:{ss:02d};{ff:02d}", "dropped_frame_labels": dropped}
 
 
 @capability_tool({

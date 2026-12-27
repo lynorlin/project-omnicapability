@@ -26,6 +26,7 @@ input_schema:
     start_hour_min:
       type: string
       minLength: 4
+      pattern: \S
 output_schema:
   type: object
   required:

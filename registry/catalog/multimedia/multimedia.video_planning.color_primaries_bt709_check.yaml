@@ -29,12 +29,15 @@ input_schema:
     color_primaries:
       type: string
       minLength: 3
+      pattern: \S
     color_trc:
       type: string
       minLength: 3
+      pattern: \S
     colorspace:
       type: string
       minLength: 3
+      pattern: \S
 output_schema:
   type: object
   required:

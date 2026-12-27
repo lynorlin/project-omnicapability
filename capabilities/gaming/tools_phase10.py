@@ -171,36 +171,45 @@ def gpu_power_perf_per_watt(samples: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 @capability_tool({
-    "tool_id": "gaming.performance_telemetry.aspect_ratio_fov_convert",
-    "name": "Vertical/Horizontal FOV & Ultrawide Aspect Ratio Converter",
+    "tool_id": "gaming.performance_telemetry.display_dsc_link_bandwidth",
+    "name": "DisplayPort/HDMI Raw Link Gbps vs DSC 3:1 Compression Sufficiency",
     "version": "1.0.0",
     "category": "gaming",
     "subcategory": "performance_telemetry",
-    "description": "Convert horizontal field-of-view (degrees) across arbitrary aspect ratios preserving Hor+ vertical FOV.",
+    "description": "Compute uncompressed CVT-RB pixel bitrate Gbps against DisplayPort 1.4/2.1 or HDMI 2.1 link rates and DSC need.",
     "implementation_status": "verified",
     "verification_status": "verified",
-    "source_references": ["3D Projection Hor+ Field of View Trigonometry"],
+    "source_references": ["VESA DisplayPort / Display Stream Compression (DSC 1.2) Bandwidth"],
     "cost_classification": "local_free",
     "security_classification": "local_compute",
     "input_schema": {
         "type": "object",
-        "required": ["hfov_source_deg", "source_aspect", "target_aspect"],
+        "required": ["width", "height", "refresh_hz", "bpc", "link_gbps"],
         "properties": {
-            "hfov_source_deg": {"type": "number", "minimum": 10.1, "maximum": 174.9},
-            "source_aspect": {"type": "number", "minimum": 0.51},
-            "target_aspect": {"type": "number", "minimum": 0.51},
+            "width": {"type": "integer", "minimum": 640},
+            "height": {"type": "integer", "minimum": 480},
+            "refresh_hz": {"type": "number", "exclusiveMinimum": 0},
+            "bpc": {"type": "integer", "enum": [8, 10, 12]},
+            "link_gbps": {"type": "number", "exclusiveMinimum": 0},
         },
     },
     "output_schema": {
         "type": "object",
-        "required": ["vfov_deg", "hfov_target_deg"],
-        "properties": {"vfov_deg": {"type": "number"}, "hfov_target_deg": {"type": "number"}},
+        "required": ["raw_gbps", "requires_dsc", "fits_with_dsc_3to1"],
+        "properties": {"raw_gbps": {"type": "number"}, "requires_dsc": {"type": "boolean"}, "fits_with_dsc_3to1": {"type": "boolean"}},
     },
 })
-def aspect_ratio_fov_convert(hfov_source_deg: float, source_aspect: float, target_aspect: float) -> dict[str, Any]:
-    """Convert horizontal FOV across monitor aspect ratios using exact Hor+ projection."""
-    if not (10.0 < hfov_source_deg < 175.0) or source_aspect <= 0.5 or target_aspect <= 0.5:
-        raise ValueError("FOV must be in (10, 175) degrees and aspect ratios must be > 0.5.")
-    vfov_rad = 2.0 * math.atan(math.tan(math.radians(hfov_source_deg) / 2.0) / source_aspect)
-    hfov_target_rad = 2.0 * math.atan(math.tan(vfov_rad / 2.0) * target_aspect)
-    return {"vfov_deg": round(math.degrees(vfov_rad), 3), "hfov_target_deg": round(math.degrees(hfov_target_rad), 3)}
+def display_dsc_link_bandwidth(
+    width: int,
+    height: int,
+    refresh_hz: float,
+    bpc: int,
+    link_gbps: float,
+) -> dict[str, Any]:
+    """Calculate uncompressed display link demand and whether DSC compression is needed."""
+    raw_gbps = (width * height * 1.06 * refresh_hz * bpc * 3.0) / 1e9
+    return {
+        "raw_gbps": round(raw_gbps, 3),
+        "requires_dsc": raw_gbps > link_gbps,
+        "fits_with_dsc_3to1": (raw_gbps / 3.0) <= link_gbps,
+    }

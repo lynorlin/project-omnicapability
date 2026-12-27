@@ -1,45 +1,47 @@
-tool_id: gaming.input.edpi_cm360
-name: Mouse eDPI & cm/360 Sensitivity Converter
+tool_id: productivity.time_tasks.focus_context_switch_penalty
+name: Multitasking Context-Switch Throughput & Focus Loss Estimator
 version: 1.0.0
-category: gaming
-subcategory: peripherals
-description: Compute effective DPI (eDPI) and physical centimeters per 360-degree
-  turn from mouse DPI, in-game sensitivity, and yaw.
+category: productivity
+subcategory: time_tasks
+description: Compute net deep-work minutes lost to task switching penalties across
+  concurrent daily workstreams.
 capability_type: native
 implementation_status: verified
 verification_status: verified
 source_references:
-- FPS Angular Yaw Kinematics
-implementation_path: capabilities.gaming.tools_ext2:edpi_cm360
+- Weinberg Quality Software Management Context-Switch Loss Model
+implementation_path: capabilities.productivity.tools_phase9:focus_context_switch_penalty
 supported_platforms:
 - cross_platform
 input_schema:
   type: object
   required:
-  - dpi
-  - sensitivity
+  - work_hours
+  - concurrent_projects
+  - interruptions_per_day
   properties:
-    dpi:
+    work_hours:
       type: number
-      minimum: 50
-    sensitivity:
-      type: number
-      minimum: 0.01
-    yaw_deg_per_count:
-      type: number
-      minimum: 0.001
+      exclusiveMinimum: 0
+    concurrent_projects:
+      type: integer
+      minimum: 1
+      maximum: 12
+    interruptions_per_day:
+      type: integer
+      minimum: 0
 output_schema:
   type: object
   required:
-  - edpi
-  - cm_per_360
-  - inches_per_360
+  - effective_focus_pct
+  - lost_minutes_daily
+  - net_focus_minutes
   properties:
-    edpi:
+    effective_focus_pct:
       type: number
-    cm_per_360:
+    lost_minutes_daily:
       type: number
-    inches_per_360:
+    net_focus_minutes:
       type: number
 dependencies: []
 hardware_requirements: {}
@@ -69,4 +71,4 @@ benchmark_results: {}
 known_limitations: []
 maintainer: omnicapability-core
 documentation_path: ''
-capability_fingerprint: 1e012b37c97141e140b7b27e666c36878b0b3c19ef100d9e8c4bd11b95dffa79
+capability_fingerprint: 6744de1a18efa42643f07e18c53acda3f5ab92e1cd0c091fbd621d84e373440c

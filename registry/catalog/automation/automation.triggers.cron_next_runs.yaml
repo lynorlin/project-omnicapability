@@ -22,8 +22,11 @@ input_schema:
     cron_expr:
       type: string
       minLength: 9
+      pattern: \S
     start_iso:
       type: string
+      minLength: 1
+      pattern: \S
     count:
       type: integer
       minimum: 1

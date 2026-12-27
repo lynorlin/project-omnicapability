@@ -63,6 +63,7 @@ def payback_period(initial_investment: float, cash_inflows: list[float]) -> dict
         "properties": {
             "deals": {
                 "type": "array",
+                "minItems": 1,
                 "items": {
                     "type": "object",
                     "required": ["name", "amount", "probability"],

@@ -211,6 +211,8 @@ class ToolFactory:
                 cases.append({field_name: 12345})
                 if "minLength" in fdef and fdef["minLength"] > 0:
                     cases.append({field_name: ""})
+                if fdef.get("pattern") == r"\S":
+                    cases.append({field_name: "   "})
             elif ftype in ("integer", "number"):
                 cases.append({field_name: "not_a_number"})
                 if "minimum" in fdef:

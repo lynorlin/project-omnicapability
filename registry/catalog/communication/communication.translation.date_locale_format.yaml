@@ -21,6 +21,7 @@ input_schema:
     iso_date:
       type: string
       minLength: 10
+      pattern: \S
 output_schema:
   type: object
   required:

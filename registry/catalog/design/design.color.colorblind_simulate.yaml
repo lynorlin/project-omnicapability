@@ -21,6 +21,8 @@ input_schema:
   properties:
     hex_color:
       type: string
+      minLength: 1
+      pattern: \S
     mode:
       type: string
       enum:

@@ -23,3 +23,4 @@ Back to [[00 - Home MOC]]. Full text in `D:\cckkkkk\DECISIONS.md`.
 - **ADR-014:** Phase 9 hundred-tool native expansion raising all 20 departments to >=45 verified tools (`902` total verified countable).
 - **ADR-015:** Phase 10 thousand-tool milestone adding 100 native tools (`1,002` total verified countable, `>=50` per department).
 - **ADR-016:** Draft-7 schema hardening and Phase 11 hundred-tool expansion (`1,102` total verified countable, `>=55` per department).
+- **ADR-017:** Refinement Round 1 — 23.7x runtime/telemetry speedup, cross-subcategory dedup (16 replaced), and zero-leak blank/empty boundary hardening.

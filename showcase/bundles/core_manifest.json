@@ -45,7 +45,8 @@
         "properties": {
           "template": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "variables": {
             "type": "object"
@@ -131,7 +132,8 @@
         "properties": {
           "log_text": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -215,7 +217,8 @@
         "properties": {
           "netstat_text": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -295,7 +298,8 @@
         "properties": {
           "root_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -379,7 +383,8 @@
         "properties": {
           "root_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -462,7 +467,8 @@
         ],
         "properties": {
           "env_map": {
-            "type": "object"
+            "type": "object",
+            "minProperties": 1
           }
         }
       },
@@ -552,7 +558,8 @@
         "properties": {
           "root_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "max_files": {
             "type": "integer",
@@ -724,7 +731,8 @@
         "properties": {
           "directory": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "extension": {
             "type": "string"
@@ -812,7 +820,8 @@
         "properties": {
           "directory": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -888,10 +897,14 @@
         ],
         "properties": {
           "source_dir": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "backup_dir": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -971,7 +984,8 @@
         "properties": {
           "root_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "top_n": {
             "type": "integer",
@@ -1056,7 +1070,8 @@
         "properties": {
           "root_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "max_age_hours": {
             "type": "number",
@@ -1140,7 +1155,8 @@
         "properties": {
           "directory": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -1224,7 +1240,8 @@
         "properties": {
           "root_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -1304,7 +1321,8 @@
         "properties": {
           "root_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -1384,7 +1402,8 @@
         "properties": {
           "file_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -1643,7 +1662,8 @@
         "properties": {
           "root_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "max_depth": {
             "type": "integer",
@@ -1733,7 +1753,8 @@
           "octal_mode": {
             "type": "string",
             "minLength": 3,
-            "maxLength": 4
+            "maxLength": 4,
+            "pattern": "\\S"
           }
         }
       },
@@ -1813,7 +1834,8 @@
         "properties": {
           "root_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -1893,7 +1915,8 @@
         "properties": {
           "root_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "top_n": {
             "type": "integer",
@@ -1982,7 +2005,8 @@
         "properties": {
           "root_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -2159,7 +2183,8 @@
         "properties": {
           "root_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -2238,7 +2263,9 @@
         ],
         "properties": {
           "payload": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -2324,7 +2351,8 @@
         "properties": {
           "hostname": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -2411,7 +2439,8 @@
         "properties": {
           "ip_address": {
             "type": "string",
-            "minLength": 2
+            "minLength": 2,
+            "pattern": "\\S"
           }
         }
       },
@@ -2500,7 +2529,8 @@
         "properties": {
           "host": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "port": {
             "type": "integer",
@@ -2598,7 +2628,8 @@
         "properties": {
           "url": {
             "type": "string",
-            "minLength": 4
+            "minLength": 4,
+            "pattern": "\\S"
           }
         }
       },
@@ -3007,7 +3038,8 @@
         "properties": {
           "mac": {
             "type": "string",
-            "minLength": 12
+            "minLength": 12,
+            "pattern": "\\S"
           }
         }
       },
@@ -3255,7 +3287,8 @@
         "properties": {
           "cidr": {
             "type": "string",
-            "minLength": 3
+            "minLength": 3,
+            "pattern": "\\S"
           }
         }
       },
@@ -3423,7 +3456,8 @@
         "properties": {
           "directory": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -3752,7 +3786,9 @@
         ],
         "properties": {
           "payload": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -3983,6 +4019,105 @@
       "capability_fingerprint": "d20dc3b2c4974e4ea4065c99055f74ef830c1c538c75b0d709e09a34120d7c0c"
     },
     {
+      "tool_id": "computer.system_inspection.cpu_load_average_saturation",
+      "name": "POSIX 1m/5m/15m Load Average Core Saturation & Trend Classifier",
+      "version": "1.0.0",
+      "category": "computer",
+      "subcategory": "system_inspection",
+      "description": "Normalize POSIX 1/5/15-minute load averages by logical CPU cores to classify saturation & workload trend.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "POSIX Load Average Per-Core Runqueue Normalization"
+      ],
+      "implementation_path": "capabilities.computer.tools_phase9:cpu_load_average_saturation",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "load_1m",
+          "load_5m",
+          "load_15m",
+          "logical_cores"
+        ],
+        "properties": {
+          "load_1m": {
+            "type": "number",
+            "minimum": 0
+          },
+          "load_5m": {
+            "type": "number",
+            "minimum": 0
+          },
+          "load_15m": {
+            "type": "number",
+            "minimum": 0
+          },
+          "logical_cores": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "load_per_core_1m",
+          "status",
+          "trend"
+        ],
+        "properties": {
+          "load_per_core_1m": {
+            "type": "number"
+          },
+          "status": {
+            "type": "string"
+          },
+          "trend": {
+            "type": "string"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "3bd9927f13dca28fceeee5f3da341fa89c68c6d0f404418e72943da80e7747b1"
+    },
+    {
       "tool_id": "computer.system_inspection.env_var_duplicate_path_check",
       "name": "OS PATH String Duplicate & Empty-Segment Cleaner",
       "version": "1.0.0",
@@ -4007,7 +4142,8 @@
         "properties": {
           "path_string": {
             "type": "string",
-            "minLength": 2
+            "minLength": 2,
+            "pattern": "\\S"
           },
           "sep": {
             "type": "string",
@@ -4070,90 +4206,6 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "38cb0acf45dcf1dc5c1d8b25639d996821cc3b1560ac8909595b6a418e709397"
-    },
-    {
-      "tool_id": "computer.system_inspection.ipv4_private_rfc1918_check",
-      "name": "IPv4 RFC1918 / CGNAT / Loopback Address Scope Classifier",
-      "version": "1.0.0",
-      "category": "computer",
-      "subcategory": "system_inspection",
-      "description": "Classify an IPv4 address string into loopback, rfc1918_private, link_local, cgnat_rfc6598, or public_routable.",
-      "capability_type": "native",
-      "implementation_status": "verified",
-      "verification_status": "verified",
-      "source_references": [
-        "RFC 1918, RFC 6598 CGNAT & RFC 6890 IPv4 Scope Registry"
-      ],
-      "implementation_path": "capabilities.computer.tools_phase9:ipv4_private_rfc1918_check",
-      "supported_platforms": [
-        "cross_platform"
-      ],
-      "input_schema": {
-        "type": "object",
-        "required": [
-          "ip_str"
-        ],
-        "properties": {
-          "ip_str": {
-            "type": "string",
-            "minLength": 7
-          }
-        }
-      },
-      "output_schema": {
-        "type": "object",
-        "required": [
-          "ip",
-          "scope",
-          "is_globally_routable"
-        ],
-        "properties": {
-          "ip": {
-            "type": "string"
-          },
-          "scope": {
-            "type": "string"
-          },
-          "is_globally_routable": {
-            "type": "boolean"
-          }
-        }
-      },
-      "dependencies": [],
-      "hardware_requirements": {},
-      "network_requirements": {
-        "requires_network": false
-      },
-      "authentication_requirements": {
-        "required": false
-      },
-      "permissions": [
-        "none"
-      ],
-      "side_effects": [],
-      "cost_classification": "local_free",
-      "license": "Apache-2.0",
-      "security_classification": "local_compute",
-      "execution_mode": "in_process",
-      "timeout_seconds": 30,
-      "retry_policy": {
-        "max_retries": 0,
-        "backoff_seconds": 0.5
-      },
-      "cache_policy": {
-        "cacheable": false,
-        "ttl_seconds": 0
-      },
-      "concurrency_policy": {
-        "max_concurrent": 8,
-        "thread_safe": true
-      },
-      "test_cases": [],
-      "benchmark_results": {},
-      "known_limitations": [],
-      "maintainer": "omnicapability-core",
-      "documentation_path": "",
-      "capability_fingerprint": "0e187f6338936167c9de31566554fab276eb767a8e8187b26ae8a8d2ce0e8d3a"
     },
     {
       "tool_id": "computer.system_inspection.memory_page_align_calc",
@@ -4530,11 +4582,13 @@
         "properties": {
           "version": {
             "type": "string",
-            "minLength": 3
+            "minLength": 3,
+            "pattern": "\\S"
           },
           "min_version": {
             "type": "string",
-            "minLength": 3
+            "minLength": 3,
+            "pattern": "\\S"
           },
           "max_exclusive": {
             "type": "string"
@@ -4795,7 +4849,8 @@
         "properties": {
           "zip_hex": {
             "type": "string",
-            "minLength": 20
+            "minLength": 20,
+            "pattern": "\\S"
           }
         }
       },
@@ -4959,7 +5014,8 @@
         "properties": {
           "csv_text": {
             "type": "string",
-            "minLength": 3
+            "minLength": 3,
+            "pattern": "\\S"
           }
         }
       },
@@ -5039,7 +5095,8 @@
         "properties": {
           "csv_text": {
             "type": "string",
-            "minLength": 3
+            "minLength": 3,
+            "pattern": "\\S"
           }
         }
       },
@@ -5127,7 +5184,8 @@
         "properties": {
           "text": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "target": {
             "type": "string",
@@ -5222,7 +5280,8 @@
         "properties": {
           "ini_text": {
             "type": "string",
-            "minLength": 3
+            "minLength": 3,
+            "pattern": "\\S"
           }
         }
       },
@@ -5302,7 +5361,8 @@
         "properties": {
           "jsonl_text": {
             "type": "string",
-            "minLength": 2
+            "minLength": 2,
+            "pattern": "\\S"
           }
         }
       },
@@ -5386,7 +5446,8 @@
         "properties": {
           "root_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -5466,7 +5527,8 @@
         "properties": {
           "toml_text": {
             "type": "string",
-            "minLength": 3
+            "minLength": 3,
+            "pattern": "\\S"
           }
         }
       },
@@ -5551,7 +5613,8 @@
         "properties": {
           "csv_text": {
             "type": "string",
-            "minLength": 3
+            "minLength": 3,
+            "pattern": "\\S"
           },
           "columns": {
             "type": "array",
@@ -5645,7 +5708,8 @@
         "properties": {
           "csv_text": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -5725,7 +5789,8 @@
         "properties": {
           "jsonl_text": {
             "type": "string",
-            "minLength": 2
+            "minLength": 2,
+            "pattern": "\\S"
           }
         }
       },
@@ -5809,7 +5874,8 @@
         "properties": {
           "tsv_text": {
             "type": "string",
-            "minLength": 3
+            "minLength": 3,
+            "pattern": "\\S"
           }
         }
       },
@@ -5890,7 +5956,8 @@
         "properties": {
           "content": {
             "type": "string",
-            "minLength": 2
+            "minLength": 2,
+            "pattern": "\\S"
           },
           "target_format": {
             "type": "string",
@@ -5987,10 +6054,14 @@
             "minItems": 1
           },
           "pattern": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "replacement": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -6158,7 +6229,8 @@
         "properties": {
           "root_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "manifest": {
             "type": "object"
@@ -6255,7 +6327,8 @@
         "properties": {
           "directory": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -6518,7 +6591,8 @@
         "properties": {
           "directory": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "max_depth": {
             "type": "integer",
@@ -6604,7 +6678,8 @@
         "properties": {
           "archive_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "mode": {
             "type": "string",
@@ -6702,7 +6777,8 @@
         "properties": {
           "markdown": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -6785,7 +6861,9 @@
         ],
         "properties": {
           "markdown": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -6865,7 +6943,8 @@
         "properties": {
           "markdown": {
             "type": "string",
-            "minLength": 3
+            "minLength": 3,
+            "pattern": "\\S"
           }
         }
       },
@@ -6950,7 +7029,8 @@
         "properties": {
           "markdown": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "properties": {
             "type": "object"
@@ -7037,7 +7117,9 @@
         ],
         "properties": {
           "markdown": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -7207,7 +7289,9 @@
         ],
         "properties": {
           "markdown": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -7287,7 +7371,8 @@
         "properties": {
           "markdown": {
             "type": "string",
-            "minLength": 8
+            "minLength": 8,
+            "pattern": "\\S"
           }
         }
       },
@@ -7370,7 +7455,9 @@
         ],
         "properties": {
           "markdown": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -7446,7 +7533,8 @@
         "properties": {
           "markdown": {
             "type": "string",
-            "minLength": 8
+            "minLength": 8,
+            "pattern": "\\S"
           }
         }
       },
@@ -7526,7 +7614,8 @@
         "properties": {
           "markdown": {
             "type": "string",
-            "minLength": 6
+            "minLength": 6,
+            "pattern": "\\S"
           }
         }
       },
@@ -7611,7 +7700,8 @@
         "properties": {
           "text": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           },
           "canonical_terms": {
             "type": "array",
@@ -7698,7 +7788,8 @@
         "properties": {
           "markdown": {
             "type": "string",
-            "minLength": 3
+            "minLength": 3,
+            "pattern": "\\S"
           }
         }
       },
@@ -7778,7 +7869,8 @@
         "properties": {
           "html": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -7862,7 +7954,8 @@
         "properties": {
           "markdown": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -7946,7 +8039,8 @@
         "properties": {
           "markdown": {
             "type": "string",
-            "minLength": 3
+            "minLength": 3,
+            "pattern": "\\S"
           }
         }
       },
@@ -8030,7 +8124,8 @@
         "properties": {
           "markdown": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -8115,11 +8210,13 @@
         "properties": {
           "markdown": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           },
           "base_dir": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -8203,7 +8300,8 @@
         "properties": {
           "markdown": {
             "type": "string",
-            "minLength": 2
+            "minLength": 2,
+            "pattern": "\\S"
           },
           "max_depth": {
             "type": "integer",
@@ -8288,7 +8386,8 @@
         "properties": {
           "markdown": {
             "type": "string",
-            "minLength": 2
+            "minLength": 2,
+            "pattern": "\\S"
           }
         }
       },
@@ -8370,11 +8469,13 @@
         "properties": {
           "output_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "title": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "sections": {
             "type": "array",
@@ -8477,7 +8578,8 @@
         "properties": {
           "output_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "slides": {
             "type": "array",
@@ -8580,7 +8682,8 @@
         "properties": {
           "pptx_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -8665,11 +8768,13 @@
         "properties": {
           "output_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "sheet_name": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "headers": {
             "type": "array",
@@ -8764,7 +8869,8 @@
         "properties": {
           "xlsx_path": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },
@@ -8853,7 +8959,8 @@
         "properties": {
           "diff_text": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -8944,7 +9051,9 @@
         ],
         "properties": {
           "content": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "edits": {
             "type": "array",
@@ -9044,7 +9153,8 @@
         "properties": {
           "markdown": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -9132,7 +9242,9 @@
         ],
         "properties": {
           "text": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "terms": {
             "type": "array",
@@ -9224,7 +9336,8 @@
         "properties": {
           "text": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "width": {
             "type": "integer",
@@ -9309,7 +9422,8 @@
         "properties": {
           "html": {
             "type": "string",
-            "minLength": 5
+            "minLength": 5,
+            "pattern": "\\S"
           }
         }
       },
@@ -9391,7 +9505,8 @@
         "properties": {
           "xml_text": {
             "type": "string",
-            "minLength": 15
+            "minLength": 15,
+            "pattern": "\\S"
           }
         }
       },
@@ -9474,11 +9589,13 @@
         "properties": {
           "xml_text": {
             "type": "string",
-            "minLength": 3
+            "minLength": 3,
+            "pattern": "\\S"
           },
           "xpath": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       },

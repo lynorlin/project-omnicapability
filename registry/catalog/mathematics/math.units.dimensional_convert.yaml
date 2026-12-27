@@ -24,8 +24,12 @@ input_schema:
       type: number
     from_unit:
       type: string
+      minLength: 1
+      pattern: \S
     to_unit:
       type: string
+      minLength: 1
+      pattern: \S
 output_schema:
   type: object
   required:

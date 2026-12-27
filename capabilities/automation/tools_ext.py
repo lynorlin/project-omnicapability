@@ -111,6 +111,7 @@ def json_transform_map(
         "properties": {
             "steps": {
                 "type": "array",
+                "minItems": 1,
                 "items": {
                     "type": "object",
                     "required": ["id", "observed_ms", "sla_ms"],

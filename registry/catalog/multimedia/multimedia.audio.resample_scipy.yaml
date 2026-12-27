@@ -23,9 +23,11 @@ input_schema:
     input_wav:
       type: string
       minLength: 1
+      pattern: \S
     output_wav:
       type: string
       minLength: 1
+      pattern: \S
     target_sample_rate:
       type: integer
       minimum: 8000

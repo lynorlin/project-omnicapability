@@ -213,9 +213,10 @@ class TestPhase9Ecosystem(unittest.TestCase):
         self.assertEqual(ezt["reclaimable_bytes"], 5)
         self._neg("computer.filesystem_utilities.empty_zero_tree_prune_dry", {"root_path": "   "})
 
-        ipr = self._ok("computer.system_inspection.ipv4_private_rfc1918_check", {"ip_str": "10.0.4.12"})
-        self.assertEqual(ipr["scope"], "rfc1918_private")
-        self._neg("computer.system_inspection.ipv4_private_rfc1918_check", {"ip_str": "not.an.ip"})
+        cla = self._ok("computer.system_inspection.cpu_load_average_saturation", {"load_1m": 12.0, "load_5m": 8.0, "load_15m": 4.0, "logical_cores": 8})
+        self.assertEqual(cla["status"], "overloaded")
+        self.assertEqual(cla["trend"], "rising")
+        self._neg("computer.system_inspection.cpu_load_average_saturation", {"load_1m": 1.0, "load_5m": 1.0, "load_15m": 1.0, "logical_cores": 0})
 
         # 8. Cybersecurity (5)
         jwa = self._ok("cybersecurity.policy_config.jwt_alg_none_weak_audit", {"header": {"alg": "none"}})
@@ -231,9 +232,9 @@ class TestPhase9Ecosystem(unittest.TestCase):
         self.assertEqual(almt["regression_indices"], [2])
         self._neg("cybersecurity.integrity_logs.audit_log_monotonic_ts", {"timestamps_epoch": [100]})
 
-        tcs_sec = self._ok("cybersecurity.policy_config.tls_cipher_suite_lint", {"protocols": ["TLSv1.3", "TLSv1.0"], "ciphers": ["TLS_AES_256_GCM_SHA384"]})
-        self.assertFalse(tcs_sec["compliant"])
-        self._neg("cybersecurity.policy_config.tls_cipher_suite_lint", {"protocols": [], "ciphers": []})
+        xsm = self._ok("cybersecurity.policy_config.x509_san_hostname_match", {"hostname": "api.omni.dev", "san_dns_names": ["*.omni.dev"]})
+        self.assertTrue(xsm["matches"])
+        self._neg("cybersecurity.policy_config.x509_san_hostname_match", {"hostname": "  ", "san_dns_names": ["*.omni.dev"]})
 
         yul = self._ok("cybersecurity.static_secrets.yaml_unsafe_load_ast_scan", {"source": "import yaml\nd = yaml.load(raw)\n"})
         self.assertFalse(yul["clean"])
@@ -428,10 +429,10 @@ class TestPhase9Ecosystem(unittest.TestCase):
         self.assertEqual(upb["best_value_name"], "Bulk")
         self._neg("productivity.personal_finance_home.unit_price_best_buy", {"options": [{"name": "X", "price": 1, "quantity": 1, "unit": "unknown"}]})
 
-        emb = self._ok("productivity.time_tasks.eisenhower_matrix_bucket", {"tasks": [{"title": "Outage", "importance": 5, "urgency": 5}, {"title": "Strategy", "importance": 5, "urgency": 1}]})
-        self.assertEqual(emb["do_now"], ["Outage"])
-        self.assertEqual(emb["schedule"], ["Strategy"])
-        self._neg("productivity.time_tasks.eisenhower_matrix_bucket", {"tasks": []})
+        fcs = self._ok("productivity.time_tasks.focus_context_switch_penalty", {"work_hours": 8.0, "concurrent_projects": 3, "interruptions_per_day": 4})
+        self.assertGreater(fcs["lost_minutes_daily"], 0.0)
+        self.assertLess(fcs["effective_focus_pct"], 100.0)
+        self._neg("productivity.time_tasks.focus_context_switch_penalty", {"work_hours": 0, "concurrent_projects": 2, "interruptions_per_day": 1})
 
         odn = self._ok("productivity.writing_organization.obsidian_daily_note_scaffold", {"date_iso": "2026-12-27", "top_priorities": ["Verify Phase 9"]})
         self.assertEqual(odn["filename"], "2026-12-27.md")

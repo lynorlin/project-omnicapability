@@ -20,6 +20,7 @@ input_schema:
   properties:
     dependencies:
       type: object
+      minProperties: 1
 output_schema:
   type: object
   required:
