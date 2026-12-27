@@ -2,8 +2,8 @@
 department_id: reasoning
 title: "Reasoning and Optimization"
 target_tools: 500
-registered_tools: 28
-verified_tools: 28
+registered_tools: 32
+verified_tools: 32
 tags: [department, reasoning]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, reasoning]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 500
-- **Currently Registered:** 28
-- **Verified Countable:** 28
+- **Currently Registered:** 32
+- **Verified Countable:** 32
 - **Module Directory:** `capabilities/reasoning`
 
 ## Taxonomy Subcategories & Families
@@ -33,6 +33,7 @@ Families: `bayesian_update`, `pareto_frontier`, `topsis_mcda`, `dependency_resol
 - **`reasoning.constraints.dpll_sat_solve`** (VERIFIED, `local_free`) — DPLL Boolean SAT Solver (CNF): Solve a Boolean Conjunctive Normal Form (CNF) formula using Davis-Putnam-Logemann-Loveland (DPLL) with unit propagation.
 - **`reasoning.constraints.job_schedule_edf`** (VERIFIED, `local_free`) — Earliest Deadline First (EDF) Task Scheduler: Schedule single-machine jobs via Earliest Deadline First (minimizing max lateness) and report completion times and tardiness.
 - **`reasoning.constraints.nqueens_solve`** (VERIFIED, `local_free`) — N-Queens Constraint Satisfaction Placement Solver: Solve conflict-free N-Queens chess board placement for N in [4..14] using diagonal bitmask backtracking.
+- **`reasoning.decision.borda_rank_aggregate`** (VERIFIED, `local_free`) — Borda Count & Majority Social-Choice Rank Aggregator: Aggregate ranked preference ballots using Borda count scoring and report consensus winner.
 - **`reasoning.decision.pareto_frontier`** (VERIFIED, `local_free`) — Multi-Objective Pareto Frontier Extractor: Identify non-dominated Pareto-optimal candidates across multiple numeric minimization/maximization objectives.
 - **`reasoning.decision.regret_minimax`** (VERIFIED, `local_free`) — Savage Minimax Regret Decision Criterion Solver: Compute column-wise opportunity loss regret table and select the alternative minimizing worst-case regret.
 - **`reasoning.decision.topsis_rank`** (VERIFIED, `local_free`) — TOPSIS Multi-Criteria Decision Ranker: Rank decision alternatives using TOPSIS (Euclidean distance to positive and negative ideal solutions).
@@ -45,13 +46,16 @@ Families: `bayesian_update`, `pareto_frontier`, `topsis_mcda`, `dependency_resol
 - **`reasoning.graph.networkx_max_flow`** (VERIFIED, `local_free`) — NetworkX Maximum Network Flow Solver: Compute exact maximum flow value and per-edge flow allocations from source to sink in a capacitated directed network.
 - **`reasoning.graph.networkx_pagerank`** (VERIFIED, `local_free`) — NetworkX PageRank Centrality Solver: Compute PageRank centrality scores over a directed weighted graph using NetworkX.
 - **`reasoning.graph.tarjan_scc`** (VERIFIED, `local_free`) — Tarjan Strongly Connected Components Analyzer: Compute Strongly Connected Components (SCCs) of a directed graph in O(V + E) time using Tarjan's algorithm.
+- **`reasoning.graph.topological_sources_sinks`** (VERIFIED, `local_free`) — DAG Topological Lexicographical Sort & Source/Sink Classifier: Compute lexicographically smallest topological sort of a directed graph and identify source/sink vertices.
 - **`reasoning.logic.truth_table_verify`** (VERIFIED, `local_free`) — Propositional Formula Tautology & Satisfiability Checker: Exhaustively evaluate a propositional expression over boolean variables via SymPy logic to classify tautology/contradiction/contingent.
 - **`reasoning.optimization.hungarian_assignment`** (VERIFIED, `local_free`) — Hungarian Bipartite Minimum-Cost Assignment Solver: Solve exact optimal worker-to-task one-to-one assignment minimizing total cost matrix via SciPy.
 - **`reasoning.optimization.knapsack_dp`** (VERIFIED, `local_free`) — 0/1 Knapsack Dynamic Programming Optimizer: Find the exact maximum-value subset of items fitting within integer weight capacity via dynamic programming.
 - **`reasoning.optimization.linear_program`** (VERIFIED, `local_free`) — SciPy HiGHS Linear Programming Solver: Minimize c^T x subject to A_ub x <= b_ub and non-negativity bounds using SciPy's HiGHS LP solver.
 - **`reasoning.probabilistic.bayesian_update`** (VERIFIED, `local_free`) — Discrete Bayesian Posterior Updater: Compute exact normalized Bayesian posterior probabilities over hypotheses given priors and likelihoods.
+- **`reasoning.probabilistic.entropy_kl_divergence`** (VERIFIED, `local_free`) — Discrete Shannon Entropy & KL Divergence Calculator: Compute Shannon entropy H(P), cross-entropy, and Kullback-Leibler divergence D_KL(P || Q) in bits cleanly.
 - **`reasoning.schedule.critical_path_cpm`** (VERIFIED, `local_free`) — Critical Path Method (CPM) Slack & Bottleneck Solver: Compute forward/backward passes (ES, EF, LS, LF, total float) across a task DAG and return critical-path tasks.
 - **`reasoning.scheduling.interval_partition_rooms`** (VERIFIED, `local_free`) — Minimum Resource / Interval Graph Coloring Solver: Compute exact minimum parallel workers or rooms required to schedule overlapping [start, end] tasks greedily.
+- **`reasoning.scheduling.weighted_interval_dp`** (VERIFIED, `local_free`) — Weighted Interval Maximum-Value DP Scheduler: Solve exact maximum-value set of non-overlapping [start, end, weight] jobs via DP + binary search.
 - **`reasoning.search.astar_grid`** (VERIFIED, `local_free`) — A* 2D Grid Shortest-Path Solver: Find an optimal shortest path on a 2D occupancy grid (0=open, 1=blocked) using A* with Manhattan heuristic.
 - **`reasoning.search.beam_search_graph`** (VERIFIED, `local_free`) — Bounded-Width Heuristic Beam Search Solver: Search a weighted state graph using fixed beam width B with per-state heuristic evaluation.
 - **`reasoning.search.dijkstra_graph`** (VERIFIED, `local_free`) — Dijkstra Weighted Directed Graph Shortest Path: Compute shortest weighted path and distance between source and target nodes in a non-negative weighted graph.

@@ -2,8 +2,8 @@
 department_id: multimedia
 title: "Video and Audio"
 target_tools: 2000
-registered_tools: 28
-verified_tools: 28
+registered_tools: 32
+verified_tools: 32
 tags: [department, multimedia]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, multimedia]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 2,000
-- **Currently Registered:** 28
-- **Verified Countable:** 28
+- **Currently Registered:** 32
+- **Verified Countable:** 32
 - **Module Directory:** `capabilities/multimedia`
 
 ## Taxonomy Subcategories & Families
@@ -40,18 +40,22 @@ Families: `bitrate_calculator`, `aspect_ratio_fit`, `ffmpeg_cmd_builder`, `story
 - **`multimedia.audio.wav_normalize_gain`** (VERIFIED, `local_free`) — PCM WAV Peak Normalizer: Peak-normalize a 16-bit PCM .wav file to a target dBFS ceiling and write the normalized .wav output.
 - **`multimedia.audio.wav_silence_detect`** (VERIFIED, `local_free`) — WAV Silence Window Detector: Detect contiguous silence regions in a 16-bit PCM .wav file below an RMS dBFS threshold.
 - **`multimedia.audio.wav_trim_slice`** (VERIFIED, `local_free`) — PCM WAV Lossless Time Slicer: Trim a 16-bit PCM .wav file cleanly between start_sec and end_sec into a new .wav file.
+- **`multimedia.audio.zero_crossing_rate`** (VERIFIED, `local_free`) — Audio Zero-Crossing Rate (ZCR) Speech/Percussive Feature: Compute signal Zero-Crossing Rate (crossings/sample and Hz equivalent) across a WAV recording via soundfile + NumPy.
 - **`multimedia.image.contact_sheet`** (VERIFIED, `local_free`) — Thumbnail Grid Contact Sheet Generator: Compose multiple image files into a uniform labeled contact sheet PNG via Pillow.
 - **`multimedia.image.crop_aspect_center`** (VERIFIED, `local_free`) — Aspect-Ratio Center-Crop Image Formatter: Center-crop an image cleanly to exact 16:9, 4:3, or 1:1 proportions using Pillow without distortion.
 - **`multimedia.image.dhash_compare`** (VERIFIED, `local_free`) — Perceptual dHash Image Similarity Comparator: Compute 64-bit difference hashes (dHash) for two image files and return Hamming distance and similarity.
 - **`multimedia.image.exif_strip_save`** (VERIFIED, `local_free`) — Privacy-Safe Image EXIF & Metadata Stripper: Re-encode an image cleanly copying only pixel data without GPS/camera EXIF or ICC metadata blocks.
+- **`multimedia.image.laplacian_sharpness_cv`** (VERIFIED, `local_free`) — OpenCV Laplacian Focus Sharpness & Blur Detector: Compute Laplacian variance focus sharpness metric via OpenCV to detect out-of-focus blurry frames.
 - **`multimedia.image.watermark_stamp`** (VERIFIED, `local_free`) — Image Corner Label Watermark Stamper: Overlay a subtle translucent attribution pill banner in the bottom-right corner of an image.
 - **`multimedia.subtitles.cps_reading_lint`** (VERIFIED, `local_free`) — Subtitle Reading Speed (CPS) & Line Width Linter: Audit SRT subtitle cues for reading speed (characters per second) and line width ergonomics.
+- **`multimedia.subtitles.speaker_tag_stats`** (VERIFIED, `local_free`) — Transcript Speaker Turn & Word-Share Diarization Stats: Aggregate 'Speaker: utterance' lines in podcast/video transcripts into turn counts and spoken word share %.
 - **`multimedia.subtitles.srt_parse_lint`** (VERIFIED, `local_free`) — SRT Subtitle Timing & Reading-Speed Linter: Parse SRT captions and check for timestamp overlaps, excessive reading speed (>20 cps), and long lines.
 - **`multimedia.subtitles.srt_timeshift`** (VERIFIED, `local_free`) — SRT Subtitle Offset Synchronizer: Shift all SubRip (.srt) cue timestamps by a positive or negative millisecond offset safely.
 - **`multimedia.subtitles.srt_to_vtt`** (VERIFIED, `local_free`) — SRT to WebVTT Converter & Time-Shifter: Convert SubRip (.srt) captions into WebVTT (.vtt) format with optional millisecond offset shift.
 - **`multimedia.subtitles.vtt_merge_cues`** (VERIFIED, `local_free`) — WebVTT Cue Transcript Paragraph Merger: Extract clean plain-text transcript paragraphs from a WebVTT (.vtt) subtitle file by stripping timestamps and tags.
 - **`multimedia.subtitles.vtt_to_srt_convert`** (VERIFIED, `local_free`) — WebVTT to SubRip (.srt) Subtitle Converter: Parse WebVTT subtitle cues and emit sequentially numbered SubRip (.srt) formatted subtitles.
 - **`multimedia.video.aspect_letterbox`** (VERIFIED, `local_free`) — Video Aspect-Ratio Fit & Padding Calculator: Calculate even-aligned scaled dimensions and letterbox/pillarbox margins to fit source video into target frame.
+- **`multimedia.video.aspect_pad_geometry`** (VERIFIED, `local_free`) — Even-Aligned Video Transcode Scale & Pad Box Calculator: Calculate macroblock-even YUV420p scale width/height and pad offsets to fit inside a target video canvas.
 - **`multimedia.video.bitrate_budget`** (VERIFIED, `local_free`) — Video Bitrate & File-Size Planner: Compute video bitrate kbps from target file size MB, duration seconds, and audio bitrate kbps.
 - **`multimedia.video.color_bars_test_png`** (VERIFIED, `local_free`) — SMPTE-Style Calibrated RGB Color Bar Test Card Generator: Generate an 8-column color calibration test card PNG (white, yellow, cyan, green, magenta, red, blue, black).
 - **`multimedia.video.ffmpeg_pipeline_build`** (VERIFIED, `local_free`) — Safe FFmpeg Argument Vector Builder: Construct a shell-safe FFmpeg argv list for transcoding, scaling, CRF compression, or audio extraction.

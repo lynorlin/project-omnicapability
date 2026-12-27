@@ -2,8 +2,8 @@
 department_id: research
 title: "Research and Education"
 target_tools: 2500
-registered_tools: 28
-verified_tools: 28
+registered_tools: 32
+verified_tools: 32
 tags: [department, research]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, research]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 2,500
-- **Currently Registered:** 28
-- **Verified Countable:** 28
+- **Currently Registered:** 32
+- **Verified Countable:** 32
 - **Module Directory:** `capabilities/research`
 
 ## Taxonomy Subcategories & Families
@@ -33,6 +33,7 @@ Families: `entity_cooccurrence`, `extractive_summary`, `glossary_builder`
 - **`research.citation.bibtex_dedup_merge`** (VERIFIED, `local_free`) — BibTeX Citation Record Deduplicator & Merger: Deduplicate multiple BibTeX entries sharing identical normalized titles or DOIs cleanly.
 - **`research.citation.bibtex_parse`** (VERIFIED, `local_free`) — BibTeX Citation Parser & Completeness Auditor: Parse BibTeX entries into structured citation dictionaries and report missing standard bibliographic fields.
 - **`research.citation.id_extract`** (VERIFIED, `local_free`) — DOI, arXiv & PMID Identifier Extractor: Extract and normalize canonical DOIs, arXiv IDs, and PubMed IDs from academic text.
+- **`research.citation.ris_export_format`** (VERIFIED, `local_free`) — RIS Reference Manager Record Serializer: Format paper metadata dictionaries into standard tagged RIS (.ris) bibliographic import records.
 - **`research.citations.apa_mla_format`** (VERIFIED, `local_free`) — APA 7th / MLA 9th Academic Citation Formatter: Format structured bibliographic metadata (authors, year, title, venue, doi) into APA 7th or MLA 9th citations.
 - **`research.citations.bibtex_parse`** (VERIFIED, `local_free`) — BibTeX Entry Parser: Parse BibTeX bibliography entries into structured metadata records (type, key, author, title, year).
 - **`research.citations.claim_verify_map`** (VERIFIED, `local_free`) — Claim-to-Evidence Provenance Matcher: Score candidate evidence passages against a factual claim using token overlap and identify top supporting citations.
@@ -40,10 +41,12 @@ Families: `entity_cooccurrence`, `extractive_summary`, `glossary_builder`
 - **`research.education.bloom_classify`** (VERIFIED, `local_free`) — Bloom's Taxonomy Learning Objective Classifier: Classify educational prompts or rubric objectives across the 6 cognitive levels of Bloom's Taxonomy.
 - **`research.education.rubric_weighted_score`** (VERIFIED, `local_free`) — Academic Grading Rubric Weighted Percentage Calculator: Compute normalized weighted percentage grade and letter tier across multi-criterion assessment rubrics.
 - **`research.evidence.claim_overlap`** (VERIFIED, `local_free`) — Cross-Source Claim Polarity & Contradiction Scorer: Measure lexical concept overlap vs negation polarity divergence between two research claim statements.
+- **`research.evidence.sample_attrition_rate`** (VERIFIED, `local_free`) — Longitudinal Study Attrition & Differential Dropout Auditor: Measure overall and per-arm longitudinal dropout rates and flag differential attrition bias (>10pp gap).
 - **`research.knowledge.concept_cooccurrence_graph`** (VERIFIED, `local_free`) — Abstract Sentence Concept Co-Occurrence Graph Builder: Construct weighted concept co-occurrence edges across sentences from academic abstracts.
 - **`research.knowledge.entity_cooccurrence`** (VERIFIED, `local_free`) — Sentence-Level Concept Co-occurrence Graph: Build an undirected weighted co-occurrence graph across sentences for a target list of concepts.
 - **`research.knowledge.glossary_extract`** (VERIFIED, `local_free`) — Acronym & Definition Glossary Extractor: Extract parenthetical acronyms 'Full Phrase (ACR)' from technical documents into a sorted glossary.
 - **`research.learning.curriculum_topo_order`** (VERIFIED, `local_free`) — Curriculum Prerequisite Topological Sequencer: Sequence learning modules into valid study levels respecting prerequisite dependencies and flagging cycles.
+- **`research.learning.distractor_discrimination`** (VERIFIED, `local_free`) — Assessment Question Item Difficulty & Distractor Auditor: Compute psychometric p-value difficulty index and flag non-functioning zero-selection quiz distractors.
 - **`research.learning.leitner_box_advance`** (VERIFIED, `local_free`) — Leitner Spaced-Repetition Box Promotion Simulator: Compute updated Leitner card box level (1-5) and day interval from a recall outcome sequence.
 - **`research.learning.quiz_from_facts`** (VERIFIED, `local_free`) — Deterministic Concept Flashcard & Quiz Builder: Generate multiple-choice review questions with plausible distractors from concept-definition pairs.
 - **`research.learning.sm2_schedule`** (VERIFIED, `local_free`) — SuperMemo SM-2 Spaced Repetition Scheduler: Compute next review interval, repetition count, and updated easiness factor using the SM-2 algorithm.
@@ -56,4 +59,5 @@ Families: `entity_cooccurrence`, `extractive_summary`, `glossary_builder`
 - **`research.stats.cohens_kappa`** (VERIFIED, `local_free`) — Cohen's Kappa Inter-Rater Agreement Calculator: Compute observed agreement and Cohen's kappa statistic between two independent annotators.
 - **`research.stats.effect_size_hedges_g`** (VERIFIED, `local_free`) — Cohen's d & Small-Sample Hedges' g Effect Size Calculator: Compute pooled standard deviation, Cohen's d, and bias-corrected Hedges' g effect sizes between control and treatment groups.
 - **`research.stats.power_sample_size`** (VERIFIED, `local_free`) — Statistical Power Two-Sample Sample Size Estimator: Estimate required participants per arm for balanced two-group study given effect size d, alpha, and target power.
+- **`research.stats.rank_biserial_u_effect`** (VERIFIED, `local_free`) — Mann-Whitney Rank-Biserial Effect Size Estimator: Compute exact Mann-Whitney U statistic, p-value, and non-parametric rank-biserial correlation effect size r.
 - **`research.summary.extractive_tfidf`** (VERIFIED, `local_free`) — Extractive TF-IDF Text Summarizer: Select the top-K most informative sentences from a document using TF-IDF sentence scoring.

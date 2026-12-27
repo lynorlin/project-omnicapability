@@ -2,8 +2,8 @@
 department_id: automation
 title: "Automation and Workflows"
 target_tools: 3000
-registered_tools: 28
-verified_tools: 28
+registered_tools: 32
+verified_tools: 32
 tags: [department, automation]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, automation]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 3,000
-- **Currently Registered:** 28
-- **Verified Countable:** 28
+- **Currently Registered:** 32
+- **Verified Countable:** 32
 - **Module Directory:** `capabilities/automation`
 
 ## Taxonomy Subcategories & Families
@@ -33,6 +33,7 @@ Families: `batch_chunker`, `state_checkpoint`, `webhook_payload_validate`, `noti
 - **`automation.batch.chunk_split`** (VERIFIED, `local_free`) — Workload Batch Partition & ETA Planner: Split a list of items into fixed-size batches respecting concurrency and estimate wave completion count.
 - **`automation.data.json_path_extract`** (VERIFIED, `local_free`) — Safe Dotted Path JSON Field Extractor: Extract values from nested JSON objects/arrays using safe dot + index expressions like 'user.roles.0.name'.
 - **`automation.data.json_transform_map`** (VERIFIED, `local_free`) — Declarative Batch Record Mapper: Transform a list of JSON records using declarative output->input field mappings with fallback defaults.
+- **`automation.data.record_equijoin`** (VERIFIED, `local_free`) — In-Memory Inner/Left Equijoin Record Merger: Perform hash-indexed inner or left equijoin across two structured record lists on a common key cleanly.
 - **`automation.data.record_key_dedup`** (VERIFIED, `local_free`) — Composite-Key Structured Record Stream Deduplicator: Deduplicate a list of dictionary records by compound primary keys preserving first-seen order cleanly.
 - **`automation.notifications.template_render`** (VERIFIED, `local_free`) — Strict Escaped Notification Template Renderer: Render {{variable}} placeholders in a notification template with strict missing-key checking and optional HTML escaping.
 - **`automation.queue.dlq_triage`** (VERIFIED, `local_free`) — Dead-Letter Queue Failure Classifier: Categorize failed queue messages into transient_retryable, auth_expired, schema_poison, or unknown.
@@ -41,7 +42,9 @@ Families: `batch_chunker`, `state_checkpoint`, `webhook_payload_validate`, `noti
 - **`automation.reliability.idempotency_check`** (VERIFIED, `local_free`) — Idempotency Deduplication Key Evaluators: Classify incoming event keys against a seen ledger to identify first-seen vs duplicate-replay dispatches.
 - **`automation.retry.backoff_plan`** (VERIFIED, `local_free`) — Deterministic Exponential Backoff Schedule Builder: Compute capped exponential backoff delays with deterministic decorrelated jitter offsets per attempt.
 - **`automation.retry.circuit_breaker_state`** (VERIFIED, `local_free`) — Service Circuit Breaker State Transition Evaluator: Evaluate recent request outcomes against failure-rate threshold to transition circuit breaker CLOSED/OPEN/HALF_OPEN.
+- **`automation.retry.jitter_window_sample`** (VERIFIED, `local_free`) — Bounded Deterministic Decorrelated Retry Delay Generator: Compute deterministic hash-jittered retry sleep windows bounded within [min_ms, cap_ms] per task key & attempt.
 - **`automation.routing.event_filter`** (VERIFIED, `local_free`) — Rule-Based Event Payload Router: Route structured event payloads to matching workflow targets using exact field and threshold predicates.
+- **`automation.routing.schema_version_route`** (VERIFIED, `local_free`) — Event Envelope Major-Version Compatibility Router: Route event payloads to handler endpoints matching their schema SemVer major version cleanly.
 - **`automation.schedule.cron_next`** (VERIFIED, `local_free`) — Cron Expression Next-Run Evaluator: Validate a 5-field cron expression and compute the next N UTC execution timestamps starting from an ISO instant.
 - **`automation.schedule.sla_window_check`** (VERIFIED, `local_free`) — Batch Job Completion SLA Deadline Auditor: Verify ISO completion timestamps against scheduled start + max_delay_minutes SLA thresholds.
 - **`automation.state.diff_checkpoints`** (VERIFIED, `local_free`) — Workflow Checkpoint Delta Analyzer: Compare two workflow step-status checkpoint maps to identify newly completed, failed, or pending steps.
@@ -57,3 +60,4 @@ Families: `batch_chunker`, `state_checkpoint`, `webhook_payload_validate`, `noti
 - **`automation.workflow.idempotency_digest`** (VERIFIED, `local_free`) — Canonical Idempotency Key Generator: Generate a deterministic SHA-256 idempotency key from an action name and canonicalized JSON payload.
 - **`automation.workflow.retry_schedule`** (VERIFIED, `local_free`) — Exponential Backoff Retry Schedule Calculator: Compute bounded exponential backoff retry delays in seconds with optional deterministic jitter.
 - **`automation.workflow.sla_deadline_check`** (VERIFIED, `local_free`) — Workflow Step SLA & Breach Analyzer: Compare observed step latencies against SLA thresholds and flag breached steps and remaining margin.
+- **`automation.workflow.topo_wave_duration`** (VERIFIED, `local_free`) — Parallel Workflow DAG Wave Wall-Clock Estimator: Compute concurrency-bounded wave completion time given parallel DAG task waves and worker pool size.

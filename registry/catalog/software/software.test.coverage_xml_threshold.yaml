@@ -1,0 +1,71 @@
+tool_id: software.test.coverage_xml_threshold
+name: Cobertura XML Line & Branch Coverage Gatekeeper
+version: 1.0.0
+category: software
+subcategory: testing_debugging
+description: Parse Cobertura coverage XML root line-rate & branch-rate attributes
+  and verify minimum threshold compliance.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Cobertura XML CI Coverage Reporting
+implementation_path: capabilities.software.tools_phase6:coverage_xml_threshold
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - coverage_xml
+  - min_line_pct
+  properties:
+    coverage_xml:
+      type: string
+      minLength: 10
+    min_line_pct:
+      type: number
+      minimum: 0
+      maximum: 100
+output_schema:
+  type: object
+  required:
+  - line_coverage_pct
+  - branch_coverage_pct
+  - gate_passed
+  properties:
+    line_coverage_pct:
+      type: number
+    branch_coverage_pct:
+      type: number
+    gate_passed:
+      type: boolean
+dependencies:
+- lxml
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: c2c9924a087672a1193ffd5275463d247b6692c4dc40ab051c9b23d619d390d6

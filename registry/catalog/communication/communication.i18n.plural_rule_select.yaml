@@ -1,0 +1,74 @@
+tool_id: communication.i18n.plural_rule_select
+name: CLDR Cardinal Plural Form Classifier
+version: 1.0.0
+category: communication
+subcategory: translation_i18n
+description: Select the Unicode CLDR cardinal plural category ('zero','one','two','few','many','other')
+  for English, French, Russian, Japanese, or Arabic.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Unicode CLDR Cardinal Plural Rules
+implementation_path: capabilities.communication.tools_phase6:plural_rule_select
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - locale
+  - count
+  properties:
+    locale:
+      type: string
+      enum:
+      - en
+      - fr
+      - ru
+      - ja
+      - ar
+    count:
+      type: integer
+      minimum: 0
+output_schema:
+  type: object
+  required:
+  - category
+  - locale
+  - count
+  properties:
+    category:
+      type: string
+    locale:
+      type: string
+    count:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 6530f9bbc83e2d0da9a63796ab5eb12410c9d22233738d7b12cf3c8bdc562702

@@ -1,0 +1,67 @@
+tool_id: software.code.python_recursion_detect
+name: Python Direct & Mutual Recursion AST Detector
+version: 1.0.0
+category: software
+subcategory: code_intelligence
+description: Detect direct self-recursive functions and mutually recursive cycles
+  across a Python module via AST.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Tarjan / DFS AST Recursion Cycle Analysis
+implementation_path: capabilities.software.tools_phase6:python_recursion_detect
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - source
+  properties:
+    source:
+      type: string
+      minLength: 5
+output_schema:
+  type: object
+  required:
+  - direct_recursive
+  - mutual_cycles
+  - has_recursion
+  properties:
+    direct_recursive:
+      type: array
+      items:
+        type: string
+    mutual_cycles:
+      type: array
+    has_recursion:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 35baab3386c9b9893a6320800e5be304f1546976df31f7b0a6ca205c6aaf7e52

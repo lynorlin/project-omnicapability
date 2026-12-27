@@ -1,0 +1,68 @@
+tool_id: research.citation.ris_export_format
+name: RIS Reference Manager Record Serializer
+version: 1.0.0
+category: research
+subcategory: citations
+description: Format paper metadata dictionaries into standard tagged RIS (.ris) bibliographic
+  import records.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Thomson Reuters RIS Format Specification
+implementation_path: capabilities.research.tools_phase6:ris_export_format
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - records
+  properties:
+    records:
+      type: array
+      minItems: 1
+      items:
+        type: object
+        required:
+        - title
+        - author
+        - year
+output_schema:
+  type: object
+  required:
+  - ris_text
+  - record_count
+  properties:
+    ris_text:
+      type: string
+    record_count:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 871e0b68405910f65371cf7ee63812a699669f01ee91e0d4d9e2f4badbb6cd1b

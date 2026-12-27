@@ -1,0 +1,67 @@
+tool_id: productivity.schedule.pomodoro_block_pack
+name: Pomodoro Deep-Work Session & Break Timeline Builder
+version: 1.0.0
+category: productivity
+subcategory: scheduling
+description: Generate alternating 25-min focus and 5-min short / 15-min long break
+  blocks starting at a given minute.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Cirillo Pomodoro Technique Timing Structure
+implementation_path: capabilities.productivity.tools_phase6:pomodoro_block_pack
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - cycles
+  - start_hour_min
+  properties:
+    cycles:
+      type: integer
+      minimum: 1
+      maximum: 12
+    start_hour_min:
+      type: string
+      minLength: 4
+output_schema:
+  type: object
+  required:
+  - blocks
+  - total_focus_minutes
+  properties:
+    blocks:
+      type: array
+    total_focus_minutes:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: b87e9fed0d7db5cae9aa6bb57eaeab5fd749f959a16f31ae8316c5b4b78f1386

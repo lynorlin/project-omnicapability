@@ -1,0 +1,69 @@
+tool_id: agents.collaboration.contract_net_bid
+name: Contract-Net Multi-Agent Bid Ranker
+version: 1.0.0
+category: agents
+subcategory: agent_collaboration
+description: Score and award task contracts among bidding specialist agents by capability
+  match, inverse cost, and ETA.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Smith (1980) Contract Net Protocol Bid Evaluation
+implementation_path: capabilities.agents.tools_phase6:contract_net_bid
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - bids
+  properties:
+    bids:
+      type: array
+      minItems: 1
+      items:
+        type: object
+        required:
+        - agent_id
+        - capability_score
+        - cost
+        - eta_seconds
+output_schema:
+  type: object
+  required:
+  - winner_agent
+  - ranked_bids
+  properties:
+    winner_agent:
+      type: string
+    ranked_bids:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 45b1a7eaa8bf3b839df164bb7dc34ab20fb982b9c331c3a256f9244ec380545b

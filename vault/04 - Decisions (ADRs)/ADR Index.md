@@ -17,3 +17,4 @@ Back to [[00 - Home MOC]]. Full text in `D:\cckkkkk\DECISIONS.md`.
 - **ADR-008:** Phase 3 intelligence orchestration, `BundleManager`, Stage A/G factory automation, and `showcase/` end-to-end synthesis.
 - **ADR-009:** GraphQL SDL compiler, OpenTelemetry spans, Dashboard Phase 3 APIs, and >=25 verified floor per department (`502` total).
 - **ADR-010:** Workbench Planner/Factory UI tabs, orchestrator/maintenance benchmarks, and >=28 verified floor (`562` total).
+- **ADR-011:** Phase 6 native algorithmic expansion raising all 20 departments to >=32 verified tools (`642` total verified countable).

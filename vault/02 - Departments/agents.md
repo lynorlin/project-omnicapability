@@ -2,8 +2,8 @@
 department_id: agents
 title: "AI Agent Development"
 target_tools: 3000
-registered_tools: 28
-verified_tools: 28
+registered_tools: 32
+verified_tools: 32
 tags: [department, agents]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, agents]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 3,000
-- **Currently Registered:** 28
-- **Verified Countable:** 28
+- **Currently Registered:** 32
+- **Verified Countable:** 32
 - **Module Directory:** `capabilities/agents`
 
 ## Taxonomy Subcategories & Families
@@ -33,6 +33,7 @@ Families: `working_memory_compact`, `episodic_search`, `tool_ranking`, `executio
 ## Implemented Capabilities
 
 - **`agents.collaboration.consensus_vote`** (VERIFIED, `local_free`) — Multi-Agent Weighted Consensus Aggregator: Aggregate candidate answers from multiple agents using weighted voting and compute agreement entropy.
+- **`agents.collaboration.contract_net_bid`** (VERIFIED, `local_free`) — Contract-Net Multi-Agent Bid Ranker: Score and award task contracts among bidding specialist agents by capability match, inverse cost, and ETA.
 - **`agents.collaboration.handoff_pack`** (VERIFIED, `local_free`) — Agent-to-Agent Handoff Packet Builder: Construct a deterministic structured handoff bundle with goal, constraints, verified artifacts, and open risks.
 - **`agents.config.manifest_validate`** (VERIFIED, `local_free`) — Agent Manifest Least-Privilege Validator: Validate an agent manifest for required role/goal fields, unknown permissions, and unguarded wildcard privileges.
 - **`agents.eval.trajectory_efficiency`** (VERIFIED, `local_free`) — Agent Execution Trajectory Step & Error Efficiency Scorer: Score completed agent tool-call trace against optimal step count, penalizing retries and failed calls.
@@ -44,12 +45,14 @@ Families: `working_memory_compact`, `episodic_search`, `tool_ranking`, `executio
 - **`agents.memory.episodic_timeline_slice`** (VERIFIED, `local_free`) — Episodic Memory Time-Window & Tag Filter: Filter timestamped agent episodic memory records by inclusive ISO start/end window and required tags.
 - **`agents.memory.salience_evict`** (VERIFIED, `local_free`) — Salience-Weighted Working Memory LRU Evictor: Retain top-K agent working memory records under a token budget by priority/salience weight and recency.
 - **`agents.memory.watermark_check`** (VERIFIED, `local_free`) — Context Window High-Watermark Tracker: Compute token saturation across system, tool schemas, memory, and turn history and recommend compaction triggers.
+- **`agents.observability.cost_budget_rollout`** (VERIFIED, `local_free`) — Multi-Step Agent Token Spend & Budget Ceiling Tracker: Compute itemized prompt + completion token spend across mixed local/commercial calls and check budget cap.
 - **`agents.observability.state_diff`** (VERIFIED, `local_free`) — Agent State Snapshot Diff Analyzer: Compare two structured agent state dictionaries and emit added, removed, and modified keys.
 - **`agents.observability.trace_critical_path`** (VERIFIED, `local_free`) — Execution Trace DAG Critical-Path Analyzer: Compute total critical-path duration and bottleneck span sequence across dependent agent execution spans.
 - **`agents.planning.dependency_order`** (VERIFIED, `local_free`) — Agent Task DAG Topological Scheduler: Compute a deterministic topological execution wave order across dependent agent subtasks and detect cycles.
 - **`agents.planning.gap_detect`** (VERIFIED, `local_free`) — Capability Coverage Gap Analyzer: Compare required subtask capabilities against available registered tool tags to identify unmet needs.
 - **`agents.planning.goal_conflict_detect`** (VERIFIED, `local_free`) — Agent Constraint & Subgoal Contradiction Detector: Detect incompatible boolean or numeric bounds across subgoal constraint dictionaries before planning execution.
 - **`agents.planning.htn_expand`** (VERIFIED, `local_free`) — Hierarchical Task Network (HTN) Plan Expander: Recursively expand a compound HTN task into ordered primitive actions with cycle and max-depth protection.
+- **`agents.planning.precondition_sim`** (VERIFIED, `local_free`) — STRIPS Symbolic Action Plan Precondition Simulator: Simulate a symbolic plan sequence checking action preconditions ('requires') and applying adds/deletes state transitions.
 - **`agents.reasoning.critique_parse`** (VERIFIED, `local_free`) — Structured Review Critique Issue Extractor: Parse severity-tagged critique items ([BLOCKER], [WARN], [INFO]) into structured triage counts and pass/fail gates.
 - **`agents.reasoning.goal_decompose`** (VERIFIED, `local_free`) — Deterministic Goal & Constraint Decomposer: Decompose a multi-clause objective string into ordered sub-goals and extracted constraints.
 - **`agents.reasoning.plan_score`** (VERIFIED, `local_free`) — Multi-Criteria Agent Plan Ranker: Rank candidate agent execution plans by weighted expected success, latency, cost, and risk.
@@ -59,4 +62,5 @@ Families: `working_memory_compact`, `episodic_search`, `tool_ranking`, `executio
 - **`agents.routing.specialist_match`** (VERIFIED, `local_free`) — Capability-Constrained Specialist Agent Router: Select the best specialist agent profile matching required capabilities and maximum permitted security tier.
 - **`agents.security.policy_enforce`** (VERIFIED, `local_free`) — Agent Capability Policy Gatekeeper: Evaluate a proposed tool call's required permissions and security tier against an agent's allowed policy.
 - **`agents.security.prompt_injection_scan`** (VERIFIED, `local_free`) — Untrusted Content Prompt-Injection Scanner: Scan retrieved web/document text for embedded instruction-override and credential-exfiltration patterns.
+- **`agents.security.url_allowlist_guard`** (VERIFIED, `local_free`) — Agent Outbound URL Allowlist & Spoof Guard: Validate agent fetch URLs against explicit hostname allowlists while blocking userinfo@ spoofing and private IPs.
 - **`agents.verification.claim_consistency`** (VERIFIED, `local_free`) — Multi-Agent Output Consistency Checker: Detect conflicting key-value assertions produced across independent agent reviews.

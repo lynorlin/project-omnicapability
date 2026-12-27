@@ -2,8 +2,8 @@
 department_id: mathematics
 title: "Mathematics and Engineering"
 target_tools: 1500
-registered_tools: 28
-verified_tools: 28
+registered_tools: 32
+verified_tools: 32
 tags: [department, mathematics]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, mathematics]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 1,500
-- **Currently Registered:** 28
-- **Verified Countable:** 28
+- **Currently Registered:** 32
+- **Verified Countable:** 32
 - **Module Directory:** `capabilities/mathematics`
 
 ## Taxonomy Subcategories & Families
@@ -38,10 +38,13 @@ Families: `ohms_rlc_calc`, `beam_deflection`, `dimensional_units`, `tolerance_st
 - **`math.geometry.convex_hull_2d`** (VERIFIED, `local_free`) — 2D Convex Hull (Andrew's Monotone Chain): Compute the counter-clockwise 2D convex hull vertices and enclosed area for a set of 2D points.
 - **`math.geometry.point_in_polygon_wn`** (VERIFIED, `local_free`) — Winding-Number 2D Point-in-Polygon Inclusion Test: Determine whether a 2D test point lies inside an arbitrary simple polygon using Dan Sunday's winding number algorithm.
 - **`math.geometry.polygon_metrics`** (VERIFIED, `local_free`) — 2D Polygon Area, Perimeter & Centroid: Calculate area, perimeter, and centroid of a simple 2D polygon using the Gauss shoelace formula.
+- **`math.geometry.triangle_area_3d`** (VERIFIED, `local_free`) — 3D Triangle Surface Area, Perimeter & Unit Normal: Compute 3D triangle area, perimeter, and unit surface normal vector from three [x, y, z] vertices.
 - **`math.graph.mst_kruskal`** (VERIFIED, `local_free`) — Kruskal Minimum Spanning Tree Solver: Compute a Minimum Spanning Tree (MST) over an undirected weighted graph using Union-Find and Kruskal's algorithm.
 - **`math.linalg.cholesky_spd_check`** (VERIFIED, `local_free`) — Cholesky Symmetric Positive-Definite & Log-Det Analyzer: Test matrix symmetry and attempt Cholesky decomposition L @ L.T via NumPy, returning log-determinant when SPD.
 - **`math.linalg.svd_condition_rank`** (VERIFIED, `local_free`) — Matrix SVD Singular Values, Rank & Condition Number: Compute full Singular Value Decomposition spectrum, numerical rank, 2-norm condition number, and Frobenius norm.
 - **`math.linear_algebra.matrix_solve_eigen`** (VERIFIED, `local_free`) — NumPy Linear System & Eigenvalue Solver: Compute determinant, eigenvalues, and solve linear system Ax = b for a square numeric matrix A using NumPy.
+- **`math.linear_algebra.power_iteration_eigen`** (VERIFIED, `local_free`) — Power Iteration Dominant Eigenpair & Rayleigh Quotient Solver: Compute dominant eigenvalue and unit eigenvector of a real square matrix via iterative Power Method with NumPy.
+- **`math.number_theory.modular_inverse_gcd`** (VERIFIED, `local_free`) — Extended Euclidean GCD & Modular Multiplicative Inverse: Compute gcd(a, m), Bezout coefficients, and exact modular multiplicative inverse a^(-1) mod m when coprime.
 - **`math.numerical.ode_rk4_linear`** (VERIFIED, `local_free`) — Runge-Kutta 4th-Order Linear ODE Solver: Solve first-order linear ODE dy/dt = a*y + b*t + c from t0 to t1 using classical 4th-order Runge-Kutta (RK4).
 - **`math.numerical.polynomial_roots`** (VERIFIED, `local_free`) — NumPy Polynomial Real & Complex Root Finder: Compute all roots (real parts and imaginary parts) of a univariate polynomial given descending coefficients via NumPy.
 - **`math.numerical.scipy_quad_integrate`** (VERIFIED, `local_free`) — SciPy Adaptive Gauss-Kronrod Numerical Integrator: Numerically integrate a mathematical expression over [lower, upper] using SciPy QUADPACK without eval().
@@ -51,6 +54,7 @@ Families: `ohms_rlc_calc`, `beam_deflection`, `dimensional_units`, `tolerance_st
 - **`math.probability.markov_steady_state`** (VERIFIED, `local_free`) — Finite Markov Chain Stationary Distribution Solver: Compute stationary distribution pi satisfying pi @ P = pi for a row-stochastic Markov transition matrix via NumPy.
 - **`math.signal.fft_dominant_freq`** (VERIFIED, `local_free`) — Real FFT Dominant Frequency Analyzer: Compute real Fast Fourier Transform spectrum of a time-domain signal and return top dominant frequencies.
 - **`math.signal.scipy_butter_lowpass`** (VERIFIED, `local_free`) — SciPy Zero-Phase Butterworth Low-Pass Filter: Design and apply a zero-phase digital Butterworth low-pass filter (filtfilt) to smooth high-frequency signal noise.
+- **`math.signal.signal_to_noise_db`** (VERIFIED, `local_free`) — Signal-to-Noise Ratio (SNR dB) & RMSE Calculator: Compute Signal-to-Noise Ratio in dB and RMSE between clean reference waveform and noisy measured samples.
 - **`math.stats.bayes_ab_posterior`** (VERIFIED, `local_free`) — Bayesian Beta-Binomial A/B Test Credible Interval: Compute exact conjugate Beta posterior means, 95% credible intervals, and chance Variant B outperforms A.
 - **`math.symbolic.calculus_diff_int`** (VERIFIED, `local_free`) — SymPy Symbolic Derivative & Integral: Compute exact symbolic derivative or indefinite/definite integral of a mathematical expression via SymPy.
 - **`math.symbolic.solve_equation`** (VERIFIED, `local_free`) — SymPy Symbolic Equation Solver: Solve a symbolic algebraic equation (expr = 0) for a given variable using SymPy.

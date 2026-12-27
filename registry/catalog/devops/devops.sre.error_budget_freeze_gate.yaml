@@ -1,0 +1,71 @@
+tool_id: devops.sre.error_budget_freeze_gate
+name: SRE Error-Budget Remaining Deployment Freeze Gate
+version: 1.0.0
+category: devops
+subcategory: observability_ops
+description: Compare bad request count against monthly error budget allowance to decide
+  release freeze vs allow.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Google SRE Error Budget Policy Release Gating
+implementation_path: capabilities.devops.tools_phase6:error_budget_freeze_gate
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - total_requests
+  - failed_requests
+  - slo_pct
+  properties:
+    total_requests:
+      type: integer
+      minimum: 1
+    failed_requests:
+      type: integer
+      minimum: 0
+    slo_pct:
+      type: number
+      minimum: 90.0
+      maximum: 99.999
+output_schema:
+  type: object
+  required:
+  - budget_remaining_pct
+  - freeze_deploys
+  properties:
+    budget_remaining_pct:
+      type: number
+    freeze_deploys:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 1ec6214392d9f421dd024f6690ca1f0e0a0e261023ce3c6545583e87243c2af0

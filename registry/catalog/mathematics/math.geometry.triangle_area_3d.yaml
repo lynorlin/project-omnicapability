@@ -1,0 +1,82 @@
+tool_id: math.geometry.triangle_area_3d
+name: 3D Triangle Surface Area, Perimeter & Unit Normal
+version: 1.0.0
+category: mathematics
+subcategory: geometry_units
+description: Compute 3D triangle area, perimeter, and unit surface normal vector from
+  three [x, y, z] vertices.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Cross-Product Euclidean Triangle Geometry
+implementation_path: capabilities.mathematics.tools_phase6:triangle_area_3d
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - v0
+  - v1
+  - v2
+  properties:
+    v0:
+      type: array
+      minItems: 3
+      maxItems: 3
+      items:
+        type: number
+    v1:
+      type: array
+      minItems: 3
+      maxItems: 3
+      items:
+        type: number
+    v2:
+      type: array
+      minItems: 3
+      maxItems: 3
+      items:
+        type: number
+output_schema:
+  type: object
+  required:
+  - area
+  - perimeter
+  - unit_normal
+  properties:
+    area:
+      type: number
+    perimeter:
+      type: number
+    unit_normal:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 8352ecae546d7941be097d931ecf6bdecdd3f8a905dd24ee19bd914809126a17

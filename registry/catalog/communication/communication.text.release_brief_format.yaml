@@ -1,0 +1,76 @@
+tool_id: communication.text.release_brief_format
+name: Structured Changelog Bullet Announcement Composer
+version: 1.0.0
+category: communication
+subcategory: writing_clarity
+description: Format typed release highlights (version, added, fixed, breaking) into
+  clear user-facing Markdown announcement prose.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Accessible Release Communication Format
+implementation_path: capabilities.communication.tools_phase6:release_brief_format
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - version
+  - added
+  - fixed
+  properties:
+    version:
+      type: string
+      minLength: 1
+    added:
+      type: array
+      items:
+        type: string
+    fixed:
+      type: array
+      items:
+        type: string
+    breaking:
+      type: array
+      items:
+        type: string
+output_schema:
+  type: object
+  required:
+  - markdown
+  - item_count
+  properties:
+    markdown:
+      type: string
+    item_count:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 6f73cf203d78363de2af8e1e92715ec0f06dc83b72072eda7eb9a28a7592d945

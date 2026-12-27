@@ -1,0 +1,69 @@
+tool_id: math.linear_algebra.power_iteration_eigen
+name: Power Iteration Dominant Eigenpair & Rayleigh Quotient Solver
+version: 1.0.0
+category: mathematics
+subcategory: linear_algebra
+description: Compute dominant eigenvalue and unit eigenvector of a real square matrix
+  via iterative Power Method with NumPy.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Mises & Pollaczek-Geiringer Power Iteration
+implementation_path: capabilities.mathematics.tools_phase6:power_iteration_eigen
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - matrix
+  properties:
+    matrix:
+      type: array
+      minItems: 2
+    iterations:
+      type: integer
+      minimum: 5
+      maximum: 500
+output_schema:
+  type: object
+  required:
+  - dominant_eigenvalue
+  - eigenvector
+  properties:
+    dominant_eigenvalue:
+      type: number
+    eigenvector:
+      type: array
+      items:
+        type: number
+dependencies:
+- numpy
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 9f76c18befa88f446b597d1fded0a67a8257e47c798265e21662f1bb068abde2

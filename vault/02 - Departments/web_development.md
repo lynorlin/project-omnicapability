@@ -2,8 +2,8 @@
 department_id: web_development
 title: "Website Development"
 target_tools: 3500
-registered_tools: 28
-verified_tools: 28
+registered_tools: 32
+verified_tools: 32
 tags: [department, web_development]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, web_development]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 3,500
-- **Currently Registered:** 28
-- **Verified Countable:** 28
+- **Currently Registered:** 32
+- **Verified Countable:** 32
 - **Module Directory:** `capabilities/web_development`
 
 ## Taxonomy Subcategories & Families
@@ -39,16 +39,20 @@ Families: `sitemap_gen`, `json_ld_gen`, `robots_txt_check`, `bundle_budget`, `me
 - **`web.backend.jwt_inspect`** (VERIFIED, `local_free`) — JWT Structural & Security Inspector: Decode a JWT token's header and payload locally without verifying signatures, flagging alg=none or missing exp claims.
 - **`web.backend.openapi_breaking_diff`** (VERIFIED, `local_free`) — OpenAPI Schema Breaking-Change Diff Detector: Compare baseline and candidate OpenAPI specification paths/methods to flag removed endpoints or deleted operations.
 - **`web.backend.rate_header_rfc_build`** (VERIFIED, `local_free`) — IETF Draft RateLimit HTTP Headers Builder: Construct standard RateLimit-Limit, RateLimit-Remaining, RateLimit-Reset, and Retry-After HTTP headers cleanly.
+- **`web.backend.webhook_replay_verify`** (VERIFIED, `local_free`) — Timestamped Webhook Replay & HMAC Signature Verifier: Verify Stripe-style t=timestamp,v1=sig headers for HMAC-SHA256 authenticity and replay tolerance window.
 - **`web.frontend.aria_live_audit`** (VERIFIED, `local_free`) — HTML Dynamic Status & ARIA Live-Region Auditor: Inspect HTML alert/status widgets via lxml for aria-live ('polite'|'assertive') and role='status'|'alert'.
 - **`web.frontend.css_contrast_token_audit`** (VERIFIED, `local_free`) — CSS Custom Property Foreground-Background Contrast Audit: Extract HEX custom properties (--bg, --fg, --accent) from CSS text and verify paired contrast meets WCAG AA.
+- **`web.frontend.css_grid_track_calc`** (VERIFIED, `local_free`) — Responsive CSS Grid Column Width & Gutter Calculator: Compute exact per-column rendered pixel widths inside a CSS Grid given container width, columns, and gap px.
 - **`web.frontend.css_specificity`** (VERIFIED, `local_free`) — CSS Selector Specificity Calculator: Compute W3C CSS Selectors Level 4 specificity tuples (id, class/attr/pseudo-class, type/pseudo-element) and rank selectors.
 - **`web.frontend.css_token_compile`** (VERIFIED, `local_free`) — Design Token to CSS Variable Compiler: Compile a nested design token dictionary into clean :root CSS custom properties.
 - **`web.frontend.html_a11y_audit`** (VERIFIED, `local_free`) — HTML Accessibility (WCAG) Auditor: Audit HTML markup for missing html[lang], missing img[alt], unlabelled inputs, and skipped heading hierarchy.
 - **`web.frontend.html_landmarks_check`** (VERIFIED, `local_free`) — HTML5 Semantic Landmarks Auditor: Check HTML documents for core semantic landmarks (<header>, <nav>, <main>, <footer>) for screen-reader navigation.
 - **`web.frontend.responsive_srcset_build`** (VERIFIED, `local_free`) — Responsive HTML Image srcset & sizes Markup Builder: Generate responsive <img srcset='...' sizes='...'> HTML markup cleanly from width breakpoints.
 - **`web.perf.asset_bundle_budget`** (VERIFIED, `local_free`) — Frontend JS/CSS/Media Asset Budget Checker: Audit frontend asset sizes in KB by type (js, css, image, font) against strict web performance budgets.
+- **`web.perf.lcp_ttfb_budget_audit`** (VERIFIED, `local_free`) — Core Web Vitals LCP Phase Breakdown & Budget Auditor: Sum TTFB, resource load delay, resource load duration, and render delay into LCP ms against the 2500ms Core Web Vitals bar.
 - **`web.security.cors_preflight_eval`** (VERIFIED, `local_free`) — CORS Preflight Origin & Credentials Simulator: Evaluate whether a CORS policy permits an incoming Origin + HTTP method safely without wildcard+credentials bugs.
 - **`web.security.csrf_samesite_audit`** (VERIFIED, `local_free`) — Session Cookie SameSite & CSRF Token Posture Auditor: Audit session cookie flags (SameSite, HttpOnly, Secure) and CSRF synchronizer token flags against OWASP rules.
+- **`web.seo.breadcrumb_jsonld_build`** (VERIFIED, `local_free`) — Schema.org BreadcrumbList JSON-LD Markup Builder: Generate valid schema.org BreadcrumbList JSON-LD structured data script markup from ordered navigation crumbs.
 - **`web.seo.canonical_link_audit`** (VERIFIED, `local_free`) — HTML <link rel='canonical'> Uniqueness & HTTPS Auditor: Verify HTML <head> defines exactly one absolute HTTPS rel='canonical' URL via lxml.
 - **`web.seo.hreflang_matrix_audit`** (VERIFIED, `local_free`) — Multilingual Hreflang Reciprocity Validator: Check URL-to-hreflang link mappings for x-default fallback and reciprocal bi-directional confirmations.
 - **`web.seo.json_ld_generate`** (VERIFIED, `local_free`) — Schema.org JSON-LD Structured Data Generator: Generate valid Schema.org JSON-LD metadata blocks for SoftwareApplication, Article, or Organization.

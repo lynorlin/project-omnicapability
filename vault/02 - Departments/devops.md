@@ -2,8 +2,8 @@
 department_id: devops
 title: "Cloud and DevOps"
 target_tools: 2000
-registered_tools: 28
-verified_tools: 28
+registered_tools: 32
+verified_tools: 32
 tags: [department, devops]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, devops]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 2,000
-- **Currently Registered:** 28
-- **Verified Countable:** 28
+- **Currently Registered:** 32
+- **Verified Countable:** 32
 - **Module Directory:** `capabilities/devops`
 
 ## Taxonomy Subcategories & Families
@@ -32,12 +32,15 @@ Families: `resource_sizing`, `port_conflict_check`, `backup_retention_plan`
 - **`devops.backup.rpo_rto_verify`** (VERIFIED, `local_free`) — Disaster Recovery RPO & RTO SLA Compliance Checker: Verify backup frequency and archive restore time (size / throughput + startup) satisfy declared RPO/RTO SLAs.
 - **`devops.ci.matrix_job_count`** (VERIFIED, `local_free`) — CI Build Matrix Expansion & Runner Wave Estimator: Expand axis combinations across OS/language/arch CI matrices minus exclusions and estimate total runner minutes.
 - **`devops.cicd.gha_workflow_audit`** (VERIFIED, `local_free`) — GitHub Actions Workflow Security Linter: Audit GitHub Actions YAML for unpinned third-party actions, missing top-level permissions, and pull_request_target risk.
+- **`devops.cicd.stage_critical_duration`** (VERIFIED, `local_free`) — CI/CD Stage Graph Duration & Bottleneck Calculator: Compute total CI pipeline wall-clock duration and critical stage sequence across parallel stage dependencies.
 - **`devops.cicd.yaml_policy_check`** (VERIFIED, `local_free`) — Declarative YAML Prohibited-Key Policy Checker: Recursively scan any YAML configuration document against a list of forbidden keys (e.g. hostPID, privileged).
 - **`devops.containers.compose_audit`** (VERIFIED, `local_free`) — Docker Compose Configuration Auditor: Parse docker-compose YAML and flag privileged services, host networking, and missing restart policies.
 - **`devops.containers.dockerfile_lint`** (VERIFIED, `local_free`) — Dockerfile Best-Practice & Security Linter: Lint a Dockerfile for unpinned :latest tags, root execution, ADD misuse, and missing HEALTHCHECK.
+- **`devops.containers.registry_tag_parse`** (VERIFIED, `local_free`) — OCI Container Image Reference & Digest Pin Auditor: Parse OCI image references (registry/repo:tag@sha256:...) and verify immutable digest pinning.
 - **`devops.deploy.canary_rollout_steps`** (VERIFIED, `local_free`) — Progressive Canary Deployment Schedule Builder: Generate deterministic canary traffic weights (e.g. 5%, 25%, 50%, 100%) and cumulative soak minutes.
 - **`devops.docker.image_layer_audit`** (VERIFIED, `local_free`) — Dockerfile Multi-Stage & Layer Cache Auditor: Analyze Dockerfile instructions for multi-stage AS builds, non-root USER declaration, and copy-order hygiene.
 - **`devops.iac.env_secret_separation`** (VERIFIED, `local_free`) — Deployment Manifest Plaintext Secret-Ref Auditor: Inspect container env dictionary entries to flag plaintext credential values that lack secretKeyRef or ${VAR} references.
+- **`devops.iac.terraform_backend_lint`** (VERIFIED, `local_free`) — Terraform State Backend Encryption & Locking Linter: Audit Terraform HCL backend configuration text for remote encryption flag and state locking mechanism.
 - **`devops.iac.terraform_vars_audit`** (VERIFIED, `local_free`) — Terraform Variable & Secret Hygiene Auditor: Scan Terraform HCL variable blocks for missing descriptions, unflagged sensitive secrets, and hardcoded defaults.
 - **`devops.k8s.hpa_autoscale_sim`** (VERIFIED, `local_free`) — Kubernetes HPA Desired Replicas Autoscale Calculator: Simulate Kubernetes HorizontalPodAutoscaler target replica scaling with 10% deadband tolerance.
 - **`devops.k8s.probe_timing_budget`** (VERIFIED, `local_free`) — Kubernetes Liveness/Startup Probe Timing Auditor: Verify Kubernetes probe failure tolerances exceed worst-case application boot time without premature restarts.
@@ -55,5 +58,6 @@ Families: `resource_sizing`, `port_conflict_check`, `backup_retention_plan`
 - **`devops.release.changelog_semver_check`** (VERIFIED, `local_free`) — Conventional Commits Release Bump Calculator: Inspect commit titles against Conventional Commits 1.0 to determine major/minor/patch SemVer bump.
 - **`devops.release.semver_range_check`** (VERIFIED, `local_free`) — SemVer Version Range Satisfiability Checker: Evaluate whether a semantic version X.Y.Z satisfies ^, ~, >=, <=, >, <, or exact range constraints.
 - **`devops.slo.burn_rate_alert`** (VERIFIED, `local_free`) — SRE Multi-Window SLO Error Budget Burn-Rate Evaluator: Compute current error budget burn rate relative to 30-day SLO target and classify page/ticket severity.
+- **`devops.sre.error_budget_freeze_gate`** (VERIFIED, `local_free`) — SRE Error-Budget Remaining Deployment Freeze Gate: Compare bad request count against monthly error budget allowance to decide release freeze vs allow.
 - **`devops.sre.mttr_mtbf_calc`** (VERIFIED, `local_free`) — SRE Incident MTTR, MTBF & Availability Calculator: Compute Mean Time To Recovery (MTTR), Mean Time Between Failures (MTBF), and uptime percentage.
 - **`devops.sre.slo_error_budget`** (VERIFIED, `local_free`) — SRE SLO Error Budget Calculator: Compute allowable downtime seconds/minutes and error budget over a rolling window from an availability SLO percentage.

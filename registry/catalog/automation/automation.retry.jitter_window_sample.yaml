@@ -1,0 +1,75 @@
+tool_id: automation.retry.jitter_window_sample
+name: Bounded Deterministic Decorrelated Retry Delay Generator
+version: 1.0.0
+category: automation
+subcategory: reliability_queues
+description: Compute deterministic hash-jittered retry sleep windows bounded within
+  [min_ms, cap_ms] per task key & attempt.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Hash-Seeded Full Jitter Exponential Backoff
+implementation_path: capabilities.automation.tools_phase6:jitter_window_sample
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - task_key
+  - attempt
+  - base_ms
+  - cap_ms
+  properties:
+    task_key:
+      type: string
+      minLength: 1
+    attempt:
+      type: integer
+      minimum: 0
+      maximum: 15
+    base_ms:
+      type: integer
+      minimum: 10
+    cap_ms:
+      type: integer
+      minimum: 50
+output_schema:
+  type: object
+  required:
+  - delay_ms
+  - window_ceiling_ms
+  properties:
+    delay_ms:
+      type: integer
+    window_ceiling_ms:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 22f7b880d5d0c3fd4c6950539d3f6f2ed663df8d47950d31b0c7b60d45d2c084

@@ -1,0 +1,64 @@
+tool_id: design.color.relative_luminance_sort
+name: WCAG Relative Luminance Palette Ramp Sorter
+version: 1.0.0
+category: design
+subcategory: color_palette
+description: Sort arbitrary HEX color swatches from lightest to darkest by WCAG 2.2
+  linearized relative luminance Y.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- WCAG 2.2 Relative Luminance Definition
+implementation_path: capabilities.design.tools_phase6:relative_luminance_sort
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - hex_colors
+  properties:
+    hex_colors:
+      type: array
+      minItems: 2
+      items:
+        type: string
+output_schema:
+  type: object
+  required:
+  - sorted_light_to_dark
+  - luminance_values
+  properties:
+    sorted_light_to_dark:
+      type: array
+    luminance_values:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: f46b4b5dbc26c60f2d28c6111edd3897f4e779f48577a148606a313d598b3b25

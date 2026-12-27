@@ -3,8 +3,8 @@ name: Plain-Language Jargon & Sentence-Length Auditor
 version: 1.0.0
 category: communication
 subcategory: readability_clarity
-description: "Flag overly long sentences (>28 words) and corporate/AI clich\xE9 phrases\
-  \ to improve clarity."
+description: Flag overly long sentences (>28 words) and corporate/AI cliché phrases
+  to improve clarity.
 capability_type: native
 implementation_status: verified
 verification_status: verified

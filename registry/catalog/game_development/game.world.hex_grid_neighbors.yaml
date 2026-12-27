@@ -1,0 +1,70 @@
+tool_id: game.world.hex_grid_neighbors
+name: Axial Hexagonal Strategy Grid Distance & Neighbors
+version: 1.0.0
+category: game_development
+subcategory: world_generation
+description: Compute exact cube-coordinate distance between two axial hex cells (q,
+  r) and list all 6 adjacent neighbors.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Red Blob Games Hexagonal Grids Cube Coordinates
+implementation_path: capabilities.game_development.tools_phase6:hex_grid_neighbors
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - q1
+  - r1
+  - q2
+  - r2
+  properties:
+    q1:
+      type: integer
+    r1:
+      type: integer
+    q2:
+      type: integer
+    r2:
+      type: integer
+output_schema:
+  type: object
+  required:
+  - distance
+  - neighbors_of_start
+  properties:
+    distance:
+      type: integer
+    neighbors_of_start:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 226b1301cc794952359cb30b5f1f053d7a0a5c0218c2989c9b26dc0ecb48d62a

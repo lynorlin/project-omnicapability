@@ -1,0 +1,64 @@
+tool_id: cybersecurity.logs.sudo_cmd_audit
+name: Shell Execution & Privilege Audit Command Risk Triage
+version: 1.0.0
+category: cybersecurity
+subcategory: integrity_audit
+description: Inspect shell command audit lines for pipe-to-shell downloads, recursive
+  root wipes, or chmod 777 misuse.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Defensive Linux Auditd / Shell Command Review
+implementation_path: capabilities.cybersecurity.tools_phase6:sudo_cmd_audit
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - commands
+  properties:
+    commands:
+      type: array
+      minItems: 1
+      items:
+        type: string
+output_schema:
+  type: object
+  required:
+  - flagged_commands
+  - clean
+  properties:
+    flagged_commands:
+      type: array
+    clean:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 16779a283c983087a3f77e390f99a0dd9b84dc1758d9abb847fae439ac468f5d

@@ -2,8 +2,8 @@
 department_id: documents
 title: "Documents and Files"
 target_tools: 1500
-registered_tools: 28
-verified_tools: 28
+registered_tools: 32
+verified_tools: 32
 tags: [department, documents]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, documents]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 1,500
-- **Currently Registered:** 28
-- **Verified Countable:** 28
+- **Currently Registered:** 32
+- **Verified Countable:** 32
 - **Module Directory:** `capabilities/documents`
 
 ## Taxonomy Subcategories & Families
@@ -29,8 +29,10 @@ Families: `zip_inspect_pack`, `file_multi_hash`, `duplicate_file_hash`, `batch_r
 - **`documents.data.csv_column_reorder`** (VERIFIED, `local_free`) — CSV Column Projection & Rename Transformer: Project, reorder, or rename columns in an RFC 4180 CSV document cleanly via stdlib csv.
 - **`documents.data.csv_to_markdown_table`** (VERIFIED, `local_free`) — CSV to GitHub-Flavored Markdown Table: Convert CSV rows into a clean, pipe-escaped GitHub-Flavored Markdown table.
 - **`documents.data.jsonl_to_csv_convert`** (VERIFIED, `local_free`) — JSONL Records to Strict RFC-4180 CSV Converter: Convert newline-delimited JSON objects into deterministic column-ordered RFC 4180 CSV text.
+- **`documents.data.tsv_to_csv_convert`** (VERIFIED, `local_free`) — TSV Tab-Delimited to RFC-4180 CSV Converter: Parse tab-delimited TSV text cleanly and serialize into properly quoted RFC 4180 comma-separated CSV.
 - **`documents.data.yaml_json_convert`** (VERIFIED, `local_free`) — Lossless YAML <-> Formatted JSON Configuration Converter: Parse YAML and emit canonical formatted JSON, or parse JSON and emit clean YAML cleanly.
 - **`documents.files.batch_rename_plan`** (VERIFIED, `local_free`) — Collision-Safe Batch File Rename Planner: Compute a deterministic regex-based batch rename plan for filenames and check for target collisions before touching disk.
+- **`documents.files.batch_slug_rename_preview`** (VERIFIED, `local_free`) — Safe URL/Filesystem Slug Rename & Collision Previewer: Compute normalized lowercase hyphenated filenames preserving extensions and flag duplicate target collisions.
 - **`documents.files.checksum_manifest_verify`** (VERIFIED, `local_free`) — Directory SHA-256 Checksum Manifest Verifier: Verify expected relative-path SHA-256 digests against actual files inside a directory.
 - **`documents.files.find_duplicates`** (VERIFIED, `local_free`) — Exact Content Duplicate File Finder: Scan a directory and group byte-identical duplicate files using file-size pre-bucketing and SHA-256 verification.
 - **`documents.files.ignore_pattern_filter`** (VERIFIED, `local_free`) — Gitignore-Style Path Filter & Partitioner: Partition candidate file paths into kept vs ignored sets given .gitignore-style exclusion patterns.
@@ -39,6 +41,7 @@ Families: `zip_inspect_pack`, `file_multi_hash`, `duplicate_file_hash`, `batch_r
 - **`documents.files.zip_pack_inspect`** (VERIFIED, `local_free`) — ZIP Archive Creator & Inspector: Create a ZIP archive from local source files or inspect the entry manifest and compression ratio of an existing ZIP.
 - **`documents.markdown.cross_ref_validate`** (VERIFIED, `local_free`) — Markdown Heading Anchor Cross-Reference Auditor: Extract Markdown headings as GitHub-style #slug anchors and validate internal (#anchor) links.
 - **`documents.markdown.extract_toc`** (VERIFIED, `local_free`) — Markdown Table of Contents Extractor: Extract headings (H1-H6) outside fenced code blocks and generate GitHub-style anchor slugs.
+- **`documents.markdown.footnote_verify`** (VERIFIED, `local_free`) — Markdown [^footnote] Reference & Definition Auditor: Verify inline Markdown footnote citations [^id] match defined [^id]: blocks cleanly.
 - **`documents.markdown.frontmatter_inject`** (VERIFIED, `local_free`) — Markdown YAML Frontmatter Property Merger: Merge or prepend canonical YAML frontmatter properties onto a Markdown note cleanly.
 - **`documents.markdown.frontmatter_parse`** (VERIFIED, `local_free`) — Markdown YAML Frontmatter Parser: Parse YAML frontmatter metadata, extract body text, and compute word count and reading time.
 - **`documents.markdown.link_audit`** (VERIFIED, `local_free`) — Markdown & Obsidian Wikilink Extractor: Extract standard Markdown links [text](url) and Obsidian [[wikilinks]] from Markdown content.
@@ -53,4 +56,5 @@ Families: `zip_inspect_pack`, `file_multi_hash`, `duplicate_file_hash`, `batch_r
 - **`documents.text.redact_terms`** (VERIFIED, `local_free`) — Deterministic Term & Pattern Document Redactor: Mask specified sensitive terms in text with a replacement placeholder and report replacement counts.
 - **`documents.text.word_wrap_columns`** (VERIFIED, `local_free`) — Paragraph Column Word-Wrapper: Hard-wrap prose paragraphs cleanly to a target column width while preserving blank-line paragraph breaks.
 - **`documents.xml.html_extract_tables`** (VERIFIED, `local_free`) — HTML Table Structured Extractor: Parse HTML <table> elements cleanly into JSON row matrices via lxml.html.
+- **`documents.xml.rss_feed_parse`** (VERIFIED, `local_free`) — RSS 2.0 / Atom XML Feed Item Extractor: Parse RSS <item> or Atom <entry> titles, links, and dates safely from feed XML via lxml.
 - **`documents.xml.xpath_query`** (VERIFIED, `local_free`) — Safe lxml XPath XML Query Engine: Evaluate XPath 1.0 expressions over XML documents with entity resolution disabled (XXE-safe) via lxml.

@@ -1,0 +1,76 @@
+tool_id: gaming.hardware.psu_wattage_headroom
+name: Gaming PC PSU Wattage & Transient Spike Headroom Estimator
+version: 1.0.0
+category: gaming
+subcategory: hardware_bench
+description: Sum CPU package power, GPU TBP (with transient excursion factor), drives/fans,
+  and compare to PSU rating.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- ATX 3.0 Power Excursion & Efficiency Curve Sizing
+implementation_path: capabilities.gaming.tools_phase6:psu_wattage_headroom
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - cpu_watts
+  - gpu_watts
+  - psu_rated_watts
+  properties:
+    cpu_watts:
+      type: number
+      minimum: 10
+    gpu_watts:
+      type: number
+      minimum: 0
+    other_watts:
+      type: number
+      minimum: 0
+    psu_rated_watts:
+      type: number
+      minimum: 150
+output_schema:
+  type: object
+  required:
+  - estimated_load_watts
+  - peak_with_headroom_watts
+  - recommended_psu_sufficient
+  properties:
+    estimated_load_watts:
+      type: number
+    peak_with_headroom_watts:
+      type: number
+    recommended_psu_sufficient:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 2fea6a840a43d54eec7af16f040f73b2e739d39f041714112f43977c732a9991

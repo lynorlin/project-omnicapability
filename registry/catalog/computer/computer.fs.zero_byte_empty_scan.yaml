@@ -1,0 +1,62 @@
+tool_id: computer.fs.zero_byte_empty_scan
+name: Zero-Byte File & Empty Directory Scanner
+version: 1.0.0
+category: computer
+subcategory: files_storage
+description: Scan a directory tree read-only for 0-byte empty files and empty folders
+  cleanly.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Safe Read-Only Empty Artifact Discovery
+implementation_path: capabilities.computer.tools_phase6:zero_byte_empty_scan
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - root_path
+  properties:
+    root_path:
+      type: string
+      minLength: 1
+output_schema:
+  type: object
+  required:
+  - zero_byte_files
+  - empty_dirs
+  properties:
+    zero_byte_files:
+      type: array
+    empty_dirs:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- filesystem:read
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: safe_read_only
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: de8480bce912d2b6e329ce00d30f983379368b1a76b5edc407c562153009fc51

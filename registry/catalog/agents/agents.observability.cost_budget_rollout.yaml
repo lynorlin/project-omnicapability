@@ -1,0 +1,76 @@
+tool_id: agents.observability.cost_budget_rollout
+name: Multi-Step Agent Token Spend & Budget Ceiling Tracker
+version: 1.0.0
+category: agents
+subcategory: agent_memory_exec
+description: Compute itemized prompt + completion token spend across mixed local/commercial
+  calls and check budget cap.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Transparent LLM Token Accounting
+implementation_path: capabilities.agents.tools_phase6:cost_budget_rollout
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - calls
+  - budget_usd
+  properties:
+    calls:
+      type: array
+      minItems: 1
+      items:
+        type: object
+        required:
+        - in_tokens
+        - out_tokens
+        - in_per_1m
+        - out_per_1m
+    budget_usd:
+      type: number
+      minimum: 0
+output_schema:
+  type: object
+  required:
+  - total_cost_usd
+  - within_budget
+  - total_tokens
+  properties:
+    total_cost_usd:
+      type: number
+    within_budget:
+      type: boolean
+    total_tokens:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 80c0151c656f11c2e0705d6a0e5686ac984db8a59b98c77bbc835a3040283021

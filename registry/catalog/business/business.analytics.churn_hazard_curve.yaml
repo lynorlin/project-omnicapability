@@ -1,0 +1,71 @@
+tool_id: business.analytics.churn_hazard_curve
+name: Monthly Cohort Survival Curve & Half-Life Modeler
+version: 1.0.0
+category: business
+subcategory: analytics_crm
+description: Project geometric retention survival fractions across N months and compute
+  cohort half-life.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Subscription Cohort Exponential Survival Curve
+implementation_path: capabilities.business.tools_phase6:churn_hazard_curve
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - monthly_churn_pct
+  - months
+  properties:
+    monthly_churn_pct:
+      type: number
+      minimum: 0.1
+      maximum: 99.0
+    months:
+      type: integer
+      minimum: 1
+      maximum: 60
+output_schema:
+  type: object
+  required:
+  - ending_retention_pct
+  - half_life_months
+  - curve
+  properties:
+    ending_retention_pct:
+      type: number
+    half_life_months:
+      type: number
+    curve:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 57c0b502ee0a594bd0890d17072ebb0a7a39ee3fa51b75bd07a5257e7131aea7

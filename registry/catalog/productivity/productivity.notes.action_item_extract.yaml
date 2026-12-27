@@ -1,0 +1,62 @@
+tool_id: productivity.notes.action_item_extract
+name: Markdown Open Task & Owner Action Extractor
+version: 1.0.0
+category: productivity
+subcategory: notes_writing
+description: Extract unchecked Markdown '- [ ]' items along with inline @owner tags
+  into structured action records.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Meeting Notes Markdown Task Extraction
+implementation_path: capabilities.productivity.tools_phase6:action_item_extract
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - markdown
+  properties:
+    markdown:
+      type: string
+      minLength: 4
+output_schema:
+  type: object
+  required:
+  - open_count
+  - action_items
+  properties:
+    open_count:
+      type: integer
+    action_items:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: d5f7d136dd47d5c5b5285d8ae6045c80da16a5656cfab75b57f9832886b73959

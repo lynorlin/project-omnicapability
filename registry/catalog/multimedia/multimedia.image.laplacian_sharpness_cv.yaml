@@ -1,0 +1,66 @@
+tool_id: multimedia.image.laplacian_sharpness_cv
+name: OpenCV Laplacian Focus Sharpness & Blur Detector
+version: 1.0.0
+category: multimedia
+subcategory: image_video_ops
+description: Compute Laplacian variance focus sharpness metric via OpenCV to detect
+  out-of-focus blurry frames.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Pech-Pacheco Laplacian Variance Focus Measure
+implementation_path: capabilities.multimedia.tools_phase6:laplacian_sharpness_cv
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - image_path
+  properties:
+    image_path:
+      type: string
+      minLength: 1
+    blur_threshold:
+      type: number
+      minimum: 1
+output_schema:
+  type: object
+  required:
+  - laplacian_variance
+  - is_sharp
+  properties:
+    laplacian_variance:
+      type: number
+    is_sharp:
+      type: boolean
+dependencies:
+- opencv-python
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- filesystem:read
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: safe_read_only
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: be3e6371f1e3fc1aa1435027386c0a3948fc36b1808a6b7bfe6cad2e4df60e22

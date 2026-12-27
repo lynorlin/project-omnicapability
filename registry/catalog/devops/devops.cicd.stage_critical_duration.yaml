@@ -1,0 +1,67 @@
+tool_id: devops.cicd.stage_critical_duration
+name: CI/CD Stage Graph Duration & Bottleneck Calculator
+version: 1.0.0
+category: devops
+subcategory: cicd_iac
+description: Compute total CI pipeline wall-clock duration and critical stage sequence
+  across parallel stage dependencies.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- CI/CD Pipeline Critical Path Timing
+implementation_path: capabilities.devops.tools_phase6:stage_critical_duration
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - stages
+  properties:
+    stages:
+      type: array
+      minItems: 1
+      items:
+        type: object
+        required:
+        - id
+        - minutes
+output_schema:
+  type: object
+  required:
+  - total_wall_minutes
+  - bottleneck_stage
+  properties:
+    total_wall_minutes:
+      type: number
+    bottleneck_stage:
+      type: string
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: aa8a6911ffbdc881360bd03df3797bd07431164f6bd63f55dce13bd9b3002796

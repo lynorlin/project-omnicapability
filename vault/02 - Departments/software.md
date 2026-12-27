@@ -2,8 +2,8 @@
 department_id: software
 title: "Software Development"
 target_tools: 5000
-registered_tools: 29
-verified_tools: 29
+registered_tools: 33
+verified_tools: 33
 tags: [department, software]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, software]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 5,000
-- **Currently Registered:** 29
-- **Verified Countable:** 29
+- **Currently Registered:** 33
+- **Verified Countable:** 33
 - **Module Directory:** `capabilities/software`
 
 ## Taxonomy Subcategories & Families
@@ -42,6 +42,8 @@ Families: `git_operations`, `commit_analysis`, `diff_analysis`, `pr_review`, `ch
 - **`software.code.env_contract_diff`** (VERIFIED, `local_free`) — Source Env-Var Usage vs .env.example Contract Auditor: Scan Python/JS source code for os.environ/process.env lookups and compare against documented .env.example keys.
 - **`software.code.halstead_metrics`** (VERIFIED, `local_free`) — Halstead Software Complexity Calculator: Calculate Halstead vocabulary, length, volume, difficulty, and effort from Python AST operators and operands.
 - **`software.code.python_call_graph`** (VERIFIED, `local_free`) — Python Intra-Module AST Call Graph Builder: Construct a deterministic intra-module caller->callee call graph over Python functions via AST.
+- **`software.code.python_mutable_default_lint`** (VERIFIED, `local_free`) — Python Mutable Default Argument AST Linter: Scan Python function signatures via AST for unsafe mutable defaults (list, dict, set literals).
+- **`software.code.python_recursion_detect`** (VERIFIED, `local_free`) — Python Direct & Mutual Recursion AST Detector: Detect direct self-recursive functions and mutually recursive cycles across a Python module via AST.
 - **`software.code.python_security_sinks`** (VERIFIED, `local_free`) — Python AST Unsafe Execution & Deserialization Scanner: Inspect Python AST calls for dangerous sinks (eval, exec, pickle.loads, unsafe yaml.load, shell=True).
 - **`software.code.python_type_coverage`** (VERIFIED, `local_free`) — Python Static Type-Annotation Coverage Auditor: Compute function parameter & return annotation coverage percentages across Python source via AST.
 - **`software.code.python_unused_args`** (VERIFIED, `local_free`) — Python AST Unused Function Parameter Detector: Detect declared parameters in Python functions that are never referenced in the function body cleanly via AST.
@@ -58,6 +60,8 @@ Families: `git_operations`, `commit_analysis`, `diff_analysis`, `pr_review`, `ch
 - **`software.repo.gitignore_coverage_audit`** (VERIFIED, `local_free`) — Repository .gitignore Hygiene & Secret Exclusion Auditor: Verify .gitignore content covers essential build, database, cache, and credential patterns cleanly.
 - **`software.repo.license_spdx_identify`** (VERIFIED, `local_free`) — SPDX License Text Identifier: Identify common open-source licenses (Apache-2.0, MIT, BSD-3-Clause, GPL-3.0, ISC) from LICENSE file text.
 - **`software.repo.semver_bump`** (VERIFIED, `local_free`) — Conventional Commit SemVer Calculator: Determine the next Semantic Version bump (major, minor, patch) from Conventional Commit messages.
+- **`software.repo.semver_sort_tags`** (VERIFIED, `local_free`) — SemVer 2.0 Release Tag Sorter & Latest Stable Finder: Parse SemVer release tags (with optional 'v' prefix and prerelease labels) and sort in ascending precedence order.
+- **`software.test.coverage_xml_threshold`** (VERIFIED, `local_free`) — Cobertura XML Line & Branch Coverage Gatekeeper: Parse Cobertura coverage XML root line-rate & branch-rate attributes and verify minimum threshold compliance.
 - **`software.test.json_schema_infer`** (VERIFIED, `local_free`) — JSON Schema Sample Inference: Infer a JSON Schema object with property types and required fields from a list of sample JSON objects.
 - **`software.test.junit_xml_parse`** (VERIFIED, `local_free`) — JUnit XML CI Test Report Summarizer: Parse standard JUnit XML suite results into pass/fail/error/skip counts, total time, and failing testcase IDs.
 - **`software.test.unified_diff`** (VERIFIED, `local_free`) — Unified Diff & Churn Analyzer: Compute unified diff patch and exact line addition/deletion churn metrics between two text versions.

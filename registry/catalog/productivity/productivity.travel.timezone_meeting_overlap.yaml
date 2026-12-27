@@ -1,0 +1,76 @@
+tool_id: productivity.travel.timezone_meeting_overlap
+name: Multi-Timezone Working-Hours Meeting Overlap Finder
+version: 1.0.0
+category: productivity
+subcategory: scheduling
+description: Find overlapping UTC hours during which all global participants fall
+  inside [work_start..work_end] local hours.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Distributed Team UTC Working-Hour Intersection
+implementation_path: capabilities.productivity.tools_phase6:timezone_meeting_overlap
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - utc_offsets_hours
+  properties:
+    utc_offsets_hours:
+      type: array
+      minItems: 2
+      items:
+        type: number
+        minimum: -12
+        maximum: 14
+    work_start_hour:
+      type: integer
+      minimum: 0
+      maximum: 23
+    work_end_hour:
+      type: integer
+      minimum: 1
+      maximum: 23
+output_schema:
+  type: object
+  required:
+  - overlap_utc_hours
+  - has_overlap
+  properties:
+    overlap_utc_hours:
+      type: array
+      items:
+        type: integer
+    has_overlap:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: b46e937f33fb78bb1aaef709d4b134d104961496399937a06bfb16f7d36d4e73

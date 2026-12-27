@@ -1,5 +1,10 @@
 # Changelog (`CHANGELOG.md`)
 
+## [0.8.0] - 2026-12-27
+
+### Added
+- **642 Verified Countable Capabilities Across All 20 Departments (`>=32` Verified per Department):** Added 80 genuinely distinct, unit+negative-tested native tools (`capabilities/*/tools_phase6.py`) covering direct/mutual Python AST recursion & mutable defaults, SemVer tag sorting, Cobertura XML coverage gates, Conv2d output shapes/MACs, Top-K accuracy, corpus entropy, decode tok/s roofline, STRIPS precondition sim, contract-net bid ranking, SSRF URL allowlist guard, multi-step token budget tracker, wave makespan estimation, inner/left equijoin, decorrelated jitter backoff, schema major routing, fixed-income bond duration, cash conversion cycle, cohort churn half-life, sprint capacity, Type-Token Ratio, WCAG form labels, CLDR plural rules, zero-byte/small-file diagnostics, MAC normalization, URI query redaction, key bit-bias & shell command audit, cookie/package.json security audits, Kendall's tau, percentile bootstrap CI, cluster silhouette score, relative luminance sort, CPL measure, SVG badges, Pillow ImageStat, OCI digest parsing, CI critical duration, SRE deploy freeze gate, Terraform backend lint, Markdown footnotes, TSV-to-CSV, RSS/Atom parsing, slug rename collision preview, damped Verlet springs, hex grids, crafting BOM expansion, Roblox CollectionService tag audit, PSU headroom, retina PPI, frame pacing RMSSD, shader cache audit, power iteration eigenpairs, SNR dB, 3D triangle area/normal, modular inverse, audio ZCR, OpenCV Laplacian focus blur, mod-2 aspect pad, speaker diarization stats, subscription rollup, Pomodoro blocks, timezone overlap, Markdown action items, Kahn lexicographical sort, Borda voting, KL divergence, weighted interval DP, Mann-Whitney rank-biserial effect, attrition bias, item distractor audit, RIS citation serialization, CSS Grid tracks, timestamped webhook anti-replay, BreadcrumbList JSON-LD, and LCP subpart diagnostics.
+
 ## [0.7.0] - 2026-12-27
 
 ### Added

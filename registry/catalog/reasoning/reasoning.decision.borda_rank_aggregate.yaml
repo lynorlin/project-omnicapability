@@ -1,0 +1,67 @@
+tool_id: reasoning.decision.borda_rank_aggregate
+name: Borda Count & Majority Social-Choice Rank Aggregator
+version: 1.0.0
+category: reasoning
+subcategory: decision_analysis
+description: Aggregate ranked preference ballots using Borda count scoring and report
+  consensus winner.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Borda (1781) Positional Voting Aggregation
+implementation_path: capabilities.reasoning.tools_phase6:borda_rank_aggregate
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - ballots
+  properties:
+    ballots:
+      type: array
+      minItems: 1
+      items:
+        type: array
+        minItems: 2
+        items:
+          type: string
+output_schema:
+  type: object
+  required:
+  - winner
+  - scores
+  properties:
+    winner:
+      type: string
+    scores:
+      type: object
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 408e2e81247abb65c4447bed6f34a683d687a51d6034efae1f500b8f6b679570

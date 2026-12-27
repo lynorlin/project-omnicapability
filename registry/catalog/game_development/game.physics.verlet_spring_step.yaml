@@ -1,0 +1,82 @@
+tool_id: game.physics.verlet_spring_step
+name: Damped Hooke Spring Camera/Cloth Verlet Integrator
+version: 1.0.0
+category: game_development
+subcategory: vfx_animation
+description: Simulate a 1D damped Hooke spring system over N fixed-timestep substeps
+  for smooth UI/camera motion.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Symplectic Euler Damped Spring Physics
+implementation_path: capabilities.game_development.tools_phase6:verlet_spring_step
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - position
+  - target
+  - stiffness
+  - damping
+  - dt
+  - steps
+  properties:
+    position:
+      type: number
+    target:
+      type: number
+    stiffness:
+      type: number
+      minimum: 0.1
+    damping:
+      type: number
+      minimum: 0.0
+    dt:
+      type: number
+      minimum: 0.001
+      maximum: 0.1
+    steps:
+      type: integer
+      minimum: 1
+      maximum: 500
+output_schema:
+  type: object
+  required:
+  - final_position
+  - final_velocity
+  properties:
+    final_position:
+      type: number
+    final_velocity:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: fd28a1354f1a859b6f4c4aebc78645c12e26bc563994ae5da0d45910f2716277

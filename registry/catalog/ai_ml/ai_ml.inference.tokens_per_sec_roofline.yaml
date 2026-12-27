@@ -1,0 +1,70 @@
+tool_id: ai_ml.inference.tokens_per_sec_roofline
+name: Memory-Bandwidth Decode Tokens/Sec Roofline Estimator
+version: 1.0.0
+category: ai_ml
+subcategory: inference_deployment
+description: Estimate theoretical batch-1 autoregressive decode tokens/sec upper bound
+  from GPU memory bandwidth and active model size GB.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- LLM Autoregressive Memory-Bandwidth Roofline Model
+implementation_path: capabilities.ai_ml.tools_phase6:tokens_per_sec_roofline
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - bandwidth_gb_s
+  - active_weights_gb
+  properties:
+    bandwidth_gb_s:
+      type: number
+      minimum: 10
+    active_weights_gb:
+      type: number
+      minimum: 0.1
+    efficiency:
+      type: number
+      minimum: 0.1
+      maximum: 1.0
+output_schema:
+  type: object
+  required:
+  - theoretical_max_tps
+  - practical_tps
+  properties:
+    theoretical_max_tps:
+      type: number
+    practical_tps:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 8e96b6998fa6af744ea6c7e16d443671b60bfb412a579c764fed8a04b01e558b

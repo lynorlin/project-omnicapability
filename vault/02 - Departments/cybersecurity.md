@@ -2,8 +2,8 @@
 department_id: cybersecurity
 title: "Cybersecurity and Diagnostics"
 target_tools: 2000
-registered_tools: 28
-verified_tools: 28
+registered_tools: 32
+verified_tools: 32
 tags: [department, cybersecurity]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, cybersecurity]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 2,000
-- **Currently Registered:** 28
-- **Verified Countable:** 28
+- **Currently Registered:** 32
+- **Verified Countable:** 32
 - **Module Directory:** `capabilities/cybersecurity`
 
 ## Taxonomy Subcategories & Families
@@ -34,11 +34,14 @@ Families: `merkle_manifest`, `log_anomaly_scan`, `stride_checklist`, `file_integ
 - **`cybersecurity.auth.totp_generate_verify`** (VERIFIED, `local_free`) — RFC 6238 TOTP Generator & Verifier: Generate and constant-time verify RFC 6238 6-digit TOTP codes from a Base32 shared secret at a Unix timestamp.
 - **`cybersecurity.certs.pem_block_inspect`** (VERIFIED, `local_free`) — PEM Certificate / Key Block Inspector: Inspect PEM blocks locally, classify certificate vs public/private key headers, and compute SHA-256 DER fingerprint.
 - **`cybersecurity.crypto.hmac_sign_verify`** (VERIFIED, `local_free`) — Detached HMAC-SHA256 Manifest Signer: Compute or verify a detached HMAC-SHA256 authentication tag over arbitrary UTF-8 content.
+- **`cybersecurity.crypto.key_material_bias_audit`** (VERIFIED, `local_free`) — Symmetric Key Hex Entropy, Zero-Byte & Bit-Bias Audit: Audit hex-encoded symmetric key material for minimum bit-length (>=128-bit), repeated zero bytes, and Hamming weight bias.
 - **`cybersecurity.crypto.pbkdf2_derive_verify`** (VERIFIED, `local_free`) — PBKDF2-HMAC-SHA256 Key Derivation & Constant-Time Verifier: Derive or verify a PBKDF2-HMAC-SHA256 digest cleanly using configurable iteration count and salt.
+- **`cybersecurity.headers.cookie_set_parse`** (VERIFIED, `local_free`) — HTTP Set-Cookie Security Attribute Parser: Parse a raw Set-Cookie response header and report Secure, HttpOnly, SameSite attributes and security gaps.
 - **`cybersecurity.headers.security_headers_audit`** (VERIFIED, `local_free`) — HTTP Security Response Header Posture Auditor: Audit HTTP response headers for HSTS, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, and CSP.
 - **`cybersecurity.integrity.merkle_manifest`** (VERIFIED, `local_free`) — Directory SHA-256 Merkle Integrity Manifest: Compute SHA-256 hashes of all files in a directory and aggregate them into a deterministic Merkle root hash.
 - **`cybersecurity.jwt.claims_exp_audit`** (VERIFIED, `local_free`) — JWT Claims Lifetime & Algorithm Policy Auditor: Audit decoded JWT header algorithm and claims (exp, nbf, iat, iss) against maximum TTL and weak alg='none' rules.
 - **`cybersecurity.logs.http_anomaly_scan`** (VERIFIED, `local_free`) — HTTP Access Log Anomaly Scanner: Analyze HTTP access log lines for 4xx/5xx error spikes, path traversal attempts, and top source IPs.
+- **`cybersecurity.logs.sudo_cmd_audit`** (VERIFIED, `local_free`) — Shell Execution & Privilege Audit Command Risk Triage: Inspect shell command audit lines for pipe-to-shell downloads, recursive root wipes, or chmod 777 misuse.
 - **`cybersecurity.net.dns_spf_dmarc_lint`** (VERIFIED, `local_free`) — Email DNS SPF & DMARC Policy Linter: Audit SPF and DMARC DNS TXT records for strict '-all' / 'p=reject|quarantine' and DNS lookup limit <= 10.
 - **`cybersecurity.net.open_ports_risk_score`** (VERIFIED, `local_free`) — Network Listening Port Exposure Risk Scorer: Assess defensive exposure risk of declared listening TCP ports against plaintext/admin port baselines.
 - **`cybersecurity.network.cidr_analyze`** (VERIFIED, `local_free`) — IPv4/IPv6 CIDR Subnet Analyzer: Compute network address, broadcast address, netmask, usable host count, and RFC1918 private status for a CIDR block.
@@ -51,6 +54,7 @@ Families: `merkle_manifest`, `log_anomaly_scan`, `stride_checklist`, `file_integ
 - **`cybersecurity.secrets.scan_text`** (VERIFIED, `local_free`) — Static Secret & Credential Scanner: Scan source code or config text for common credential patterns (AWS keys, GitHub PATs, private key headers, OpenAI keys) without exposing raw secrets.
 - **`cybersecurity.secrets.shannon_entropy`** (VERIFIED, `local_free`) — Shannon Entropy Secret Heuristic: Compute Shannon entropy (bits/char) of a string to identify high-entropy cryptographic keys or tokens.
 - **`cybersecurity.supplychain.lockfile_hash_audit`** (VERIFIED, `local_free`) — Supply-Chain Lockfile Cryptographic Hash Verifier: Check pip hash-pinned requirements lines for --hash=sha256 entries to enforce reproducible supply-chain installs.
+- **`cybersecurity.supplychain.package_json_pin_audit`** (VERIFIED, `local_free`) — npm package.json Unpinned Range & HTTP Registry Auditor: Inspect package.json dependencies dict for wildcards ('*', 'latest') and insecure git+http:// references.
 - **`cybersecurity.supplychain.requirements_pin_audit`** (VERIFIED, `local_free`) — Python Requirements Pinning Auditor: Audit requirements.txt lines for unpinned packages, >= floating ranges, and VCS git+ URLs.
 - **`cybersecurity.supplychain.sbom_cyclonedx`** (VERIFIED, `local_free`) — CycloneDX 1.5 SBOM Generator: Generate a CycloneDX 1.5 JSON Software Bill of Materials from pinned dependency specifications.
 - **`cybersecurity.supplychain.typosquat_score`** (VERIFIED, `local_free`) — Package Name Supply-Chain Typosquatting Detector: Check candidate package names against trusted canonical package names using Damerau-Levenshtein edit distance.

@@ -1,0 +1,81 @@
+tool_id: ai_ml.model.pytorch_conv2d_out_shape
+name: CNN 2D Convolution Output Shape & MACs Calculator
+version: 1.0.0
+category: ai_ml
+subcategory: model_development
+description: Compute exact output spatial dimensions (H_out, W_out) and multiply-accumulate
+  operations (MACs) for stacked Conv2d specs.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- PyTorch nn.Conv2d Output Geometry Formula
+implementation_path: capabilities.ai_ml.tools_phase6:pytorch_conv2d_out_shape
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - height
+  - width
+  - in_channels
+  - layers
+  properties:
+    height:
+      type: integer
+      minimum: 1
+    width:
+      type: integer
+      minimum: 1
+    in_channels:
+      type: integer
+      minimum: 1
+    layers:
+      type: array
+      minItems: 1
+      items:
+        type: object
+        required:
+        - out_channels
+        - kernel
+output_schema:
+  type: object
+  required:
+  - final_shape
+  - total_macs
+  properties:
+    final_shape:
+      type: array
+      items:
+        type: integer
+    total_macs:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: cade71bf1ad419aa57317316bf394c0ed1a74245c8d17e79e5efb858902e8fcd

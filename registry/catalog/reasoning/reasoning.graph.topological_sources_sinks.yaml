@@ -1,0 +1,73 @@
+tool_id: reasoning.graph.topological_sources_sinks
+name: DAG Topological Lexicographical Sort & Source/Sink Classifier
+version: 1.0.0
+category: reasoning
+subcategory: search_planning
+description: Compute lexicographically smallest topological sort of a directed graph
+  and identify source/sink vertices.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Kahn Lexicographical Topological Order
+implementation_path: capabilities.reasoning.tools_phase6:topological_sources_sinks
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - nodes
+  - edges
+  properties:
+    nodes:
+      type: array
+      minItems: 1
+      items:
+        type: string
+    edges:
+      type: array
+output_schema:
+  type: object
+  required:
+  - acyclic
+  - order
+  - sources
+  - sinks
+  properties:
+    acyclic:
+      type: boolean
+    order:
+      type: array
+    sources:
+      type: array
+    sinks:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 64f9ab78882564cb8fb7d98316766430919feb8c8a06389901769ec45e0f926e

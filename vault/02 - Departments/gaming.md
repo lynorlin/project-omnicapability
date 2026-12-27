@@ -2,8 +2,8 @@
 department_id: gaming
 title: "Gaming Utilities"
 target_tools: 2000
-registered_tools: 28
-verified_tools: 28
+registered_tools: 32
+verified_tools: 32
 tags: [department, gaming]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, gaming]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 2,000
-- **Currently Registered:** 28
-- **Verified Countable:** 28
+- **Currently Registered:** 32
+- **Verified Countable:** 32
 - **Module Directory:** `capabilities/gaming`
 
 ## Taxonomy Subcategories & Families
@@ -34,10 +34,12 @@ Families: `ping_jitter_stats`, `packet_loss_calc`, `controller_deadzone_curve`
 - **`gaming.display.fov_convert`** (VERIFIED, `local_free`) — Horizontal-Vertical Field of View Converter: Convert between horizontal and vertical camera FOV degrees for any display aspect ratio.
 - **`gaming.display.input_to_photon_budget`** (VERIFIED, `local_free`) — End-to-End Click-to-Photon Latency Breakdown Calculator: Sum average mouse poll delay, simulation/render queue frames, and display refresh scanout into total system latency ms.
 - **`gaming.display.motion_blur_persistence`** (VERIFIED, `local_free`) — Sample-and-Hold Display MPRT Motion Blur Estimator: Calculate perceived motion-blur pixel smear at a given horizontal pan speed (px/sec) and display persistence ms.
+- **`gaming.display.ppi_viewing_distance`** (VERIFIED, `local_free`) — Monitor Pixel Density (PPI) & Retina Viewing Distance Calculator: Compute screen PPI from pixel resolution & diagonal inches plus minimum 20/20 retinal acuity distance in cm.
 - **`gaming.display.refresh_vrr_window`** (VERIFIED, `local_free`) — Monitor VRR & Frame-Cap Calculator: Compute optimal VRR (G-Sync/FreeSync) frame-rate cap, frame-time target ms, and VRR range boundaries from display Hz.
 - **`gaming.display.vrr_window`** (VERIFIED, `local_free`) — Variable Refresh Rate (FreeSync / G-Sync) Window Analyzer: Measure percentage of observed frame rates inside a monitor's VRR active window vs LFC/tearing zones.
 - **`gaming.gpu.vram_budget`** (VERIFIED, `local_free`) — VRAM Render Target & Texture Pool Estimator: Estimate total GPU framebuffer, shadow map, and streamed texture memory against available card VRAM.
 - **`gaming.hardware.bottleneck_ratio`** (VERIFIED, `local_free`) — CPU vs GPU Frame-Time Bottleneck Analyzer: Compare CPU render-thread vs GPU frame times to identify which subsystem limits frame rate and headroom.
+- **`gaming.hardware.psu_wattage_headroom`** (VERIFIED, `local_free`) — Gaming PC PSU Wattage & Transient Spike Headroom Estimator: Sum CPU package power, GPU TBP (with transient excursion factor), drives/fans, and compare to PSU rating.
 - **`gaming.input.controller_deadzone`** (VERIFIED, `local_free`) — Analog Stick Radial Deadzone & Response Curve: Apply scaled radial deadzone and power response curve to raw analog stick (x, y) coordinates in [-1, 1].
 - **`gaming.input.deadzone_curve`** (VERIFIED, `local_free`) — Controller Analog Stick Radial Deadzone & Response Curve: Apply inner radial deadzone, outer clamp, and response exponent to raw [-1, 1] dual-axis stick coordinates.
 - **`gaming.input.edpi_cm360`** (VERIFIED, `local_free`) — Mouse eDPI & cm/360 Sensitivity Converter: Compute effective DPI (eDPI) and physical centimeters per 360-degree turn from mouse DPI, in-game sensitivity, and yaw.
@@ -50,6 +52,7 @@ Families: `ping_jitter_stats`, `packet_loss_calc`, `controller_deadzone_curve`
 - **`gaming.network.tick_interpolation_window`** (VERIFIED, `local_free`) — Netcode Snapshot Interpolation Buffer Sizer: Compute safe client snapshot interpolation delay ms (cl_interp style) from server tickrate Hz and observed jitter.
 - **`gaming.perf.bottleneck_balance`** (VERIFIED, `local_free`) — CPU vs GPU Frame-Time Bottleneck Analyzer: Identify whether CPU simulation or GPU rendering limits target FPS and calculate frame-time headroom.
 - **`gaming.perf.dlss_upscale_ratio`** (VERIFIED, `local_free`) — Spatial/Temporal Upscaler Render Resolution Calculator: Calculate internal render width/height and shading pixel savings across Quality/Balanced/Performance upscale presets.
+- **`gaming.perf.frame_pacing_variance`** (VERIFIED, `local_free`) — Frame-Time Delta RMSSD Smoothness Scorer: Compute Root-Mean-Square of Successive Differences (RMSSD) across frame times to score pacing consistency.
 - **`gaming.perf.frametime_percentiles`** (VERIFIED, `local_free`) — Frame-Time P99 / 0.1% Low & Stutter Analyzer: Compute average FPS, 1% low, 0.1% low FPS, and stutter spike count (>2x median) from raw frame times in ms.
 - **`gaming.perf.frametime_stats`** (VERIFIED, `local_free`) — Frame-Time & 1% / 0.1% Low FPS Analyzer: Compute average FPS, 1% low FPS, 0.1% low FPS, frame-time P99, and stutter spikes from millisecond frame-time samples.
 - **`gaming.perf.shader_spike`** (VERIFIED, `local_free`) — Shader Compilation Micro-Stutter Detector: Detect isolated shader/PSO compilation frame-time hitch events (>3x rolling median with rapid recovery).
@@ -57,3 +60,4 @@ Families: `ping_jitter_stats`, `packet_loss_calc`, `controller_deadzone_curve`
 - **`gaming.perf.vram_texture_budget`** (VERIFIED, `local_free`) — Game Texture VRAM Footprint Estimator: Estimate total mipmapped GPU VRAM usage in MB for texture batches across RGBA8, BC7/DXT5, and BC1 compression.
 - **`gaming.saves.snapshot_hash`** (VERIFIED, `local_free`) — Save-Slot Integrity Manifest & Backup Checksum: Compute deterministic SHA-256 checksums over save-file slots so corruption can be detected before overwrite.
 - **`gaming.storage.save_manifest_diff`** (VERIFIED, `local_free`) — Game Save Directory Backup Manifest Differ: Compare two local save directories via SHA-256 hashes to report modified, new, and deleted save files.
+- **`gaming.storage.shader_cache_size_audit`** (VERIFIED, `local_free`) — Game Shader-Cache Asset Directory Size Breakdown: Analyze shader-cache and pipeline-cache files inside a directory non-destructively reporting MB total and largest files.

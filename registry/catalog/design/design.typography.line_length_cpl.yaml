@@ -1,0 +1,69 @@
+tool_id: design.typography.line_length_cpl
+name: Editorial Prose Measure (Characters-Per-Line) Ergonomics Checker
+version: 1.0.0
+category: design
+subcategory: layout_typography
+description: Estimate characters per line from column pixel width and body font size
+  against the 45-75 CPL readability band.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Bringhurst Elements of Typographic Style 45-75 CPL Rule
+implementation_path: capabilities.design.tools_phase6:line_length_cpl
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - container_px
+  - font_size_px
+  properties:
+    container_px:
+      type: number
+      minimum: 120
+    font_size_px:
+      type: number
+      minimum: 10
+output_schema:
+  type: object
+  required:
+  - estimated_cpl
+  - optimal_measure
+  - verdict
+  properties:
+    estimated_cpl:
+      type: number
+    optimal_measure:
+      type: boolean
+    verdict:
+      type: string
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 50f2cf4c38637a113d511c9e890f5b3d1d37ec0602a9b803151348949ffa109d

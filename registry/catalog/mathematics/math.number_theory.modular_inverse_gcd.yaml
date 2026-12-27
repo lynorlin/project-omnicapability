@@ -1,0 +1,70 @@
+tool_id: math.number_theory.modular_inverse_gcd
+name: Extended Euclidean GCD & Modular Multiplicative Inverse
+version: 1.0.0
+category: mathematics
+subcategory: symbolic_calculus
+description: Compute gcd(a, m), Bezout coefficients, and exact modular multiplicative
+  inverse a^(-1) mod m when coprime.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Extended Euclidean Algorithm
+implementation_path: capabilities.mathematics.tools_phase6:modular_inverse_gcd
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - a
+  - modulus
+  properties:
+    a:
+      type: integer
+    modulus:
+      type: integer
+      minimum: 2
+output_schema:
+  type: object
+  required:
+  - gcd
+  - coprime
+  - mod_inverse
+  properties:
+    gcd:
+      type: integer
+    coprime:
+      type: boolean
+    mod_inverse:
+      type:
+      - integer
+      - 'null'
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 70805fd104a89993bf2f27c635b918cce48599f102571e544a39253d2fbee06e

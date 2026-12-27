@@ -16,8 +16,8 @@
     "uvicorn"
   ],
   "missing_dependencies": [],
-  "tool_count": 57,
-  "verified_tool_count": 56,
+  "tool_count": 65,
+  "verified_tool_count": 64,
   "tools": [
     {
       "tool_id": "computer.diagnostics.env_var_resolve_expand",
@@ -269,6 +269,90 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "df82000edb14b59176aefd60834123ae37201723b00ea1214659e9b36eadeeea"
+    },
+    {
+      "tool_id": "computer.diagnostics.small_file_fragment_ratio",
+      "name": "Directory Small-File Fragmentation & Block Efficiency Audit",
+      "version": "1.0.0",
+      "category": "computer",
+      "subcategory": "files_storage",
+      "description": "Measure share of tiny files (<4 KiB cluster block) and average file size across a directory cleanly.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "4KiB Filesystem Block Slack & Small-File Profiling"
+      ],
+      "implementation_path": "capabilities.computer.tools_phase6:small_file_fragment_ratio",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "root_path"
+        ],
+        "properties": {
+          "root_path": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "file_count",
+          "avg_bytes",
+          "tiny_under_4k_pct"
+        ],
+        "properties": {
+          "file_count": {
+            "type": "integer"
+          },
+          "avg_bytes": {
+            "type": "number"
+          },
+          "tiny_under_4k_pct": {
+            "type": "number"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "filesystem:read"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "safe_read_only",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "a8249a9951b172711b08ee3e58f03fa05e3687a07d18dcee60af0ac4bdfd01ca"
     },
     {
       "tool_id": "computer.disk.temp_bloat_preview",
@@ -1213,6 +1297,86 @@
       "capability_fingerprint": "42dda4a3cb2c21b2f27404b811fd1a05d54d2df18ac0a417ae418b878e11f026"
     },
     {
+      "tool_id": "computer.fs.zero_byte_empty_scan",
+      "name": "Zero-Byte File & Empty Directory Scanner",
+      "version": "1.0.0",
+      "category": "computer",
+      "subcategory": "files_storage",
+      "description": "Scan a directory tree read-only for 0-byte empty files and empty folders cleanly.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Safe Read-Only Empty Artifact Discovery"
+      ],
+      "implementation_path": "capabilities.computer.tools_phase6:zero_byte_empty_scan",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "root_path"
+        ],
+        "properties": {
+          "root_path": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "zero_byte_files",
+          "empty_dirs"
+        ],
+        "properties": {
+          "zero_byte_files": {
+            "type": "array"
+          },
+          "empty_dirs": {
+            "type": "array"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "filesystem:read"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "safe_read_only",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "de8480bce912d2b6e329ce00d30f983379368b1a76b5edc407c562153009fc51"
+    },
+    {
       "tool_id": "computer.native.rust_fnv_checksum",
       "name": "Rust Native FNV-1a & Adler-32 Checksum",
       "version": "1.0.0",
@@ -1572,6 +1736,89 @@
       "capability_fingerprint": "39ff67a2dbbfc8bcb58f45c62e3d10b5b9f5b9090a1ad1b5fa209d0cfc53505b"
     },
     {
+      "tool_id": "computer.net.uri_query_sanitize",
+      "name": "Log-Safe URI Sensitive Query Parameter Redactor",
+      "version": "1.0.0",
+      "category": "computer",
+      "subcategory": "sys_diagnostics",
+      "description": "Redact sensitive query parameters (token, api_key, sig, secret, password, code) from URLs before logging.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Credential-Safe URL Telemetry Sanitization"
+      ],
+      "implementation_path": "capabilities.computer.tools_phase6:uri_query_sanitize",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "url": {
+            "type": "string",
+            "minLength": 4
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "sanitized_url",
+          "redacted_keys"
+        ],
+        "properties": {
+          "sanitized_url": {
+            "type": "string"
+          },
+          "redacted_keys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "fa329c35189a1eb1f80f1712ca1c867622e30f545f418dc68003ee3b1558c6fc"
+    },
+    {
       "tool_id": "computer.pkg.python_inventory",
       "name": "Python Environment Package Inventory & Presence Audit",
       "version": "1.0.0",
@@ -1896,6 +2143,94 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "f624b57a4d107a17cba1d7207195fb117ac678c3d4a3602e211a4d5108a61ec9"
+    },
+    {
+      "tool_id": "computer.sys.mac_address_normalize",
+      "name": "IEEE 802 MAC Address Validator & Format Normalizer",
+      "version": "1.0.0",
+      "category": "computer",
+      "subcategory": "sys_diagnostics",
+      "description": "Validate and normalize colon/hyphen/Cisco-dot MAC addresses into canonical colon format and check unicast/multicast bits.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "IEEE 802 EUI-48 Address Notation"
+      ],
+      "implementation_path": "capabilities.computer.tools_phase6:mac_address_normalize",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "mac"
+        ],
+        "properties": {
+          "mac": {
+            "type": "string",
+            "minLength": 12
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "canonical_colon",
+          "oui_prefix",
+          "is_unicast",
+          "is_universally_administered"
+        ],
+        "properties": {
+          "canonical_colon": {
+            "type": "string"
+          },
+          "oui_prefix": {
+            "type": "string"
+          },
+          "is_unicast": {
+            "type": "boolean"
+          },
+          "is_universally_administered": {
+            "type": "boolean"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "23f9f034d3e668569bcf2aba5ceea7c5d8827f59ed5afb089c2cbda56e5883da"
     },
     {
       "tool_id": "computer.sys.monotonic_clock_probe",
@@ -2730,6 +3065,86 @@
       "capability_fingerprint": "5dc03e934011e4e7fe4485fe1945a4aaa3842c2ede64c3b95329a5d20475867a"
     },
     {
+      "tool_id": "documents.data.tsv_to_csv_convert",
+      "name": "TSV Tab-Delimited to RFC-4180 CSV Converter",
+      "version": "1.0.0",
+      "category": "documents",
+      "subcategory": "markdown_html_text",
+      "description": "Parse tab-delimited TSV text cleanly and serialize into properly quoted RFC 4180 comma-separated CSV.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "IANA text/tab-separated-values & RFC 4180"
+      ],
+      "implementation_path": "capabilities.documents.tools_phase6:tsv_to_csv_convert",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "tsv_text"
+        ],
+        "properties": {
+          "tsv_text": {
+            "type": "string",
+            "minLength": 3
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "csv_text",
+          "row_count"
+        ],
+        "properties": {
+          "csv_text": {
+            "type": "string"
+          },
+          "row_count": {
+            "type": "integer"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "8668a9a6d58d21cd2cdaed188da94303350364df5222dc3f1eb41de6832fb6c6"
+    },
+    {
       "tool_id": "documents.data.yaml_json_convert",
       "name": "Lossless YAML <-> Formatted JSON Configuration Converter",
       "version": "1.0.0",
@@ -2913,6 +3328,89 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "95bf0162ed83e978ba42e9aefa6f3bcf6b2c4adc287a0e1e9e9de8d51b43289e"
+    },
+    {
+      "tool_id": "documents.files.batch_slug_rename_preview",
+      "name": "Safe URL/Filesystem Slug Rename & Collision Previewer",
+      "version": "1.0.0",
+      "category": "documents",
+      "subcategory": "file_hashing_dedup",
+      "description": "Compute normalized lowercase hyphenated filenames preserving extensions and flag duplicate target collisions.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Dry-Run Non-Destructive File Slugification"
+      ],
+      "implementation_path": "capabilities.documents.tools_phase6:batch_slug_rename_preview",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "filenames"
+        ],
+        "properties": {
+          "filenames": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "plan",
+          "has_collisions"
+        ],
+        "properties": {
+          "plan": {
+            "type": "array"
+          },
+          "has_collisions": {
+            "type": "boolean"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "26a8c14070797b22f7bec68505e5ae691e1d719215165073b07938a1a65d1617"
     },
     {
       "tool_id": "documents.files.checksum_manifest_verify",
@@ -3621,6 +4119,90 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "5fee859c76be77ca8cd6acb3bf4477de8dbc070bb7a27888bf90c2e467dbba74"
+    },
+    {
+      "tool_id": "documents.markdown.footnote_verify",
+      "name": "Markdown [^footnote] Reference & Definition Auditor",
+      "version": "1.0.0",
+      "category": "documents",
+      "subcategory": "markdown_html_text",
+      "description": "Verify inline Markdown footnote citations [^id] match defined [^id]: blocks cleanly.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "MultiMarkdown / GFM Footnote Cross-Referencing"
+      ],
+      "implementation_path": "capabilities.documents.tools_phase6:footnote_verify",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "markdown"
+        ],
+        "properties": {
+          "markdown": {
+            "type": "string",
+            "minLength": 3
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "undefined_refs",
+          "unused_defs",
+          "all_balanced"
+        ],
+        "properties": {
+          "undefined_refs": {
+            "type": "array"
+          },
+          "unused_defs": {
+            "type": "array"
+          },
+          "all_balanced": {
+            "type": "boolean"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "a385433ae51910a594aa0fe316916f0f24786fe21020340ae77ea00031dd5150"
     },
     {
       "tool_id": "documents.markdown.frontmatter_inject",
@@ -4886,6 +5468,88 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "d886a23fb33c13bc4ba210ba6e8433727325d3a6c63dc70f47dc2a8b3cc0380f"
+    },
+    {
+      "tool_id": "documents.xml.rss_feed_parse",
+      "name": "RSS 2.0 / Atom XML Feed Item Extractor",
+      "version": "1.0.0",
+      "category": "documents",
+      "subcategory": "markdown_html_text",
+      "description": "Parse RSS <item> or Atom <entry> titles, links, and dates safely from feed XML via lxml.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "RSS 2.0 & RFC 4287 Atom Syndication"
+      ],
+      "implementation_path": "capabilities.documents.tools_phase6:rss_feed_parse",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "xml_text"
+        ],
+        "properties": {
+          "xml_text": {
+            "type": "string",
+            "minLength": 15
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "item_count",
+          "items"
+        ],
+        "properties": {
+          "item_count": {
+            "type": "integer"
+          },
+          "items": {
+            "type": "array"
+          }
+        }
+      },
+      "dependencies": [
+        "lxml"
+      ],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "ac766ff729a4c2e73192c5c54e0aa256962c449aaa7ab5b23ba4abdb7ae8eb76"
     },
     {
       "tool_id": "documents.xml.xpath_query",

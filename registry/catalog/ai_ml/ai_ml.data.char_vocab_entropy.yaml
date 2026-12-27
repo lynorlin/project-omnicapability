@@ -1,0 +1,65 @@
+tool_id: ai_ml.data.char_vocab_entropy
+name: Corpus Character Shannon Entropy & ASCII Ratio Profiler
+version: 1.0.0
+category: ai_ml
+subcategory: data_engineering
+description: Measure Shannon bits-per-character entropy, alphabet vocabulary size,
+  and non-ASCII density of text corpora.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Shannon Information Entropy of Discrete Corpora
+implementation_path: capabilities.ai_ml.tools_phase6:char_vocab_entropy
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - text
+  properties:
+    text:
+      type: string
+      minLength: 2
+output_schema:
+  type: object
+  required:
+  - bits_per_char
+  - vocab_size
+  - non_ascii_pct
+  properties:
+    bits_per_char:
+      type: number
+    vocab_size:
+      type: integer
+    non_ascii_pct:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 492a756a5f2cbde8e7a6193773273845e11e8de56df45190ac976dac5fd64c66

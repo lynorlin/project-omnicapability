@@ -2,8 +2,8 @@
 department_id: productivity
 title: "Everyday Productivity"
 target_tools: 3500
-registered_tools: 28
-verified_tools: 28
+registered_tools: 32
+verified_tools: 32
 tags: [department, productivity]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, productivity]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 3,500
-- **Currently Registered:** 28
-- **Verified Countable:** 28
+- **Currently Registered:** 32
+- **Verified Countable:** 32
 - **Module Directory:** `capabilities/productivity`
 
 ## Taxonomy Subcategories & Families
@@ -35,16 +35,19 @@ Families: `grammar_style_check`, `text_diff_summary`, `resume_ats_check`, `conta
 - **`productivity.finance.emergency_fund_target`** (VERIFIED, `local_free`) — Household Emergency Reserve Coverage Estimator: Compute liquid savings runway in months against essential living costs and remaining target shortfall.
 - **`productivity.finance.expense_split_settle`** (VERIFIED, `local_free`) — Group Expense Equal-Split Settlement Solver: Compute fair per-person share and minimal debtor->creditor transfer instructions for shared group expenses.
 - **`productivity.finance.mortgage_extra_payment`** (VERIFIED, `local_free`) — Mortgage Prepayment Months & Interest Savings Simulator: Simulate base amortization vs extra monthly principal payments to calculate interest saved and months shortened.
+- **`productivity.finance.subscription_annual_rollup`** (VERIFIED, `local_free`) — Mixed-Cadence Recurring Subscription Spend Rollup: Normalize weekly, monthly, quarterly, and annual subscriptions into total yearly cost and monthly equivalent.
 - **`productivity.finance.subscription_audit`** (VERIFIED, `local_free`) — Recurring Subscription Cost Auditor: Normalize recurring subscriptions across weekly, monthly, and annual billing cycles into annualized cost.
 - **`productivity.health.ergonomic_break_plan`** (VERIFIED, `local_free`) — Workday Eye & Movement Break Scheduler: Generate 20-20-20 eye micro-breaks and hourly stretch intervals across a deep-work session.
 - **`productivity.kitchen.nutrition_macro_calc`** (VERIFIED, `local_free`) — Meal Macronutrient & Caloric Split Calculator: Sum meal protein/carb/fat grams using Atwater factors (4/4/9 kcal/g) and return calorie percentage splits.
 - **`productivity.kitchen.recipe_scale`** (VERIFIED, `local_free`) — Recipe Ingredient Scaler: Scale recipe ingredient quantities proportionally from base servings to target servings.
 - **`productivity.meetings.agenda_timebox`** (VERIFIED, `local_free`) — Proportional Meeting Agenda Timebox Scheduler: Distribute total meeting minutes across weighted agenda topics with minute offsets.
+- **`productivity.notes.action_item_extract`** (VERIFIED, `local_free`) — Markdown Open Task & Owner Action Extractor: Extract unchecked Markdown '- [ ]' items along with inline @owner tags into structured action records.
 - **`productivity.notes.obsidian_frontmatter_lint`** (VERIFIED, `local_free`) — Obsidian Note Frontmatter & Tag Linter: Validate Obsidian Markdown YAML frontmatter for valid YAML, non-empty tags, and valid tag naming rules.
 - **`productivity.notes.wikilink_graph_audit`** (VERIFIED, `local_free`) — Obsidian Markdown Wikilink Broken-Link Auditor: Scan a mapping of Obsidian note names -> Markdown bodies to find unresolved [[wikilinks]] and orphan notes.
 - **`productivity.schedule.free_slot_intersect`** (VERIFIED, `local_free`) — Dual-Calendar Open Meeting Slot Finder: Compute available [start, end] minute windows across a workday given two busy interval lists and min duration.
 - **`productivity.schedule.ical_generate`** (VERIFIED, `local_free`) — RFC 5545 iCalendar (.ics) Event Generator: Generate a standard RFC 5545 .ics calendar VEVENT block from event title, start ISO time, and duration.
 - **`productivity.schedule.ics_event_duration`** (VERIFIED, `local_free`) — iCalendar (.ics) Meeting Hours Time Auditor: Parse VEVENT DTSTART and DTEND timestamps from .ics iCalendar text to sum scheduled meeting hours.
+- **`productivity.schedule.pomodoro_block_pack`** (VERIFIED, `local_free`) — Pomodoro Deep-Work Session & Break Timeline Builder: Generate alternating 25-min focus and 5-min short / 15-min long break blocks starting at a given minute.
 - **`productivity.schedule.timetable_pack`** (VERIFIED, `local_free`) — Priority Daily Timetable Scheduler: Pack prioritized tasks with durations into available daily time windows without overlaps.
 - **`productivity.schedule.timezone_offset_convert`** (VERIFIED, `local_free`) — UTC Offset Timestamp Converter: Convert an ISO timestamp from source UTC hour offset to target UTC hour offset without external tzdata dependencies.
 - **`productivity.study.gpa_weighted_calc`** (VERIFIED, `local_free`) — Credit-Weighted Term & Cumulative GPA Calculator: Compute 4.0-scale weighted GPA across course credit hours and letter grades (A through F).
@@ -55,5 +58,6 @@ Families: `grammar_style_check`, `text_diff_summary`, `resume_ats_check`, `conta
 - **`productivity.text.duplicate_lines`** (VERIFIED, `local_free`) — Order-Preserving Line Deduplicator: Remove duplicate lines from text while preserving first-seen order and reporting removed line counts.
 - **`productivity.text.word_frequency_clean`** (VERIFIED, `local_free`) — Stopword-Filtered Word Frequency Analyzer: Extract top-K content keywords from text after removing common English stopwords.
 - **`productivity.travel.packing_checklist`** (VERIFIED, `local_free`) — Trip Packing Checklist Generator: Generate a deterministic packing checklist scaled by trip length, climate, and trip purpose.
+- **`productivity.travel.timezone_meeting_overlap`** (VERIFIED, `local_free`) — Multi-Timezone Working-Hours Meeting Overlap Finder: Find overlapping UTC hours during which all global participants fall inside [work_start..work_end] local hours.
 - **`productivity.writing.reading_time_stats`** (VERIFIED, `local_free`) — Document Reading & Speaking Duration Estimator: Compute exact word count, silent reading minutes (238 WPM), spoken talk minutes (135 WPM), and paragraph count.
 - **`productivity.writing.resume_ats_match`** (VERIFIED, `local_free`) — Resume-to-Job ATS Keyword Matcher: Compare resume text against a job description to compute keyword match percentage and missing target terms.

@@ -1,0 +1,71 @@
+tool_id: reasoning.scheduling.weighted_interval_dp
+name: Weighted Interval Maximum-Value DP Scheduler
+version: 1.0.0
+category: reasoning
+subcategory: planning_scheduling
+description: Solve exact maximum-value set of non-overlapping [start, end, weight]
+  jobs via DP + binary search.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Kleinberg & Tardos Weighted Interval Scheduling DP
+implementation_path: capabilities.reasoning.tools_phase6:weighted_interval_dp
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - jobs
+  properties:
+    jobs:
+      type: array
+      minItems: 1
+      items:
+        type: object
+        required:
+        - id
+        - start
+        - end
+        - weight
+output_schema:
+  type: object
+  required:
+  - max_weight
+  - selected_ids
+  properties:
+    max_weight:
+      type: number
+    selected_ids:
+      type: array
+      items:
+        type: string
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 6059bab587a59a2b6ddcd0617e188ba6430ddee1aafcf3a30a0c4ad068c58db4

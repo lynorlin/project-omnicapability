@@ -59,3 +59,9 @@
 - **Context:** Backend `/api/bundles`, `/api/plan`, and `/api/factory/*` routes lacked interactive frontend tabs in `apps/dashboard/static/index.html`, and ongoing Phase 2D/3 capability expansion targeted deeper algorithmic coverage across every department.
 - **Decision:** Add live **Planner & Bundles** and **Factory & QA** Workbench tabs (scoping tab state strictly to `nav.tabs .tab-btn`), extend `benchmarks/run_benchmarks.py` with live orchestrator & maintenance timing measurements, and expand every department cleanly to >=28 verified tools (`562` total).
 - **Consequences:** Full-stack human UI, CLI, and programmatic SDK parity is maintained at 1.124% (`562 / 50,000`) with zero regressions or unverified stubs.
+
+## ADR-011 — Phase 6 Algorithmic Verification Expansion (`642` Verified / `>=32` per Department)
+- **Status:** Accepted
+- **Context:** Continuing Phase 2D–6 native capability scaling toward 1,000+ verified tools without duplicates or stubs across all 20 taxonomy departments.
+- **Decision:** Add 80 genuinely distinct, unit+negative-tested native capabilities (`capabilities/*/tools_phase6.py`), validated against `registry/fingerprint.py`, `core/verification/verifier.py`, and `tests/test_phase6_ecosystem.py`, preserving strict separation from unverified Rust/connector items (`642` verified countable out of `644` registered).
+- **Consequences:** Raises the uniform verified floor to `>=32` tools across every department (`1.284%` of 50,000) while keeping 100% negative-input test synthesis coverage.

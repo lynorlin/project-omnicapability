@@ -1,0 +1,64 @@
+tool_id: documents.files.batch_slug_rename_preview
+name: Safe URL/Filesystem Slug Rename & Collision Previewer
+version: 1.0.0
+category: documents
+subcategory: file_hashing_dedup
+description: Compute normalized lowercase hyphenated filenames preserving extensions
+  and flag duplicate target collisions.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Dry-Run Non-Destructive File Slugification
+implementation_path: capabilities.documents.tools_phase6:batch_slug_rename_preview
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - filenames
+  properties:
+    filenames:
+      type: array
+      minItems: 1
+      items:
+        type: string
+output_schema:
+  type: object
+  required:
+  - plan
+  - has_collisions
+  properties:
+    plan:
+      type: array
+    has_collisions:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 26a8c14070797b22f7bec68505e5ae691e1d719215165073b07938a1a65d1617

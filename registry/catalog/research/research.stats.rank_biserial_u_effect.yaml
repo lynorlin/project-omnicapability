@@ -1,0 +1,74 @@
+tool_id: research.stats.rank_biserial_u_effect
+name: Mann-Whitney Rank-Biserial Effect Size Estimator
+version: 1.0.0
+category: research
+subcategory: research_eval
+description: Compute exact Mann-Whitney U statistic, p-value, and non-parametric rank-biserial
+  correlation effect size r.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Wendt (1972) Rank-Biserial Correlation for Mann-Whitney U
+implementation_path: capabilities.research.tools_phase6:rank_biserial_u_effect
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - group_a
+  - group_b
+  properties:
+    group_a:
+      type: array
+      minItems: 2
+      items:
+        type: number
+    group_b:
+      type: array
+      minItems: 2
+      items:
+        type: number
+output_schema:
+  type: object
+  required:
+  - u_statistic
+  - p_value
+  - rank_biserial_r
+  properties:
+    u_statistic:
+      type: number
+    p_value:
+      type: number
+    rank_biserial_r:
+      type: number
+dependencies:
+- scipy
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 3715ec6a69f34194099725f89ed4b0babd62b0d7486ab143c9c6034a4fe04f54

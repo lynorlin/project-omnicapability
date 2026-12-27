@@ -1,0 +1,64 @@
+tool_id: computer.net.uri_query_sanitize
+name: Log-Safe URI Sensitive Query Parameter Redactor
+version: 1.0.0
+category: computer
+subcategory: sys_diagnostics
+description: Redact sensitive query parameters (token, api_key, sig, secret, password,
+  code) from URLs before logging.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Credential-Safe URL Telemetry Sanitization
+implementation_path: capabilities.computer.tools_phase6:uri_query_sanitize
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - url
+  properties:
+    url:
+      type: string
+      minLength: 4
+output_schema:
+  type: object
+  required:
+  - sanitized_url
+  - redacted_keys
+  properties:
+    sanitized_url:
+      type: string
+    redacted_keys:
+      type: array
+      items:
+        type: string
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: fa329c35189a1eb1f80f1712ca1c867622e30f545f418dc68003ee3b1558c6fc

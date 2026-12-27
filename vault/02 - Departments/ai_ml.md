@@ -2,8 +2,8 @@
 department_id: ai_ml
 title: "AI and Machine Learning Development"
 target_tools: 4500
-registered_tools: 29
-verified_tools: 29
+registered_tools: 33
+verified_tools: 33
 tags: [department, ai_ml]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, ai_ml]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 4,500
-- **Currently Registered:** 29
-- **Verified Countable:** 29
+- **Currently Registered:** 33
+- **Verified Countable:** 33
 - **Module Directory:** `capabilities/ai_ml`
 
 ## Taxonomy Subcategories & Families
@@ -36,6 +36,7 @@ Families: `experiment_tracking`, `ablation_design`, `learning_curve_analysis`, `
 ## Implemented Capabilities
 
 - **`ai_ml.data.bpe_vocab_estimate`** (VERIFIED, `local_free`) — Byte-Pair Encoding (BPE) Merge Trainer: Learn Byte-Pair Encoding subword merge rules on a sample text corpus and measure token compression ratio.
+- **`ai_ml.data.char_vocab_entropy`** (VERIFIED, `local_free`) — Corpus Character Shannon Entropy & ASCII Ratio Profiler: Measure Shannon bits-per-character entropy, alphabet vocabulary size, and non-ASCII density of text corpora.
 - **`ai_ml.data.class_balance_audit`** (VERIFIED, `local_free`) — Dataset Class Balance & Weight Calculator: Compute class counts, imbalance ratio, normalized Shannon entropy, and inverse-frequency class weights.
 - **`ai_ml.data.contamination_check`** (VERIFIED, `local_free`) — Train-Eval Benchmark Contamination Detector: Detect n-gram overlap contamination between training examples and held-out evaluation prompts.
 - **`ai_ml.data.dataset_split`** (VERIFIED, `local_free`) — Stratified Dataset Splitter: Split labeled or unlabeled records deterministically into train, validation, and test partitions with optional stratification.
@@ -52,12 +53,15 @@ Families: `experiment_tracking`, `ablation_design`, `learning_curve_analysis`, `
 - **`ai_ml.eval.ndcg_ranking_score`** (VERIFIED, `local_free`) — Normalized Discounted Cumulative Gain (NDCG@K) Evaluator: Compute DCG@K, IDCG@K, and NDCG@K over a ranked list of graded relevance labels.
 - **`ai_ml.eval.retrieval_metrics`** (VERIFIED, `local_free`) — IR & RAG Retrieval Metrics (MRR, Recall@K, NDCG@K): Evaluate ranked retrieval results against relevant item sets using MRR, Recall@K, and NDCG@K.
 - **`ai_ml.eval.rouge_l_score`** (VERIFIED, `local_free`) — ROUGE-L Longest Common Subsequence Evaluator: Compute token-level ROUGE-L precision, recall, and F1 score via dynamic-programming LCS.
+- **`ai_ml.eval.top_k_accuracy_score`** (VERIFIED, `local_free`) — Multi-Class Top-1 & Top-K Accuracy Evaluator: Compute exact Top-1 and Top-K classification accuracy across score vectors and integer target class indices.
 - **`ai_ml.inference.kv_cache_memory`** (VERIFIED, `local_free`) — Transformer KV-Cache VRAM Calculator: Compute exact Transformer KV-cache memory footprint in GB from layer count, KV heads, head dimension, context length, batch size, and dtype bytes.
 - **`ai_ml.inference.kv_vram_concurrency`** (VERIFIED, `local_free`) — GPU Serving Max Concurrent Batch & KV-Cache Sizer: Compute maximum concurrent LLM serving requests fitting inside GPU VRAM after model weights reservation.
 - **`ai_ml.inference.speculative_speedup`** (VERIFIED, `local_free`) — Speculative Decoding Throughput Speedup Estimator: Model expected speedup factor of draft+verifier speculative decoding given draft cost ratio gamma and acceptance alpha.
+- **`ai_ml.inference.tokens_per_sec_roofline`** (VERIFIED, `local_free`) — Memory-Bandwidth Decode Tokens/Sec Roofline Estimator: Estimate theoretical batch-1 autoregressive decode tokens/sec upper bound from GPU memory bandwidth and active model size GB.
 - **`ai_ml.model.cosine_embedding_knn`** (VERIFIED, `local_free`) — NumPy Cosine Nearest-Neighbor Vector Search: Find top-K nearest embedding vectors to a query vector using exact NumPy L2-normalized cosine similarity.
 - **`ai_ml.model.gradient_accum_batch`** (VERIFIED, `local_free`) — Distributed Gradient Accumulation & Step Schedule Planner: Compute gradient accumulation steps, total optimizer steps per epoch, and warmup steps from dataset size and target global batch.
 - **`ai_ml.model.lora_vram_estimate`** (VERIFIED, `local_free`) — LLM & LoRA/QLoRA VRAM Estimator: Estimate total GPU VRAM needed for inference or LoRA/QLoRA fine-tuning based on parameters, precision, context length, and batch size.
+- **`ai_ml.model.pytorch_conv2d_out_shape`** (VERIFIED, `local_free`) — CNN 2D Convolution Output Shape & MACs Calculator: Compute exact output spatial dimensions (H_out, W_out) and multiply-accumulate operations (MACs) for stacked Conv2d specs.
 - **`ai_ml.model.pytorch_param_counter`** (VERIFIED, `local_free`) — PyTorch MLP Layer Parameter & Memory Footprint Estimator: Construct a real PyTorch Linear+LayerNorm stack from layer widths and count exact parameters and FP16/FP32 MB.
 - **`ai_ml.model.quantization_error_sim`** (VERIFIED, `local_free`) — Uniform Symmetric Quantization SQNR Simulator: Simulate symmetric integer quantization (4-bit or 8-bit) on a float weight vector and measure MSE and SQNR (dB).
 - **`ai_ml.research.seed_variance_summary`** (VERIFIED, `local_free`) — Multi-Seed Experiment Mean & 95% Confidence Interval: Compute mean, sample standard deviation, and Student-t 95% confidence interval across independent random seeds.

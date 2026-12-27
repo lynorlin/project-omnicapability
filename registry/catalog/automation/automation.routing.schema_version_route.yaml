@@ -1,0 +1,70 @@
+tool_id: automation.routing.schema_version_route
+name: Event Envelope Major-Version Compatibility Router
+version: 1.0.0
+category: automation
+subcategory: dag_control
+description: Route event payloads to handler endpoints matching their schema SemVer
+  major version cleanly.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Versioned Event Bus Contract Routing
+implementation_path: capabilities.automation.tools_phase6:schema_version_route
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - schema_version
+  - handlers_by_major
+  properties:
+    schema_version:
+      type: string
+      minLength: 1
+    handlers_by_major:
+      type: object
+output_schema:
+  type: object
+  required:
+  - major_version
+  - selected_handler
+  - supported
+  properties:
+    major_version:
+      type: string
+    selected_handler:
+      type:
+      - string
+      - 'null'
+    supported:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 295a83b8bc13f6c9ed5ef6a7996dd1070d5bd1bb817f54fde1d7156e96fa13b4
