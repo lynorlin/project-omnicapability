@@ -1,0 +1,70 @@
+tool_id: reasoning.probabilistic_decision.kelly_criterion_fraction
+name: Kelly & Half-Kelly Fractional Wager Capital Allocation Solver
+version: 1.0.0
+category: reasoning
+subcategory: probabilistic_decision
+description: Compute Kelly growth-optimal allocation fraction, half-Kelly fraction,
+  and geometric expected edge per bet.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Kelly (1956) A New Interpretation of Information Rate
+implementation_path: capabilities.reasoning.tools_phase11:kelly_criterion_fraction
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - win_prob
+  - net_odds
+  properties:
+    win_prob:
+      type: number
+      exclusiveMinimum: 0
+      exclusiveMaximum: 1
+    net_odds:
+      type: number
+      exclusiveMinimum: 0
+output_schema:
+  type: object
+  required:
+  - full_kelly_fraction
+  - half_kelly_fraction
+  - positive_expectation
+  properties:
+    full_kelly_fraction:
+      type: number
+    half_kelly_fraction:
+      type: number
+    positive_expectation:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 2e11ef3eac7cd8f49e1877e50e6c0f8d9cf182fb60f5b096515b79183db72f2e

@@ -2,8 +2,8 @@
 department_id: gaming
 title: "Gaming Utilities"
 target_tools: 2000
-registered_tools: 50
-verified_tools: 50
+registered_tools: 55
+verified_tools: 55
 tags: [department, gaming]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, gaming]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 2,000
-- **Currently Registered:** 50
-- **Verified Countable:** 50
+- **Currently Registered:** 55
+- **Verified Countable:** 55
 - **Module Directory:** `capabilities/gaming`
 
 ## Taxonomy Subcategories & Families
@@ -48,6 +48,7 @@ Families: `ping_jitter_stats`, `packet_loss_calc`, `controller_deadzone_curve`
 - **`gaming.library.save_backup_rotate_plan`** (VERIFIED, `local_free`) — Dry-Run Save-Game Snapshot Retention Rotation Planner: Compute a non-destructive keep/prune save-file rotation plan retaining the newest keep_count backups.
 - **`gaming.library_saves.achievement_completion_pct`** (VERIFIED, `local_free`) — Game Library Achievement Trophy Progression & Rarity Scorer: Aggregate per-game unlocked vs total achievements reporting global completion %, platinum/100% titles, and remaining count.
 - **`gaming.library_saves.proton_prefix_manifest_scan`** (VERIFIED, `local_free`) — Cold Game Library Storage Reclamation Advisor: Identify unplayed installed game entries older than stale_days and compute reclaimable disk GB without modifying files.
+- **`gaming.library_saves.save_file_compression_ratio`** (VERIFIED, `local_free`) — In-Memory Game Save Snapshot Zlib Compression Savings Estimator: Measure raw vs zlib level-6 compressed byte footprint and space savings percentage for save payloads.
 - **`gaming.library_saves.save_slot_checksum_compare`** (VERIFIED, `local_free`) — Game Save Payload SHA-256 Snapshot & Byte-Diff Comparator: Hash two save-file payloads and report SHA-256 match, size delta, and first differing byte offset.
 - **`gaming.mod.load_order_conflicts`** (VERIFIED, `local_free`) — Game Mod Load-Order Override & Dependency Checker: Detect missing parent mod dependencies and asset path override collisions across ordered mod manifests.
 - **`gaming.mods.load_order_resolve`** (VERIFIED, `local_free`) — Game Mod Load-Order & Conflict Resolver: Compute valid topological load order for game mods given dependencies and flag missing masters or incompatibilities.
@@ -57,6 +58,8 @@ Families: `ping_jitter_stats`, `packet_loss_calc`, `controller_deadzone_curve`
 - **`gaming.network.tick_interpolation_window`** (VERIFIED, `local_free`) — Netcode Snapshot Interpolation Buffer Sizer: Compute safe client snapshot interpolation delay ms (cl_interp style) from server tickrate Hz and observed jitter.
 - **`gaming.network_diagnostics.jitter_mos_voip_quality`** (VERIFIED, `local_free`) — Squad Voice/Relay E-Model R-Factor & MOS Quality Scorer: Compute ITU-T G.107 simplified E-Model R-factor and Mean Opinion Score (MOS 1.0-4.5) from ping, jitter, and packet loss %.
 - **`gaming.network_diagnostics.mtu_mss_overhead_calc`** (VERIFIED, `local_free`) — Gaming Router / VPN Packet MTU & TCP MSS Size Calculator: Compute optimal IPv4/IPv6 TCP MSS and ICMP ping DF payload size preventing fragmentation across Ethernet/PPPoE/WireGuard.
+- **`gaming.network_diagnostics.nat_type_p2p_reachability_matrix`** (VERIFIED, `local_free`) — NAT Topology Peer-to-Peer Session Reachability Classifier: Determine whether two players behind Open, Moderate, or Strict NAT can connect directly or require TURN relay.
+- **`gaming.network_diagnostics.packet_loss_burst_len_stats`** (VERIFIED, `local_free`) — Gilbert-Elliott Packet Delivery Burst Outage Analyzer: Compute aggregate packet loss %, maximum consecutive dropped packet burst, and burst event count.
 - **`gaming.network_diagnostics.tickrate_interp_delay_ms`** (VERIFIED, `local_free`) — Multiplayer Server Tickrate & Client Lerp Interpolation Delay: Compute tick duration, interpolation lerp window (cl_interp), and effective peek latency budget.
 - **`gaming.perf.bottleneck_balance`** (VERIFIED, `local_free`) — CPU vs GPU Frame-Time Bottleneck Analyzer: Identify whether CPU simulation or GPU rendering limits target FPS and calculate frame-time headroom.
 - **`gaming.perf.dlss_upscale_ratio`** (VERIFIED, `local_free`) — Spatial/Temporal Upscaler Render Resolution Calculator: Calculate internal render width/height and shading pixel savings across Quality/Balanced/Performance upscale presets.
@@ -70,11 +73,13 @@ Families: `ping_jitter_stats`, `packet_loss_calc`, `controller_deadzone_curve`
 - **`gaming.performance.upscale_render_res`** (VERIFIED, `local_free`) — DLSS / FSR Preset Internal Render Resolution Calculator: Compute exact internal base render resolution (width x height) and pixel fill reduction from output display dimensions and upscale preset.
 - **`gaming.performance_telemetry.aspect_ratio_fov_convert`** (VERIFIED, `local_free`) — Vertical/Horizontal FOV & Ultrawide Aspect Ratio Converter: Convert horizontal field-of-view (degrees) across arbitrary aspect ratios preserving Hor+ vertical FOV.
 - **`gaming.performance_telemetry.display_refresh_frame_cap`** (VERIFIED, `local_free`) — G-Sync / FreeSync Optimal Reflex VRR FPS Cap Calculator: Compute recommended low-latency VRR FPS limit below monitor max refresh rate to avoid V-Sync input lag ceiling.
+- **`gaming.performance_telemetry.dlss_frame_gen_pacing_est`** (VERIFIED, `local_free`) — Interpolated Frame-Generation Perceived FPS vs Base Latency Model: Compute interpolated display FPS vs base render FPS and latency floor warning threshold (<40 base FPS).
 - **`gaming.performance_telemetry.dlss_frame_time_gain`** (VERIFIED, `local_free`) — Render Scale FPS Uplift & Frame-Time Savings Calculator: Quantify frame-time delta (ms saved) and percentage FPS speedup between native rendering and upscaled execution.
 - **`gaming.performance_telemetry.frametime_onepct_jitter_budget`** (VERIFIED, `local_free`) — Frame-Time 1% Low FPS & Target Hz Jitter Budget Audit: Analyze frame-time samples (ms) for average FPS, 1% low FPS, stutter spikes, and miss ratio against display Hz.
 - **`gaming.performance_telemetry.gpu_power_perf_per_watt`** (VERIFIED, `local_free`) — GPU FPS-per-Watt Thermal Efficiency Curve Calculator: Rank GPU power limit tuning points by FPS-per-watt and efficiency vs baseline TDP.
 - **`gaming.performance_telemetry.latency_reflex_pct_gain`** (VERIFIED, `local_free`) — System Click-to-Photon Latency Delta & Percent Improvement Calculator: Compute exact ms delta and percentage responsiveness improvement from baseline vs low-latency frame-queue settings.
 - **`gaming.performance_telemetry.mouse_cm360_sensitivity`** (VERIFIED, `local_free`) — Cross-Engine FPS Mouse cm/360 Sensitivity Matcher: Convert DPI, game sensitivity, and engine yaw degree increment into exact physical cm/360 and inches/360 turn distance.
+- **`gaming.performance_telemetry.ram_dual_channel_bandwidth_calc`** (VERIFIED, `local_free`) — System DRAM Single/Dual/Quad Channel Peak GB/s Calculator: Compute theoretical memory bandwidth (GB/s) from DDR MT/s speed, channel count, and per-channel bus width.
 - **`gaming.performance_telemetry.vram_frame_budget_split`** (VERIFIED, `local_free`) — GPU VRAM Framebuffer, OS Reserve & Texture Pool Partitioner: Compute available VRAM texture budget after OS reserve, swapchain buffers, and RT/geometry overhead.
 - **`gaming.saves.snapshot_hash`** (VERIFIED, `local_free`) — Save-Slot Integrity Manifest & Backup Checksum: Compute deterministic SHA-256 checksums over save-file slots so corruption can be detected before overwrite.
 - **`gaming.storage.save_manifest_diff`** (VERIFIED, `local_free`) — Game Save Directory Backup Manifest Differ: Compare two local save directories via SHA-256 hashes to report modified, new, and deleted save files.

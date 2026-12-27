@@ -1,0 +1,64 @@
+tool_id: computer.filesystem_utilities.filename_cross_os_compat_lint
+name: Windows / macOS / Linux Portable Filename Safety Linter
+version: 1.0.0
+category: computer
+subcategory: filesystem_utilities
+description: Validate filenames against Windows NTFS reserved device names, illegal
+  characters, and trailing dots/spaces.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Microsoft Windows Naming Files, Paths, and Namespaces
+implementation_path: capabilities.computer.tools_phase11:filename_cross_os_compat_lint
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - filenames
+  properties:
+    filenames:
+      type: array
+      minItems: 1
+      items:
+        type: string
+output_schema:
+  type: object
+  required:
+  - violations
+  - portable
+  properties:
+    violations:
+      type: array
+    portable:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 6a768116a776590dd8542e10bd0946669c6eca6679aa4225ed8503707a94894b

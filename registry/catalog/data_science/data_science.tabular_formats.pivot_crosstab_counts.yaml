@@ -1,0 +1,72 @@
+tool_id: data_science.tabular_formats.pivot_crosstab_counts
+name: Categorical Row-by-Column Contingency Crosstab & Marginals
+version: 1.0.0
+category: data_science
+subcategory: tabular_formats
+description: Build a 2D frequency table from parallel row/col category lists with
+  total marginal counts.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Categorical Contingency Cross-Tabulation
+implementation_path: capabilities.data_science.tools_phase11:pivot_crosstab_counts
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - row_labels
+  - col_labels
+  properties:
+    row_labels:
+      type: array
+      minItems: 1
+    col_labels:
+      type: array
+      minItems: 1
+output_schema:
+  type: object
+  required:
+  - table
+  - row_totals
+  - col_totals
+  - grand_total
+  properties:
+    table:
+      type: object
+    row_totals:
+      type: object
+    col_totals:
+      type: object
+    grand_total:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: d78197dc996b247049242a6739f4f61afde24c3f48565b0c9d4d13ccf7a528e3

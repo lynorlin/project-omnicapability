@@ -2,8 +2,8 @@
 department_id: reasoning
 title: "Reasoning and Optimization"
 target_tools: 500
-registered_tools: 50
-verified_tools: 50
+registered_tools: 55
+verified_tools: 55
 tags: [department, reasoning]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, reasoning]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 500
-- **Currently Registered:** 50
-- **Verified Countable:** 50
+- **Currently Registered:** 55
+- **Verified Countable:** 55
 - **Module Directory:** `capabilities/reasoning`
 
 ## Taxonomy Subcategories & Families
@@ -35,8 +35,10 @@ Families: `bayesian_update`, `pareto_frontier`, `topsis_mcda`, `dependency_resol
 - **`reasoning.constraints.job_schedule_edf`** (VERIFIED, `local_free`) — Earliest Deadline First (EDF) Task Scheduler: Schedule single-machine jobs via Earliest Deadline First (minimizing max lateness) and report completion times and tardiness.
 - **`reasoning.constraints.nqueens_solve`** (VERIFIED, `local_free`) — N-Queens Constraint Satisfaction Placement Solver: Solve conflict-free N-Queens chess board placement for N in [4..14] using diagonal bitmask backtracking.
 - **`reasoning.constraints_lp.activity_selection_greedy`** (VERIFIED, `local_free`) — Earliest-Finish Unweighted Interval Activity Selector: Find maximum cardinality non-overlapping activity schedule via greedy earliest-finish ordering.
+- **`reasoning.constraints_lp.exact_cover_backtrack_solve`** (VERIFIED, `local_free`) — Bounded Universe Exact-Cover Disjoint Subset Solver: Find an exact disjoint collection of named candidate subsets covering every universe element cleanly.
 - **`reasoning.constraints_lp.graph_2color_bipartite`** (VERIFIED, `local_free`) — BFS Undirected Graph 2-Colorability & Bipartite Partition Solver: Test whether an undirected graph is bipartite (2-colorable) returning explicit disjoint node halves cleanly.
 - **`reasoning.constraints_lp.interval_overlap_merge`** (VERIFIED, `local_free`) — Closed Interval Sweep-Line Disjoint Union Merger: Merge overlapping [start, end] numeric intervals cleanly into sorted minimal disjoint span segments.
+- **`reasoning.constraints_lp.interval_scheduling_max_weight_count`** (VERIFIED, `local_free`) — Maximum-Cardinality Disjoint Interval Schedule & Utilization: Select maximum non-overlapping tasks via earliest-finish greedy theorem and compute busy window utilization %.
 - **`reasoning.constraints_lp.knapsack_zero_one_dp`** (VERIFIED, `local_free`) — Exact 0/1 Knapsack Dynamic Programming Optimizer: Solve integer-weight 0/1 knapsack maximization exactly via dynamic programming with item reconstruction.
 - **`reasoning.decision.borda_rank_aggregate`** (VERIFIED, `local_free`) — Borda Count & Majority Social-Choice Rank Aggregator: Aggregate ranked preference ballots using Borda count scoring and report consensus winner.
 - **`reasoning.decision.condorcet_pairwise_winner`** (VERIFIED, `local_free`) — Condorcet Pairwise Tournament Preference Matrix & Winner Solver: Compute pairwise head-to-head ballot wins across ranked choices and detect strict Condorcet winner or cycle.
@@ -63,6 +65,7 @@ Families: `bayesian_update`, `pareto_frontier`, `topsis_mcda`, `dependency_resol
 - **`reasoning.probabilistic_decision.bayes_factor_evidence_update`** (VERIFIED, `local_free`) — Sequential Bayes-Factor Hypothesis Odds Updater: Update prior hypothesis probability across sequential independent likelihood-ratio Bayes factors cleanly.
 - **`reasoning.probabilistic_decision.entropy_conditional_mi`** (VERIFIED, `local_free`) — Discrete Joint Distribution Entropy & Mutual Information: Compute Shannon entropy H(X), H(Y), joint entropy H(X,Y), and mutual information I(X;Y) in bits.
 - **`reasoning.probabilistic_decision.expected_value_perfect_info`** (VERIFIED, `local_free`) — Decision Theory Expected Value of Perfect Information (EVPI): Compute Expected Monetary Value (EMV) best action vs Expected Value under Certainty returning exact EVPI ceiling.
+- **`reasoning.probabilistic_decision.kelly_criterion_fraction`** (VERIFIED, `local_free`) — Kelly & Half-Kelly Fractional Wager Capital Allocation Solver: Compute Kelly growth-optimal allocation fraction, half-Kelly fraction, and geometric expected edge per bet.
 - **`reasoning.probabilistic_decision.nash_pure_equilibrium_two_p`** (VERIFIED, `local_free`) — 2-Player Bimatrix Pure-Strategy Nash Equilibrium Finder: Identify all pure-strategy Nash equilibria in a 2-player finite normal-form payoff bimatrix.
 - **`reasoning.schedule.critical_path_cpm`** (VERIFIED, `local_free`) — Critical Path Method (CPM) Slack & Bottleneck Solver: Compute forward/backward passes (ES, EF, LS, LF, total float) across a task DAG and return critical-path tasks.
 - **`reasoning.scheduling.interval_partition_rooms`** (VERIFIED, `local_free`) — Minimum Resource / Interval Graph Coloring Solver: Compute exact minimum parallel workers or rooms required to schedule overlapping [start, end] tasks greedily.
@@ -77,5 +80,7 @@ Families: `bayesian_update`, `pareto_frontier`, `topsis_mcda`, `dependency_resol
 - **`reasoning.search_graphs.kahns_cycle_witness_extract`** (VERIFIED, `local_free`) — Directed Graph Acyclicity & Explicit Cycle Witness Extractor: Check directed graph acyclicity and extract a concrete closed cycle path [u, ..., u] whenever a cycle exists.
 - **`reasoning.search_graphs.kahns_unique_toposort_check`** (VERIFIED, `local_free`) — DAG Unique Topological Order (Hamiltonian Path) Verifier: Verify whether a directed acyclic graph admits a unique topological ordering cleanly via Kahn queue cardinality.
 - **`reasoning.search_graphs.longest_common_subseq_dp`** (VERIFIED, `local_free`) — Dynamic Programming Longest Common Subsequence (LCS) Solver: Compute exact Longest Common Subsequence length and reconstructed sequence between two token/item lists.
+- **`reasoning.search_graphs.minimum_vertex_cover_tree_dp`** (VERIFIED, `local_free`) — Exact Linear-Time Tree Minimum Vertex Cover DP Solver: Solve exact Minimum Vertex Cover size and optimal vertex cover set on a rooted tree graph via DP.
+- **`reasoning.search_graphs.topological_longest_path_dag`** (VERIFIED, `local_free`) — Weighted DAG Exact Longest Critical Path & Predecessor Solver: Compute globally longest weighted directed path and path node chain in a DAG via topological DP.
 - **`reasoning.search_graphs.union_find_components`** (VERIFIED, `local_free`) — Disjoint-Set Union-Find Connected Components Resolver: Group nodes into connected equivalence classes via path-compressed Union-Find.
 - **`reasoning.symbolic.horn_forward_chain`** (VERIFIED, `local_free`) — Propositional Horn-Clause Forward Chainer: Execute deterministic forward-chaining modus ponens over propositional Horn rules (if premises then conclusion) from initial facts.

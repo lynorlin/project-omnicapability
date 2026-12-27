@@ -2,8 +2,8 @@
 department_id: communication
 title: "Communication and Accessibility"
 target_tools: 1000
-registered_tools: 50
-verified_tools: 50
+registered_tools: 55
+verified_tools: 55
 tags: [department, communication]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, communication]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 1,000
-- **Currently Registered:** 50
-- **Verified Countable:** 50
+- **Currently Registered:** 55
+- **Verified Countable:** 55
 - **Module Directory:** `capabilities/communication`
 
 ## Taxonomy Subcategories & Families
@@ -39,7 +39,9 @@ Families: `html_a11y_landmarks`, `caption_readability`, `keyboard_tabindex_audit
 - **`communication.a11y.table_headers_audit`** (VERIFIED, `local_free`) — Accessible HTML Data Table Structure Auditor: Verify HTML data tables include <thead>, header <th> cells, scope attributes, and descriptive <caption>.
 - **`communication.accessibility.link_new_tab_rel_audit`** (VERIFIED, `local_free`) — HTML target=_blank Tabnabbing & Screen-Reader Warning Auditor: Inspect <a target='_blank'> links for security rel='noopener' AND accessible new-window cue per WCAG G201.
 - **`communication.accessibility_structure.aria_hidden_focus_check`** (VERIFIED, `local_free`) — HTML aria-hidden='true' Focusable Child Violation Auditor: Detect WCAG 4.1.2 violations where aria-hidden='true' hides elements containing focusable links, buttons, or inputs.
+- **`communication.accessibility_structure.bcp47_lang_tag_normalize`** (VERIFIED, `local_free`) — RFC 5646 BCP-47 Language & Region Tag Validator/Normalizer: Validate and normalize BCP-47 language subtag casing ('en-us' -> 'en-US', 'zh-hans-cn' -> 'zh-Hans-CN').
 - **`communication.accessibility_structure.color_only_meaning_lint`** (VERIFIED, `local_free`) — WCAG 1.4.1 Color-Only UI Instruction Phrase Auditor: Flag UI microcopy instructing users purely by color ('click the green button', 'fields in red') per WCAG 1.4.1.
+- **`communication.accessibility_structure.contrast_focus_outline_css_lint`** (VERIFIED, `local_free`) — CSS Accessible Keyboard Focus-Ring Suppression Auditor: Detect CSS rules suppressing browser outlines ('outline: none' / 'outline: 0') without explicit :focus-visible styling.
 - **`communication.accessibility_structure.html_lang_dir_validate`** (VERIFIED, `local_free`) — HTML Root lang BCP-47 & RTL dir Consistency Auditor: Verify HTML root <html> declares valid BCP-47 lang code and matching dir='rtl' for RTL locales (ar/he/fa/ur).
 - **`communication.accessibility_structure.img_decorative_alt_audit`** (VERIFIED, `local_free`) — HTML <img> Missing-Alt vs Explicit Decorative Alt='' Classifier: Classify all HTML <img> tags into informative_ok, decorative_ok (alt=''), or missing_alt_violation per WCAG 1.1.1.
 - **`communication.accessibility_structure.table_caption_scope_check`** (VERIFIED, `local_free`) — HTML Accessible Data Table <caption> & Scope Auditor: Inspect HTML data <table> tags verifying non-empty <caption> elements and explicit <th scope> attributes.
@@ -58,11 +60,14 @@ Families: `html_a11y_landmarks`, `caption_readability`, `keyboard_tabindex_audit
 - **`communication.readability.smog_coleman_liau`** (VERIFIED, `local_free`) — SMOG & Coleman-Liau Readability Grade Calculator: Compute Coleman-Liau Index and SMOG readability grade levels from character, word, and sentence counts.
 - **`communication.readability.type_token_lexical_richness`** (VERIFIED, `local_free`) — Text Type-Token Ratio (TTR) & Root TTR Lexical Diversity: Compute unique vocabulary count, raw Type-Token Ratio, and Guiraud's Root TTR length-invariant richness.
 - **`communication.readability_clarity.cliche_buzzword_detector`** (VERIFIED, `local_free`) — Corporate Buzzword & Hollow Marketing Cliche Scanner: Scan prose for overused empty buzzwords ('synergy', 'paradigm', 'disrupt', 'revolutionary', 'best-in-class', 'leverage').
+- **`communication.readability_clarity.duplicate_adjacent_word_scan`** (VERIFIED, `local_free`) — Copy-Edit Consecutive Duplicate Word Detector ('the the'): Scan prose or Markdown for accidental immediately repeated adjacent alphabetic words.
 - **`communication.readability_clarity.flesch_reading_ease_grade`** (VERIFIED, `local_free`) — Flesch Reading Ease Score & Comprehension Band Classifier: Calculate Flesch Reading Ease (0-100 scale) and plain-language audience readability band for English prose.
 - **`communication.readability_clarity.hedging_weasel_word_audit`** (VERIFIED, `local_free`) — Vague Hedging & Weasel Qualifier Term Detector: Flag ambiguous qualifier phrases ('very', 'maybe', 'perhaps', 'kind of', 'pretty much', 'simply') in specifications.
 - **`communication.readability_clarity.jargon_acronym_first_use`** (VERIFIED, `local_free`) — Undefined Technical Acronym First-Use Style Auditor: Scan documents for uppercase acronyms (e.g. RBAC, MTTR) appearing without a parenthetical '(ACR)' definition.
 - **`communication.readability_clarity.list_parallel_verb_audit`** (VERIFIED, `local_free`) — Markdown Action List Parallel Gerund/Imperative Verb Auditor: Check whether Markdown bullet list leading verbs mix '-ing' gerunds with bare imperatives consistently.
 - **`communication.readability_clarity.long_sentence_split_flag`** (VERIFIED, `local_free`) — Long Run-On Sentence (>Max Words) Editorial Locator: Identify sentences exceeding max_words threshold reporting exact word counts for concise rewriting.
+- **`communication.readability_clarity.nom_verb_nominalization_audit`** (VERIFIED, `local_free`) — Bureaucratic Zombie-Noun Nominalization Detector (-tion/-ment): Flag heavy nominalizations ('implementation', 'utilization', 'facilitation', 'achievement') that weaken action prose.
+- **`communication.readability_clarity.paragraph_sentence_density_audit`** (VERIFIED, `local_free`) — Wall-of-Text Paragraph Word & Sentence Density Auditor: Measure per-paragraph word counts across multi-paragraph prose and flag walls of text exceeding max_words.
 - **`communication.readability_clarity.passive_voice_clause_scan`** (VERIFIED, `local_free`) — English Passive Voice Auxiliary+Participle Clause Locator: Scan prose lines for common passive voice constructs (is/was/were/been/are + past participle) returning matches.
 - **`communication.readability_clarity.word_syllable_breakdown`** (VERIFIED, `local_free`) — English Prose Polysyllable Density & Word Syllable Profiler: Count heuristic syllables per word and share of complex >=3 syllable vocabulary cleanly.
 - **`communication.summary.meeting_action_extract`** (VERIFIED, `local_free`) — Meeting Notes Action-Item Extractor: Extract explicit action items, owners (@mentions), and checklists from raw meeting notes.

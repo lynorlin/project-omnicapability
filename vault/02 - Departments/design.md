@@ -2,8 +2,8 @@
 department_id: design
 title: "Graphics and UI/UX"
 target_tools: 2500
-registered_tools: 50
-verified_tools: 50
+registered_tools: 55
+verified_tools: 55
 tags: [department, design]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, design]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 2,500
-- **Currently Registered:** 50
-- **Verified Countable:** 50
+- **Currently Registered:** 55
+- **Verified Countable:** 55
 - **Module Directory:** `capabilities/design`
 
 ## Taxonomy Subcategories & Families
@@ -41,9 +41,11 @@ Families: `image_resize`, `image_histogram`, `thumbnail_gen`, `dominant_colors`,
 - **`design.color.tint_shade_ramp`** (VERIFIED, `local_free`) — 50-900 Brand Color Tonal Scale Generator: Synthesize a 10-step (50..900) HEX tint and shade ramp anchored around a brand primary HEX color.
 - **`design.color.wcag_contrast`** (VERIFIED, `local_free`) — WCAG 2.2 Color Contrast Checker: Compute exact WCAG 2.2 contrast ratio between foreground and background hex colors and evaluate AA/AAA compliance.
 - **`design.color.wcag_large_text_matrix`** (VERIFIED, `local_free`) — UI Palette Foreground-Background WCAG Matrix Evaluator: Compute pairwise WCAG contrast ratios across foreground & background HEX palettes returning AAA/AA/Fail grades.
+- **`design.color_accessibility.color_delta_e_cie76`** (VERIFIED, `local_free`) — Perceptual CIELAB CIE76 Delta-E Color Distance Calculator: Compute D65 sRGB->CIELAB coordinates and Euclidean CIE76 Delta-E perceptual difference between two #HEX colors.
 - **`design.color_accessibility.color_hex_rgb_hsl_batch`** (VERIFIED, `local_free`) — Design System Token Map CSS Custom-Property Exporter: Convert named HEX color design tokens cleanly into CSS :root custom properties (--name) with RGB channels.
 - **`design.color_accessibility.complementary_triadic_palette`** (VERIFIED, `local_free`) — HSL Seed Color Complementary & Triadic Harmony Generator: Compute exact HSL-rotated complementary (+180deg) and triadic (+120deg, +240deg) #RRGGBB swatches from seed hex.
 - **`design.color_accessibility.hsv_hsl_color_convert`** (VERIFIED, `local_free`) — sRGB HEX to HSL & HSV Exact Design Token Converter: Convert #RRGGBB colors into CSS HSL (deg, %, %) and HSV/HSB (deg, %, %) values cleanly.
+- **`design.color_accessibility.oklch_lightness_ramp_gen`** (VERIFIED, `local_free`) — Perceptual Linear-Light Stepped Monochromatic #HEX Color Ramp: Generate N perceptual tint-to-shade #HEX stops smoothly interpolated in linear sRGB space around a brand seed.
 - **`design.color_accessibility.wcag_aa_aaa_matrix`** (VERIFIED, `local_free`) — Theme Palette Pairwise WCAG AA (4.5:1) & AAA (7.0:1) Matrix: Compute pairwise WCAG contrast ratios across named palette HEX tokens classifying AA & AAA accessible pairings.
 - **`design.color_accessibility.wcag_focus_indicator_area`** (VERIFIED, `local_free`) — WCAG 2.2 Focus Appearance 2px Perimeter Area Verifier: Verify UI focus outline stroke thickness and area satisfy WCAG 2.2 SC 2.4.13 minimum >= 2px perimeter pixel area.
 - **`design.color_accessibility.wcag_ui_component_3to1`** (VERIFIED, `local_free`) — WCAG 2.2 SC 1.4.11 Non-Text UI Control Contrast Auditor: Compute exact WCAG relative-luminance contrast ratio between UI border/icon fill hex and background against 3.0:1.
@@ -58,6 +60,7 @@ Families: `image_resize`, `image_histogram`, `thumbnail_gen`, `dominant_colors`,
 - **`design.image_processing.image_aspect_bucket_classify`** (VERIFIED, `local_free`) — Canvas Orientation & Nearest Canonical Ratio Classifier: Classify width x height dimensions into landscape/portrait/square orientation and nearest canonical aspect ratio.
 - **`design.image_processing.image_histogram_entropy_pil`** (VERIFIED, `local_free`) — Pillow Luminance Shannon Entropy & Dynamic Contrast Meter: Compute 8-bit grayscale Shannon entropy (0-8 bits/pixel) via Pillow to assess tonal richness vs flat compression.
 - **`design.image_processing.image_thumbnail_fit_dims`** (VERIFIED, `local_free`) — Pillow Aspect-Preserving Image Thumbnail Contain-Box Solver: Inspect real image dimensions via Pillow and compute exact aspect-preserving thumbnail size fitting inside max_w x max_h.
+- **`design.image_processing.pillow_png_alpha_border_check`** (VERIFIED, `local_free`) — Pillow Transparent PNG Edge-Bleed & Trim Margin Inspector: Inspect outer 1px border alpha pixels of an image to detect clipped graphics or empty transparent margins.
 - **`design.layout.aspect_ratio_snap`** (VERIFIED, `local_free`) — UI Frame Dimension & Aspect Ratio Snapper: Snap candidate width/height dimensions onto standard editorial aspect ratios with grid alignment.
 - **`design.layout.grid_columns_calc`** (VERIFIED, `local_free`) — Responsive Editorial Grid Geometry Calculator: Calculate exact column width, content width, and multi-span widths for an N-column responsive layout grid.
 - **`design.svg.badge_shield_build`** (VERIFIED, `local_free`) — Editorial Flat SVG Status Shield Renderer: Generate a crisp inline flat two-panel SVG status badge without external badge services.
@@ -75,7 +78,9 @@ Families: `image_resize`, `image_histogram`, `thumbnail_gen`, `dominant_colors`,
 - **`design.vector.svg_optimize`** (VERIFIED, `local_free`) — SVG Markup Cleaner & Size Optimizer: Strip XML comments, editor metadata tags, and redundant whitespace from SVG markup and compute byte savings.
 - **`design.vector.svg_viewbox_normalize`** (VERIFIED, `local_free`) — SVG ViewBox & Coordinate Geometry Inspector: Parse SVG root viewBox, width/height, path primitive count, and intrinsic aspect ratio cleanly.
 - **`design.vector_layout.css_box_shadow_parse_tokens`** (VERIFIED, `local_free`) — CSS Box-Shadow Minimalist Opacity & Blur Spread Auditor: Audit CSS box-shadow values rejecting heavy opaque shadows (alpha > 0.16) or harsh blur/spread slop.
+- **`design.vector_layout.css_grid_subgrid_span_audit`** (VERIFIED, `local_free`) — CSS Grid Card Span Symmetry & Orphan Last-Row Gap Detector: Audit total grid items and card column spans against track counts to detect dangling partial rows.
 - **`design.vector_layout.golden_ratio_layout_split`** (VERIFIED, `local_free`) — Golden Ratio (1.618) Editorial Two-Column Proportion Splitter: Split a container width cleanly by Golden Ratio phi into main column px and sidebar column px minus gutter.
 - **`design.vector_layout.spacing_8pt_grid_snap`** (VERIFIED, `local_free`) — 4pt/8pt Design System Spatial Grid Drift & Snapper: Snap pixel spacing tokens cleanly onto base grid multiples (e.g. 4px or 8px) and report off-grid anomalies.
 - **`design.vector_layout.svg_path_bbox_estimate`** (VERIFIED, `local_free`) — SVG Path M/L Coordinate Tight Bounding-Box Estimator: Parse absolute SVG path M/L coordinate pairs to compute [min_x, min_y, max_x, max_y] viewBox bounds.
 - **`design.vector_layout.svg_path_count_complexity`** (VERIFIED, `local_free`) — SVG DOM Element & Path Primitive Weight Auditor: Inspect SVG markup via lxml counting total XML elements, <path> shapes, and flagging inline bloat.
+- **`design.vector_layout.typography_line_height_ratio`** (VERIFIED, `local_free`) — Editorial Typography Font Size, Line Height & Baseline Rhythm: Derive crisp CSS unitless line-height and 4px baseline-aligned px height from font size and measure CPL.

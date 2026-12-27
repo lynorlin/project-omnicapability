@@ -1,0 +1,62 @@
+tool_id: data_science.tabular_formats.jsonl_schema_field_coverage
+name: NDJSON / JSONL Record Key Presence & Type Coverage Profiler
+version: 1.0.0
+category: data_science
+subcategory: tabular_formats
+description: Parse JSONL lines and compute per-key non-null coverage percentages and
+  observed data types.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- JSON Lines Schema Profiling
+implementation_path: capabilities.data_science.tools_phase11:jsonl_schema_field_coverage
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - jsonl_text
+  properties:
+    jsonl_text:
+      type: string
+      minLength: 2
+output_schema:
+  type: object
+  required:
+  - record_count
+  - fields
+  properties:
+    record_count:
+      type: integer
+    fields:
+      type: object
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 1f627f041464fddf0927a7177da1bc97bb972404287bc080a11ccad14d08e80c

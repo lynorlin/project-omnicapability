@@ -1,0 +1,75 @@
+tool_id: devops.cicd_observability.ci_cache_hit_time_savings
+name: CI Build Pipeline Cache Hit Rate & Runner Minute ROI Calculator
+version: 1.0.0
+category: devops
+subcategory: cicd_observability
+description: Compare expected CI wall-clock duration and monthly runner-minute savings
+  across cache hit fractions.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- CI/CD Dependency & Docker Layer Cache ROI
+implementation_path: capabilities.devops.tools_phase11:ci_cache_hit_time_savings
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - cold_build_min
+  - warm_build_min
+  - cache_hit_rate
+  - monthly_runs
+  properties:
+    cold_build_min:
+      type: number
+      exclusiveMinimum: 0
+    warm_build_min:
+      type: number
+      exclusiveMinimum: 0
+    cache_hit_rate:
+      type: number
+      minimum: 0
+      maximum: 1
+    monthly_runs:
+      type: integer
+      minimum: 1
+output_schema:
+  type: object
+  required:
+  - expected_build_min
+  - monthly_minutes_saved
+  properties:
+    expected_build_min:
+      type: number
+    monthly_minutes_saved:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 4335b0b234a65b06d61b231ed66d0173258393ff8c9f0174e0b0a0adc14281d9

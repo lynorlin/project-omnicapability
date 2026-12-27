@@ -2,8 +2,8 @@
 department_id: automation
 title: "Automation and Workflows"
 target_tools: 3000
-registered_tools: 50
-verified_tools: 50
+registered_tools: 55
+verified_tools: 55
 tags: [department, automation]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, automation]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 3,000
-- **Currently Registered:** 50
-- **Verified Countable:** 50
+- **Currently Registered:** 55
+- **Verified Countable:** 55
 - **Module Directory:** `capabilities/automation`
 
 ## Taxonomy Subcategories & Families
@@ -43,6 +43,7 @@ Families: `batch_chunker`, `state_checkpoint`, `webhook_payload_validate`, `noti
 - **`automation.reporting.sla_breach_digest`** (VERIFIED, `local_free`) — Workflow Job Execution SLA Breach & P95 Digest: Summarize observed workflow run durations against an SLA target seconds ceiling with breach IDs and P95 latency.
 - **`automation.reporting_notifications.alert_dedup_suppress`** (VERIFIED, `local_free`) — Notification Storm Fingerprint Cooldown Suppressor: Deduplicate sorted alert events sharing identical (service, rule) fingerprints within cooldown_seconds.
 - **`automation.reporting_notifications.digest_rollup_window`** (VERIFIED, `local_free`) — Fixed-Width Time-Window Automation Event Digest Builder: Aggregate event epoch records into fixed-width time buckets returning event counts per window index.
+- **`automation.reporting_notifications.pager_escalation_schedule`** (VERIFIED, `local_free`) — On-Call Round-Robin Shift Rotation & Escalation Resolver: Determine active primary and secondary on-call responders for an arbitrary day index in a shift roster.
 - **`automation.reporting_notifications.webhook_delivery_slo_rate`** (VERIFIED, `local_free`) — Outbound Webhook Delivery Success Rate & P95 Latency Scorer: Compute 2xx delivery success rate and P95 response latency across outbound webhook delivery telemetry records.
 - **`automation.retry.backoff_plan`** (VERIFIED, `local_free`) — Deterministic Exponential Backoff Schedule Builder: Compute capped exponential backoff delays with deterministic decorrelated jitter offsets per attempt.
 - **`automation.retry.circuit_breaker_state`** (VERIFIED, `local_free`) — Service Circuit Breaker State Transition Evaluator: Evaluate recent request outcomes against failure-rate threshold to transition circuit breaker CLOSED/OPEN/HALF_OPEN.
@@ -59,6 +60,8 @@ Families: `batch_chunker`, `state_checkpoint`, `webhook_payload_validate`, `noti
 - **`automation.triggers.file_glob_match`** (VERIFIED, `local_free`) — File-Watcher Include/Exclude Glob Filter: Filter relative file paths using include and exclude fnmatch glob patterns for event-driven automation.
 - **`automation.triggers.webhook_hmac_verify`** (VERIFIED, `local_free`) — Webhook HMAC-SHA256 Signer & Verifier: Compute or constant-time verify an HMAC-SHA256 webhook signature over a raw payload.
 - **`automation.triggers_schedules.backoff_jitter_cap_series`** (VERIFIED, `local_free`) — Capped Equal-Jitter Exponential Retry Delay Schedule Builder: Compute deterministic equal-jitter exponential retry delays across attempts 0..N-1 cleanly.
+- **`automation.triggers_schedules.circuit_halfopen_probe_eval`** (VERIFIED, `local_free`) — Half-Open Circuit Breaker Recovery Probe State Transition Evaluator: Determine next circuit breaker state ('closed' vs 'open' vs 'half_open') from probe results and quorum.
+- **`automation.triggers_schedules.cron_dow_dom_conflict_audit`** (VERIFIED, `local_free`) — 5-Field Vixie Cron DOM-vs-DOW Boolean OR Semantics Auditor: Detect classic 5-field cron pitfall where specifying both day-of-month and day-of-week creates an unintended union.
 - **`automation.triggers_schedules.cron_expression_field_parse`** (VERIFIED, `local_free`) — 5-Field Vixie Cron Expression Field Range Expander: Parse standard 5-field cron schedules ('*/15 9-17 * * 1-5') into sorted expanded integer value lists.
 - **`automation.triggers_schedules.debounce_burst_coalesce`** (VERIFIED, `local_free`) — File/Webhook Event Burst Trailing Debounce Coalescer: Coalesce noisy event bursts separated by <= debounce_seconds into single trailing dispatch timestamps.
 - **`automation.triggers_schedules.quiet_hours_defer_calc`** (VERIFIED, `local_free`) — Notification Quiet-Hours Deferral Delay Calculator: Compute deferral hours (0 if active, else wait hours until wake_hour) under wrapping quiet windows (e.g. 22:00..07:00).
@@ -78,4 +81,6 @@ Families: `batch_chunker`, `state_checkpoint`, `webhook_payload_validate`, `noti
 - **`automation.workflow_orchestration.dag_critical_bottleneck_slack`** (VERIFIED, `local_free`) — PERT/CPM DAG Node Total Float Slack & Critical Task Finder: Compute earliest/latest finish and schedule slack per DAG step identifying critical zero-slack bottlenecks.
 - **`automation.workflow_orchestration.deadlock_wait_for_cycle`** (VERIFIED, `local_free`) — Worker Wait-For Lock Dependency Deadlock Cycle Detector: Analyze workflow job lock wait-for edges (job -> blocking_job) to detect circular deadlocks.
 - **`automation.workflow_orchestration.fanin_all_settled_summary`** (VERIFIED, `local_free`) — Parallel Fan-In Task Settlement Aggregator: Summarize parallel branch statuses (completed/failed/timeout) computing settlement success % and blocker IDs.
+- **`automation.workflow_orchestration.idempotent_batch_chunk_keys`** (VERIFIED, `local_free`) — Resumable Batch Job Deterministic Chunk Idempotency Keygen: Partition batch items into size-K slices and attach collision-free SHA-256 idempotency keys per slice.
 - **`automation.workflow_orchestration.webhook_event_route_match`** (VERIFIED, `local_free`) — Wildcard Event Topic Subscription Router: Match an event topic string (e.g. 'billing.invoice.paid') against globbed subscriber topic rules.
+- **`automation.workflow_orchestration.webhook_payload_hmac_sign`** (VERIFIED, `local_free`) — Stripe-Style Timestamped HMAC-SHA256 Webhook Signature Builder: Compute deterministic HMAC-SHA256 signature header over '{timestamp}.{payload}' preventing replay tampering.

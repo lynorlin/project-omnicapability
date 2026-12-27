@@ -1,0 +1,78 @@
+tool_id: math.numerical_geometry.circle_circle_intersect_2d
+name: Exact 2D Two-Circle Intersection Points Solver
+version: 1.0.0
+category: mathematics
+subcategory: numerical_geometry
+description: Compute 0, 1 (tangent), or 2 Euclidean intersection points between two
+  2D circles (x1,y1,r1) and (x2,y2,r2).
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Analytical Planar Circle-Circle Intersection
+implementation_path: capabilities.mathematics.tools_phase11:circle_circle_intersect_2d
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - x1
+  - y1
+  - r1
+  - x2
+  - y2
+  - r2
+  properties:
+    x1:
+      type: number
+    y1:
+      type: number
+    r1:
+      type: number
+      exclusiveMinimum: 0
+    x2:
+      type: number
+    y2:
+      type: number
+    r2:
+      type: number
+      exclusiveMinimum: 0
+output_schema:
+  type: object
+  required:
+  - intersection_count
+  - points
+  properties:
+    intersection_count:
+      type: integer
+    points:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: da71aebcc00bd4d6fd7be602ce7bb7043cf881eca8b61461e3239b8cef758a5a

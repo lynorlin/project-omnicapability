@@ -1,0 +1,66 @@
+tool_id: automation.triggers_schedules.circuit_halfopen_probe_eval
+name: Half-Open Circuit Breaker Recovery Probe State Transition Evaluator
+version: 1.0.0
+category: automation
+subcategory: triggers_schedules
+description: Determine next circuit breaker state ('closed' vs 'open' vs 'half_open')
+  from probe results and quorum.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Resilience4j / Polly Half-Open Circuit Breaker
+implementation_path: capabilities.automation.tools_phase11:circuit_halfopen_probe_eval
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - probe_outcomes
+  - required_consecutive_ok
+  properties:
+    probe_outcomes:
+      type: array
+      minItems: 1
+    required_consecutive_ok:
+      type: integer
+      minimum: 1
+output_schema:
+  type: object
+  required:
+  - next_state
+  - consecutive_ok
+  properties:
+    next_state:
+      type: string
+    consecutive_ok:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 6d4d32e03553653a4824c3952b67ab8b000c891525852da27e4698dd5aa9f5e2

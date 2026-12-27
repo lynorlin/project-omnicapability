@@ -1,0 +1,75 @@
+tool_id: ai_ml.ai_research.early_stopping_patience_eval
+name: Validation Loss Trajectory Early-Stopping & Best Checkpoint Finder
+version: 1.0.0
+category: ai_ml
+subcategory: ai_research
+description: Simulate early stopping over validation loss checkpoints with min_delta
+  and patience criteria.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Prechelt Early Stopping Regularization Criteria
+implementation_path: capabilities.ai_ml.tools_phase11:early_stopping_patience_eval
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - val_losses
+  - patience
+  properties:
+    val_losses:
+      type: array
+      minItems: 2
+    patience:
+      type: integer
+      minimum: 1
+    min_delta:
+      type: number
+      minimum: 0
+output_schema:
+  type: object
+  required:
+  - stopped
+  - stop_epoch
+  - best_epoch
+  - best_loss
+  properties:
+    stopped:
+      type: boolean
+    stop_epoch:
+      type: integer
+    best_epoch:
+      type: integer
+    best_loss:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: ee8e677e4c96ae0df6495423a328382581b597b339db62b2cd7bb33f25a00894

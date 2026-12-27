@@ -1,0 +1,572 @@
+"""Phase 11 tests: 100 new verified native capabilities (1,102 verified countable, >=55/dept) & Draft-7 schema hardening."""
+
+from __future__ import annotations
+
+import tempfile
+import unittest
+from pathlib import Path
+
+from PIL import Image
+
+from core.schema import ToolSpec, validate_json_schema
+from core.verification.verifier import verify_registry
+from factory.pipeline import ToolFactory
+from sdk.client import OmniClient
+
+
+class TestPhase11Ecosystem(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls._tmp = tempfile.TemporaryDirectory()
+        cls.root = Path(cls._tmp.name)
+        cls.client = OmniClient(workspace_root=cls.root, auto_sync=True)
+
+    @classmethod
+    def tearDownClass(cls) -> None:
+        cls._tmp.cleanup()
+
+    def _ok(self, tool_id: str, args: dict) -> dict:
+        res = self.client.run(tool_id, args)
+        self.assertEqual(res.status, "success", msg=f"{tool_id} failed: {res.error}")
+        self.assertIsNotNone(res.output)
+        return res.output
+
+    def _neg(self, tool_id: str, bad_args: dict) -> None:
+        res = self.client.run(tool_id, bad_args)
+        self.assertNotEqual(res.status, "success", msg=f"{tool_id} unexpectedly succeeded with {bad_args}")
+
+    def test_hardened_schema_and_factory_synthesis(self) -> None:
+        schema = {
+            "type": "object",
+            "required": ["prob", "tags", "meta"],
+            "properties": {
+                "prob": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1},
+                "tags": {"type": "array", "uniqueItems": True},
+                "meta": {"type": "object", "minProperties": 1, "maxProperties": 2},
+            },
+        }
+        self.assertEqual(validate_json_schema({"prob": 0.5, "tags": ["a", "b"], "meta": {"k": 1}}, schema), [])
+        self.assertTrue(validate_json_schema({"prob": 1.0, "tags": ["a"], "meta": {"k": 1}}, schema))
+        self.assertTrue(validate_json_schema({"prob": 0.5, "tags": ["a", "a"], "meta": {"k": 1}}, schema))
+        self.assertTrue(validate_json_schema({"prob": 0.5, "tags": ["a"], "meta": {}}, schema))
+        self.assertTrue(validate_json_schema({"prob": 0.5, "tags": ["a"], "meta": {"a": 1, "b": 2, "c": 3}}, schema))
+
+        spec = ToolSpec(
+            tool_id="software.test.schema_gate_check",
+            name="Schema Gate Check",
+            category="software",
+            subcategory="testing_debugging",
+            description="Test exclusive boundary synthesis",
+            input_schema={"type": "object", "required": ["x"], "properties": {"x": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 10}}},
+            output_schema={"type": "object"},
+        )
+        cases = self.client.factory.synthesize_negative_cases(spec)
+        self.assertIn({"x": 0}, cases)
+        self.assertIn({"x": 10}, cases)
+
+    def test_phase11_all_100_tools_and_negatives(self) -> None:
+        # 1. Software (5)
+        brl = self._ok("software.code_intelligence.python_broad_raise_lint", {"source": "def f():\n    raise Exception('bad')\n"})
+        self.assertFalse(brl["clean"])
+        self.assertEqual(brl["findings"][0]["exception"], "Exception")
+        self._neg("software.code_intelligence.python_broad_raise_lint", {"source": "  "})
+
+        ezg = self._ok("software.development_generation.env_var_schema_ts_gen", {"variables": [{"name": "PORT", "type": "port"}, {"name": "API_URL", "type": "url", "optional": True}]})
+        self.assertEqual(ezg["field_count"], 2)
+        self.assertIn("z.coerce.number()", ezg["zod_schema"])
+        self._neg("software.development_generation.env_var_schema_ts_gen", {"variables": []})
+
+        psi = self._ok("software.testing_debugging.property_shrink_interval_steps", {"failing_value": 64, "lower_bound": 0})
+        self.assertIn(32, psi["candidates"])
+        self.assertEqual(psi["candidates"][-1], 0)
+        self._neg("software.testing_debugging.property_shrink_interval_steps", {"failing_value": 5, "lower_bound": 5})
+
+        gds = self._ok("software.repository_management.git_diff_stat_totals", {"diff_text": "+++ b/app.py\n+line1\n+line2\n-old1\n"})
+        self.assertEqual(gds["files_changed"], 1)
+        self.assertEqual(gds["total_insertions"], 2)
+        self.assertEqual(gds["total_deletions"], 1)
+        self._neg("software.repository_management.git_diff_stat_totals", {"diff_text": "x"})
+
+        sbs = self._ok("software.code_intelligence.python_shadow_builtin_scan", {"source": "def fn(list):\n    id = 4\n    return id\n"})
+        self.assertFalse(sbs["clean"])
+        self.assertGreaterEqual(len(sbs["shadows"]), 2)
+        self._neg("software.code_intelligence.python_shadow_builtin_scan", {"source": "   "})
+
+        # 2. AI/ML (5)
+        ais = self._ok("ai_ml.data_engineering.alpaca_instruct_schema_lint", {"records": [{"instruction": "Summarize", "output": "Short summary"}, {"instruction": "Echo", "output": "Echo"}]})
+        self.assertFalse(ais["clean"])
+        self.assertEqual(ais["invalid_indices"], [1])
+        self._neg("ai_ml.data_engineering.alpaca_instruct_schema_lint", {"records": []})
+
+        fam = self._ok("ai_ml.model_development.flash_attention_memory_savings", {"batch_size": 2, "num_heads": 32, "seq_len": 4096})
+        self.assertGreater(fam["reduction_factor"], 100.0)
+        self._neg("ai_ml.model_development.flash_attention_memory_savings", {"batch_size": 0, "num_heads": 8, "seq_len": 128})
+
+        bsc = self._ok("ai_ml.evaluation.brier_score_calibration", {"probs": [0.9, 0.1, 0.8], "labels": [1, 0, 1]})
+        self.assertLess(bsc["brier_score"], 0.03)
+        self.assertGreater(bsc["brier_skill_score"], 0.8)
+        self._neg("ai_ml.evaluation.brier_score_calibration", {"probs": [1.5, 0.2], "labels": [1, 0]})
+
+        tpa = self._ok("ai_ml.inference_deployment.tensor_parallel_allreduce_comm", {"tp_degree": 4, "hidden_size": 4096, "num_layers": 32, "link_gbps": 200.0})
+        self.assertGreater(tpa["comm_ms_per_token"], 0.0)
+        self._neg("ai_ml.inference_deployment.tensor_parallel_allreduce_comm", {"tp_degree": 1, "hidden_size": 512, "num_layers": 4, "link_gbps": 100.0})
+
+        esp = self._ok("ai_ml.ai_research.early_stopping_patience_eval", {"val_losses": [1.2, 0.9, 0.91, 0.92, 0.93], "patience": 2, "min_delta": 0.01})
+        self.assertTrue(esp["stopped"])
+        self.assertEqual(esp["best_epoch"], 1)
+        self._neg("ai_ml.ai_research.early_stopping_patience_eval", {"val_losses": [1.0], "patience": 2})
+
+        # 3. Game Development (5)
+        cac = self._ok("game.world_generation.cellular_automata_cave_step", {"grid": [[1, 1, 1, 1], [1, 0, 0, 1], [1, 0, 1, 1], [1, 1, 1, 1]]})
+        self.assertEqual(len(cac["next_grid"]), 4)
+        self._neg("game.world_generation.cellular_automata_cave_step", {"grid": [[1, 1], [1, 1]]})
+
+        pob = self._ok("game.vfx_animation.particle_overdraw_budget", {"active_particles": 1000, "quad_size_px": 120.0, "screen_w": 1920, "screen_h": 1080, "target_fps": 60.0})
+        self.assertTrue(pob["high_overdraw_risk"])
+        self._neg("game.vfx_animation.particle_overdraw_budget", {"active_particles": 10, "quad_size_px": 0, "screen_w": 1920, "screen_h": 1080, "target_fps": 60})
+
+        aoi = self._ok("game.multiplayer_infra.interest_management_aoi_grid", {"entities": [{"id": "p1", "x": 0, "y": 0}, {"id": "p2", "x": 5, "y": 5}, {"id": "p3", "x": 200, "y": 200}], "radius": 20.0})
+        self.assertEqual(aoi["nearby_pairs"], 1)
+        self.assertEqual(aoi["naive_pairs"], 3)
+        self._neg("game.multiplayer_infra.interest_management_aoi_grid", {"entities": [{"id": "only", "x": 0, "y": 0}], "radius": 10.0})
+
+        chc = self._ok("game.gameplay_systems.cooldown_haste_cdr_scaling", {"base_cooldown_s": 10.0, "ability_haste": 100.0})
+        self.assertAlmostEqual(chc["effective_cooldown_s"], 5.0)
+        self.assertAlmostEqual(chc["equivalent_cdr_pct"], 50.0)
+        self._neg("game.gameplay_systems.cooldown_haste_cdr_scaling", {"base_cooldown_s": 0.0, "ability_haste": 50.0})
+
+        rrs = self._ok("game.roblox_tools.roblox_remoteevent_payload_size", {"payload_bytes": 512, "fires_per_sec": 20.0, "recipient_count": 10})
+        self.assertFalse(rrs["exceeds_50kb_soft_limit"])
+        self._neg("game.roblox_tools.roblox_remoteevent_payload_size", {"payload_bytes": 0, "fires_per_sec": 1, "recipient_count": 1})
+
+        # 4. Web Development (5)
+        cia = self._ok("web.frontend_markup.csp_inline_script_audit", {"html": "<script>alert(1)</script><button onclick='go()'>Go</button>"})
+        self.assertFalse(cia["strict_csp_ready"])
+        self.assertEqual(cia["inline_scripts_missing_nonce"], 1)
+        self._neg("web.frontend_markup.csp_inline_script_audit", {"html": "   "})
+
+        cvo = self._ok("web.web_backend_apis.cors_vary_origin_cache_check", {"headers": {"Access-Control-Allow-Origin": "https://app.example"}})
+        self.assertFalse(cvo["safe"])
+        self._neg("web.web_backend_apis.cors_vary_origin_cache_check", {"headers": {}})
+
+        faq = self._ok("web.seo_performance.jsonld_faqpage_schema_build", {"faqs": [{"question": "Is it free?", "answer": "Yes, Apache-2.0 open source."}]})
+        self.assertEqual(faq["item_count"], 1)
+        self.assertIn("FAQPage", faq["script_tag"])
+        self._neg("web.seo_performance.jsonld_faqpage_schema_build", {"faqs": []})
+
+        wer = self._ok("web.web_backend_apis.webhook_exponential_retry_plan", {"status_code": 429, "attempt": 1, "base_seconds": 5.0, "max_seconds": 60.0, "retry_after_header": 20.0})
+        self.assertTrue(wer["should_retry"])
+        self.assertAlmostEqual(wer["wait_seconds"], 20.0)
+        self._neg("web.web_backend_apis.webhook_exponential_retry_plan", {"status_code": 99, "attempt": 0, "base_seconds": 1.0, "max_seconds": 10.0})
+
+        tsh = self._ok("web.frontend_markup.table_scope_headers_lint", {"html": "<table><thead><tr><th scope='col'>Name</th><th>Score</th></tr></thead></table>"})
+        self.assertFalse(tsh["compliant"])
+        self.assertEqual(tsh["missing_scope_count"], 1)
+        self._neg("web.frontend_markup.table_scope_headers_lint", {"html": "<div>not a table</div>"})
+
+        # 5. Productivity (5)
+        rvb = self._ok("productivity.personal_finance_home.rent_vs_buy_horizon_compare", {"monthly_rent": 2200.0, "home_price": 400000.0, "down_payment_pct": 20.0, "mortgage_rate_pct": 6.0, "years": 10})
+        self.assertIn(rvb["favorable_choice"], ("buy", "rent"))
+        self._neg("productivity.personal_finance_home.rent_vs_buy_horizon_compare", {"monthly_rent": 0, "home_price": 100000, "down_payment_pct": 20, "mortgage_rate_pct": 5, "years": 5})
+
+        teb = self._ok("productivity.time_tasks.time_entry_billable_rollup", {"entries": [{"project": "Core", "minutes": 90, "billable": True}, {"project": "Admin", "minutes": 30, "billable": False}], "hourly_rate": 100.0})
+        self.assertAlmostEqual(teb["utilization_pct"], 75.0)
+        self.assertAlmostEqual(teb["invoice_total"], 150.0)
+        self._neg("productivity.time_tasks.time_entry_billable_rollup", {"entries": [], "hourly_rate": 100.0})
+
+        gad = self._ok("productivity.writing_organization.grocery_aisle_dedup_merge", {"items": [{"name": "Tomato", "qty": 2, "unit": "pcs", "aisle": "Produce"}, {"name": "tomato", "qty": 3, "unit": "pcs", "aisle": "Produce"}]})
+        self.assertEqual(gad["unique_count"], 1)
+        self.assertAlmostEqual(gad["consolidated"][0]["qty"], 5.0)
+        self._neg("productivity.writing_organization.grocery_aisle_dedup_merge", {"items": []})
+
+        ekt = self._ok("productivity.personal_finance_home.electricity_kwh_tier_bill", {"kwh_used": 350.0, "tiers": [{"limit_kwh": 200, "rate": 0.10}, {"limit_kwh": 500, "rate": 0.20}], "fixed_charge": 15.0})
+        self.assertAlmostEqual(ekt["energy_charge"], 50.0)
+        self.assertAlmostEqual(ekt["total_bill"], 65.0)
+        self._neg("productivity.personal_finance_home.electricity_kwh_tier_bill", {"kwh_used": -10, "tiers": [{"limit_kwh": 100, "rate": 0.1}], "fixed_charge": 0})
+
+        fow = self._ok("productivity.writing_organization.flash_outline_word_targets", {"total_words": 1000, "sections": [{"title": "Intro", "weight": 1}, {"title": "Body", "weight": 3}, {"title": "Outro", "weight": 1}]})
+        self.assertEqual(fow["sum_allocated"], 1000)
+        self._neg("productivity.writing_organization.flash_outline_word_targets", {"total_words": 50, "sections": [{"title": "Intro", "weight": 1}]})
+
+        # 6. Agents (5)
+        tsf = self._ok("agents.agent_construction.tool_schema_token_footprint", {"tool_specs": [{"name": "a.b", "description": "demo tool"}]})
+        self.assertEqual(tsf["tool_count"], 1)
+        self.assertGreater(tsf["estimated_tokens"], 5)
+        self._neg("agents.agent_construction.tool_schema_token_footprint", {"tool_specs": []})
+
+        rcg = self._ok("agents.agent_reasoning.reflection_critique_gate", {"checks": [{"name": "tests", "passed": True, "critical": True}, {"name": "lint", "passed": False, "critical": True}], "attempt": 1, "max_attempts": 3})
+        self.assertEqual(rcg["decision"], "revise")
+        self._neg("agents.agent_reasoning.reflection_critique_gate", {"checks": [], "attempt": 1, "max_attempts": 2})
+
+        sfs = self._ok("agents.agent_collaboration.subagent_fanout_shard_plan", {"tasks": [{"id": "t1", "cost": 10}, {"id": "t2", "cost": 5}, {"id": "t3", "cost": 5}], "worker_count": 2})
+        self.assertAlmostEqual(sfs["max_shard_cost"], 10.0)
+        self._neg("agents.agent_collaboration.subagent_fanout_shard_plan", {"tasks": [], "worker_count": 2})
+
+        mtg = self._ok("agents.agent_memory_exec.memory_ttl_gc_sweep", {"entries": [{"key": "tmp", "expires_at": 100}, {"key": "pin", "expires_at": 100, "pinned": True}], "now_epoch": 200})
+        self.assertEqual(mtg["evicted_keys"], ["tmp"])
+        self.assertEqual(mtg["retained_keys"], ["pin"])
+        self._neg("agents.agent_memory_exec.memory_ttl_gc_sweep", {"entries": [], "now_epoch": 10})
+
+        mnc = self._ok("agents.agent_construction.mcp_tool_name_collision_check", {"tool_names": ["Read_File", "read_file"]})
+        self.assertFalse(mnc["clean"])
+        self.assertEqual(len(mnc["collisions"]), 1)
+        self._neg("agents.agent_construction.mcp_tool_name_collision_check", {"tool_names": []})
+
+        # 7. Automation (5)
+        cdc = self._ok("automation.triggers_schedules.cron_dow_dom_conflict_audit", {"cron_expr": "0 9 1 * 1"})
+        self.assertTrue(cdc["has_dom_dow_or_pitfall"])
+        self._neg("automation.triggers_schedules.cron_dow_dom_conflict_audit", {"cron_expr": "bad"})
+
+        whs = self._ok("automation.workflow_orchestration.webhook_payload_hmac_sign", {"secret": "mysecret", "timestamp_epoch": 1700000000, "payload": '{"ok":true}'})
+        self.assertTrue(whs["signature_header"].startswith("t=1700000000,v1="))
+        self.assertEqual(len(whs["v1_hex"]), 64)
+        self._neg("automation.workflow_orchestration.webhook_payload_hmac_sign", {"secret": "   ", "timestamp_epoch": 100, "payload": "{}"})
+
+        pes = self._ok("automation.reporting_notifications.pager_escalation_schedule", {"roster": ["alice", "bob", "carol"], "shift_days": 7, "day_offset": 8})
+        self.assertEqual(pes["primary"], "bob")
+        self.assertEqual(pes["secondary"], "carol")
+        self._neg("automation.reporting_notifications.pager_escalation_schedule", {"roster": ["only_one"], "shift_days": 7, "day_offset": 0})
+
+        ibc = self._ok("automation.workflow_orchestration.idempotent_batch_chunk_keys", {"run_id": "run-9", "items": [1, 2, 3, 4, 5], "chunk_size": 2})
+        self.assertEqual(ibc["chunk_count"], 3)
+        self.assertEqual(len(ibc["chunks"][0]["idempotency_key"]), 24)
+        self._neg("automation.workflow_orchestration.idempotent_batch_chunk_keys", {"run_id": "  ", "items": [1], "chunk_size": 2})
+
+        chp = self._ok("automation.triggers_schedules.circuit_halfopen_probe_eval", {"probe_outcomes": [True, True], "required_consecutive_ok": 2})
+        self.assertEqual(chp["next_state"], "closed")
+        self._neg("automation.triggers_schedules.circuit_halfopen_probe_eval", {"probe_outcomes": [], "required_consecutive_ok": 1})
+
+        # 8. Data Science (5)
+        fe = self._ok("data_science.statistics_outliers.fisher_exact_two_by_two", {"a": 8, "b": 2, "c": 1, "d": 9})
+        self.assertLess(fe["p_value_two_sided"], 0.01)
+        self.assertGreater(fe["odds_ratio"], 10.0)
+        self._neg("data_science.statistics_outliers.fisher_exact_two_by_two", {"a": 0, "b": 0, "c": 0, "d": 0})
+
+        jfc = self._ok("data_science.tabular_formats.jsonl_schema_field_coverage", {"jsonl_text": '{"id": 1, "tag": "x"}\n{"id": 2, "tag": null}\n'})
+        self.assertEqual(jfc["record_count"], 2)
+        self.assertAlmostEqual(jfc["fields"]["tag"]["non_null_pct"], 50.0)
+        self._neg("data_science.tabular_formats.jsonl_schema_field_coverage", {"jsonl_text": "   "})
+
+        prts = self._ok("data_science.forecasting_ml.precision_recall_threshold_sweep", {"scores": [0.9, 0.8, 0.2, 0.1], "labels": [1, 1, 0, 0]})
+        self.assertAlmostEqual(prts["best_f1"], 1.0)
+        self._neg("data_science.forecasting_ml.precision_recall_threshold_sweep", {"scores": [0.5], "labels": [1, 0]})
+
+        hle = self._ok("data_science.statistics_outliers.huber_location_estimator", {"values": [10.0, 10.5, 9.5, 10.2, 500.0]})
+        self.assertLess(hle["huber_mean"], hle["sample_mean"])
+        self.assertGreaterEqual(hle["downweighted_count"], 1)
+        self._neg("data_science.statistics_outliers.huber_location_estimator", {"values": [1.0, 2.0]})
+
+        pcc = self._ok("data_science.tabular_formats.pivot_crosstab_counts", {"row_labels": ["A", "A", "B"], "col_labels": ["X", "Y", "X"]})
+        self.assertEqual(pcc["grand_total"], 3)
+        self.assertEqual(pcc["row_totals"]["A"], 2)
+        self._neg("data_science.tabular_formats.pivot_crosstab_counts", {"row_labels": ["A"], "col_labels": ["X", "Y"]})
+
+        # 9. Research (5)
+        ax = self._ok("research.citations_literature.arxiv_id_parse_normalize", {"arxiv_id": "arXiv:2303.08774v2"})
+        self.assertTrue(ax["valid"])
+        self.assertEqual(ax["year"], 2023)
+        self._neg("research.citations_literature.arxiv_id_parse_normalize", {"arxiv_id": "not-an-arxiv-id"})
+
+        fema = self._ok("research.knowledge_synthesis.fixed_effect_meta_analysis", {"studies": [{"effect": 0.5, "se": 0.1}, {"effect": 0.7, "se": 0.1}]})
+        self.assertAlmostEqual(fema["pooled_effect"], 0.6, places=4)
+        self._neg("research.knowledge_synthesis.fixed_effect_meta_analysis", {"studies": [{"effect": 0.5, "se": 0.0}, {"effect": 0.7, "se": 0.1}]})
+
+        fgv = self._ok("research.learning_pedagogy.flesch_grade_vocabulary_gap", {"text": "Deterministic canonicalization eliminates nondeterministic artifacts."})
+        self.assertIn("canonicalization", fgv["candidate_terms"])
+        self._neg("research.learning_pedagogy.flesch_grade_vocabulary_gap", {"text": "short"})
+
+        ban = self._ok("research.citations_literature.bibtex_author_initials_norm", {"author_field": "Shannon, Claude E. and Alan Mathison Turing"})
+        self.assertEqual(ban["author_count"], 2)
+        self.assertEqual(ban["normalized_authors"][0], "Shannon, C. E.")
+        self._neg("research.citations_literature.bibtex_author_initials_norm", {"author_field": "   "})
+
+        pbe = self._ok("research.knowledge_synthesis.publication_bias_egger_slope", {"studies": [{"effect": 0.3, "se": 0.05}, {"effect": 0.4, "se": 0.1}, {"effect": 0.9, "se": 0.3}]})
+        self.assertIn("egger_intercept", pbe)
+        self._neg("research.knowledge_synthesis.publication_bias_egger_slope", {"studies": [{"effect": 0.3, "se": 0.1}, {"effect": 0.4, "se": 0.1}]})
+
+        # 10. Design (5)
+        olr = self._ok("design.color_accessibility.oklch_lightness_ramp_gen", {"seed_hex": "#1B365D", "steps": 5})
+        self.assertEqual(olr["step_count"], 5)
+        self._neg("design.color_accessibility.oklch_lightness_ramp_gen", {"seed_hex": "#1B365D", "steps": 2})
+
+        cgs = self._ok("design.vector_layout.css_grid_subgrid_span_audit", {"columns": 3, "item_spans": [2, 1, 1]})
+        self.assertFalse(cgs["balanced"])
+        self.assertEqual(cgs["trailing_empty_cells"], 2)
+        self._neg("design.vector_layout.css_grid_subgrid_span_audit", {"columns": 2, "item_spans": [3]})
+
+        alpha_png = self.root / "alpha.png"
+        im = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+        im.putpixel((8, 8), (255, 0, 0, 255))
+        im.save(alpha_png)
+        pab = self._ok("design.image_processing.pillow_png_alpha_border_check", {"image_path": str(alpha_png)})
+        self.assertTrue(pab["clean_transparent_margin"])
+        self._neg("design.image_processing.pillow_png_alpha_border_check", {"image_path": ""})
+
+        cde = self._ok("design.color_accessibility.color_delta_e_cie76", {"hex_a": "#000000", "hex_b": "#FFFFFF"})
+        self.assertGreater(cde["delta_e_76"], 95.0)
+        self.assertTrue(cde["visually_distinct"])
+        self._neg("design.color_accessibility.color_delta_e_cie76", {"hex_a": "#000", "hex_b": "#FFFFFF"})
+
+        tlr = self._ok("design.vector_layout.typography_line_height_ratio", {"font_size_px": 16.0, "measure_cpl": 65})
+        self.assertGreaterEqual(tlr["baseline_px"], 20)
+        self._neg("design.vector_layout.typography_line_height_ratio", {"font_size_px": 6.0, "measure_cpl": 65})
+
+        # 11. Cybersecurity (5)
+        iam = self._ok("cybersecurity.policy_config.iam_wildcard_action_lint", {"statements": [{"Effect": "Allow", "Action": "*", "Resource": "arn:demo"}]})
+        self.assertFalse(iam["least_privilege_ok"])
+        self._neg("cybersecurity.policy_config.iam_wildcard_action_lint", {"statements": []})
+
+        pem = self._ok("cybersecurity.static_secrets.private_key_pkcs8_pem_verify", {"pem_text": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG\n-----END PUBLIC KEY-----"})
+        self.assertTrue(pem["valid_structure"])
+        self._neg("cybersecurity.static_secrets.private_key_pkcs8_pem_verify", {"pem_text": "short"})
+
+        nas = self._ok("cybersecurity.integrity_logs.nginx_access_status_burst_scan", {"events": [{"client_ip": "198.51.100.7", "status": 401}, {"client_ip": "198.51.100.7", "status": 404}], "threshold": 2})
+        self.assertEqual(len(nas["flagged_ips"]), 1)
+        self._neg("cybersecurity.integrity_logs.nginx_access_status_burst_scan", {"events": [], "threshold": 1})
+
+        dcd = self._ok("cybersecurity.policy_config.docker_cap_drop_all_lint", {"security_context": {"privileged": False, "allowPrivilegeEscalation": False, "readOnlyRootFilesystem": True, "cap_drop": ["ALL"]}})
+        self.assertTrue(dcd["restricted_compliant"])
+        self._neg("cybersecurity.policy_config.docker_cap_drop_all_lint", {"security_context": {}})
+
+        ese = self._ok("cybersecurity.static_secrets.env_file_secret_exposure_lint", {"dotenv_text": "API_KEY=real_live_token_abc\nDB_PASS=<secret>\n"})
+        self.assertFalse(ese["template_clean"])
+        self.assertEqual(ese["exposed_keys"], ["API_KEY"])
+        self._neg("cybersecurity.static_secrets.env_file_secret_exposure_lint", {"dotenv_text": "   "})
+
+        # 12. DevOps (5)
+        hcm = self._ok("devops.containers_iac.helm_chart_semver_bump_validate", {"chart": {"apiVersion": "v2", "name": "omni-chart", "version": "1.2.3"}})
+        self.assertTrue(hcm["valid"])
+        self._neg("devops.containers_iac.helm_chart_semver_bump_validate", {"chart": {}})
+
+        phb = self._ok("devops.cicd_observability.prometheus_histogram_bucket_sanity", {"buckets": [0.05, 0.1, 0.5, 2.0], "expected_max_slo": 1.0})
+        self.assertTrue(phb["valid"])
+        phb_bad_order = self._ok("devops.cicd_observability.prometheus_histogram_bucket_sanity", {"buckets": [1.0, 0.5], "expected_max_slo": 1.0})
+        self.assertFalse(phb_bad_order["strictly_increasing"])
+        self._neg("devops.cicd_observability.prometheus_histogram_bucket_sanity", {"buckets": [1.0], "expected_max_slo": 1.0})
+
+        nge = self._ok("devops.capacity_cost.nat_gateway_egress_cost_calc", {"az_count": 2, "monthly_gb": 1000.0, "hourly_usd": 0.045, "per_gb_usd": 0.045})
+        self.assertAlmostEqual(nge["transfer_monthly_usd"], 45.0)
+        self._neg("devops.capacity_cost.nat_gateway_egress_cost_calc", {"az_count": 0, "monthly_gb": 10, "hourly_usd": 0.045, "per_gb_usd": 0.045})
+
+        hpa = self._ok("devops.containers_iac.k8s_hpa_scale_stabilization_check", {"min_replicas": 1, "max_replicas": 5, "scaledown_stabilization_s": 30})
+        self.assertFalse(hpa["ha_min_ok"])
+        self.assertFalse(hpa["stabilization_ok"])
+        self._neg("devops.containers_iac.k8s_hpa_scale_stabilization_check", {"min_replicas": 5, "max_replicas": 2, "scaledown_stabilization_s": 120})
+
+        cch = self._ok("devops.cicd_observability.ci_cache_hit_time_savings", {"cold_build_min": 10.0, "warm_build_min": 2.0, "cache_hit_rate": 0.75, "monthly_runs": 100})
+        self.assertAlmostEqual(cch["expected_build_min"], 4.0)
+        self.assertAlmostEqual(cch["monthly_minutes_saved"], 600.0)
+        self._neg("devops.cicd_observability.ci_cache_hit_time_savings", {"cold_build_min": 2.0, "warm_build_min": 10.0, "cache_hit_rate": 0.5, "monthly_runs": 10})
+
+        # 13. Gaming Utilities (5)
+        dfg = self._ok("gaming.performance_telemetry.dlss_frame_gen_pacing_est", {"base_fps": 60.0, "multiplier": 2})
+        self.assertAlmostEqual(dfg["presented_fps"], 120.0)
+        self.assertTrue(dfg["responsive_base_ok"])
+        self._neg("gaming.performance_telemetry.dlss_frame_gen_pacing_est", {"base_fps": 0.0, "multiplier": 2})
+
+        plb = self._ok("gaming.network_diagnostics.packet_loss_burst_len_stats", {"received_flags": [True, False, False, True, False]})
+        self.assertEqual(plb["max_burst_loss"], 2)
+        self.assertEqual(plb["burst_episodes"], 2)
+        self._neg("gaming.network_diagnostics.packet_loss_burst_len_stats", {"received_flags": [True]})
+
+        sfc = self._ok("gaming.library_saves.save_file_compression_ratio", {"save_payload": "gold=100;xp=200;" * 20})
+        self.assertLess(sfc["compressed_bytes"], sfc["raw_bytes"])
+        self._neg("gaming.library_saves.save_file_compression_ratio", {"save_payload": ""})
+
+        rdc = self._ok("gaming.performance_telemetry.ram_dual_channel_bandwidth_calc", {"mt_per_sec": 6000.0, "channels": 2, "bus_bits_per_channel": 64})
+        self.assertAlmostEqual(rdc["theoretical_gb_per_sec"], 96.0)
+        self._neg("gaming.performance_telemetry.ram_dual_channel_bandwidth_calc", {"mt_per_sec": 400.0, "channels": 2})
+
+        npr = self._ok("gaming.network_diagnostics.nat_type_p2p_reachability_matrix", {"nat_host": "strict", "nat_peer": "strict"})
+        self.assertFalse(npr["direct_p2p_possible"])
+        self.assertTrue(npr["requires_relay"])
+        self._neg("gaming.network_diagnostics.nat_type_p2p_reachability_matrix", {"nat_host": "unknown", "nat_peer": "open"})
+
+        # 14. Multimedia (5)
+        tpo = self._ok("multimedia.audio_dsp.true_peak_oversample_linear_est", {"samples": [0.0, 0.98, 0.98, 0.0]})
+        self.assertGreater(tpo["estimated_true_peak"], tpo["sample_peak"])
+        self.assertTrue(tpo["inter_sample_clipping"])
+        self._neg("multimedia.audio_dsp.true_peak_oversample_linear_est", {"samples": [0.5, 0.5]})
+
+        r709 = self._ok("multimedia.video_planning.rec709_limited_vs_full_range_clip", {"luma_samples": [5, 16, 128, 235, 250]})
+        self.assertFalse(r709["broadcast_legal"])
+        self.assertEqual(r709["below_16_count"], 1)
+        self.assertEqual(r709["above_235_count"], 1)
+        self._neg("multimedia.video_planning.rec709_limited_vs_full_range_clip", {"luma_samples": [300]})
+
+        vtt = self._ok("multimedia.subtitles_captions.vtt_cue_identifier_audit", {"vtt_text": "WEBVTT\n\n1\n00:00:00.000 --> 00:00:02.000\nHello\n"})
+        self.assertTrue(vtt["valid"])
+        self.assertEqual(vtt["cue_timestamp_count"], 1)
+        self._neg("multimedia.subtitles_captions.vtt_cue_identifier_audit", {"vtt_text": "  "})
+
+        plg = self._ok("multimedia.audio_dsp.podcast_lufs_gain_adjust_db", {"measured_lufs": -22.0, "measured_peak_dbtp": -6.0, "target_lufs": -16.0})
+        self.assertAlmostEqual(plg["gain_db"], 6.0)
+        self.assertTrue(plg["needs_limiter"])
+        self._neg("multimedia.audio_dsp.podcast_lufs_gain_adjust_db", {"measured_lufs": 5.0, "measured_peak_dbtp": -1.0})
+
+        add = self._ok("multimedia.video_planning.anamorphic_desqueeze_dims", {"sensor_w": 1920, "sensor_h": 1080, "squeeze_factor": 1.33})
+        self.assertEqual(add["display_w"] % 2, 0)
+        self.assertGreater(add["display_aspect_ratio"], 2.3)
+        self._neg("multimedia.video_planning.anamorphic_desqueeze_dims", {"sensor_w": 1920, "sensor_h": 1080, "squeeze_factor": 0.5})
+
+        # 15. Business (5)
+        irr = self._ok("business.financial_modeling.irr_newton_bisection_solve", {"cashflows": [-1000.0, 550.0, 605.0]})
+        self.assertAlmostEqual(irr["irr_pct"], 10.0, places=2)
+        self._neg("business.financial_modeling.irr_newton_bisection_solve", {"cashflows": [100.0, 200.0]})
+
+        stj = self._ok("business.invoicing_ops.sales_tax_jurisdiction_split", {"lines": [{"qty": 2, "unit_price": 50.0, "tax_pct": 8.0}]})
+        self.assertAlmostEqual(stj["subtotal"], 100.0)
+        self.assertAlmostEqual(stj["tax_total"], 8.0)
+        self.assertAlmostEqual(stj["grand_total"], 108.0)
+        self._neg("business.invoicing_ops.sales_tax_jurisdiction_split", {"lines": []})
+
+        nrr = self._ok("business.planning_analytics.cohort_nrr_bridge_decompose", {"starting_arr": 1000.0, "expansion": 200.0, "contraction": 50.0, "churn": 50.0})
+        self.assertAlmostEqual(nrr["nrr_pct"], 110.0)
+        self.assertAlmostEqual(nrr["grr_pct"], 90.0)
+        self._neg("business.planning_analytics.cohort_nrr_bridge_decompose", {"starting_arr": 0.0, "expansion": 0, "contraction": 0, "churn": 0})
+
+        wcr = self._ok("business.financial_modeling.working_capital_runway_delta", {"annual_revenue": 365000.0, "annual_cogs": 182500.0, "dso_reduction_days": 10.0, "dpo_extension_days": 6.0})
+        self.assertAlmostEqual(wcr["total_cash_unlocked"], 13000.0)
+        self._neg("business.financial_modeling.working_capital_runway_delta", {"annual_revenue": 0.0, "annual_cogs": 100.0, "dso_reduction_days": 1.0, "dpo_extension_days": 1.0})
+
+        pta = self._ok("business.planning_analytics.pricing_tier_anchor_spread", {"tier_prices": [10.0, 25.0, 75.0]})
+        self.assertTrue(pta["strictly_ascending"])
+        self.assertEqual(pta["step_multipliers"], [2.5, 3.0])
+        self._neg("business.planning_analytics.pricing_tier_anchor_spread", {"tier_prices": [10.0]})
+
+        # 16. Computer (5)
+        clp = self._ok("computer.system_inspection.cpu_cache_line_pad_calc", {"struct_bytes": 72, "cache_line_bytes": 64})
+        self.assertEqual(clp["aligned_stride_bytes"], 128)
+        self.assertEqual(clp["pad_bytes"], 56)
+        self._neg("computer.system_inspection.cpu_cache_line_pad_calc", {"struct_bytes": 0, "cache_line_bytes": 64})
+
+        fco = self._ok("computer.filesystem_utilities.filename_cross_os_compat_lint", {"filenames": ["report.pdf", "CON.txt"]})
+        self.assertFalse(fco["portable"])
+        self.assertEqual(fco["violations"][0]["reason"], "reserved_device_name_CON")
+        self._neg("computer.filesystem_utilities.filename_cross_os_compat_lint", {"filenames": []})
+
+        nvme = self._ok("computer.system_inspection.nvme_iops_queue_depth_little", {"queue_depth": 64, "latency_ms": 0.5})
+        self.assertAlmostEqual(nvme["expected_iops"], 128000.0)
+        self._neg("computer.system_inspection.nvme_iops_queue_depth_little", {"queue_depth": 0, "latency_ms": 0.5})
+
+        cho = self._ok("computer.filesystem_utilities.symbolic_chmod_octal_convert", {"octal_mode": "0755"})
+        self.assertEqual(cho["symbolic"], "rwxr-xr-x")
+        self.assertFalse(cho["world_writable"])
+        self._neg("computer.filesystem_utilities.symbolic_chmod_octal_convert", {"octal_mode": "999"})
+
+        ups = self._ok("computer.system_inspection.ups_battery_runtime_minutes", {"battery_wh": 500.0, "load_watts": 250.0, "inverter_efficiency": 0.85})
+        self.assertAlmostEqual(ups["runtime_minutes"], 102.0)
+        self._neg("computer.system_inspection.ups_battery_runtime_minutes", {"battery_wh": 0.0, "load_watts": 100.0})
+
+        # 17. Documents (5)
+        mlr = self._ok("documents.markdown_html_text.markdown_link_reference_audit", {"markdown": "See [Docs][missing] and [Home][home].\n[home]: https://example.com\n[unused]: https://unused.example\n"})
+        self.assertFalse(mlr["clean"])
+        self.assertEqual(mlr["missing_definitions"], ["missing"])
+        self.assertEqual(mlr["unused_definitions"], ["unused"])
+        self._neg("documents.markdown_html_text.markdown_link_reference_audit", {"markdown": "  "})
+
+        tdk = self._ok("documents.archives_hashing.toml_dotted_key_syntax_lint", {"toml_text": '[project]\nname = "omnicapability"\n'})
+        self.assertTrue(tdk["valid"])
+        self.assertEqual(tdk["top_level_keys"], ["project"])
+        self._neg("documents.archives_hashing.toml_dotted_key_syntax_lint", {"toml_text": "   "})
+
+        her = self._ok("documents.markdown_html_text.html_entity_unescape_ratio", {"html": "<p>R&D &amp; QA</p>"})
+        self.assertFalse(her["clean"])
+        self.assertEqual(her["bare_ampersands"], 1)
+        self.assertEqual(her["entity_count"], 1)
+        self._neg("documents.markdown_html_text.html_entity_unescape_ratio", {"html": "   "})
+
+        cbw = self._ok("documents.archives_hashing.csv_header_bom_whitespace_lint", {"csv_text": "\ufeffid,name,id\n1,a,2\n"})
+        self.assertTrue(cbw["has_bom"])
+        self.assertEqual(cbw["duplicate_headers"], ["id"])
+        self.assertFalse(cbw["clean"])
+        self._neg("documents.archives_hashing.csv_header_bom_whitespace_lint", {"csv_text": "  "})
+
+        mfo = self._ok("documents.markdown_html_text.markdown_footnote_orphan_audit", {"markdown": "Claim[^1] and[^2].\n[^1]: Proof.\n"})
+        self.assertFalse(mfo["clean"])
+        self.assertEqual(mfo["missing_definitions"], ["2"])
+        self._neg("documents.markdown_html_text.markdown_footnote_orphan_audit", {"markdown": "   "})
+
+        # 18. Mathematics (5)
+        sai = self._ok("math.symbolic_calculus.simpson_adaptive_integral_est", {"y_values": [0.0, 0.25, 1.0, 2.25, 4.0], "step_h": 0.5})
+        self.assertAlmostEqual(sai["simpson_integral"], 8.0 / 3.0, places=5)
+        self._neg("math.symbolic_calculus.simpson_adaptive_integral_est", {"y_values": [0.0, 1.0], "step_h": 1.0})
+
+        cci = self._ok("math.numerical_geometry.circle_circle_intersect_2d", {"x1": 0, "y1": 0, "r1": 5, "x2": 6, "y2": 0, "r2": 5})
+        self.assertEqual(cci["intersection_count"], 2)
+        self._neg("math.numerical_geometry.circle_circle_intersect_2d", {"x1": 0, "y1": 0, "r1": 0, "x2": 1, "y2": 0, "r2": 1})
+
+        awg = self._ok("math.engineering_units.awg_wire_resistance_drop", {"area_mm2": 2.08, "one_way_meters": 25.0, "current_amps": 10.0, "supply_volts": 24.0})
+        self.assertGreater(awg["voltage_drop_v"], 0.0)
+        self._neg("math.engineering_units.awg_wire_resistance_drop", {"area_mm2": 0.0, "one_way_meters": 10.0, "current_amps": 1.0, "supply_volts": 12.0})
+
+        cfa = self._ok("math.symbolic_calculus.continued_fraction_rational_approx", {"value": 3.141592653589793, "max_denominator": 10})
+        self.assertEqual(cfa["numerator"], 22)
+        self.assertEqual(cfa["denominator"], 7)
+        cfa_fine = self._ok("math.symbolic_calculus.continued_fraction_rational_approx", {"value": 3.141592653589793, "max_denominator": 150})
+        self.assertEqual((cfa_fine["numerator"], cfa_fine["denominator"]), (355, 113))
+        self._neg("math.symbolic_calculus.continued_fraction_rational_approx", {"value": 3.14, "max_denominator": 0})
+
+        btc = self._ok("math.numerical_geometry.barycentric_triangle_coords", {"p": [1.0, 1.0], "a": [0.0, 0.0], "b": [4.0, 0.0], "c": [0.0, 4.0]})
+        self.assertTrue(btc["inside_triangle"])
+        self.assertAlmostEqual(sum(btc["weights"]), 1.0)
+        self._neg("math.numerical_geometry.barycentric_triangle_coords", {"p": [1, 1], "a": [0, 0], "b": [1, 1], "c": [2, 2]})
+
+        # 19. Communication (5)
+        nvn = self._ok("communication.readability_clarity.nom_verb_nominalization_audit", {"text": "The implementation achieved seamless utilization across teams."})
+        self.assertFalse(nvn["clean"])
+        self.assertIn("utilization", nvn["nominalizations"])
+        self._neg("communication.readability_clarity.nom_verb_nominalization_audit", {"text": "short"})
+
+        cfo = self._ok("communication.accessibility_structure.contrast_focus_outline_css_lint", {"css": "button:focus { outline: none; }"})
+        self.assertFalse(cfo["accessible"])
+        self._neg("communication.accessibility_structure.contrast_focus_outline_css_lint", {"css": "   "})
+
+        psd = self._ok("communication.readability_clarity.paragraph_sentence_density_audit", {"text": "Short lead.\n\n" + ("word " * 90), "max_words_per_para": 50})
+        self.assertFalse(psd["scannable"])
+        self.assertEqual(psd["overlong_indices"], [1])
+        self._neg("communication.readability_clarity.paragraph_sentence_density_audit", {"text": "short", "max_words_per_para": 50})
+
+        bcp = self._ok("communication.accessibility_structure.bcp47_lang_tag_normalize", {"tag": "zh_hans_cn"})
+        self.assertEqual(bcp["canonical_tag"], "zh-Hans-CN")
+        self._neg("communication.accessibility_structure.bcp47_lang_tag_normalize", {"tag": "99"})
+
+        daw = self._ok("communication.readability_clarity.duplicate_adjacent_word_scan", {"text": "Verify the the edge case carefully."})
+        self.assertFalse(daw["clean"])
+        self.assertEqual(daw["repeats"], ["the"])
+        self._neg("communication.readability_clarity.duplicate_adjacent_word_scan", {"text": "   "})
+
+        # 20. Reasoning (5)
+        tlp = self._ok("reasoning.search_graphs.topological_longest_path_dag", {"nodes": ["A", "B", "C"], "edges": [{"from": "A", "to": "B", "weight": 3}, {"from": "B", "to": "C", "weight": 4}, {"from": "A", "to": "C", "weight": 2}]})
+        self.assertTrue(tlp["is_dag"])
+        self.assertAlmostEqual(tlp["max_length"], 7.0)
+        self.assertEqual(tlp["critical_path"], ["A", "B", "C"])
+        self._neg("reasoning.search_graphs.topological_longest_path_dag", {"nodes": ["A"], "edges": []})
+
+        ec = self._ok("reasoning.constraints_lp.exact_cover_backtrack_solve", {"universe": ["1", "2", "3"], "subsets": {"S1": ["1", "2"], "S2": ["2", "3"], "S3": ["3"]}})
+        self.assertTrue(ec["solvable"])
+        self.assertEqual(ec["selected_subsets"], ["S1", "S3"])
+        self._neg("reasoning.constraints_lp.exact_cover_backtrack_solve", {"universe": [], "subsets": {"S1": ["1"]}})
+
+        kcf = self._ok("reasoning.probabilistic_decision.kelly_criterion_fraction", {"win_prob": 0.6, "net_odds": 1.0})
+        self.assertAlmostEqual(kcf["full_kelly_fraction"], 0.2)
+        self.assertAlmostEqual(kcf["half_kelly_fraction"], 0.1)
+        self._neg("reasoning.probabilistic_decision.kelly_criterion_fraction", {"win_prob": 1.0, "net_odds": 1.0})
+
+        mvc = self._ok("reasoning.search_graphs.minimum_vertex_cover_tree_dp", {"nodes": ["r", "a", "b", "c"], "edges": [["r", "a"], ["r", "b"], ["r", "c"]]})
+        self.assertEqual(mvc["min_cover_size"], 1)
+        self.assertEqual(mvc["cover_nodes"], ["r"])
+        self._neg("reasoning.search_graphs.minimum_vertex_cover_tree_dp", {"nodes": ["a", "b"], "edges": []})
+
+        ism = self._ok("reasoning.constraints_lp.interval_scheduling_max_weight_count", {"intervals": [{"id": "j1", "start": 0, "end": 4}, {"id": "j2", "start": 1, "end": 2}, {"id": "j3", "start": 2, "end": 4}]})
+        self.assertEqual(ism["count"], 2)
+        self.assertEqual(ism["selected_ids"], ["j2", "j3"])
+        self._neg("reasoning.constraints_lp.interval_scheduling_max_weight_count", {"intervals": [{"id": "bad", "start": 5, "end": 2}]})
+
+    def test_1102_verified_and_55_per_department_milestone(self) -> None:
+        rep = verify_registry(self.client.registry)
+        self.assertEqual(rep["integrity_failed"], 0)
+        self.assertGreaterEqual(rep["verified_countable"], 1102)
+        stats = self.client.stats()
+        for dept, cnt in stats["by_department_verified"].items():
+            self.assertGreaterEqual(cnt, 55, msg=f"Department {dept} has only {cnt} verified tools.")

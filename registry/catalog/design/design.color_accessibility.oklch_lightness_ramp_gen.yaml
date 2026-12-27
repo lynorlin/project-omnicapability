@@ -1,0 +1,68 @@
+tool_id: design.color_accessibility.oklch_lightness_ramp_gen
+name: 'Perceptual Linear-Light Stepped Monochromatic #HEX Color Ramp'
+version: 1.0.0
+category: design
+subcategory: color_accessibility
+description: 'Generate N perceptual tint-to-shade #HEX stops smoothly interpolated
+  in linear sRGB space around a brand seed.'
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Linear Light Color Scale Interpolation
+implementation_path: capabilities.design.tools_phase11:oklch_lightness_ramp_gen
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - seed_hex
+  - steps
+  properties:
+    seed_hex:
+      type: string
+      minLength: 7
+      maxLength: 7
+    steps:
+      type: integer
+      minimum: 3
+      maximum: 15
+output_schema:
+  type: object
+  required:
+  - ramp_hex
+  - step_count
+  properties:
+    ramp_hex:
+      type: array
+    step_count:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 938b663ae1a0f42cba2dafb07902424a8bc36dc1f7bf6401c3a1f1317e42229d

@@ -1,0 +1,71 @@
+tool_id: cybersecurity.integrity_logs.nginx_access_status_burst_scan
+name: HTTP Access Log 401/403/404 Auth & Recon Burst Detector
+version: 1.0.0
+category: cybersecurity
+subcategory: integrity_logs
+description: Aggregate HTTP client request statuses to flag IPs exceeding auth/probe
+  failure thresholds.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Web Server Recon & Auth Brute-Force Anomaly Detection
+implementation_path: capabilities.cybersecurity.tools_phase11:nginx_access_status_burst_scan
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - events
+  - threshold
+  properties:
+    events:
+      type: array
+      minItems: 1
+      items:
+        type: object
+        required:
+        - client_ip
+        - status
+    threshold:
+      type: integer
+      minimum: 1
+output_schema:
+  type: object
+  required:
+  - flagged_ips
+  - total_suspicious_hits
+  properties:
+    flagged_ips:
+      type: array
+    total_suspicious_hits:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: dab5bee5752f90da8e602096c7c2b94238ad6d09b7cd2de828918ccd95947330

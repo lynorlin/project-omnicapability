@@ -89,3 +89,9 @@
 - **Context:** Completing Phase 2D (`>=1,000` verified countable capabilities) with zero alias inflation, stubbing, or weakened negative-input guarantees across all 20 departments.
 - **Decision:** Implement 100 additional native capabilities (`5` per department in `capabilities/*/tools_phase10.py`) backed by unit and negative-input assertions in `tests/test_phase10_ecosystem.py`, verified against `registry/fingerprint.py`, `core/verification/verifier.py`, and the 20-department `examples/omni_universal_audit_studio.py` sweep.
 - **Consequences:** Crosses `1,000+` verified countable capabilities (`1,002` verified / `2.004%` of 50,000) with a minimum of `>=50` verified tools in every single department (`0` duplicates, `0` verification failures).
+
+## ADR-016 — Draft-7 Schema Hardening & Phase 11 Expansion (`1,102` Verified / `>=55` per Dept)
+- **Status:** Accepted
+- **Context:** Manual boundary validation gaps discovered during Phase 10 testing showed `validate_json_schema` lacked `exclusiveMaximum`, `uniqueItems`, `minProperties`, and `maxProperties`, while `ToolFactory.synthesize_negative_cases` omitted `exclusiveMinimum`/`maximum`/`exclusiveMaximum` probes. Simultaneously, ongoing expansion required another 100 distinct non-duplicated capabilities across all 20 departments.
+- **Decision:** Harden `core/schema.py` and `factory/pipeline.py` with Draft-7 numeric/collection/property bounds and implement 100 new distinct verified native tools (`capabilities/*/tools_phase11.py`), tested in `tests/test_phase11_ecosystem.py`.
+- **Consequences:** Enforces stricter runtime schema boundaries automatically across the whole registry (`1,102` verified countable / `2.204%` of 50,000, uniform department floor `>=55` with `0` duplicates).

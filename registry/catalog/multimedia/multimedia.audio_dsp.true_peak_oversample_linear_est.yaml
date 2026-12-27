@@ -1,0 +1,65 @@
+tool_id: multimedia.audio_dsp.true_peak_oversample_linear_est
+name: 4x Catmull-Rom Inter-Sample True-Peak Clipping Detector
+version: 1.0.0
+category: multimedia
+subcategory: audio_dsp
+description: 4x cubic Catmull-Rom interpolate PCM [-1, 1] samples to catch inter-sample
+  true peaks exceeding 1.0 FS.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- ITU-R BS.1770 Inter-Sample True Peak Estimation
+implementation_path: capabilities.multimedia.tools_phase11:true_peak_oversample_linear_est
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - samples
+  properties:
+    samples:
+      type: array
+      minItems: 4
+output_schema:
+  type: object
+  required:
+  - sample_peak
+  - estimated_true_peak
+  - inter_sample_clipping
+  properties:
+    sample_peak:
+      type: number
+    estimated_true_peak:
+      type: number
+    inter_sample_clipping:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 28c5b7e82ed3a9651ad8f467011be07a3a759a9f0f7ddfe4cb23c7f9fb7bbf1f

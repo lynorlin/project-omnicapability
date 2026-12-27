@@ -1,0 +1,65 @@
+tool_id: documents.archives_hashing.toml_dotted_key_syntax_lint
+name: Python Stdlib tomllib TOML Validator & Top-Level Section Inspector
+version: 1.0.0
+category: documents
+subcategory: archives_hashing
+description: Parse TOML manifests (pyproject.toml, Cargo.toml) using stdlib tomllib
+  and summarize top-level keys.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- TOML v1.0.0 / Python PEP 680 tomllib
+implementation_path: capabilities.documents.tools_phase11:toml_dotted_key_syntax_lint
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - toml_text
+  properties:
+    toml_text:
+      type: string
+      minLength: 3
+output_schema:
+  type: object
+  required:
+  - valid
+  - top_level_keys
+  - error
+  properties:
+    valid:
+      type: boolean
+    top_level_keys:
+      type: array
+    error:
+      type: string
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: eb8ed9c7ce34d240d8266d42a1bffb16e9643602ee7b984677125e923f425691

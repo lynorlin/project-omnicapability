@@ -1,0 +1,62 @@
+tool_id: business.financial_modeling.irr_newton_bisection_solve
+name: Safeguarded Bisection Internal Rate of Return (IRR) Solver
+version: 1.0.0
+category: business
+subcategory: financial_modeling
+description: Compute exact annual Internal Rate of Return percentage over periodic
+  cashflows using bracketed bisection.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Discounted Cash Flow Internal Rate of Return Numerical Root
+implementation_path: capabilities.business.tools_phase11:irr_newton_bisection_solve
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - cashflows
+  properties:
+    cashflows:
+      type: array
+      minItems: 2
+output_schema:
+  type: object
+  required:
+  - irr_pct
+  - npv_at_irr
+  properties:
+    irr_pct:
+      type: number
+    npv_at_irr:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 89504e048d6c9ab0f91089bd9f36a7270d3da603f983ba39e3a79fd6bc65345a

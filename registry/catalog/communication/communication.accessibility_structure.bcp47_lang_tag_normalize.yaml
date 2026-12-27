@@ -1,0 +1,65 @@
+tool_id: communication.accessibility_structure.bcp47_lang_tag_normalize
+name: RFC 5646 BCP-47 Language & Region Tag Validator/Normalizer
+version: 1.0.0
+category: communication
+subcategory: accessibility_structure
+description: Validate and normalize BCP-47 language subtag casing ('en-us' -> 'en-US',
+  'zh-hans-cn' -> 'zh-Hans-CN').
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- IETF BCP 47 / RFC 5646 Tags for Identifying Languages
+implementation_path: capabilities.communication.tools_phase11:bcp47_lang_tag_normalize
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - tag
+  properties:
+    tag:
+      type: string
+      minLength: 2
+output_schema:
+  type: object
+  required:
+  - canonical_tag
+  - language
+  - valid
+  properties:
+    canonical_tag:
+      type: string
+    language:
+      type: string
+    valid:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 3c43b94ad20b91efeb435c1196f735fc864b33d22b449d98aba7af8bc160abbd

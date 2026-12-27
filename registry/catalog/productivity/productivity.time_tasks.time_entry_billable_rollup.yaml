@@ -1,0 +1,78 @@
+tool_id: productivity.time_tasks.time_entry_billable_rollup
+name: Timesheet Entry Project Rollup & Billable Utilization Calculator
+version: 1.0.0
+category: productivity
+subcategory: time_tasks
+description: Summarize timesheet minutes by project into billable hours, utilization
+  %, and invoice totals.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Consulting & Freelance Billable Time Accounting
+implementation_path: capabilities.productivity.tools_phase11:time_entry_billable_rollup
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - entries
+  - hourly_rate
+  properties:
+    entries:
+      type: array
+      minItems: 1
+      items:
+        type: object
+        required:
+        - project
+        - minutes
+        - billable
+    hourly_rate:
+      type: number
+      minimum: 0
+output_schema:
+  type: object
+  required:
+  - total_hours
+  - billable_hours
+  - utilization_pct
+  - invoice_total
+  properties:
+    total_hours:
+      type: number
+    billable_hours:
+      type: number
+    utilization_pct:
+      type: number
+    invoice_total:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 672a97254c3b2981705676bcfebd849858aca71dc29e57a2c37ecadf32396870

@@ -1,0 +1,65 @@
+tool_id: business.planning_analytics.pricing_tier_anchor_spread
+name: Good/Better/Best SaaS Tier Price Ratio & Decoy Gap Auditor
+version: 1.0.0
+category: business
+subcategory: planning_analytics
+description: Audit SaaS tier prices for monotonic upgrade progression and step-up
+  multiples across Good/Better/Best plans.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- SaaS Pricing Packaging Tier Step Multipliers
+implementation_path: capabilities.business.tools_phase11:pricing_tier_anchor_spread
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - tier_prices
+  properties:
+    tier_prices:
+      type: array
+      minItems: 2
+output_schema:
+  type: object
+  required:
+  - strictly_ascending
+  - step_multipliers
+  - high_to_low_ratio
+  properties:
+    strictly_ascending:
+      type: boolean
+    step_multipliers:
+      type: array
+    high_to_low_ratio:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 11abcd1075f8b93524669d17be55f6b585b54ae0fde9539834471d55adb89b1e

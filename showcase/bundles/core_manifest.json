@@ -16,8 +16,8 @@
     "uvicorn"
   ],
   "missing_dependencies": [],
-  "tool_count": 101,
-  "verified_tool_count": 100,
+  "tool_count": 111,
+  "verified_tool_count": 110,
   "tools": [
     {
       "tool_id": "computer.diagnostics.env_var_resolve_expand",
@@ -1444,6 +1444,89 @@
       "capability_fingerprint": "5c11d3b64984996888dceb28cd8f524998e03571ff71cba53ca59169eef4b36f"
     },
     {
+      "tool_id": "computer.filesystem_utilities.filename_cross_os_compat_lint",
+      "name": "Windows / macOS / Linux Portable Filename Safety Linter",
+      "version": "1.0.0",
+      "category": "computer",
+      "subcategory": "filesystem_utilities",
+      "description": "Validate filenames against Windows NTFS reserved device names, illegal characters, and trailing dots/spaces.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Microsoft Windows Naming Files, Paths, and Namespaces"
+      ],
+      "implementation_path": "capabilities.computer.tools_phase11:filename_cross_os_compat_lint",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "filenames"
+        ],
+        "properties": {
+          "filenames": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "violations",
+          "portable"
+        ],
+        "properties": {
+          "violations": {
+            "type": "array"
+          },
+          "portable": {
+            "type": "boolean"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "6a768116a776590dd8542e10bd0946669c6eca6679aa4225ed8503707a94894b"
+    },
+    {
       "tool_id": "computer.filesystem_utilities.gitignore_untracked_sim",
       "name": "Gitignore Glob Pattern Path Filter Simulator",
       "version": "1.0.0",
@@ -1623,6 +1706,87 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "3121ec9f2d04b2cc5d1f91cc1ab02044377897c2825dde3db06031953b2b2df1"
+    },
+    {
+      "tool_id": "computer.filesystem_utilities.symbolic_chmod_octal_convert",
+      "name": "POSIX Octal Mode <-> Symbolic rwxrwxrwx Permission Decoder",
+      "version": "1.0.0",
+      "category": "computer",
+      "subcategory": "filesystem_utilities",
+      "description": "Decode a 3-digit POSIX octal file mode ('755', '600') into symbolic rwx strings and world-writable alerts.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "POSIX.1-2017 File Mode Bits"
+      ],
+      "implementation_path": "capabilities.computer.tools_phase11:symbolic_chmod_octal_convert",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "octal_mode"
+        ],
+        "properties": {
+          "octal_mode": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 4
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "symbolic",
+          "world_writable"
+        ],
+        "properties": {
+          "symbolic": {
+            "type": "string"
+          },
+          "world_writable": {
+            "type": "boolean"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "a8261a70b6cb3f23d0f08c3699be1cf74fc0b80b5be3b7e90743b99d8ca368b1"
     },
     {
       "tool_id": "computer.filesystem_utilities.temp_artifact_size_summary",
@@ -3728,6 +3892,97 @@
       "capability_fingerprint": "3035ca18c9e3512f5224d8a7150a732e3a12bde40577c4f14339f35505cfe642"
     },
     {
+      "tool_id": "computer.system_inspection.cpu_cache_line_pad_calc",
+      "name": "64-Byte CPU L1 Cache Line Alignment & False-Sharing Pad Solver",
+      "version": "1.0.0",
+      "category": "computer",
+      "subcategory": "system_inspection",
+      "description": "Compute stride alignment padding to fit a struct cleanly inside 64B cache lines avoiding multi-core false sharing.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "x86/ARM64 64-Byte L1 Cache Line Alignment"
+      ],
+      "implementation_path": "capabilities.computer.tools_phase11:cpu_cache_line_pad_calc",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "struct_bytes"
+        ],
+        "properties": {
+          "struct_bytes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "cache_line_bytes": {
+            "type": "integer",
+            "enum": [
+              64,
+              128
+            ]
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "aligned_stride_bytes",
+          "pad_bytes",
+          "lines_per_element"
+        ],
+        "properties": {
+          "aligned_stride_bytes": {
+            "type": "integer"
+          },
+          "pad_bytes": {
+            "type": "integer"
+          },
+          "lines_per_element": {
+            "type": "integer"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "d20dc3b2c4974e4ea4065c99055f74ef830c1c538c75b0d709e09a34120d7c0c"
+    },
+    {
       "tool_id": "computer.system_inspection.env_var_duplicate_path_check",
       "name": "OS PATH String Duplicate & Empty-Segment Cleaner",
       "version": "1.0.0",
@@ -3994,6 +4249,91 @@
       "capability_fingerprint": "df2cba6e2eb0c99f18d95848dd40397daabceca8122ecd2077ddd5a37559665b"
     },
     {
+      "tool_id": "computer.system_inspection.nvme_iops_queue_depth_little",
+      "name": "NVMe Queue-Depth Little's Law IOPS & Latency Calculator",
+      "version": "1.0.0",
+      "category": "computer",
+      "subcategory": "system_inspection",
+      "description": "Compute achievable storage IOPS from NVMe queue depth and mean device latency (ms) via Little's Law.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Little's Law Storage Queue Concurrency"
+      ],
+      "implementation_path": "capabilities.computer.tools_phase11:nvme_iops_queue_depth_little",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "queue_depth",
+          "latency_ms"
+        ],
+        "properties": {
+          "queue_depth": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "latency_ms": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "expected_iops",
+          "bw_mb_s_4k"
+        ],
+        "properties": {
+          "expected_iops": {
+            "type": "number"
+          },
+          "bw_mb_s_4k": {
+            "type": "number"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "0d864d337f63bf445bc183a07e1c02b33f8a3b9e679bb750d9636e5b9b97bbfa"
+    },
+    {
       "tool_id": "computer.system_inspection.port_range_conflict_check",
       "name": "Local Service Port Binding Conflict & Privileged Range Auditor",
       "version": "1.0.0",
@@ -4251,6 +4591,96 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "c33a54d1cf838e8cec62bc5487af14edc5d163b21c13e8d9614d0b8ed800cccc"
+    },
+    {
+      "tool_id": "computer.system_inspection.ups_battery_runtime_minutes",
+      "name": "Workstation UPS Battery Runtime & Load Percentage Estimator",
+      "version": "1.0.0",
+      "category": "computer",
+      "subcategory": "system_inspection",
+      "description": "Estimate battery UPS backup minutes under workstation watt draw accounting for inverter efficiency.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "UPS Lead-Acid / LiFePO4 Inverter Runtime Sizing"
+      ],
+      "implementation_path": "capabilities.computer.tools_phase11:ups_battery_runtime_minutes",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "battery_wh",
+          "load_watts"
+        ],
+        "properties": {
+          "battery_wh": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "load_watts": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "inverter_efficiency": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 0.99
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "runtime_minutes",
+          "usable_wh"
+        ],
+        "properties": {
+          "runtime_minutes": {
+            "type": "number"
+          },
+          "usable_wh": {
+            "type": "number"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "35efffec3105e46c363128cff9b56bf92bed4a1d5356636b948261f3e9eb28e7"
     },
     {
       "tool_id": "computer.system_inspection.uptime_human_duration",
@@ -4583,6 +5013,94 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "3edd1804f9dafa36f28fc009d6077036b952dbed0016949b924de798aa0975a9"
+    },
+    {
+      "tool_id": "documents.archives_hashing.csv_header_bom_whitespace_lint",
+      "name": "CSV Header Row UTF-8 BOM, Duplicate & Whitespace Linter",
+      "version": "1.0.0",
+      "category": "documents",
+      "subcategory": "archives_hashing",
+      "description": "Audit CSV first header row for leading UTF-8 BOM, padded column names, blank columns, and duplicate headers.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "RFC 4180 CSV Header Hygiene"
+      ],
+      "implementation_path": "capabilities.documents.tools_phase11:csv_header_bom_whitespace_lint",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "csv_text"
+        ],
+        "properties": {
+          "csv_text": {
+            "type": "string",
+            "minLength": 3
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "has_bom",
+          "duplicate_headers",
+          "padded_headers",
+          "clean"
+        ],
+        "properties": {
+          "has_bom": {
+            "type": "boolean"
+          },
+          "duplicate_headers": {
+            "type": "array"
+          },
+          "padded_headers": {
+            "type": "array"
+          },
+          "clean": {
+            "type": "boolean"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "768c8bdcc45dd5055c54a0e85ce90e6155731e6c6747e5a6e1387a72802a0b29"
     },
     {
       "tool_id": "documents.archives_hashing.file_line_ending_normalize_preview",
@@ -4922,6 +5440,90 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "f1698e2dc55878b01450c5ff03c7393c1a8335b5bd6ce019de6e6c2bf7aee1c5"
+    },
+    {
+      "tool_id": "documents.archives_hashing.toml_dotted_key_syntax_lint",
+      "name": "Python Stdlib tomllib TOML Validator & Top-Level Section Inspector",
+      "version": "1.0.0",
+      "category": "documents",
+      "subcategory": "archives_hashing",
+      "description": "Parse TOML manifests (pyproject.toml, Cargo.toml) using stdlib tomllib and summarize top-level keys.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "TOML v1.0.0 / Python PEP 680 tomllib"
+      ],
+      "implementation_path": "capabilities.documents.tools_phase11:toml_dotted_key_syntax_lint",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "toml_text"
+        ],
+        "properties": {
+          "toml_text": {
+            "type": "string",
+            "minLength": 3
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "valid",
+          "top_level_keys",
+          "error"
+        ],
+        "properties": {
+          "valid": {
+            "type": "boolean"
+          },
+          "top_level_keys": {
+            "type": "array"
+          },
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "eb8ed9c7ce34d240d8266d42a1bffb16e9643602ee7b984677125e923f425691"
     },
     {
       "tool_id": "documents.data.csv_column_reorder",
@@ -7152,6 +7754,174 @@
       "capability_fingerprint": "367e758f3c110da2789e84efa79677c89ca750c3c9d2ebbfcf6886ca722019e8"
     },
     {
+      "tool_id": "documents.markdown_html_text.html_entity_unescape_ratio",
+      "name": "HTML Text Node Bare Ampersand & Named Entity Auditor",
+      "version": "1.0.0",
+      "category": "documents",
+      "subcategory": "markdown_html_text",
+      "description": "Scan stripped HTML text content for raw unescaped ampersands '&' not forming valid HTML character entities.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "WHATWG HTML Character References Validation"
+      ],
+      "implementation_path": "capabilities.documents.tools_phase11:html_entity_unescape_ratio",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "html"
+        ],
+        "properties": {
+          "html": {
+            "type": "string",
+            "minLength": 5
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "bare_ampersands",
+          "entity_count",
+          "clean"
+        ],
+        "properties": {
+          "bare_ampersands": {
+            "type": "integer"
+          },
+          "entity_count": {
+            "type": "integer"
+          },
+          "clean": {
+            "type": "boolean"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "39980e99cadae24ac6e38f19d96926f32c35d25d4185004d75c56b15746c49b9"
+    },
+    {
+      "tool_id": "documents.markdown_html_text.markdown_footnote_orphan_audit",
+      "name": "GFM Markdown Footnote [^id] Reference vs Definition Parity",
+      "version": "1.0.0",
+      "category": "documents",
+      "subcategory": "markdown_html_text",
+      "description": "Audit [^id] inline footnote citations against [^id]: footnote definitions for missing or unreferenced entries.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Pandoc / GitHub Flavored Markdown Footnotes"
+      ],
+      "implementation_path": "capabilities.documents.tools_phase11:markdown_footnote_orphan_audit",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "markdown"
+        ],
+        "properties": {
+          "markdown": {
+            "type": "string",
+            "minLength": 5
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "missing_definitions",
+          "unused_definitions",
+          "clean"
+        ],
+        "properties": {
+          "missing_definitions": {
+            "type": "array"
+          },
+          "unused_definitions": {
+            "type": "array"
+          },
+          "clean": {
+            "type": "boolean"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "a068a9bbce212d7adb2a3486b2c6a7eaaaf5265c1b0a2e4033fcb8d5f4d3e754"
+    },
+    {
       "tool_id": "documents.markdown_html_text.markdown_frontmatter_extract",
       "name": "Markdown YAML-Like Frontmatter Parser & Body Splitter",
       "version": "1.0.0",
@@ -7234,6 +8004,90 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "c5bbe3fd9277f55c98c70bb4a2a4ac8dbe5a240ffcfab40d4aa8cf4a83bb5f3a"
+    },
+    {
+      "tool_id": "documents.markdown_html_text.markdown_link_reference_audit",
+      "name": "Markdown Reference-Style Link [label][ref] Definition Auditor",
+      "version": "1.0.0",
+      "category": "documents",
+      "subcategory": "markdown_html_text",
+      "description": "Audit CommonMark reference links [label][ref] against [ref]: url definitions for missing or unused refs.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "CommonMark Link Reference Definitions"
+      ],
+      "implementation_path": "capabilities.documents.tools_phase11:markdown_link_reference_audit",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "markdown"
+        ],
+        "properties": {
+          "markdown": {
+            "type": "string",
+            "minLength": 5
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "missing_definitions",
+          "unused_definitions",
+          "clean"
+        ],
+        "properties": {
+          "missing_definitions": {
+            "type": "array"
+          },
+          "unused_definitions": {
+            "type": "array"
+          },
+          "clean": {
+            "type": "boolean"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "98bab8fb396c2eb69da337d6caced4a8e2a7f3e889fb1cc8af387fe7370df3b6"
     },
     {
       "tool_id": "documents.markdown_html_text.relative_link_target_lint",

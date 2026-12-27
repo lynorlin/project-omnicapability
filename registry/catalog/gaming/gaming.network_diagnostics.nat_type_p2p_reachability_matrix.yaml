@@ -1,0 +1,72 @@
+tool_id: gaming.network_diagnostics.nat_type_p2p_reachability_matrix
+name: NAT Topology Peer-to-Peer Session Reachability Classifier
+version: 1.0.0
+category: gaming
+subcategory: network_diagnostics
+description: Determine whether two players behind Open, Moderate, or Strict NAT can
+  connect directly or require TURN relay.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- RFC 4787 NAT Behavioral Requirements for UDP Hole Punching
+implementation_path: capabilities.gaming.tools_phase11:nat_type_p2p_reachability_matrix
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - nat_host
+  - nat_peer
+  properties:
+    nat_host:
+      type: string
+      enum:
+      - open
+      - moderate
+      - strict
+    nat_peer:
+      type: string
+      enum:
+      - open
+      - moderate
+      - strict
+output_schema:
+  type: object
+  required:
+  - direct_p2p_possible
+  - requires_relay
+  properties:
+    direct_p2p_possible:
+      type: boolean
+    requires_relay:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: bc633f84581feee69bb352ac615f23cd5013bc34680d7d40672ee86af2d32870

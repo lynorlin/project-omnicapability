@@ -1,0 +1,68 @@
+tool_id: productivity.writing_organization.grocery_aisle_dedup_merge
+name: Multi-Recipe Grocery Ingredient Consolidation & Aisle Sorter
+version: 1.0.0
+category: productivity
+subcategory: writing_organization
+description: Merge ingredient entries summing matching (item, unit) quantities and
+  grouping alphabetically by store aisle.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Meal Planning Ingredient Consolidation
+implementation_path: capabilities.productivity.tools_phase11:grocery_aisle_dedup_merge
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - items
+  properties:
+    items:
+      type: array
+      minItems: 1
+      items:
+        type: object
+        required:
+        - name
+        - qty
+        - unit
+output_schema:
+  type: object
+  required:
+  - consolidated
+  - unique_count
+  properties:
+    consolidated:
+      type: array
+    unique_count:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 6600353df02d4184f655decc6d1042c1ff66af34988434c748baa09225e4ad6a

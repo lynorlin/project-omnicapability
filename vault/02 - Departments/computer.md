@@ -2,8 +2,8 @@
 department_id: computer
 title: "Computer and Operating Systems"
 target_tools: 1500
-registered_tools: 51
-verified_tools: 50
+registered_tools: 56
+verified_tools: 55
 tags: [department, computer]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, computer]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 1,500
-- **Currently Registered:** 51
-- **Verified Countable:** 50
+- **Currently Registered:** 56
+- **Verified Countable:** 55
 - **Module Directory:** `capabilities/computer`
 
 ## Taxonomy Subcategories & Families
@@ -43,8 +43,10 @@ Families: `directory_index`, `incremental_backup_plan`, `symlink_audit`, `file_a
 - **`computer.filesystem_utilities.duplicate_filename_collision_scan`** (VERIFIED, `local_free`) — Read-Only Cross-Directory Duplicate Basename Scanner: Scan directory tree read-only to identify filenames appearing across multiple folders for flat-bundle collision safety.
 - **`computer.filesystem_utilities.empty_zero_tree_prune_dry`** (VERIFIED, `local_free`) — Dry-Run Workspace Cleanup (Empty Dirs + Temp Files) Previewer: Report empty directories and .tmp/.bak files under root_path read-only without mutating disk.
 - **`computer.filesystem_utilities.extension_mismatch_magic`** (VERIFIED, `local_free`) — File Magic-Bytes Signature vs Filename Extension Verifier: Read first 16 magic header bytes of a local file read-only to detect PNG/JPEG/PDF/ZIP/WAV extension spoofing.
+- **`computer.filesystem_utilities.filename_cross_os_compat_lint`** (VERIFIED, `local_free`) — Windows / macOS / Linux Portable Filename Safety Linter: Validate filenames against Windows NTFS reserved device names, illegal characters, and trailing dots/spaces.
 - **`computer.filesystem_utilities.gitignore_untracked_sim`** (VERIFIED, `local_free`) — Gitignore Glob Pattern Path Filter Simulator: Simulate .gitignore exclusion patterns against relative file paths returning kept and ignored path lists.
 - **`computer.filesystem_utilities.path_depth_limit_audit`** (VERIFIED, `local_free`) — Read-Only Deeply Nested Directory Depth Auditor: Measure directory tree nesting depth and report paths exceeding max_depth read-only.
+- **`computer.filesystem_utilities.symbolic_chmod_octal_convert`** (VERIFIED, `local_free`) — POSIX Octal Mode <-> Symbolic rwxrwxrwx Permission Decoder: Decode a 3-digit POSIX octal file mode ('755', '600') into symbolic rwx strings and world-writable alerts.
 - **`computer.filesystem_utilities.temp_artifact_size_summary`** (VERIFIED, `local_free`) — Read-Only Cache & Temporary Artifact Footprint Summary: Sum byte footprints across __pycache__, .tmp, .log, and .bak files inside a workspace read-only without deletion.
 - **`computer.fs.extension_histogram`** (VERIFIED, `local_free`) — Directory File Extension & Byte Distribution Analyzer: Aggregate workspace file counts and cumulative byte sizes grouped by lowercase extension cleanly.
 - **`computer.fs.hidden_dotfiles_audit`** (VERIFIED, `local_free`) — Workspace Hidden Dotfiles & Config Inventory: Read-only scan of top-level hidden dotfiles and directories inside a target workspace directory.
@@ -70,10 +72,13 @@ Families: `directory_index`, `incremental_backup_plan`, `symlink_audit`, `file_a
 - **`computer.system.installed_tools_probe`** (VERIFIED, `local_free`) — Local Toolchain Availability Probe: Probe PATH for installed developer and media binaries (git, python, cargo, rustc, node, docker, ffmpeg).
 - **`computer.system.subprocess_sandbox_probe`** (VERIFIED, `local_free`) — Isolated Subprocess Sandbox Probe: Execute a real Python worker inside sandbox/runner.py process isolation to verify scrubbed environment and IPC.
 - **`computer.system_inspection.byte_unit_human_format`** (VERIFIED, `local_free`) — Dual IEC Binary (GiB) & SI Decimal (GB) Storage Formatter: Convert raw byte count into exact human-readable IEC (1024) and SI (1000) storage strings cleanly.
+- **`computer.system_inspection.cpu_cache_line_pad_calc`** (VERIFIED, `local_free`) — 64-Byte CPU L1 Cache Line Alignment & False-Sharing Pad Solver: Compute stride alignment padding to fit a struct cleanly inside 64B cache lines avoiding multi-core false sharing.
 - **`computer.system_inspection.env_var_duplicate_path_check`** (VERIFIED, `local_free`) — OS PATH String Duplicate & Empty-Segment Cleaner: Parse a PATH environment string using separator and report duplicates/empty slots alongside deduplicated PATH.
 - **`computer.system_inspection.ipv4_private_rfc1918_check`** (VERIFIED, `local_free`) — IPv4 RFC1918 / CGNAT / Loopback Address Scope Classifier: Classify an IPv4 address string into loopback, rfc1918_private, link_local, cgnat_rfc6598, or public_routable.
 - **`computer.system_inspection.memory_page_align_calc`** (VERIFIED, `local_free`) — Virtual Memory Page Size (4KiB/64KiB/2MiB) Allocation Aligner: Round requested byte allocation cleanly upward to page_bytes alignment reporting slack waste %.
+- **`computer.system_inspection.nvme_iops_queue_depth_little`** (VERIFIED, `local_free`) — NVMe Queue-Depth Little's Law IOPS & Latency Calculator: Compute achievable storage IOPS from NVMe queue depth and mean device latency (ms) via Little's Law.
 - **`computer.system_inspection.port_range_conflict_check`** (VERIFIED, `local_free`) — Local Service Port Binding Conflict & Privileged Range Auditor: Audit local service port maps detecting duplicate host port collisions and privileged <1024 ports cleanly.
 - **`computer.system_inspection.python_venv_site_check`** (VERIFIED, `local_free`) — Python Interpreter & Virtualenv Isolation Inspector: Report active Python version, prefix vs base_prefix virtualenv state, and default stdout/filesystem encoding cleanly.
 - **`computer.system_inspection.semver_toolchain_constraint`** (VERIFIED, `local_free`) — Local Binary / Interpreter Version Range Satisfaction Checker: Check whether an installed version string (e.g. '3.12.4') satisfies min_version and exclusive max_version bounds.
+- **`computer.system_inspection.ups_battery_runtime_minutes`** (VERIFIED, `local_free`) — Workstation UPS Battery Runtime & Load Percentage Estimator: Estimate battery UPS backup minutes under workstation watt draw accounting for inverter efficiency.
 - **`computer.system_inspection.uptime_human_duration`** (VERIFIED, `local_free`) — System Seconds Uptime to Days/Hours/Minutes/Seconds Formatter: Break raw OS/service uptime seconds into exact days, hours, minutes, seconds and ISO display label.

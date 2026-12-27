@@ -1,0 +1,74 @@
+tool_id: data_science.statistics_outliers.fisher_exact_two_by_two
+name: Exact 2x2 Hypergeometric Fisher's Exact Two-Sided P-Value
+version: 1.0.0
+category: data_science
+subcategory: statistics_outliers
+description: Compute exact odds ratio and hypergeometric two-sided Fisher exact p-value
+  for small-sample 2x2 contingency tables.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Fisher (1935) Hypergeometric Exact Test
+implementation_path: capabilities.data_science.tools_phase11:fisher_exact_two_by_two
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - a
+  - b
+  - c
+  - d
+  properties:
+    a:
+      type: integer
+      minimum: 0
+    b:
+      type: integer
+      minimum: 0
+    c:
+      type: integer
+      minimum: 0
+    d:
+      type: integer
+      minimum: 0
+output_schema:
+  type: object
+  required:
+  - p_value_two_sided
+  - odds_ratio
+  properties:
+    p_value_two_sided:
+      type: number
+    odds_ratio:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 94bc96cac10af2b35ab951ce00befce86dad0f84aa0f0788073ab246dd372aa1

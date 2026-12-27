@@ -1,0 +1,66 @@
+tool_id: computer.system_inspection.nvme_iops_queue_depth_little
+name: NVMe Queue-Depth Little's Law IOPS & Latency Calculator
+version: 1.0.0
+category: computer
+subcategory: system_inspection
+description: Compute achievable storage IOPS from NVMe queue depth and mean device
+  latency (ms) via Little's Law.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Little's Law Storage Queue Concurrency
+implementation_path: capabilities.computer.tools_phase11:nvme_iops_queue_depth_little
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - queue_depth
+  - latency_ms
+  properties:
+    queue_depth:
+      type: integer
+      minimum: 1
+    latency_ms:
+      type: number
+      exclusiveMinimum: 0
+output_schema:
+  type: object
+  required:
+  - expected_iops
+  - bw_mb_s_4k
+  properties:
+    expected_iops:
+      type: number
+    bw_mb_s_4k:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 0d864d337f63bf445bc183a07e1c02b33f8a3b9e679bb750d9636e5b9b97bbfa

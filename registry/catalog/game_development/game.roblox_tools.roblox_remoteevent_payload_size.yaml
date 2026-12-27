@@ -1,0 +1,73 @@
+tool_id: game.roblox_tools.roblox_remoteevent_payload_size
+name: Roblox RemoteEvent Packet Wire Size & Replication Quota Estimator
+version: 1.0.0
+category: game_development
+subcategory: roblox_tools
+description: Estimate serialized Roblox RemoteEvent JSON/Variant packet bytes and
+  Kbps load against 50 KB/s soft limits.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Roblox Network Replication 50 KB/s Send Limit
+implementation_path: capabilities.game_development.tools_phase11:roblox_remoteevent_payload_size
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - payload_bytes
+  - fires_per_sec
+  - recipient_count
+  properties:
+    payload_bytes:
+      type: integer
+      minimum: 1
+    fires_per_sec:
+      type: number
+      exclusiveMinimum: 0
+    recipient_count:
+      type: integer
+      minimum: 1
+output_schema:
+  type: object
+  required:
+  - per_client_kbps
+  - total_server_kbps
+  - exceeds_50kb_soft_limit
+  properties:
+    per_client_kbps:
+      type: number
+    total_server_kbps:
+      type: number
+    exceeds_50kb_soft_limit:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: f2bafddd6663360f155a027dbe829623b0f54a0d9908caf0c6b96432918bdbaf

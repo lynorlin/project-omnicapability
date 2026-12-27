@@ -1,0 +1,75 @@
+tool_id: game.multiplayer_infra.interest_management_aoi_grid
+name: Spatial Hash Grid Area-of-Interest Replication Pair Filter
+version: 1.0.0
+category: game_development
+subcategory: multiplayer_infra
+description: Compute nearby entity pairs within Area-of-Interest replication radius
+  vs naive N^2 broadcast pairs.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Multiplayer Spatial Grid Interest Management
+implementation_path: capabilities.game_development.tools_phase11:interest_management_aoi_grid
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - entities
+  - radius
+  properties:
+    entities:
+      type: array
+      minItems: 2
+      items:
+        type: object
+        required:
+        - id
+        - x
+        - y
+    radius:
+      type: number
+      exclusiveMinimum: 0
+output_schema:
+  type: object
+  required:
+  - nearby_pairs
+  - naive_pairs
+  - bandwidth_saved_pct
+  properties:
+    nearby_pairs:
+      type: integer
+    naive_pairs:
+      type: integer
+    bandwidth_saved_pct:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: cca6b574df1fed01c8e3a020dd88b0a5b9b9b602bb91a4faf4bfead1737eb35f

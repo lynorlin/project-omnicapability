@@ -1,0 +1,69 @@
+tool_id: data_science.forecasting_ml.precision_recall_threshold_sweep
+name: Binary Classifier Decision Threshold Optimal-F1 Sweep
+version: 1.0.0
+category: data_science
+subcategory: forecasting_ml
+description: Sweep decision thresholds [0.1..0.9] over predicted probabilities vs
+  true binary labels returning optimal F1 cutoff.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Binary Classification Threshold Calibration
+implementation_path: capabilities.data_science.tools_phase11:precision_recall_threshold_sweep
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - scores
+  - labels
+  properties:
+    scores:
+      type: array
+      minItems: 2
+    labels:
+      type: array
+      minItems: 2
+output_schema:
+  type: object
+  required:
+  - best_threshold
+  - best_f1
+  - curve
+  properties:
+    best_threshold:
+      type: number
+    best_f1:
+      type: number
+    curve:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 24594c8cc366338e00beb69a018da9049a23db66a4548bd14b00d24a83caed57

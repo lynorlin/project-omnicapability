@@ -22,3 +22,4 @@ Back to [[00 - Home MOC]]. Full text in `D:\cckkkkk\DECISIONS.md`.
 - **ADR-013:** Phase 8 expansion (`802` verified / `>=40` per dept), 3,770-case all-tool negative sweep, whitespace/path hardening, and 20-department comparative studio.
 - **ADR-014:** Phase 9 hundred-tool native expansion raising all 20 departments to >=45 verified tools (`902` total verified countable).
 - **ADR-015:** Phase 10 thousand-tool milestone adding 100 native tools (`1,002` total verified countable, `>=50` per department).
+- **ADR-016:** Draft-7 schema hardening and Phase 11 hundred-tool expansion (`1,102` total verified countable, `>=55` per department).

@@ -1,0 +1,66 @@
+tool_id: design.image_processing.pillow_png_alpha_border_check
+name: Pillow Transparent PNG Edge-Bleed & Trim Margin Inspector
+version: 1.0.0
+category: design
+subcategory: image_processing
+description: Inspect outer 1px border alpha pixels of an image to detect clipped graphics
+  or empty transparent margins.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- UI Icon Export Trim & Alpha Bleed QA
+implementation_path: capabilities.design.tools_phase11:pillow_png_alpha_border_check
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - image_path
+  properties:
+    image_path:
+      type: string
+      minLength: 1
+output_schema:
+  type: object
+  required:
+  - has_alpha
+  - edge_opaque_pixels
+  - clean_transparent_margin
+  properties:
+    has_alpha:
+      type: boolean
+    edge_opaque_pixels:
+      type: integer
+    clean_transparent_margin:
+      type: boolean
+dependencies:
+- pillow
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- filesystem:read
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: safe_read_only
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 955e98e52270e5ee60b4eb7222c6480ee88bbe0bb5b4f057b95b5bc846220996

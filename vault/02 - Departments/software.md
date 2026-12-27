@@ -2,8 +2,8 @@
 department_id: software
 title: "Software Development"
 target_tools: 5000
-registered_tools: 51
-verified_tools: 51
+registered_tools: 56
+verified_tools: 56
 tags: [department, software]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, software]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 5,000
-- **Currently Registered:** 51
-- **Verified Countable:** 51
+- **Currently Registered:** 56
+- **Verified Countable:** 56
 - **Module Directory:** `capabilities/software`
 
 ## Taxonomy Subcategories & Families
@@ -50,13 +50,16 @@ Families: `git_operations`, `commit_analysis`, `diff_analysis`, `pr_review`, `ch
 - **`software.code.python_type_coverage`** (VERIFIED, `local_free`) — Python Static Type-Annotation Coverage Auditor: Compute function parameter & return annotation coverage percentages across Python source via AST.
 - **`software.code.python_unused_args`** (VERIFIED, `local_free`) — Python AST Unused Function Parameter Detector: Detect declared parameters in Python functions that are never referenced in the function body cleanly via AST.
 - **`software.code.unused_imports`** (VERIFIED, `local_free`) — Unused Import Detector: Analyze Python AST import bindings against referenced identifiers to detect unused imports.
+- **`software.code_intelligence.python_broad_raise_lint`** (VERIFIED, `local_free`) — Python AST Broad Exception Raise Linter: Detect Python 'raise Exception(...)' or 'raise BaseException(...)' statements that obscure failure semantics.
 - **`software.code_intelligence.python_circular_import_lint`** (VERIFIED, `local_free`) — Intra-Package Python AST Circular Import Cycle Detector: Parse Python module sources keyed by dotted name via AST and detect circular import cycles.
 - **`software.code_intelligence.python_dataclass_frozen_audit`** (VERIFIED, `local_free`) — Python AST Dataclass Immutability (frozen=True) Auditor: Scan Python classes decorated with @dataclass inspecting whether frozen=True immutability is enabled.
 - **`software.code_intelligence.python_empty_except_scan`** (VERIFIED, `local_free`) — Python AST Bare Except & Swallowed Exception Scanner: Detect bare except: clauses and silent 'except Exception: pass' handlers in Python source via AST.
 - **`software.code_intelligence.python_global_mutation_scan`** (VERIFIED, `local_free`) — Python AST Function-Level Global Mutation Scanner: Detect Python functions declaring module-level `global` state mutations via AST traversal.
+- **`software.code_intelligence.python_shadow_builtin_scan`** (VERIFIED, `local_free`) — Python AST Shadowed Builtin Identifier Scanner: Scan Python parameters and local assignments via AST for names shadowing built-in functions/types (list, id, dict, sum).
 - **`software.deps.license_allowlist_gate`** (VERIFIED, `local_free`) — SPDX Dependency License Policy Allow/Deny Gate: Audit package-to-SPDX license inventories against an explicit organizational allowlist and flag unknown or denied licenses.
 - **`software.deps.semver_conflict_check`** (VERIFIED, `local_free`) — Multi-Service SemVer Dependency Constraint Resolver: Compare package min/max major.minor.patch requirements across services to find conflicting unsatisfiable pins.
 - **`software.development_generation.dataclass_to_sql_ddl`** (VERIFIED, `local_free`) — Typed Entity Field Map to SQLite/Postgres CREATE TABLE DDL: Compile structured table name + column type specs into clean SQL CREATE TABLE IF NOT EXISTS DDL statements.
+- **`software.development_generation.env_var_schema_ts_gen`** (VERIFIED, `local_free`) — Typed Env Contract to TypeScript Zod Validation Schema Generator: Compile typed environment variable specs into a deterministic TypeScript Zod runtime validation schema.
 - **`software.development_generation.openapi_stub_router_gen`** (VERIFIED, `local_free`) — AST-Validated FastAPI APIRouter Stub Code Generator: Generate clean syntactically AST-verified FastAPI APIRouter endpoint stubs from route specs.
 - **`software.development_generation.pydantic_model_from_sample`** (VERIFIED, `local_free`) — AST-Validated Pydantic v2 Model Source Generator: Generate an AST-verified Pydantic v2 BaseModel Python class from a sample JSON object dictionary.
 - **`software.git.commit_conventional_lint`** (VERIFIED, `local_free`) — Conventional Commits 1.0 Subject Line Linter: Validate Git commit header subjects against Conventional Commits 1.0 types and 72-char length guideline.
@@ -74,6 +77,7 @@ Families: `git_operations`, `commit_analysis`, `diff_analysis`, `pr_review`, `ch
 - **`software.repo.semver_sort_tags`** (VERIFIED, `local_free`) — SemVer 2.0 Release Tag Sorter & Latest Stable Finder: Parse SemVer release tags (with optional 'v' prefix and prerelease labels) and sort in ascending precedence order.
 - **`software.repository_management.branch_stale_age_audit`** (VERIFIED, `local_free`) — Git Repository Stale & Merged Branch Cleanup Auditor: Audit repository branches by last commit epoch and merge state to surface safe prune or stale-warning candidates.
 - **`software.repository_management.conventional_scope_stats`** (VERIFIED, `local_free`) — Conventional Commit Scope & Prefix Distribution Profiler: Summarize Git commit header subjects by commit type and optional scope counts cleanly.
+- **`software.repository_management.git_diff_stat_totals`** (VERIFIED, `local_free`) — Git Unified Diff Per-File Insertion & Deletion Churn Analyzer: Parse unified git diff text to tally additions, deletions, net line delta, and churn hotspots per file.
 - **`software.repository_management.release_tag_gap_audit`** (VERIFIED, `local_free`) — SemVer Release Bump vs Conventional Commit Parity Auditor: Verify proposed SemVer bump (major/minor/patch) satisfies Conventional Commits requirements in included commit headers.
 - **`software.test.coverage_xml_threshold`** (VERIFIED, `local_free`) — Cobertura XML Line & Branch Coverage Gatekeeper: Parse Cobertura coverage XML root line-rate & branch-rate attributes and verify minimum threshold compliance.
 - **`software.test.json_schema_infer`** (VERIFIED, `local_free`) — JSON Schema Sample Inference: Infer a JSON Schema object with property types and required fields from a list of sample JSON objects.
@@ -82,4 +86,5 @@ Families: `git_operations`, `commit_analysis`, `diff_analysis`, `pr_review`, `ch
 - **`software.test.unified_diff`** (VERIFIED, `local_free`) — Unified Diff & Churn Analyzer: Compute unified diff patch and exact line addition/deletion churn metrics between two text versions.
 - **`software.testing_debugging.flaky_retry_budget_sim`** (VERIFIED, `local_free`) — CI Suite Pass Probability Under Per-Test Flake & Retry Caps: Compute green-build suite probability given per-test reliability p, suite test count, and max retries cleanly.
 - **`software.testing_debugging.mutation_operator_preview`** (VERIFIED, `local_free`) — Python AST Boundary Mutation-Testing Mutant Previewer: Enumerate AST comparison/boolean operator mutants (Eq->NotEq, Lt->LtE, And->Or) in Python code for test suite strength prep.
+- **`software.testing_debugging.property_shrink_interval_steps`** (VERIFIED, `local_free`) — Property-Based Test Counterexample Binary Shrink Trace Planner: Compute binary-search shrink probe sequence converging from a failing positive integer toward minimal boundary.
 - **`software.testing_debugging.stacktrace_frame_extract`** (VERIFIED, `local_free`) — Python Traceback Stack Frame & Culprit Extractor: Parse Python stack trace strings into ordered (file, line, function) frames and root exception type/message.

@@ -2,8 +2,8 @@
 department_id: game_development
 title: "Game Development"
 target_tools: 4000
-registered_tools: 50
-verified_tools: 50
+registered_tools: 55
+verified_tools: 55
 tags: [department, game_development]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, game_development]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 4,000
-- **Currently Registered:** 50
-- **Verified Countable:** 50
+- **Currently Registered:** 55
+- **Verified Countable:** 55
 - **Module Directory:** `capabilities/game_development`
 
 ## Taxonomy Subcategories & Families
@@ -58,9 +58,11 @@ Families: `luau_static_check`, `rojo_project_scaffold`, `remote_event_security`,
 - **`game.gameplay.status_effect_stack_tick`** (VERIFIED, `local_free`) — RPG Buff/Debuff Stack & Tick Damage Integrator: Simulate finite tick-by-tick stacking DoT/HoT status applications enforcing max_stacks and expiry durations.
 - **`game.gameplay.xp_progression_curve`** (VERIFIED, `local_free`) — RPG XP & Level Progression Curve Generator: Generate level-by-level XP requirements and cumulative totals using polynomial or exponential RPG scaling.
 - **`game.gameplay_systems.cooldown_ability_rotation`** (VERIFIED, `local_free`) — Priority Cooldown Ability Rotation & Discrete DPS Simulator: Simulate discrete-second combat ability rotation using highest-priority ready skill under GCD & individual cooldowns.
+- **`game.gameplay_systems.cooldown_haste_cdr_scaling`** (VERIFIED, `local_free`) — Ability Haste Rating to Effective CDR & Cast Rate Converter: Convert linear Ability Haste stat into diminishing Cooldown Reduction %, effective cooldown seconds, and casts/minute.
 - **`game.gameplay_systems.xp_level_curve_table`** (VERIFIED, `local_free`) — RPG Exponential/Polynomial XP Progression Curve Table: Compute level-by-level XP delta and cumulative XP thresholds from base XP and exponent parameters.
 - **`game.math.bezier_cubic_sample`** (VERIFIED, `local_free`) — Cubic Bezier Spline & Tangent Trajectory Sampler: Evaluate cubic Bezier 2D control points across N uniform parametric samples and estimate arc length.
 - **`game.math.quaternion_slerp`** (VERIFIED, `local_free`) — 3D Rotation Quaternion SLERP Interpolator: Compute shortest-path Spherical Linear Interpolation (SLERP) between two unit [x, y, z, w] quaternions.
+- **`game.multiplayer_infra.interest_management_aoi_grid`** (VERIFIED, `local_free`) — Spatial Hash Grid Area-of-Interest Replication Pair Filter: Compute nearby entity pairs within Area-of-Interest replication radius vs naive N^2 broadcast pairs.
 - **`game.physics.aabb_overlap_3d`** (VERIFIED, `local_free`) — 3D AABB Collision & Penetration Analyzer: Test overlap between two 3D Axis-Aligned Bounding Boxes (min/max XYZ) and compute intersection volume.
 - **`game.physics.projectile_parabola_arc`** (VERIFIED, `local_free`) — Ballistic Projectile Range, Apex & Flight Time Solver: Compute horizontal range, max apex height, and air time for a projectile launched at speed v0 and elevation angle.
 - **`game.physics.ray_sphere_intersect`** (VERIFIED, `local_free`) — 3D Ray-Sphere Hit & Distance Calculator: Compute exact ray-sphere intersection distance and hit point for game raycasting and hitboxes.
@@ -77,9 +79,11 @@ Families: `luau_static_check`, `rojo_project_scaffold`, `remote_event_security`,
 - **`game.roblox_tools.instance_attribute_schema_check`** (VERIFIED, `local_free`) — Roblox Instance Attribute Type & Bound Validator: Validate serialized Roblox Instance:SetAttribute dictionaries against declared typed min/max constraints.
 - **`game.roblox_tools.luau_global_strict_check`** (VERIFIED, `local_free`) — Roblox Luau --!strict Directive & Deprecated Wait/Spawn Linter: Audit Roblox Luau scripts for --!strict mode header, legacy wait()/spawn()/delay() usage, and missing local bindings.
 - **`game.roblox_tools.remoteevent_rate_throttle_sim`** (VERIFIED, `local_free`) — Roblox RemoteEvent Server Sliding-Window Anti-Spam Auditor: Simulate server RemoteEvent OnServerEvent rate limiting rejecting player invocation bursts exceeding max_per_sec.
+- **`game.roblox_tools.roblox_remoteevent_payload_size`** (VERIFIED, `local_free`) — Roblox RemoteEvent Packet Wire Size & Replication Quota Estimator: Estimate serialized Roblox RemoteEvent JSON/Variant packet bytes and Kbps load against 50 KB/s soft limits.
 - **`game.vfx.easing_sample`** (VERIFIED, `local_free`) — Animation Easing Curve Sampler: Sample standard game animation easing curves (linear, ease_out_cubic, ease_in_out_quad, ease_out_back) across N frames.
 - **`game.vfx_animation.bezier_cubic_length_est`** (VERIFIED, `local_free`) — Cubic Bezier Trajectory Arc-Length & Midpoint Tangent Estimator: Approximate 2D cubic Bezier curve arc length and normalized midpoint tangent vector via N chord subdivisions.
 - **`game.vfx_animation.catmull_rom_spline_sample`** (VERIFIED, `local_free`) — Centripetal C1 Catmull-Rom Camera Path Spline Sampler: Sample smooth C1 Catmull-Rom interpolated 2D positions between p1 and p2 given tangent anchors p0 and p3.
+- **`game.vfx_animation.particle_overdraw_budget`** (VERIFIED, `local_free`) — GPU VFX Particle Quad Overdraw Pixel Fill-Rate Budgeter: Compute simultaneous particle billboard fill-rate MPix/sec and screen overdraw multiple at target FPS.
 - **`game.world.astar_navgrid`** (VERIFIED, `local_free`) — 8-Directional Octile Tilemap Pathfinder: Find shortest 8-directional path on a game tilemap using octile heuristic without corner-cutting through walls.
 - **`game.world.cellular_cave`** (VERIFIED, `local_free`) — Cellular Automata Procedural Cave Generator: Generate organic 2D caverns using 4-5 cellular automata smoothing and report open tile ratio and connected region count.
 - **`game.world.chunk_coord_ring_spiral`** (VERIFIED, `local_free`) — Spiral Chunk Streaming Coordinate Generator: Emit world streaming chunk (cx, cz) coordinates ordered nearest-first radially around center chunk inside radius R.
@@ -89,5 +93,6 @@ Families: `luau_static_check`, `rojo_project_scaffold`, `remote_event_security`,
 - **`game.world.quadtree_bounds_pack`** (VERIFIED, `local_free`) — 2D Spatial Entity Quadtree Quadrant Partitioner: Bucket 2D world entities into NW/NE/SW/SE quadrants around a spatial midpoint for broadphase culling.
 - **`game.world.terrain_heightmap`** (VERIFIED, `local_free`) — Multi-Octave Terrain Heightmap Generator: Generate a deterministic 2D multi-octave smoothed value-noise terrain heightmap normalized to [0, 1].
 - **`game.world_generation.bresenham_line_of_sight`** (VERIFIED, `local_free`) — 2D Grid Bresenham Raycast Line-of-Sight Solver: Trace discrete integer cells along a 2D Bresenham ray from (x0,y0) to (x1,y1) checking obstacle blockage.
+- **`game.world_generation.cellular_automata_cave_step`** (VERIFIED, `local_free`) — 2D Procedural Cave Cellular Automata Smoothing Pass: Apply one B5678/S45678 8-neighbor cellular automata wall-smoothing generation to a 2D binary dungeon grid.
 - **`game.world_generation.perlin_value_noise_grid`** (VERIFIED, `local_free`) — Deterministic Seeded Multi-Octave Value Noise Heightmap: Generate a deterministic 2D fractal value-noise heightmap grid in [0, 1] for terrain/biome prototyping.
 - **`game.world_generation.poisson_2d_min_dist_audit`** (VERIFIED, `local_free`) — 2D Foliage / Prop Scatter Poisson Minimum-Spacing Auditor: Audit 2D scatter point coordinates (x, y) to flag crowding pairs violating minimum Euclidean separation min_dist.

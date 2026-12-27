@@ -1,0 +1,62 @@
+tool_id: communication.readability_clarity.duplicate_adjacent_word_scan
+name: Copy-Edit Consecutive Duplicate Word Detector ('the the')
+version: 1.0.0
+category: communication
+subcategory: readability_clarity
+description: Scan prose or Markdown for accidental immediately repeated adjacent alphabetic
+  words.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Editorial Copy-Editing Dittography Scan
+implementation_path: capabilities.communication.tools_phase11:duplicate_adjacent_word_scan
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - text
+  properties:
+    text:
+      type: string
+      minLength: 5
+output_schema:
+  type: object
+  required:
+  - repeats
+  - clean
+  properties:
+    repeats:
+      type: array
+    clean:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 45681c67736bc25d376df45ff51a4c7308519bb0a6774a41d3ff71adc434b3e8

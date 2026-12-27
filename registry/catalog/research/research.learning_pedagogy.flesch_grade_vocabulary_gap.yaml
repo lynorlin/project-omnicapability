@@ -1,0 +1,65 @@
+tool_id: research.learning_pedagogy.flesch_grade_vocabulary_gap
+name: Academic Passage Long-Word Glossary Candidate Extractor
+version: 1.0.0
+category: research
+subcategory: learning_pedagogy
+description: Identify technical/polysyllabic terms >= 9 chars outside common stopwords
+  needing learner glossary definitions.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Academic Vocabulary Load Assessment
+implementation_path: capabilities.research.tools_phase11:flesch_grade_vocabulary_gap
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - text
+  properties:
+    text:
+      type: string
+      minLength: 15
+    min_chars:
+      type: integer
+      minimum: 6
+output_schema:
+  type: object
+  required:
+  - candidate_terms
+  - term_density_pct
+  properties:
+    candidate_terms:
+      type: array
+    term_density_pct:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: e1a270bb23c7dd01c5763bc464fd098e9ed64686f8dff3ae7e3360aede75b562

@@ -215,6 +215,12 @@ class ToolFactory:
                 cases.append({field_name: "not_a_number"})
                 if "minimum" in fdef:
                     cases.append({field_name: fdef["minimum"] - 1})
+                if "exclusiveMinimum" in fdef:
+                    cases.append({field_name: fdef["exclusiveMinimum"]})
+                if "maximum" in fdef:
+                    cases.append({field_name: fdef["maximum"] + 1})
+                if "exclusiveMaximum" in fdef:
+                    cases.append({field_name: fdef["exclusiveMaximum"]})
             elif ftype == "array":
                 cases.append({field_name: "not_an_array"})
                 if "minItems" in fdef and fdef["minItems"] > 0:

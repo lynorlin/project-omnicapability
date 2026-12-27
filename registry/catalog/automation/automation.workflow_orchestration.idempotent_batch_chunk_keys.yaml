@@ -1,0 +1,70 @@
+tool_id: automation.workflow_orchestration.idempotent_batch_chunk_keys
+name: Resumable Batch Job Deterministic Chunk Idempotency Keygen
+version: 1.0.0
+category: automation
+subcategory: workflow_orchestration
+description: Partition batch items into size-K slices and attach collision-free SHA-256
+  idempotency keys per slice.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Resumable ETL Partition Idempotency Keys
+implementation_path: capabilities.automation.tools_phase11:idempotent_batch_chunk_keys
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - run_id
+  - items
+  - chunk_size
+  properties:
+    run_id:
+      type: string
+      minLength: 2
+    items:
+      type: array
+      minItems: 1
+    chunk_size:
+      type: integer
+      minimum: 1
+output_schema:
+  type: object
+  required:
+  - chunks
+  - chunk_count
+  properties:
+    chunks:
+      type: array
+    chunk_count:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 23e29b4dbb26a54e57abbb8f8aa9e8a1091b0cba1da95c21e4878e9c87c736af

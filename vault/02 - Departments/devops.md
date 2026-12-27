@@ -2,8 +2,8 @@
 department_id: devops
 title: "Cloud and DevOps"
 target_tools: 2000
-registered_tools: 50
-verified_tools: 50
+registered_tools: 55
+verified_tools: 55
 tags: [department, devops]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, devops]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 2,000
-- **Currently Registered:** 50
-- **Verified Countable:** 50
+- **Currently Registered:** 55
+- **Verified Countable:** 55
 - **Module Directory:** `capabilities/devops`
 
 ## Taxonomy Subcategories & Families
@@ -32,6 +32,7 @@ Families: `resource_sizing`, `port_conflict_check`, `backup_retention_plan`
 - **`devops.backup.rpo_rto_verify`** (VERIFIED, `local_free`) — Disaster Recovery RPO & RTO SLA Compliance Checker: Verify backup frequency and archive restore time (size / throughput + startup) satisfy declared RPO/RTO SLAs.
 - **`devops.capacity_cost.autoscaler_step_oscillation`** (VERIFIED, `local_free`) — HPA Replica Scaling Thrash & Direction-Flip Detector: Count consecutive up/down scaling direction reversals in autoscaler replica history to diagnose cooldown thrashing.
 - **`devops.capacity_cost.cloud_rightsizing_cpu_mem`** (VERIFIED, `local_free`) — Workload P95 CPU & Memory Right-Sizing Slack Calculator: Compare requested CPU cores & GiB RAM against P95 observed consumption plus 25% headroom recommending right-sized requests.
+- **`devops.capacity_cost.nat_gateway_egress_cost_calc`** (VERIFIED, `local_free`) — Cloud NAT Gateway Fixed-Hourly + Per-GB Transfer Cost Estimator: Calculate monthly NAT Gateway expenditure combining multi-AZ hourly fees and per-GB data processing transfer.
 - **`devops.capacity_cost.spot_vs_ondemand_savings`** (VERIFIED, `local_free`) — Compute Spot vs On-Demand Fleet Cost & Interruption Risk Model: Compute monthly fleet expenditure and expected checkpoint overhead comparing spot vs on-demand mixes.
 - **`devops.capacity_cost.storage_iops_throughput_cap`** (VERIFIED, `local_free`) — Cloud Block Volume IOPS * BlockSize Bandwidth Calculator: Calculate actual effective MB/s throughput bottlenecked by volume IOPS ceiling vs provisioned MiB/s limit.
 - **`devops.ci.matrix_job_count`** (VERIFIED, `local_free`) — CI Build Matrix Expansion & Runner Wave Estimator: Expand axis combinations across OS/language/arch CI matrices minus exclusions and estimate total runner minutes.
@@ -40,9 +41,11 @@ Families: `resource_sizing`, `port_conflict_check`, `backup_retention_plan`
 - **`devops.cicd.stage_critical_duration`** (VERIFIED, `local_free`) — CI/CD Stage Graph Duration & Bottleneck Calculator: Compute total CI pipeline wall-clock duration and critical stage sequence across parallel stage dependencies.
 - **`devops.cicd.yaml_policy_check`** (VERIFIED, `local_free`) — Declarative YAML Prohibited-Key Policy Checker: Recursively scan any YAML configuration document against a list of forbidden keys (e.g. hostPID, privileged).
 - **`devops.cicd_observability.canary_metric_regression_gate`** (VERIFIED, `local_free`) — Canary Deployment Baseline vs Candidate Error/Latency Gate: Evaluate canary deployment promotion vs rollback against error-rate delta and latency ratio budgets.
+- **`devops.cicd_observability.ci_cache_hit_time_savings`** (VERIFIED, `local_free`) — CI Build Pipeline Cache Hit Rate & Runner Minute ROI Calculator: Compare expected CI wall-clock duration and monthly runner-minute savings across cache hit fractions.
 - **`devops.cicd_observability.dora_metrics_tier_classify`** (VERIFIED, `local_free`) — DORA Four-Key Engineering Delivery Performance Classifier: Classify deployment frequency/day, lead time hours, change-failure-rate %, and MTTR hours into DORA maturity tiers.
 - **`devops.cicd_observability.otel_span_duration_summary`** (VERIFIED, `local_free`) — OpenTelemetry Trace Span Duration & Critical-Span Breakdown: Aggregate distributed trace span timings to find slowest spans, error rate, and p95 latency.
 - **`devops.cicd_observability.prometheus_alert_expr_lint`** (VERIFIED, `local_free`) — Prometheus Alerting Rule Runbook & Severity Contract Linter: Audit Prometheus alert rule definitions for expr presence, non-zero 'for' soak duration, severity label, and summary annotation.
+- **`devops.cicd_observability.prometheus_histogram_bucket_sanity`** (VERIFIED, `local_free`) — Prometheus Histogram le Boundary Strict-Order & Tail Sanity: Audit Prometheus histogram buckets for strict monotonicity, finite bounds, and high-latency tail coverage.
 - **`devops.cicd_observability.sla_uptime_downtime_budget`** (VERIFIED, `local_free`) — SLA Nines Percentage to Monthly/Annual Downtime Allowance: Convert availability SLA % (e.g. 99.95%) cleanly into exact allowed downtime minutes per month and per year.
 - **`devops.containers.compose_audit`** (VERIFIED, `local_free`) — Docker Compose Configuration Auditor: Parse docker-compose YAML and flag privileged services, host networking, and missing restart policies.
 - **`devops.containers.dockerfile_lint`** (VERIFIED, `local_free`) — Dockerfile Best-Practice & Security Linter: Lint a Dockerfile for unpinned :latest tags, root execution, ADD misuse, and missing HEALTHCHECK.
@@ -51,6 +54,8 @@ Families: `resource_sizing`, `port_conflict_check`, `backup_retention_plan`
 - **`devops.containers.registry_tag_parse`** (VERIFIED, `local_free`) — OCI Container Image Reference & Digest Pin Auditor: Parse OCI image references (registry/repo:tag@sha256:...) and verify immutable digest pinning.
 - **`devops.containers_iac.compose_service_depends_dag`** (VERIFIED, `local_free`) — Docker Compose Service Startup Order Topological Resolver: Compute deterministic service startup waves from Docker Compose depends_on adjacency maps and detect cycles.
 - **`devops.containers_iac.dockerfile_nonroot_user_check`** (VERIFIED, `local_free`) — Dockerfile Non-Root Runtime USER Instruction Auditor: Audit Dockerfile text ensuring an unprivileged non-root USER is configured cleanly before CMD/ENTRYPOINT.
+- **`devops.containers_iac.helm_chart_semver_bump_validate`** (VERIFIED, `local_free`) — Helm Chart.yaml Metadata & SemVer2 Compliance Validator: Validate Helm Chart.yaml fields (apiVersion, name, version, appVersion) and SemVer2 chart version syntax.
+- **`devops.containers_iac.k8s_hpa_scale_stabilization_check`** (VERIFIED, `local_free`) — Kubernetes HPA v2 Scale-Down Stabilization & Thrash Linter: Audit Kubernetes HPA v2 minReplicas/maxReplicas spread and scaleDown stabilizationWindowSeconds against flapping.
 - **`devops.containers_iac.k8s_liveness_readiness_diff`** (VERIFIED, `local_free`) — Kubernetes Pod Liveness vs Readiness Probe Separation Audit: Inspect container probe specs ensuring both readinessProbe and livenessProbe are defined cleanly.
 - **`devops.containers_iac.k8s_network_policy_egress_lint`** (VERIFIED, `local_free`) — Kubernetes NetworkPolicy Ingress/Egress CIDR Policy Linter: Audit Kubernetes NetworkPolicy YAML manifests for policyTypes completeness and unrestricted 0.0.0.0/0 egress rules.
 - **`devops.containers_iac.k8s_resource_limits_ratio`** (VERIFIED, `local_free`) — Kubernetes Requests vs Limits Burstable Ratio & QoS Auditor: Compute Kubernetes CPU/memory limit-to-request ratios and classify QoS class (Guaranteed/Burstable/BestEffort).

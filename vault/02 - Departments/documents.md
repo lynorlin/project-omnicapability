@@ -2,8 +2,8 @@
 department_id: documents
 title: "Documents and Files"
 target_tools: 1500
-registered_tools: 50
-verified_tools: 50
+registered_tools: 55
+verified_tools: 55
 tags: [department, documents]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, documents]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 1,500
-- **Currently Registered:** 50
-- **Verified Countable:** 50
+- **Currently Registered:** 55
+- **Verified Countable:** 55
 - **Module Directory:** `capabilities/documents`
 
 ## Taxonomy Subcategories & Families
@@ -29,10 +29,12 @@ Families: `zip_inspect_pack`, `file_multi_hash`, `duplicate_file_hash`, `batch_r
 - **`documents.archives.zip_slip_safety_audit`** (VERIFIED, `local_free`) — ZIP Archive Path-Traversal (Zip Slip) Inspector: Inspect a base64/raw-bytes ZIP archive directory listing without extraction to flag '..' or rooted Zip-Slip paths.
 - **`documents.archives_hashing.crc32_adler32_file_hash`** (VERIFIED, `local_free`) — Dual IEEE CRC32 & RFC 1950 Adler32 Payload Checksum Utility: Compute unsigned 32-bit hex CRC32 (ISO 3309) and Adler32 checksums cleanly for UTF-8 strings.
 - **`documents.archives_hashing.csv_duplicate_row_prune`** (VERIFIED, `local_free`) — RFC-4180 CSV Exact Duplicate Row Detector & Deduplicator: Detect exact repeated data rows in CSV text while preserving header and first-seen order cleanly.
+- **`documents.archives_hashing.csv_header_bom_whitespace_lint`** (VERIFIED, `local_free`) — CSV Header Row UTF-8 BOM, Duplicate & Whitespace Linter: Audit CSV first header row for leading UTF-8 BOM, padded column names, blank columns, and duplicate headers.
 - **`documents.archives_hashing.file_line_ending_normalize_preview`** (VERIFIED, `local_free`) — Text Line Ending Inspector & CRLF/LF Normalization Preview: Count CRLF/LF/CR occurrences in text, flag mixed line endings, and normalize deterministically.
 - **`documents.archives_hashing.ini_config_parse_audit`** (VERIFIED, `local_free`) — INI Configuration Section Parser & Duplicate Key Auditor: Parse INI config text into section mappings while detecting duplicate keys and orphan top-level settings.
 - **`documents.archives_hashing.jsonl_line_schema_filter`** (VERIFIED, `local_free`) — NDJSON / JSONL Streaming Line Validator & Clean Row Filter: Validate every non-empty line in JSON Lines text reporting malformed line numbers and clean parsed dict records.
 - **`documents.archives_hashing.sha256_tree_manifest_build`** (VERIFIED, `local_free`) — Sorted Relative-Path SHA-256 Tree Release Manifest Builder: Hash all regular files under root_path read-only into a reproducible sorted SHA256SUMS manifest dictionary.
+- **`documents.archives_hashing.toml_dotted_key_syntax_lint`** (VERIFIED, `local_free`) — Python Stdlib tomllib TOML Validator & Top-Level Section Inspector: Parse TOML manifests (pyproject.toml, Cargo.toml) using stdlib tomllib and summarize top-level keys.
 - **`documents.data.csv_column_reorder`** (VERIFIED, `local_free`) — CSV Column Projection & Rename Transformer: Project, reorder, or rename columns in an RFC 4180 CSV document cleanly via stdlib csv.
 - **`documents.data.csv_to_markdown_table`** (VERIFIED, `local_free`) — CSV to GitHub-Flavored Markdown Table: Convert CSV rows into a clean, pipe-escaped GitHub-Flavored Markdown table.
 - **`documents.data.jsonl_to_csv_convert`** (VERIFIED, `local_free`) — JSONL Records to Strict RFC-4180 CSV Converter: Convert newline-delimited JSON objects into deterministic column-ordered RFC 4180 CSV text.
@@ -59,7 +61,10 @@ Families: `zip_inspect_pack`, `file_multi_hash`, `duplicate_file_hash`, `batch_r
 - **`documents.markdown_html_text.codeblock_language_audit`** (VERIFIED, `local_free`) — Markdown Fenced Code Block Syntax-Tag Auditor: Verify opening fenced code blocks (```) in Markdown declare an explicit syntax highlighting language tag.
 - **`documents.markdown_html_text.glossary_term_bold_lint`** (VERIFIED, `local_free`) — Technical Document Terminology Spelling & Casing Consistency Check: Verify canonical technical product/term spellings appear with consistent case across Markdown prose.
 - **`documents.markdown_html_text.heading_hierarchy_skip_lint`** (VERIFIED, `local_free`) — Markdown Heading Level Hierarchy Skip Auditor: Scan Markdown ATX headers (#..######) ensuring levels never skip upward (e.g. H1 -> H3) cleanly.
+- **`documents.markdown_html_text.html_entity_unescape_ratio`** (VERIFIED, `local_free`) — HTML Text Node Bare Ampersand & Named Entity Auditor: Scan stripped HTML text content for raw unescaped ampersands '&' not forming valid HTML character entities.
+- **`documents.markdown_html_text.markdown_footnote_orphan_audit`** (VERIFIED, `local_free`) — GFM Markdown Footnote [^id] Reference vs Definition Parity: Audit [^id] inline footnote citations against [^id]: footnote definitions for missing or unreferenced entries.
 - **`documents.markdown_html_text.markdown_frontmatter_extract`** (VERIFIED, `local_free`) — Markdown YAML-Like Frontmatter Parser & Body Splitter: Extract --- fenced frontmatter key/value metadata and remaining document body cleanly.
+- **`documents.markdown_html_text.markdown_link_reference_audit`** (VERIFIED, `local_free`) — Markdown Reference-Style Link [label][ref] Definition Auditor: Audit CommonMark reference links [label][ref] against [ref]: url definitions for missing or unused refs.
 - **`documents.markdown_html_text.relative_link_target_lint`** (VERIFIED, `local_free`) — Read-Only Workspace Relative Markdown Link Existence Checker: Extract local relative Markdown links [text](rel/path) and verify target existence under base_dir read-only.
 - **`documents.markdown_html_text.table_of_contents_generate`** (VERIFIED, `local_free`) — Markdown ATX Heading Extractor & Anchor TOC Builder: Scan Markdown ATX headings outside fenced code blocks and generate an indented GitHub-slug TOC.
 - **`documents.markdown_html_text.wiki_to_md_link_convert`** (VERIFIED, `local_free`) — Obsidian [[WikiLink]] to Standard Markdown Link Converter: Rewrite [[Page|Alias]] and [[Page#Heading]] wikilinks into standard relative .md Markdown links.

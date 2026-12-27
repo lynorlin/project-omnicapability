@@ -2,8 +2,8 @@
 department_id: cybersecurity
 title: "Cybersecurity and Diagnostics"
 target_tools: 2000
-registered_tools: 50
-verified_tools: 50
+registered_tools: 55
+verified_tools: 55
 tags: [department, cybersecurity]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, cybersecurity]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 2,000
-- **Currently Registered:** 50
-- **Verified Countable:** 50
+- **Currently Registered:** 55
+- **Verified Countable:** 55
 - **Module Directory:** `capabilities/cybersecurity`
 
 ## Taxonomy Subcategories & Families
@@ -42,6 +42,7 @@ Families: `merkle_manifest`, `log_anomaly_scan`, `stride_checklist`, `file_integ
 - **`cybersecurity.integrity.merkle_manifest`** (VERIFIED, `local_free`) — Directory SHA-256 Merkle Integrity Manifest: Compute SHA-256 hashes of all files in a directory and aggregate them into a deterministic Merkle root hash.
 - **`cybersecurity.integrity_logs.audit_log_monotonic_ts`** (VERIFIED, `local_free`) — Security Audit Log Chronological Timestamp Monotonicity Verifier: Verify ordered audit log epochs never regress backward in time (anti-tampering clock regression check).
 - **`cybersecurity.integrity_logs.failed_login_bruteforce_scan`** (VERIFIED, `local_free`) — Auth Log Sliding-Window Brute-Force IP Detector: Group failed authentication timestamps by source IP and flag IPs exceeding max_attempts inside window_seconds.
+- **`cybersecurity.integrity_logs.nginx_access_status_burst_scan`** (VERIFIED, `local_free`) — HTTP Access Log 401/403/404 Auth & Recon Burst Detector: Aggregate HTTP client request statuses to flag IPs exceeding auth/probe failure thresholds.
 - **`cybersecurity.integrity_logs.sha256_manifest_drift_verify`** (VERIFIED, `local_free`) — Read-Only Directory vs Expected SHA-256 Integrity Verifier: Verify files on disk under root_path read-only against expected relative-path SHA-256 checksums.
 - **`cybersecurity.jwt.claims_exp_audit`** (VERIFIED, `local_free`) — JWT Claims Lifetime & Algorithm Policy Auditor: Audit decoded JWT header algorithm and claims (exp, nbf, iat, iss) against maximum TTL and weak alg='none' rules.
 - **`cybersecurity.logs.http_anomaly_scan`** (VERIFIED, `local_free`) — HTTP Access Log Anomaly Scanner: Analyze HTTP access log lines for 4xx/5xx error spikes, path traversal attempts, and top source IPs.
@@ -55,6 +56,8 @@ Families: `merkle_manifest`, `log_anomaly_scan`, `stride_checklist`, `file_integ
 - **`cybersecurity.policy.hsts_header_audit`** (VERIFIED, `local_free`) — HTTP Strict-Transport-Security (HSTS) Policy Auditor: Parse Strict-Transport-Security header for max-age >= 31536000 (1yr), includeSubDomains, and preload readiness.
 - **`cybersecurity.policy.password_entropy`** (VERIFIED, `local_free`) — Password Character-Pool Entropy Evaluator: Evaluate password strength using NIST-aligned length, character-pool bits of entropy, and repetition penalties.
 - **`cybersecurity.policy.rbac_matrix_audit`** (VERIFIED, `local_free`) — RBAC Role-Permission Matrix Auditor: Audit Role-Based Access Control (RBAC) mappings for wildcard grants, privileged non-admin roles, and unused permissions.
+- **`cybersecurity.policy_config.docker_cap_drop_all_lint`** (VERIFIED, `local_free`) — Container Hardening Cap-Drop ALL & Read-Only RootFS Auditor: Audit container runtime specs for privileged mode, allowPrivilegeEscalation, missing cap_drop ALL, or writable root.
+- **`cybersecurity.policy_config.iam_wildcard_action_lint`** (VERIFIED, `local_free`) — Cloud IAM Policy Statement Wildcard Privilege Auditor: Audit IAM policy JSON statements for Allow rules combining wildcard '*' Action or Resource privileges.
 - **`cybersecurity.policy_config.jwt_alg_none_weak_audit`** (VERIFIED, `local_free`) — JWT Header Algorithm & Asymmetric Key-Confusion Linter: Audit parsed JWT JOSE header dicts rejecting alg='none', HS256 paired with asymmetric hints, or missing kid.
 - **`cybersecurity.policy_config.password_policy_nist_check`** (VERIFIED, `local_free`) — NIST SP 800-63B Authentication Password Policy Auditor: Audit password policy config against NIST SP 800-63B (>=8 char min, breach corpus check, rate-limit, no arbitrary rotation).
 - **`cybersecurity.policy_config.s3_bucket_public_acl_lint`** (VERIFIED, `local_free`) — Cloud Object Bucket ACL & Public Wildcard Policy Auditor: Audit bucket security metadata for public wildcard '*' principals, public ACLs, or missing encryption.
@@ -66,8 +69,10 @@ Families: `merkle_manifest`, `log_anomaly_scan`, `stride_checklist`, `file_integ
 - **`cybersecurity.secrets.shannon_entropy`** (VERIFIED, `local_free`) — Shannon Entropy Secret Heuristic: Compute Shannon entropy (bits/char) of a string to identify high-entropy cryptographic keys or tokens.
 - **`cybersecurity.static.sql_concat_sink_scan`** (VERIFIED, `local_free`) — Python AST Unparameterized SQL String-Format execute() Scanner: Detect Python .execute(f'...') / .execute('...' + var) dynamic SQL string formatting patterns via AST.
 - **`cybersecurity.static_secrets.aws_access_key_pattern_scan`** (VERIFIED, `local_free`) — Non-Echoing Cloud Access Key Prefix Pattern Detector: Scan text for AWS AKIA/ASIA access key shapes and GitHub ghp_/gho_ prefixes returning redacted line counts only.
+- **`cybersecurity.static_secrets.env_file_secret_exposure_lint`** (VERIFIED, `local_free`) — Dotenv (.env) Template Populated Credential Value Auditor: Scan .env or .env.example files for secret-like keys accidentally assigned non-placeholder live values.
 - **`cybersecurity.static_secrets.hardcoded_ip_literal_scan`** (VERIFIED, `local_free`) — Source Code Hardcoded IPv4 Literal Scanner: Scan configuration or source text for hardcoded non-loopback IPv4 address literals.
 - **`cybersecurity.static_secrets.private_key_pem_header_scan`** (VERIFIED, `local_free`) — Embedded Private Key PEM Header Secret Scanner: Scan text or config files for embedded unencrypted RSA, EC, DSA, PKCS8, or OpenSSH private key PEM headers.
+- **`cybersecurity.static_secrets.private_key_pkcs8_pem_verify`** (VERIFIED, `local_free`) — PEM / PKCS#8 Structural Block Delimiter Symmetry Checker: Verify PEM armor header/footer symmetry and base64 body syntax without exposing raw key material.
 - **`cybersecurity.static_secrets.subprocess_shell_true_scan`** (VERIFIED, `local_free`) — Python AST subprocess(shell=True) & os.system Sink Auditor: Scan Python AST calls for command-injection patterns subprocess.*(..., shell=True) and os.system().
 - **`cybersecurity.static_secrets.weak_hash_call_ast_scan`** (VERIFIED, `local_free`) — Python AST Weak MD5/SHA1 Hash Call Security Linter: Scan Python code via AST for hashlib.md5/sha1 calls missing usedforsecurity=False.
 - **`cybersecurity.static_secrets.yaml_unsafe_load_ast_scan`** (VERIFIED, `local_free`) — Python AST Unsafe yaml.load() Deserialization Scanner: Scan Python AST for yaml.load(...) calls lacking SafeLoader or CSafeLoader.

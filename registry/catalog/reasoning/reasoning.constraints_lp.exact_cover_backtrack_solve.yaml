@@ -1,0 +1,66 @@
+tool_id: reasoning.constraints_lp.exact_cover_backtrack_solve
+name: Bounded Universe Exact-Cover Disjoint Subset Solver
+version: 1.0.0
+category: reasoning
+subcategory: constraints_lp
+description: Find an exact disjoint collection of named candidate subsets covering
+  every universe element cleanly.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Karp Exact Cover NP-Complete Combinatorial Search
+implementation_path: capabilities.reasoning.tools_phase11:exact_cover_backtrack_solve
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - universe
+  - subsets
+  properties:
+    universe:
+      type: array
+      minItems: 1
+    subsets:
+      type: object
+      minProperties: 1
+output_schema:
+  type: object
+  required:
+  - solvable
+  - selected_subsets
+  properties:
+    solvable:
+      type: boolean
+    selected_subsets:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: e2d1e0c6621c67d3b8c703e6c5aba19c53e3ad24a43b7ed84bd697134607d4e7

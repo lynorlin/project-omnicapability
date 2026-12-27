@@ -2,8 +2,8 @@
 department_id: productivity
 title: "Everyday Productivity"
 target_tools: 3500
-registered_tools: 50
-verified_tools: 50
+registered_tools: 55
+verified_tools: 55
 tags: [department, productivity]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, productivity]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 3,500
-- **Currently Registered:** 50
-- **Verified Countable:** 50
+- **Currently Registered:** 55
+- **Verified Countable:** 55
 - **Module Directory:** `capabilities/productivity`
 
 ## Taxonomy Subcategories & Families
@@ -48,7 +48,9 @@ Families: `grammar_style_check`, `text_diff_summary`, `resume_ats_check`, `conta
 - **`productivity.personal_finance_home.budget_envelope_variance`** (VERIFIED, `local_free`) — Monthly Budget Envelope Planned vs Actual Variance Auditor: Compare planned envelope allocations against actual spend per category and flag overspent buckets.
 - **`productivity.personal_finance_home.compound_fire_years`** (VERIFIED, `local_free`) — Target Nest-Egg Compound Savings Horizon (Years to Goal): Compute months and years required for current balance + monthly contributions at annual return % to reach target goal.
 - **`productivity.personal_finance_home.debt_snowball_vs_avalanche`** (VERIFIED, `local_free`) — Debt Snowball vs Avalanche Payoff Interest & Months Comparator: Simulate month-by-month debt payoff comparing smallest-balance Snowball vs highest-APR Avalanche total interest.
+- **`productivity.personal_finance_home.electricity_kwh_tier_bill`** (VERIFIED, `local_free`) — Progressive Slab-Tiered Household Electricity Utility Bill Estimator: Compute household electric bill across progressive kWh slab rates plus fixed meter charge.
 - **`productivity.personal_finance_home.loan_emi_extra_payoff`** (VERIFIED, `local_free`) — Amortized Loan Extra Monthly Payment Payoff & Interest Saver: Compare standard fixed loan amortization against extra monthly principal payments to compute months & interest saved.
+- **`productivity.personal_finance_home.rent_vs_buy_horizon_compare`** (VERIFIED, `local_free`) — Multi-Year Rent vs Home Purchase Net Cost & Equity Comparator: Compare cumulative net cost after home equity & opportunity-cost compounding over an N-year holding horizon.
 - **`productivity.personal_finance_home.tip_tax_bill_split_exact`** (VERIFIED, `local_free`) — Cent-Exact Tax+Tip Proportional Itemized Bill Splitter: Split tax and tip proportionally across participant subtotals using largest-remainder cent reconciliation so shares sum exactly.
 - **`productivity.personal_finance_home.unit_price_best_buy`** (VERIFIED, `local_free`) — Grocery & Household Normalized Unit-Price Best-Buy Comparator: Normalize heterogeneous weight/volume options (g, kg, oz, lb, ml, l) into cost per 100g/100ml ranking best value.
 - **`productivity.schedule.free_slot_intersect`** (VERIFIED, `local_free`) — Dual-Calendar Open Meeting Slot Finder: Compute available [start, end] minute windows across a workday given two busy interval lists and min duration.
@@ -69,6 +71,7 @@ Families: `grammar_style_check`, `text_diff_summary`, `resume_ats_check`, `conta
 - **`productivity.time_tasks.eisenhower_matrix_bucket`** (VERIFIED, `local_free`) — Eisenhower Importance vs Urgency 4-Quadrant Task Sorter: Classify personal/team tasks (importance >=3, urgency >=3) cleanly into do_now, schedule, delegate, or eliminate.
 - **`productivity.time_tasks.meeting_cost_calculator`** (VERIFIED, `local_free`) — Team Meeting Salary-Time Cost & Opportunity Hour Estimator: Compute total attendee-hours and fully loaded meeting cost across attendees, durations, and hourly rates.
 - **`productivity.time_tasks.streak_adherence_weekly_pct`** (VERIFIED, `local_free`) — Habit Check-In Sequence Longest Streak & Weekly Adherence: Compute current streak, longest consecutive streak, and weekly completion rate from boolean day logs.
+- **`productivity.time_tasks.time_entry_billable_rollup`** (VERIFIED, `local_free`) — Timesheet Entry Project Rollup & Billable Utilization Calculator: Summarize timesheet minutes by project into billable hours, utilization %, and invoice totals.
 - **`productivity.time_tasks.timeblock_utilization_audit`** (VERIFIED, `local_free`) — Calendar Deep-Work Focus vs Meeting Fragmentation Audit: Summarize daily calendar blocks into deep_work vs meeting minutes and flag maker-schedule focus share %.
 - **`productivity.time_tasks.timezone_ics_event_summary`** (VERIFIED, `local_free`) — Calendar Category Time-Allocation Rollup Analyzer: Summarize calendar events by category reporting hours per category and total scheduled hours.
 - **`productivity.travel.packing_checklist`** (VERIFIED, `local_free`) — Trip Packing Checklist Generator: Generate a deterministic packing checklist scaled by trip length, climate, and trip purpose.
@@ -76,6 +79,8 @@ Families: `grammar_style_check`, `text_diff_summary`, `resume_ats_check`, `conta
 - **`productivity.writing.markdown_heading_slugs`** (VERIFIED, `local_free`) — GitHub-Style Unique Markdown Anchor Slug Generator: Extract Markdown headings and compute collision-deduplicated #anchor-1 GitHub-compatible TOC links cleanly.
 - **`productivity.writing.reading_time_stats`** (VERIFIED, `local_free`) — Document Reading & Speaking Duration Estimator: Compute exact word count, silent reading minutes (238 WPM), spoken talk minutes (135 WPM), and paragraph count.
 - **`productivity.writing.resume_ats_match`** (VERIFIED, `local_free`) — Resume-to-Job ATS Keyword Matcher: Compare resume text against a job description to compute keyword match percentage and missing target terms.
+- **`productivity.writing_organization.flash_outline_word_targets`** (VERIFIED, `local_free`) — Structured Long-Form Article Section Word-Count Budget Allocator: Distribute a total article word budget proportionally across weighted outline sections cleanly.
+- **`productivity.writing_organization.grocery_aisle_dedup_merge`** (VERIFIED, `local_free`) — Multi-Recipe Grocery Ingredient Consolidation & Aisle Sorter: Merge ingredient entries summing matching (item, unit) quantities and grouping alphabetically by store aisle.
 - **`productivity.writing_organization.kanban_wip_limit_check`** (VERIFIED, `local_free`) — Kanban Column WIP Limit & Aging Stalled-Card Auditor: Audit Kanban board columns against WIP limits and flag in-progress cards aging past stale_days cleanly.
 - **`productivity.writing_organization.obsidian_daily_note_scaffold`** (VERIFIED, `local_free`) — Obsidian Daily Note Frontmatter & Wikilink Markdown Generator: Generate clean Obsidian daily note Markdown with YAML frontmatter, focus goals, and wikilink backlinks.
 - **`productivity.writing_organization.reading_time_wpm_est`** (VERIFIED, `local_free`) — Document Word Count & Multi-Pace Reading Time Estimator: Estimate careful, average, and skim reading durations from text word counts and WPM speeds.

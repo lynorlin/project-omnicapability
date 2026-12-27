@@ -1,0 +1,71 @@
+tool_id: productivity.writing_organization.flash_outline_word_targets
+name: Structured Long-Form Article Section Word-Count Budget Allocator
+version: 1.0.0
+category: productivity
+subcategory: writing_organization
+description: Distribute a total article word budget proportionally across weighted
+  outline sections cleanly.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Editorial Long-Form Word Budget Allocation
+implementation_path: capabilities.productivity.tools_phase11:flash_outline_word_targets
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - total_words
+  - sections
+  properties:
+    total_words:
+      type: integer
+      minimum: 100
+    sections:
+      type: array
+      minItems: 1
+      items:
+        type: object
+        required:
+        - title
+        - weight
+output_schema:
+  type: object
+  required:
+  - allocations
+  - sum_allocated
+  properties:
+    allocations:
+      type: array
+    sum_allocated:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: f5eb4b0bb07339a32c8237bb16c22221f52ae7de2a089f1f2f25f72e1205942b

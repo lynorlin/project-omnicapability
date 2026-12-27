@@ -1,0 +1,65 @@
+tool_id: multimedia.video_planning.rec709_limited_vs_full_range_clip
+name: SMPTE 8-Bit Limited Range [16..235] Legal Luma Excursion Audit
+version: 1.0.0
+category: multimedia
+subcategory: video_planning
+description: Audit 8-bit Y/luma values for sub-black (<16) and super-white (>235)
+  broadcast legal range violations.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- ITU-R BT.709 Limited Range Studio Swing [16, 235]
+implementation_path: capabilities.multimedia.tools_phase11:rec709_limited_vs_full_range_clip
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - luma_samples
+  properties:
+    luma_samples:
+      type: array
+      minItems: 1
+output_schema:
+  type: object
+  required:
+  - below_16_count
+  - above_235_count
+  - broadcast_legal
+  properties:
+    below_16_count:
+      type: integer
+    above_235_count:
+      type: integer
+    broadcast_legal:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: c4694d438c1cf3c5d7a0eb67105fdc73375cf552cbfdfe6ec49e48eb90c4f633

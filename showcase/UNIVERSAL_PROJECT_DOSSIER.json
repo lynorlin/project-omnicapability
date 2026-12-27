@@ -1,22 +1,22 @@
 {
   "comparison": {
-    "verified_countable_tools": 1002,
-    "total_registered": 1003,
-    "completion_vs_50k_pct": 2.004,
+    "verified_countable_tools": 1102,
+    "total_registered": 1103,
+    "completion_vs_50k_pct": 2.204,
     "departments_exercised": 20,
-    "negative_cases_blocked": 4673,
+    "negative_cases_blocked": 5488,
     "negative_unexpected_successes": 0,
-    "negative_sweep_ms": 10486.93,
-    "static_prompt_tokens_est": 91897,
+    "negative_sweep_ms": 20025.52,
+    "static_prompt_tokens_est": 101164,
     "dynamic_top5_tokens_est": 356,
-    "token_savings_pct": 99.61,
-    "discovery_latency_ms": 96.38,
+    "token_savings_pct": 99.65,
+    "discovery_latency_ms": 91.57,
     "bundles_verified_counts": {
-      "core": 100,
-      "software_engineering": 251,
-      "ai_and_data": 301,
-      "creative_and_games": 350,
-      "productivity_and_knowledge": 400
+      "core": 110,
+      "software_engineering": 276,
+      "ai_and_data": 331,
+      "creative_and_games": 385,
+      "productivity_and_knowledge": 440
     },
     "milestone_progression": [
       {
@@ -68,13 +68,18 @@
         "version": "v0.12.0",
         "verified": 1002,
         "dept_floor": 50
+      },
+      {
+        "version": "v0.13.0",
+        "verified": 1102,
+        "dept_floor": 55
       }
     ]
   },
   "department_executions": {
     "software": {
       "tool_id": "software.code.python_nesting_depth_audit",
-      "duration_ms": 5.445,
+      "duration_ms": 7.546,
       "output": {
         "depths_by_function": {
           "capability_tool": 0,
@@ -93,7 +98,7 @@
     },
     "ai_ml": {
       "tool_id": "ai_ml.data.char_vocab_entropy",
-      "duration_ms": 0.879,
+      "duration_ms": 1.467,
       "output": {
         "bits_per_char": 4.7772,
         "vocab_size": 67,
@@ -102,7 +107,7 @@
     },
     "agents": {
       "tool_id": "agents.planning.dag_ready_frontier",
-      "duration_ms": 0.489,
+      "duration_ms": 0.444,
       "output": {
         "ready_ids": [
           "verify"
@@ -113,7 +118,7 @@
     },
     "automation": {
       "tool_id": "automation.workflow.topo_wave_duration",
-      "duration_ms": 0.62,
+      "duration_ms": 0.625,
       "output": {
         "sequential_seconds": 16.5,
         "parallel_seconds": 15.6,
@@ -122,7 +127,7 @@
     },
     "business": {
       "tool_id": "business.finance.saas_quick_ratio",
-      "duration_ms": 0.393,
+      "duration_ms": 0.449,
       "output": {
         "quick_ratio": 6.0,
         "net_mrr_change": 22500,
@@ -131,7 +136,7 @@
     },
     "communication": {
       "tool_id": "communication.readability_clarity.flesch_reading_ease_grade",
-      "duration_ms": 0.61,
+      "duration_ms": 0.847,
       "output": {
         "reading_ease": 24.53,
         "band": "academic"
@@ -139,7 +144,7 @@
     },
     "computer": {
       "tool_id": "computer.system.cpu_core_topology_probe",
-      "duration_ms": 0.542,
+      "duration_ms": 0.774,
       "output": {
         "logical_cpus": 12,
         "pointer_bits": 64,
@@ -149,7 +154,7 @@
     },
     "cybersecurity": {
       "tool_id": "cybersecurity.static_secrets.weak_hash_call_ast_scan",
-      "duration_ms": 3.495,
+      "duration_ms": 7.973,
       "output": {
         "findings": [],
         "clean": true
@@ -157,10 +162,10 @@
     },
     "data_science": {
       "tool_id": "data_science.statistics.iqr_fence_outlier_filter",
-      "duration_ms": 0.669,
+      "duration_ms": 1.263,
       "output": {
-        "lower_fence": 50.0,
-        "upper_fence": 50.0,
+        "lower_fence": 55.0,
+        "upper_fence": 55.0,
         "outlier_indices": [
           1,
           18
@@ -169,7 +174,7 @@
     },
     "design": {
       "tool_id": "design.image_processing.image_histogram_entropy_pil",
-      "duration_ms": 1.769,
+      "duration_ms": 3.718,
       "output": {
         "luminance_entropy_bits": 1.4852,
         "unique_levels": 3
@@ -177,7 +182,7 @@
     },
     "devops": {
       "tool_id": "devops.cicd_observability.dora_metrics_tier_classify",
-      "duration_ms": 0.486,
+      "duration_ms": 1.147,
       "output": {
         "overall_tier": "elite",
         "dimension_tiers": {
@@ -190,7 +195,7 @@
     },
     "documents": {
       "tool_id": "documents.text.reading_level_word_stats",
-      "duration_ms": 0.947,
+      "duration_ms": 0.945,
       "output": {
         "heading_count": 10,
         "code_fence_count": 1,
@@ -200,7 +205,7 @@
     },
     "game_development": {
       "tool_id": "game.world_generation.bresenham_line_of_sight",
-      "duration_ms": 0.445,
+      "duration_ms": 0.748,
       "output": {
         "line_of_sight": true,
         "ray_cells": [
@@ -238,7 +243,7 @@
     },
     "gaming": {
       "tool_id": "gaming.performance_telemetry.vram_frame_budget_split",
-      "duration_ms": 0.473,
+      "duration_ms": 1.11,
       "output": {
         "framebuffer_mb": 94.92,
         "texture_pool_gb": 4.107,
@@ -247,7 +252,7 @@
     },
     "mathematics": {
       "tool_id": "math.linear_algebra.power_iteration_eigen",
-      "duration_ms": 1.294,
+      "duration_ms": 2.576,
       "output": {
         "dominant_eigenvalue": 4.618034,
         "eigenvector": [
@@ -258,7 +263,7 @@
     },
     "multimedia": {
       "tool_id": "multimedia.audio_dsp.dynamic_range_crest_factor",
-      "duration_ms": 12.806,
+      "duration_ms": 46.562,
       "output": {
         "crest_factor_db": 6.114,
         "peak_linear": 0.89896,
@@ -267,7 +272,7 @@
     },
     "productivity": {
       "tool_id": "productivity.writing.markdown_heading_slugs",
-      "duration_ms": 0.789,
+      "duration_ms": 1.273,
       "output": {
         "headings": [
           {
@@ -326,7 +331,7 @@
     },
     "reasoning": {
       "tool_id": "reasoning.search_graphs.kahns_cycle_witness_extract",
-      "duration_ms": 0.402,
+      "duration_ms": 0.539,
       "output": {
         "is_dag": true,
         "cycle_witness": []
@@ -334,7 +339,7 @@
     },
     "research": {
       "tool_id": "research.knowledge.tf_idf_cosine_pairs",
-      "duration_ms": 0.569,
+      "duration_ms": 0.638,
       "output": {
         "similarity_matrix": [
           [
@@ -362,7 +367,7 @@
     },
     "web_development": {
       "tool_id": "web.perf.lcp_ttfb_budget_audit",
-      "duration_ms": 0.427,
+      "duration_ms": 0.826,
       "output": {
         "lcp_ms": 800,
         "rating": "good",

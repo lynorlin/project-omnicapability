@@ -1,0 +1,70 @@
+tool_id: research.knowledge_synthesis.publication_bias_egger_slope
+name: Meta-Analysis Egger Funnel-Plot Asymmetry Regression Intercept
+version: 1.0.0
+category: research
+subcategory: knowledge_synthesis
+description: Fit Egger weighted linear regression of standardized effect (y/SE) against
+  precision (1/SE) testing small-study bias.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Egger et al. (1997) BMJ Funnel Plot Asymmetry Test
+implementation_path: capabilities.research.tools_phase11:publication_bias_egger_slope
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - studies
+  properties:
+    studies:
+      type: array
+      minItems: 3
+      items:
+        type: object
+        required:
+        - effect
+        - se
+output_schema:
+  type: object
+  required:
+  - egger_intercept
+  - slope
+  - asymmetry_flag
+  properties:
+    egger_intercept:
+      type: number
+    slope:
+      type: number
+    asymmetry_flag:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: c8c9e590986bedfae5d6117ee632fc5532f2f8dbc32fc8b52d13cea582985190

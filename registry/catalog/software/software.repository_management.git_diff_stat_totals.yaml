@@ -1,0 +1,68 @@
+tool_id: software.repository_management.git_diff_stat_totals
+name: Git Unified Diff Per-File Insertion & Deletion Churn Analyzer
+version: 1.0.0
+category: software
+subcategory: repository_management
+description: Parse unified git diff text to tally additions, deletions, net line delta,
+  and churn hotspots per file.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Git Unified Diff Patch Accounting
+implementation_path: capabilities.software.tools_phase11:git_diff_stat_totals
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - diff_text
+  properties:
+    diff_text:
+      type: string
+      minLength: 10
+output_schema:
+  type: object
+  required:
+  - files_changed
+  - total_insertions
+  - total_deletions
+  - per_file
+  properties:
+    files_changed:
+      type: integer
+    total_insertions:
+      type: integer
+    total_deletions:
+      type: integer
+    per_file:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 9290e78c19f64369f17cd2319b1708fffab89c1dc23840f650b0f0b73631ba2d

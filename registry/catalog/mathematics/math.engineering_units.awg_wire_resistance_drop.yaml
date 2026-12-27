@@ -1,0 +1,80 @@
+tool_id: math.engineering_units.awg_wire_resistance_drop
+name: DC Copper Conductor Voltage Drop & I^2*R Heat Dissipation
+version: 1.0.0
+category: mathematics
+subcategory: engineering_units
+description: Compute round-trip copper DC resistance, voltage drop %, and I^2R heat
+  loss from conductor mm^2 area and current.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- NEC / IEC Copper Resistivity DC Voltage Drop (1.68e-8 ohm*m)
+implementation_path: capabilities.mathematics.tools_phase11:awg_wire_resistance_drop
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - area_mm2
+  - one_way_meters
+  - current_amps
+  - supply_volts
+  properties:
+    area_mm2:
+      type: number
+      exclusiveMinimum: 0
+    one_way_meters:
+      type: number
+      exclusiveMinimum: 0
+    current_amps:
+      type: number
+      minimum: 0
+    supply_volts:
+      type: number
+      exclusiveMinimum: 0
+output_schema:
+  type: object
+  required:
+  - loop_ohms
+  - voltage_drop_v
+  - voltage_drop_pct
+  - heat_loss_watts
+  properties:
+    loop_ohms:
+      type: number
+    voltage_drop_v:
+      type: number
+    voltage_drop_pct:
+      type: number
+    heat_loss_watts:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 80f9db539417ff30b6701fc5359920e32d41cd3e46784f09a89d25c68eaf9304

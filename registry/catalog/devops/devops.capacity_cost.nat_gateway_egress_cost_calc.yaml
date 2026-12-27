@@ -1,0 +1,77 @@
+tool_id: devops.capacity_cost.nat_gateway_egress_cost_calc
+name: Cloud NAT Gateway Fixed-Hourly + Per-GB Transfer Cost Estimator
+version: 1.0.0
+category: devops
+subcategory: capacity_cost
+description: Calculate monthly NAT Gateway expenditure combining multi-AZ hourly fees
+  and per-GB data processing transfer.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Cloud FinOps VPC NAT vs Gateway Endpoint Modeling
+implementation_path: capabilities.devops.tools_phase11:nat_gateway_egress_cost_calc
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - az_count
+  - monthly_gb
+  - hourly_usd
+  - per_gb_usd
+  properties:
+    az_count:
+      type: integer
+      minimum: 1
+    monthly_gb:
+      type: number
+      minimum: 0
+    hourly_usd:
+      type: number
+      minimum: 0
+    per_gb_usd:
+      type: number
+      minimum: 0
+output_schema:
+  type: object
+  required:
+  - fixed_monthly_usd
+  - transfer_monthly_usd
+  - total_monthly_usd
+  properties:
+    fixed_monthly_usd:
+      type: number
+    transfer_monthly_usd:
+      type: number
+    total_monthly_usd:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: f2350a3ed3f12bb3bf19a34a53ae2d6c9d3af5702d370b84beb6a96e057f4633

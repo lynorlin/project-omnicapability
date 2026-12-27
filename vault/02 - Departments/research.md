@@ -2,8 +2,8 @@
 department_id: research
 title: "Research and Education"
 target_tools: 2500
-registered_tools: 50
-verified_tools: 50
+registered_tools: 55
+verified_tools: 55
 tags: [department, research]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, research]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 2,500
-- **Currently Registered:** 50
-- **Verified Countable:** 50
+- **Currently Registered:** 55
+- **Verified Countable:** 55
 - **Module Directory:** `capabilities/research`
 
 ## Taxonomy Subcategories & Families
@@ -40,6 +40,8 @@ Families: `entity_cooccurrence`, `extractive_summary`, `glossary_builder`
 - **`research.citations.doi_validate`** (VERIFIED, `local_free`) — DOI Syntax Validator & Parser: Validate Digital Object Identifier (DOI) syntax and extract registrant prefix and suffix.
 - **`research.citations.ris_to_bibtex_convert`** (VERIFIED, `local_free`) — RIS Reference File to BibTeX Entry Transcoder: Parse RIS bibliography text (TY/TI/AU/PY/DO tags) cleanly into standard BibTeX @article entries.
 - **`research.citations_literature.apa_in_text_cite_format`** (VERIFIED, `local_free`) — APA 7th Edition Author-Year In-Text Citation Formatter: Format 1, 2, or 3+ authors into compliant APA 7th parenthetical and narrative citations.
+- **`research.citations_literature.arxiv_id_parse_normalize`** (VERIFIED, `local_free`) — arXiv Identifier Validator, Date Decoder & Canonical Abs URL: Validate modern (YYMM.NNNNN[vN]) and legacy (archive/YYMMNNN) arXiv IDs and return canonical HTTPS URL.
+- **`research.citations_literature.bibtex_author_initials_norm`** (VERIFIED, `local_free`) — BibTeX Multi-Author String to 'Surname, Initials.' Normalizer: Split BibTeX 'and'-delimited author strings handling both 'First Last' and 'Last, First' formats into canonical initials.
 - **`research.citations_literature.bibtex_required_fields_lint`** (VERIFIED, `local_free`) — BibTeX @article/@inproceedings/@book Required-Field Auditor: Audit parsed BibTeX entry metadata verifying standard required fields (title/author/year + journal|booktitle|publisher).
 - **`research.citations_literature.doi_prefix_url_normalize`** (VERIFIED, `local_free`) — DOI URI Prefix Normalizer & Registrant Syntax Verifier: Validate DOI handle prefixes (10.<registrant>/suffix) and canonicalize bare/dx.doi.org URLs to https://doi.org/.
 - **`research.citations_literature.isbn_ten_thirteen_validate`** (VERIFIED, `local_free`) — ISBN-10 & ISBN-13 Checksum Validator & Converter: Validate ISBN-10 (mod 11) and ISBN-13 (mod 10) bibliographic identifiers and convert valid ISBN-10 to ISBN-13.
@@ -55,7 +57,9 @@ Families: `entity_cooccurrence`, `extractive_summary`, `glossary_builder`
 - **`research.knowledge.tf_idf_cosine_pairs`** (VERIFIED, `local_free`) — Pairwise Abstract TF-IDF Document Similarity Matrix: Vectorize research abstracts with smooth IDF weights and return pairwise cosine similarity matrix & top matching pair.
 - **`research.knowledge_synthesis.bm25_passage_rank`** (VERIFIED, `local_free`) — Okapi BM25 Local Corpus Passage Relevance Ranker: Score and rank research passages against query keywords using exact Okapi BM25 (k1=1.5, b=0.75).
 - **`research.knowledge_synthesis.cohens_d_two_sample`** (VERIFIED, `local_free`) — Two-Sample Pooled Cohen's d & Hedges' g Effect Size Calculator: Compute pooled standard deviation, Cohen's d, Hedges' g small-sample bias correction, and qualitative magnitude.
+- **`research.knowledge_synthesis.fixed_effect_meta_analysis`** (VERIFIED, `local_free`) — Inverse-Variance Fixed-Effect Meta-Analysis & I^2 Heterogeneity: Compute inverse-variance pooled effect size, 95% CI, Cochran's Q, and I-squared heterogeneity percentage.
 - **`research.knowledge_synthesis.jaccard_keyword_cluster`** (VERIFIED, `local_free`) — Single-Linkage Jaccard Keyword Topic Paper Clusterer: Group research records into connected topic clusters whenever keyword Jaccard similarity >= min_similarity.
+- **`research.knowledge_synthesis.publication_bias_egger_slope`** (VERIFIED, `local_free`) — Meta-Analysis Egger Funnel-Plot Asymmetry Regression Intercept: Fit Egger weighted linear regression of standardized effect (y/SE) against precision (1/SE) testing small-study bias.
 - **`research.learning.curriculum_topo_order`** (VERIFIED, `local_free`) — Curriculum Prerequisite Topological Sequencer: Sequence learning modules into valid study levels respecting prerequisite dependencies and flagging cycles.
 - **`research.learning.distractor_discrimination`** (VERIFIED, `local_free`) — Assessment Question Item Difficulty & Distractor Auditor: Compute psychometric p-value difficulty index and flag non-functioning zero-selection quiz distractors.
 - **`research.learning.f1_rubric_precision_recall`** (VERIFIED, `local_free`) — Exact Label-Set Micro/Macro Precision, Recall & F1 Grader: Compute exact set-based micro Precision, Recall, F1, and Jaccard overlap between predicted tags and gold answers.
@@ -66,6 +70,7 @@ Families: `entity_cooccurrence`, `extractive_summary`, `glossary_builder`
 - **`research.learning_pedagogy.cloze_flashcard_blank_gen`** (VERIFIED, `local_free`) — Highlighted ==Answer== Markdown Cloze Flashcard Generator: Convert study notes containing ==term== highlights into active-recall cloze prompt/answer flashcard pairs.
 - **`research.learning_pedagogy.concept_prereq_readiness`** (VERIFIED, `local_free`) — Curriculum Concept Prerequisite Graph & Readiness Selector: Identify next learnable concepts whose prerequisites are all mastered from a prerequisite map.
 - **`research.learning_pedagogy.cronbach_alpha_reliability`** (VERIFIED, `local_free`) — Psychometric Survey Cronbach's Alpha Internal Consistency: Compute Cronbach's alpha reliability across respondents x assessment items matrix cleanly via NumPy.
+- **`research.learning_pedagogy.flesch_grade_vocabulary_gap`** (VERIFIED, `local_free`) — Academic Passage Long-Word Glossary Candidate Extractor: Identify technical/polysyllabic terms >= 9 chars outside common stopwords needing learner glossary definitions.
 - **`research.learning_pedagogy.sm2_interval_step_batch`** (VERIFIED, `local_free`) — SuperMemo SM-2 Batch Spaced-Repetition Scheduler: Compute next review intervals (days) and updated ease factors across multiple flashcard quality scores (0-5).
 - **`research.literature.contradiction_numeric`** (VERIFIED, `local_free`) — Numeric Fact Contradiction Detector: Detect conflicting numeric claims for the same subject/metric across sourced findings beyond a relative tolerance.
 - **`research.review.prisma_count`** (VERIFIED, `local_free`) — PRISMA Systematic Review Flow Counter: Compute PRISMA screening attrition percentages from database identification through final synthesis inclusion.

@@ -1,0 +1,69 @@
+tool_id: gaming.performance_telemetry.ram_dual_channel_bandwidth_calc
+name: System DRAM Single/Dual/Quad Channel Peak GB/s Calculator
+version: 1.0.0
+category: gaming
+subcategory: performance_telemetry
+description: Compute theoretical memory bandwidth (GB/s) from DDR MT/s speed, channel
+  count, and per-channel bus width.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- JEDEC DDR4/DDR5 Memory Channel Bandwidth Formula
+implementation_path: capabilities.gaming.tools_phase11:ram_dual_channel_bandwidth_calc
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - mt_per_sec
+  - channels
+  properties:
+    mt_per_sec:
+      type: number
+      minimum: 800
+    channels:
+      type: integer
+      minimum: 1
+      maximum: 12
+    bus_bits_per_channel:
+      type: integer
+      enum:
+      - 64
+      - 32
+output_schema:
+  type: object
+  required:
+  - theoretical_gb_per_sec
+  properties:
+    theoretical_gb_per_sec:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 0f29e7ced52333ea87288138cde27a1b08320d4bf98b2f98b79ee38848d2a2bf

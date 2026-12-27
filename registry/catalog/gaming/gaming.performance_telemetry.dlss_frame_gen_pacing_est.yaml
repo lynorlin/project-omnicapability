@@ -1,0 +1,72 @@
+tool_id: gaming.performance_telemetry.dlss_frame_gen_pacing_est
+name: Interpolated Frame-Generation Perceived FPS vs Base Latency Model
+version: 1.0.0
+category: gaming
+subcategory: performance_telemetry
+description: Compute interpolated display FPS vs base render FPS and latency floor
+  warning threshold (<40 base FPS).
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Optical Flow Frame Interpolation Base-Rate Tradeoff
+implementation_path: capabilities.gaming.tools_phase11:dlss_frame_gen_pacing_est
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - base_fps
+  - multiplier
+  properties:
+    base_fps:
+      type: number
+      exclusiveMinimum: 0
+    multiplier:
+      type: integer
+      enum:
+      - 2
+      - 3
+      - 4
+output_schema:
+  type: object
+  required:
+  - presented_fps
+  - base_frame_ms
+  - responsive_base_ok
+  properties:
+    presented_fps:
+      type: number
+    base_frame_ms:
+      type: number
+    responsive_base_ok:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: d2cb9f647803270e371dca8c0ca2cd4981e0711748c4220e195124461b43ece7

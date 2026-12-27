@@ -1,0 +1,65 @@
+tool_id: documents.markdown_html_text.markdown_link_reference_audit
+name: Markdown Reference-Style Link [label][ref] Definition Auditor
+version: 1.0.0
+category: documents
+subcategory: markdown_html_text
+description: 'Audit CommonMark reference links [label][ref] against [ref]: url definitions
+  for missing or unused refs.'
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- CommonMark Link Reference Definitions
+implementation_path: capabilities.documents.tools_phase11:markdown_link_reference_audit
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - markdown
+  properties:
+    markdown:
+      type: string
+      minLength: 5
+output_schema:
+  type: object
+  required:
+  - missing_definitions
+  - unused_definitions
+  - clean
+  properties:
+    missing_definitions:
+      type: array
+    unused_definitions:
+      type: array
+    clean:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 98bab8fb396c2eb69da337d6caced4a8e2a7f3e889fb1cc8af387fe7370df3b6

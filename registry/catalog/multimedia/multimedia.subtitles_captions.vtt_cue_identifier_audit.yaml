@@ -1,0 +1,68 @@
+tool_id: multimedia.subtitles_captions.vtt_cue_identifier_audit
+name: WebVTT Header, Dot-Timestamp & Duplicate Cue ID Auditor
+version: 1.0.0
+category: multimedia
+subcategory: subtitles_captions
+description: Validate WebVTT signature header, dot-millisecond cue formatting, and
+  unique optional cue identifiers.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- W3C WebVTT The Web Video Text Tracks Format
+implementation_path: capabilities.multimedia.tools_phase11:vtt_cue_identifier_audit
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - vtt_text
+  properties:
+    vtt_text:
+      type: string
+      minLength: 6
+output_schema:
+  type: object
+  required:
+  - has_webvtt_header
+  - cue_timestamp_count
+  - issues
+  - valid
+  properties:
+    has_webvtt_header:
+      type: boolean
+    cue_timestamp_count:
+      type: integer
+    issues:
+      type: array
+    valid:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 6e47a12fae053adadb780cb943f6101f295e5f9b4ed04ab51da4701fe62b76e2

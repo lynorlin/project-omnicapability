@@ -1,0 +1,70 @@
+tool_id: computer.system_inspection.cpu_cache_line_pad_calc
+name: 64-Byte CPU L1 Cache Line Alignment & False-Sharing Pad Solver
+version: 1.0.0
+category: computer
+subcategory: system_inspection
+description: Compute stride alignment padding to fit a struct cleanly inside 64B cache
+  lines avoiding multi-core false sharing.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- x86/ARM64 64-Byte L1 Cache Line Alignment
+implementation_path: capabilities.computer.tools_phase11:cpu_cache_line_pad_calc
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - struct_bytes
+  properties:
+    struct_bytes:
+      type: integer
+      minimum: 1
+    cache_line_bytes:
+      type: integer
+      enum:
+      - 64
+      - 128
+output_schema:
+  type: object
+  required:
+  - aligned_stride_bytes
+  - pad_bytes
+  - lines_per_element
+  properties:
+    aligned_stride_bytes:
+      type: integer
+    pad_bytes:
+      type: integer
+    lines_per_element:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: d20dc3b2c4974e4ea4065c99055f74ef830c1c538c75b0d709e09a34120d7c0c

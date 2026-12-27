@@ -159,18 +159,32 @@ def validate_json_schema(data: Any, schema: dict[str, Any], path: str = "$") -> 
             errors.append(f"{path}: {data} > maximum {schema['maximum']}")
         if "exclusiveMinimum" in schema and data <= schema["exclusiveMinimum"]:
             errors.append(f"{path}: {data} <= exclusiveMinimum {schema['exclusiveMinimum']}")
+        if "exclusiveMaximum" in schema and data >= schema["exclusiveMaximum"]:
+            errors.append(f"{path}: {data} >= exclusiveMaximum {schema['exclusiveMaximum']}")
 
     if isinstance(data, list):
         if "minItems" in schema and len(data) < schema["minItems"]:
             errors.append(f"{path}: array length {len(data)} < minItems {schema['minItems']}")
         if "maxItems" in schema and len(data) > schema["maxItems"]:
             errors.append(f"{path}: array length {len(data)} > maxItems {schema['maxItems']}")
+        if schema.get("uniqueItems"):
+            seen_serialized: set[str] = set()
+            for item in data:
+                sig = repr(item)
+                if sig in seen_serialized:
+                    errors.append(f"{path}: duplicate item in uniqueItems array")
+                    break
+                seen_serialized.add(sig)
         item_schema = schema.get("items")
         if isinstance(item_schema, dict):
             for idx, item in enumerate(data):
                 errors.extend(validate_json_schema(item, item_schema, f"{path}[{idx}]"))
 
     if isinstance(data, dict):
+        if "minProperties" in schema and len(data) < schema["minProperties"]:
+            errors.append(f"{path}: object properties {len(data)} < minProperties {schema['minProperties']}")
+        if "maxProperties" in schema and len(data) > schema["maxProperties"]:
+            errors.append(f"{path}: object properties {len(data)} > maxProperties {schema['maxProperties']}")
         props = schema.get("properties", {})
         for req_key in schema.get("required", []):
             if req_key not in data:

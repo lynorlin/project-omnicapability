@@ -1,0 +1,73 @@
+tool_id: research.knowledge_synthesis.fixed_effect_meta_analysis
+name: Inverse-Variance Fixed-Effect Meta-Analysis & I^2 Heterogeneity
+version: 1.0.0
+category: research
+subcategory: knowledge_synthesis
+description: Compute inverse-variance pooled effect size, 95% CI, Cochran's Q, and
+  I-squared heterogeneity percentage.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Borenstein et al. Fixed-Effect Inverse-Variance Meta-Analysis
+implementation_path: capabilities.research.tools_phase11:fixed_effect_meta_analysis
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - studies
+  properties:
+    studies:
+      type: array
+      minItems: 2
+      items:
+        type: object
+        required:
+        - effect
+        - se
+output_schema:
+  type: object
+  required:
+  - pooled_effect
+  - ci95_low
+  - ci95_high
+  - i_squared_pct
+  properties:
+    pooled_effect:
+      type: number
+    ci95_low:
+      type: number
+    ci95_high:
+      type: number
+    i_squared_pct:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 1c1de23a01d9f7e6147d28ca55f1043370c33f56dc5f317fcad4cfee519eace7
