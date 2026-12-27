@@ -1,0 +1,73 @@
+tool_id: research.stats.power_sample_size
+name: Statistical Power Two-Sample Sample Size Estimator
+version: 1.0.0
+category: research
+subcategory: research_eval
+description: Estimate required participants per arm for balanced two-group study given
+  effect size d, alpha, and target power.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Cohen Statistical Power Analysis Normal Approximation
+implementation_path: capabilities.research.tools_phase4:power_sample_size
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - effect_size_d
+  - alpha
+  - power
+  properties:
+    effect_size_d:
+      type: number
+      minimum: 0.05
+    alpha:
+      type: number
+      minimum: 0.001
+      maximum: 0.2
+    power:
+      type: number
+      minimum: 0.5
+      maximum: 0.999
+output_schema:
+  type: object
+  required:
+  - n_per_group
+  - total_sample_size
+  properties:
+    n_per_group:
+      type: integer
+    total_sample_size:
+      type: integer
+dependencies:
+- scipy
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 750ad89989c1fbb8368979aa43862b8164bc3b344e3e829454175382bf913bdf

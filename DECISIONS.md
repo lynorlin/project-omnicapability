@@ -47,3 +47,9 @@
 - **Context:** Scaling toward 1,000–50,000 tools requires unified multi-step orchestration, model hardware-aware routing with structured output validation, modular bundle distribution, automated taxonomy gap/maintenance sweeps, and end-to-end self-hosting verification.
 - **Decision:** Integrate `TaskPlanner`, `WorkflowEngine`, and `ReviewCoordinator` inside `CognitiveOrchestrator`; add streaming/structured/fallback execution to `ModelGateway`; add `BundleManager` (`packages/manager.py`); add Stage A gap discovery and Stage G maintenance sweeps to `ToolFactory`; and validate the full 18-layer stack by building `showcase/` via `examples/create_release_showcase.py`.
 - **Consequences:** All architectural layers from Phases 0–7 (discovery, runtime, planning, workflows, memory, factory, maintenance, MCP, gateway, CI) operate cohesively on real workloads while maintaining zero fake verified tools (`437` verified / `50,000` long-term roadmap target).
+
+## ADR-009 — GraphQL SDL Connector Compilation, OpenTelemetry Tracing & 500+ Verified Capability Floor
+- **Status:** Accepted
+- **Context:** Phase 4–7 completeness required GraphQL schema compilation alongside OpenAPI, distributed tracing spans via OpenTelemetry, Workbench API exposure for bundles/planning/factory sweeps, and raising every department to a uniform verified capability floor (>=25 per department).
+- **Decision:** Implement `integrations/graphql/importer.py`, integrate `opentelemetry-api` span recording into `TelemetryStore`, expose `/api/bundles`, `/api/plan`, `/api/factory/*` routes, achieve 100% `synthesizable_negative_coverage` in `ToolFactory`, and expand all 20 departments to >=25 verified capabilities (`502` total).
+- **Consequences:** Full architectural parity across all protocol layers and >=25 tested tools in every department without relaxing verification or security standards.

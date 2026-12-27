@@ -1,0 +1,73 @@
+tool_id: math.linalg.cholesky_spd_check
+name: Cholesky Symmetric Positive-Definite & Log-Det Analyzer
+version: 1.0.0
+category: mathematics
+subcategory: linear_algebra
+description: Test matrix symmetry and attempt Cholesky decomposition L @ L.T via NumPy,
+  returning log-determinant when SPD.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Golub & Van Loan Cholesky Factorization
+implementation_path: capabilities.mathematics.tools_phase4:cholesky_spd_check
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - matrix
+  properties:
+    matrix:
+      type: array
+      minItems: 1
+      items:
+        type: array
+        minItems: 1
+        items:
+          type: number
+output_schema:
+  type: object
+  required:
+  - is_spd
+  - symmetric
+  - log_det
+  properties:
+    is_spd:
+      type: boolean
+    symmetric:
+      type: boolean
+    log_det:
+      type:
+      - number
+      - 'null'
+dependencies:
+- numpy
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: f425ee9243c6fe8b51078b16581b00176b26770d75b15f344902a8cf06be953b

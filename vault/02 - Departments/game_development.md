@@ -2,8 +2,8 @@
 department_id: game_development
 title: "Game Development"
 target_tools: 4000
-registered_tools: 22
-verified_tools: 22
+registered_tools: 25
+verified_tools: 25
 tags: [department, game_development]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, game_development]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 4,000
-- **Currently Registered:** 22
-- **Verified Countable:** 22
+- **Currently Registered:** 25
+- **Verified Countable:** 25
 - **Module Directory:** `capabilities/game_development`
 
 ## Taxonomy Subcategories & Families
@@ -44,10 +44,12 @@ Families: `luau_static_check`, `rojo_project_scaffold`, `remote_event_security`,
 - **`game.assets.lod_triangle_budget`** (VERIFIED, `local_free`) — 3D Mesh LOD0-LOD3 Triangle Reduction Planner: Compute geometric LOD triangle decimation targets and camera switch thresholds for real-time 3D engines.
 - **`game.assets.obj_mesh_analyze`** (VERIFIED, `local_free`) — Wavefront OBJ Mesh Geometry Analyzer: Parse Wavefront .obj content to count vertices, faces, triangles, UVs, normals, and compute the axis-aligned bounding box.
 - **`game.economy.sink_source_sim`** (VERIFIED, `local_free`) — Game Economy Faucet-Sink Simulator: Simulate currency supply over days given daily faucets, proportional sinks, and active player count.
+- **`game.gameplay.cooldown_dps_calc`** (VERIFIED, `local_free`) — Ability Rotation Burst & Sustained DPS Simulator: Compute sustained DPS, mana-per-second drain, and sustainable rotation window from skill damage, cast time, cooldown, and resource regen.
 - **`game.gameplay.damage_mitigation_calc`** (VERIFIED, `local_free`) — Combat Armor Mitigation & Effective HP Calculator: Compute hyperbolic armor damage multiplier, effective health pool (EHP), and net damage after shields.
 - **`game.gameplay.dialogue_tree_validate`** (VERIFIED, `local_free`) — Branching Dialogue Graph Validator: Audit a game dialogue graph from a start node for broken choice targets and unreachable orphan nodes.
 - **`game.gameplay.loot_drop_sim`** (VERIFIED, `local_free`) — Loot Table Drop & Pity Simulator: Simulate weighted loot table rolls over N trials to validate empirical drop rates and rarity balance.
 - **`game.gameplay.xp_progression_curve`** (VERIFIED, `local_free`) — RPG XP & Level Progression Curve Generator: Generate level-by-level XP requirements and cumulative totals using polynomial or exponential RPG scaling.
+- **`game.math.bezier_cubic_sample`** (VERIFIED, `local_free`) — Cubic Bezier Spline & Tangent Trajectory Sampler: Evaluate cubic Bezier 2D control points across N uniform parametric samples and estimate arc length.
 - **`game.math.quaternion_slerp`** (VERIFIED, `local_free`) — 3D Rotation Quaternion SLERP Interpolator: Compute shortest-path Spherical Linear Interpolation (SLERP) between two unit [x, y, z, w] quaternions.
 - **`game.physics.aabb_overlap_3d`** (VERIFIED, `local_free`) — 3D AABB Collision & Penetration Analyzer: Test overlap between two 3D Axis-Aligned Bounding Boxes (min/max XYZ) and compute intersection volume.
 - **`game.physics.ray_sphere_intersect`** (VERIFIED, `local_free`) — 3D Ray-Sphere Hit & Distance Calculator: Compute exact ray-sphere intersection distance and hit point for game raycasting and hitboxes.
@@ -62,4 +64,5 @@ Families: `luau_static_check`, `rojo_project_scaffold`, `remote_event_security`,
 - **`game.world.cellular_cave`** (VERIFIED, `local_free`) — Cellular Automata Procedural Cave Generator: Generate organic 2D caverns using 4-5 cellular automata smoothing and report open tile ratio and connected region count.
 - **`game.world.dungeon_bsp`** (VERIFIED, `local_free`) — BSP Procedural Dungeon Generator: Generate connected non-overlapping rooms and L-shaped corridors using Binary Space Partitioning.
 - **`game.world.poisson_disc_sample`** (VERIFIED, `local_free`) — 2D Blue-Noise Prop & Foliage Scatter Generator: Generate non-overlapping deterministic 2D Poisson-disc scatter coordinates for trees, rocks, and props.
+- **`game.world.quadtree_bounds_pack`** (VERIFIED, `local_free`) — 2D Spatial Entity Quadtree Quadrant Partitioner: Bucket 2D world entities into NW/NE/SW/SE quadrants around a spatial midpoint for broadphase culling.
 - **`game.world.terrain_heightmap`** (VERIFIED, `local_free`) — Multi-Octave Terrain Heightmap Generator: Generate a deterministic 2D multi-octave smoothed value-noise terrain heightmap normalized to [0, 1].

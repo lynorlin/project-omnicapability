@@ -2,8 +2,8 @@
 department_id: web_development
 title: "Website Development"
 target_tools: 3500
-registered_tools: 22
-verified_tools: 22
+registered_tools: 25
+verified_tools: 25
 tags: [department, web_development]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, web_development]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 3,500
-- **Currently Registered:** 22
-- **Verified Countable:** 22
+- **Currently Registered:** 25
+- **Verified Countable:** 25
 - **Module Directory:** `capabilities/web_development`
 
 ## Taxonomy Subcategories & Families
@@ -43,11 +43,14 @@ Families: `sitemap_gen`, `json_ld_gen`, `robots_txt_check`, `bundle_budget`, `me
 - **`web.frontend.css_token_compile`** (VERIFIED, `local_free`) — Design Token to CSS Variable Compiler: Compile a nested design token dictionary into clean :root CSS custom properties.
 - **`web.frontend.html_a11y_audit`** (VERIFIED, `local_free`) — HTML Accessibility (WCAG) Auditor: Audit HTML markup for missing html[lang], missing img[alt], unlabelled inputs, and skipped heading hierarchy.
 - **`web.frontend.html_landmarks_check`** (VERIFIED, `local_free`) — HTML5 Semantic Landmarks Auditor: Check HTML documents for core semantic landmarks (<header>, <nav>, <main>, <footer>) for screen-reader navigation.
+- **`web.frontend.responsive_srcset_build`** (VERIFIED, `local_free`) — Responsive HTML Image srcset & sizes Markup Builder: Generate responsive <img srcset='...' sizes='...'> HTML markup cleanly from width breakpoints.
 - **`web.perf.asset_bundle_budget`** (VERIFIED, `local_free`) — Frontend JS/CSS/Media Asset Budget Checker: Audit frontend asset sizes in KB by type (js, css, image, font) against strict web performance budgets.
 - **`web.security.cors_preflight_eval`** (VERIFIED, `local_free`) — CORS Preflight Origin & Credentials Simulator: Evaluate whether a CORS policy permits an incoming Origin + HTTP method safely without wildcard+credentials bugs.
+- **`web.security.csrf_samesite_audit`** (VERIFIED, `local_free`) — Session Cookie SameSite & CSRF Token Posture Auditor: Audit session cookie flags (SameSite, HttpOnly, Secure) and CSRF synchronizer token flags against OWASP rules.
 - **`web.seo.hreflang_matrix_audit`** (VERIFIED, `local_free`) — Multilingual Hreflang Reciprocity Validator: Check URL-to-hreflang link mappings for x-default fallback and reciprocal bi-directional confirmations.
 - **`web.seo.json_ld_generate`** (VERIFIED, `local_free`) — Schema.org JSON-LD Structured Data Generator: Generate valid Schema.org JSON-LD metadata blocks for SoftwareApplication, Article, or Organization.
 - **`web.seo.meta_audit`** (VERIFIED, `local_free`) — HTML Head SEO Metadata Auditor: Check title length, meta description presence/length, canonical link, and viewport meta tag in HTML.
+- **`web.seo.open_graph_validate`** (VERIFIED, `local_free`) — HTML OpenGraph & Social Meta Tag Auditor: Extract and validate OpenGraph meta tags (og:title, og:description, og:image, og:type) from HTML via lxml.
 - **`web.seo.robots_txt_audit`** (VERIFIED, `local_free`) — robots.txt Directive Parser & Path Tester: Parse robots.txt User-agent, Allow, Disallow, and Sitemap rules and evaluate whether a URL path is crawlable.
 - **`web.seo.sitemap_xml_generate`** (VERIFIED, `local_free`) — XML Sitemap Generator: Generate an XML sitemap conforming to sitemaps.org protocol from a list of URL entries.
 - **`web.seo.url_canonicalize`** (VERIFIED, `local_free`) — SEO URL Query Canonicalizer: Normalize URLs by lowercasing scheme/host, stripping tracking params (utm_*, fbclid, gclid), and sorting query params.

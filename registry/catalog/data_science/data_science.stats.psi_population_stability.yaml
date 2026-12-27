@@ -1,0 +1,72 @@
+tool_id: data_science.stats.psi_population_stability
+name: Population Stability Index (PSI) Feature Drift Calculator
+version: 1.0.0
+category: data_science
+subcategory: statistics
+description: Compute Population Stability Index (PSI) across aligned baseline vs current
+  bin counts to classify drift severity.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Credit Scoring / ML Monitoring PSI Formula
+implementation_path: capabilities.data_science.tools_phase4:psi_population_stability
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - baseline_counts
+  - current_counts
+  properties:
+    baseline_counts:
+      type: array
+      minItems: 2
+      items:
+        type: number
+        minimum: 0
+    current_counts:
+      type: array
+      minItems: 2
+      items:
+        type: number
+        minimum: 0
+output_schema:
+  type: object
+  required:
+  - psi
+  - severity
+  properties:
+    psi:
+      type: number
+    severity:
+      type: string
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 0e71a11a7cde110457292586a5ced2dbe93a29be42c601c81fd8ac20792b027a

@@ -1,68 +1,68 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-27T09:55:03.605614+00:00",
+  "generated_at": "2026-12-27T10:03:15.640175+00:00",
   "summary": {
-    "total_registered": 440,
-    "verified_countable": 439,
+    "total_registered": 503,
+    "verified_countable": 502,
     "target_total": 50000,
-    "completion_percent": 0.878,
+    "completion_percent": 1.004,
     "by_implementation_status": {
       "implemented": 1,
-      "verified": 439
+      "verified": 502
     },
     "by_verification_status": {
       "unverified": 1,
-      "verified": 439
+      "verified": 502
     },
     "by_department": {
-      "agents": 22,
-      "ai_ml": 23,
-      "automation": 22,
-      "business": 21,
-      "communication": 22,
-      "computer": 22,
-      "cybersecurity": 21,
-      "data_science": 22,
-      "design": 22,
-      "devops": 21,
-      "documents": 22,
-      "game_development": 22,
-      "gaming": 22,
-      "mathematics": 22,
-      "multimedia": 22,
-      "productivity": 22,
-      "reasoning": 22,
-      "research": 22,
-      "software": 24,
-      "web_development": 22
+      "agents": 25,
+      "ai_ml": 26,
+      "automation": 25,
+      "business": 25,
+      "communication": 25,
+      "computer": 26,
+      "cybersecurity": 25,
+      "data_science": 25,
+      "design": 25,
+      "devops": 25,
+      "documents": 25,
+      "game_development": 25,
+      "gaming": 25,
+      "mathematics": 25,
+      "multimedia": 25,
+      "productivity": 25,
+      "reasoning": 25,
+      "research": 25,
+      "software": 26,
+      "web_development": 25
     },
     "by_department_verified": {
-      "agents": 22,
-      "ai_ml": 23,
-      "automation": 22,
-      "business": 21,
-      "communication": 22,
-      "computer": 21,
-      "cybersecurity": 21,
-      "data_science": 22,
-      "design": 22,
-      "devops": 21,
-      "documents": 22,
-      "game_development": 22,
-      "gaming": 22,
-      "mathematics": 22,
-      "multimedia": 22,
-      "productivity": 22,
-      "reasoning": 22,
-      "research": 22,
-      "software": 24,
-      "web_development": 22
+      "agents": 25,
+      "ai_ml": 26,
+      "automation": 25,
+      "business": 25,
+      "communication": 25,
+      "computer": 25,
+      "cybersecurity": 25,
+      "data_science": 25,
+      "design": 25,
+      "devops": 25,
+      "documents": 25,
+      "game_development": 25,
+      "gaming": 25,
+      "mathematics": 25,
+      "multimedia": 25,
+      "productivity": 25,
+      "reasoning": 25,
+      "research": 25,
+      "software": 26,
+      "web_development": 25
     },
     "by_cost_classification": {
-      "local_free": 440
+      "local_free": 503
     },
     "by_capability_type": {
-      "native": 440
+      "native": 503
     },
     "duplicates_rejected": 0
   },
@@ -363,6 +363,98 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "29f0d55dfb3a9f1bcfefbb679a4a23c091dd0400c5f3e82d62e997aecba95aad"
+    },
+    {
+      "tool_id": "agents.eval.trajectory_efficiency",
+      "name": "Agent Execution Trajectory Step & Error Efficiency Scorer",
+      "version": "1.0.0",
+      "category": "agents",
+      "subcategory": "agent_reasoning",
+      "description": "Score completed agent tool-call trace against optimal step count, penalizing retries and failed calls.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "AgentBench / SWE-Agent Trajectory Efficiency Metrics"
+      ],
+      "implementation_path": "capabilities.agents.tools_phase4:trajectory_efficiency",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "step_statuses",
+          "optimal_steps"
+        ],
+        "properties": {
+          "step_statuses": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "optimal_steps": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "step_overhead_ratio",
+          "error_rate",
+          "efficiency_score"
+        ],
+        "properties": {
+          "step_overhead_ratio": {
+            "type": "number"
+          },
+          "error_rate": {
+            "type": "number"
+          },
+          "efficiency_score": {
+            "type": "number"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "432f24a54797d1e5bed36ae8af3ec81a44d497cb674a251924338c8b47223329"
     },
     {
       "tool_id": "agents.execution.call_validate",
@@ -834,6 +926,103 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "143ce3885d1eed846fddd708631b038e67bf56fd365c43c682b9aaf904570337"
+    },
+    {
+      "tool_id": "agents.memory.salience_evict",
+      "name": "Salience-Weighted Working Memory LRU Evictor",
+      "version": "1.0.0",
+      "category": "agents",
+      "subcategory": "agent_memory_exec",
+      "description": "Retain top-K agent working memory records under a token budget by priority/salience weight and recency.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Salience-Aware Agent Working Memory Management"
+      ],
+      "implementation_path": "capabilities.agents.tools_phase4:salience_evict",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "items",
+          "token_budget"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "tokens",
+                "salience"
+              ]
+            }
+          },
+          "token_budget": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "kept_ids",
+          "evicted_ids",
+          "used_tokens"
+        ],
+        "properties": {
+          "kept_ids": {
+            "type": "array"
+          },
+          "evicted_ids": {
+            "type": "array"
+          },
+          "used_tokens": {
+            "type": "integer"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "c542a3897e8c6ca0e0a46715ac1a56c36f360cad10d1811ffd0c3f7a3ae2174f"
     },
     {
       "tool_id": "agents.memory.watermark_check",
@@ -1719,6 +1908,102 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "83192e7ea144072f410abff1504a47571c40384919b3a5d73332b18e1194096a"
+    },
+    {
+      "tool_id": "agents.routing.fallback_chain_select",
+      "name": "SLA & Cost-Constrained Tool Fallback Chain Builder",
+      "version": "1.0.0",
+      "category": "agents",
+      "subcategory": "agent_collaboration",
+      "description": "Filter candidate agent tools by local_free preference and latency budget, returning an ordered fallback chain.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Graceful Degradation Tool Fallback Routing"
+      ],
+      "implementation_path": "capabilities.agents.tools_phase4:fallback_chain_select",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "candidates",
+          "max_latency_ms"
+        ],
+        "properties": {
+          "candidates": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "tool_id",
+                "latency_ms",
+                "local_free"
+              ]
+            }
+          },
+          "max_latency_ms": {
+            "type": "number",
+            "minimum": 1
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "ordered_chain",
+          "excluded_count"
+        ],
+        "properties": {
+          "ordered_chain": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "excluded_count": {
+            "type": "integer"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "873fabed82c6628e3d126324f13ca4f200cc8d81ec765aa9f60b87816868743c"
     },
     {
       "tool_id": "agents.routing.schema_compat",
@@ -2824,6 +3109,98 @@
       "capability_fingerprint": "37bbcc20ba923976656c79c8f4f2c811d640fb1d84a1523e7fd4e01194988dba"
     },
     {
+      "tool_id": "ai_ml.data.token_length_percentiles",
+      "name": "Prompt/Sequence Length Quantiles & Truncation Auditor",
+      "version": "1.0.0",
+      "category": "ai_ml",
+      "subcategory": "data_engineering",
+      "description": "Measure P50, P90, P99 estimated token counts and truncation percentage against a target max_seq_len.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "LLM Context Sequence Length Profiling"
+      ],
+      "implementation_path": "capabilities.ai_ml.tools_phase4:token_length_percentiles",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "texts",
+          "max_seq_len"
+        ],
+        "properties": {
+          "texts": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "string"
+            }
+          },
+          "max_seq_len": {
+            "type": "integer",
+            "minimum": 16
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "p50_tokens",
+          "p90_tokens",
+          "truncated_pct"
+        ],
+        "properties": {
+          "p50_tokens": {
+            "type": "integer"
+          },
+          "p90_tokens": {
+            "type": "integer"
+          },
+          "truncated_pct": {
+            "type": "number"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "3a9746dcd8cbd277c0c8ac04ec049c37be2e317dcbc621be271aa23b30f6f794"
+    },
+    {
       "tool_id": "ai_ml.eval.calibration_ece",
       "name": "Confidence Calibration & ECE Calculator",
       "version": "1.0.0",
@@ -3194,6 +3571,99 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "b53e45fe277b9f5623414b56318c97cb38fcdf1b8595adeb371f48f406c6543e"
+    },
+    {
+      "tool_id": "ai_ml.eval.ndcg_ranking_score",
+      "name": "Normalized Discounted Cumulative Gain (NDCG@K) Evaluator",
+      "version": "1.0.0",
+      "category": "ai_ml",
+      "subcategory": "evaluation",
+      "description": "Compute DCG@K, IDCG@K, and NDCG@K over a ranked list of graded relevance labels.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Jarvelin & Kekalainen (2002) NDCG IR Metric"
+      ],
+      "implementation_path": "capabilities.ai_ml.tools_phase4:ndcg_ranking_score",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "relevances",
+          "k"
+        ],
+        "properties": {
+          "relevances": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "k": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "dcg",
+          "idcg",
+          "ndcg"
+        ],
+        "properties": {
+          "dcg": {
+            "type": "number"
+          },
+          "idcg": {
+            "type": "number"
+          },
+          "ndcg": {
+            "type": "number"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "ab02276fecf039e04a9cdc829b2159cd1993673ade8209f75dbf3ac0b3612f74"
     },
     {
       "tool_id": "ai_ml.eval.retrieval_metrics",
@@ -3692,6 +4162,110 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "1fc138560d6260ca21049418316d6b6e7fe3b223c4ab57a28c5c87cbf5bb100d"
+    },
+    {
+      "tool_id": "ai_ml.model.gradient_accum_batch",
+      "name": "Distributed Gradient Accumulation & Step Schedule Planner",
+      "version": "1.0.0",
+      "category": "ai_ml",
+      "subcategory": "model_development",
+      "description": "Compute gradient accumulation steps, total optimizer steps per epoch, and warmup steps from dataset size and target global batch.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Data-Parallel Distributed Training Step Math"
+      ],
+      "implementation_path": "capabilities.ai_ml.tools_phase4:gradient_accum_batch",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "dataset_rows",
+          "micro_batch_size",
+          "num_gpus",
+          "target_global_batch",
+          "epochs"
+        ],
+        "properties": {
+          "dataset_rows": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "micro_batch_size": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "num_gpus": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "target_global_batch": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "epochs": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "grad_accum_steps",
+          "effective_global_batch",
+          "total_optimizer_steps"
+        ],
+        "properties": {
+          "grad_accum_steps": {
+            "type": "integer"
+          },
+          "effective_global_batch": {
+            "type": "integer"
+          },
+          "total_optimizer_steps": {
+            "type": "integer"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "c37b07f13efce277d810c64ddb24a6769b1de89903e5a248d228b0938770ef33"
     },
     {
       "tool_id": "ai_ml.model.lora_vram_estimate",
@@ -4540,6 +5114,96 @@
       "capability_fingerprint": "3156c01b34de38ad7b0aa0f84217136fd20c6c2e9e6dda0c22b62dfd2bac3c58"
     },
     {
+      "tool_id": "automation.data.json_path_extract",
+      "name": "Safe Dotted Path JSON Field Extractor",
+      "version": "1.0.0",
+      "category": "automation",
+      "subcategory": "dag_control",
+      "description": "Extract values from nested JSON objects/arrays using safe dot + index expressions like 'user.roles.0.name'.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Safe Structured Payload Path Lookup"
+      ],
+      "implementation_path": "capabilities.automation.tools_phase4:json_path_extract",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "payload",
+          "paths"
+        ],
+        "properties": {
+          "payload": {
+            "type": "object"
+          },
+          "paths": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "extracted",
+          "missing_paths"
+        ],
+        "properties": {
+          "extracted": {
+            "type": "object"
+          },
+          "missing_paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "4f4c6d407cb394524ca93cd4fb2fab97df4491b6231a45d9fe5bce5a69e286ad"
+    },
+    {
       "tool_id": "automation.data.json_transform_map",
       "name": "Declarative Batch Record Mapper",
       "version": "1.0.0",
@@ -5108,6 +5772,111 @@
       "capability_fingerprint": "1247ee2137dad7a255ce753c989cfc0795806c0cf7133bc08c0a2282e31515e8"
     },
     {
+      "tool_id": "automation.retry.circuit_breaker_state",
+      "name": "Service Circuit Breaker State Transition Evaluator",
+      "version": "1.0.0",
+      "category": "automation",
+      "subcategory": "reliability_queues",
+      "description": "Evaluate recent request outcomes against failure-rate threshold to transition circuit breaker CLOSED/OPEN/HALF_OPEN.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Nygard Release It! Circuit Breaker Pattern"
+      ],
+      "implementation_path": "capabilities.automation.tools_phase4:circuit_breaker_state",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "current_state",
+          "recent_successes",
+          "failure_threshold_pct"
+        ],
+        "properties": {
+          "current_state": {
+            "type": "string",
+            "enum": [
+              "CLOSED",
+              "OPEN",
+              "HALF_OPEN"
+            ]
+          },
+          "recent_successes": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "boolean"
+            }
+          },
+          "failure_threshold_pct": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "cooldown_elapsed": {
+            "type": "boolean"
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "next_state",
+          "failure_rate_pct",
+          "allow_traffic"
+        ],
+        "properties": {
+          "next_state": {
+            "type": "string"
+          },
+          "failure_rate_pct": {
+            "type": "number"
+          },
+          "allow_traffic": {
+            "type": "boolean"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "c1d87d8b0ac3de7a6f1431794a68bf1ed18cafcf198b97fa684e67276c130b7a"
+    },
+    {
       "tool_id": "automation.routing.event_filter",
       "name": "Rule-Based Event Payload Router",
       "version": "1.0.0",
@@ -5297,6 +6066,100 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "efb6164cdc128a597015ce688501a27ca8e4797eedb365f85b47ca71da874059"
+    },
+    {
+      "tool_id": "automation.schedule.sla_window_check",
+      "name": "Batch Job Completion SLA Deadline Auditor",
+      "version": "1.0.0",
+      "category": "automation",
+      "subcategory": "scheduling",
+      "description": "Verify ISO completion timestamps against scheduled start + max_delay_minutes SLA thresholds.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Airflow / Dagster Job SLA Compliance"
+      ],
+      "implementation_path": "capabilities.automation.tools_phase4:sla_window_check",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "scheduled_iso",
+          "completed_iso",
+          "max_delay_minutes"
+        ],
+        "properties": {
+          "scheduled_iso": {
+            "type": "string",
+            "minLength": 10
+          },
+          "completed_iso": {
+            "type": "string",
+            "minLength": 10
+          },
+          "max_delay_minutes": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "elapsed_minutes",
+          "sla_met",
+          "breach_minutes"
+        ],
+        "properties": {
+          "elapsed_minutes": {
+            "type": "number"
+          },
+          "sla_met": {
+            "type": "boolean"
+          },
+          "breach_minutes": {
+            "type": "number"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "f59f4019f4a72ea473200e60701f6c40f4cf83861824658dca9095a5e4e4fd48"
     },
     {
       "tool_id": "automation.state.diff_checkpoints",
@@ -7187,6 +8050,108 @@
       "capability_fingerprint": "29ce7867cd2f170d8f1e23e79a0f49ed80525da7a3814fd0103c004b101360c2"
     },
     {
+      "tool_id": "business.finance.dupont_roe_decompose",
+      "name": "3-Step DuPont Return-on-Equity (ROE) Decomposer",
+      "version": "1.0.0",
+      "category": "business",
+      "subcategory": "financial_math",
+      "description": "Decompose Return on Equity into Net Profit Margin, Total Asset Turnover, and Financial Leverage multiplier.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Corporate Finance DuPont ROE Decomposition"
+      ],
+      "implementation_path": "capabilities.business.tools_phase4:dupont_roe_decompose",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "net_income",
+          "revenue",
+          "avg_assets",
+          "avg_equity"
+        ],
+        "properties": {
+          "net_income": {
+            "type": "number"
+          },
+          "revenue": {
+            "type": "number",
+            "minimum": 0.01
+          },
+          "avg_assets": {
+            "type": "number",
+            "minimum": 0.01
+          },
+          "avg_equity": {
+            "type": "number",
+            "minimum": 0.01
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "net_margin_pct",
+          "asset_turnover",
+          "equity_multiplier",
+          "roe_pct"
+        ],
+        "properties": {
+          "net_margin_pct": {
+            "type": "number"
+          },
+          "asset_turnover": {
+            "type": "number"
+          },
+          "equity_multiplier": {
+            "type": "number"
+          },
+          "roe_pct": {
+            "type": "number"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "ff6486a531066832d481a943859339b258f07dca2fde43813b1453a3f389be6c"
+    },
+    {
       "tool_id": "business.finance.loan_amortization",
       "name": "Fixed-Rate Loan Amortization Schedule",
       "version": "1.0.0",
@@ -8059,6 +9024,108 @@
       "capability_fingerprint": "a49189ff7285fe02148e496502805187f4ec956d4bf0f0f3d398c5ff338cc504"
     },
     {
+      "tool_id": "business.ops.safety_stock_rop",
+      "name": "Stochastic Inventory Safety Stock & Reorder Point",
+      "version": "1.0.0",
+      "category": "business",
+      "subcategory": "planning_ops",
+      "description": "Calculate inventory Safety Stock and Reorder Point from daily demand std, lead time, and service level Z-score.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Operations Management Normal Demand Safety Stock"
+      ],
+      "implementation_path": "capabilities.business.tools_phase4:safety_stock_rop",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "avg_daily_demand",
+          "std_daily_demand",
+          "lead_time_days",
+          "service_level"
+        ],
+        "properties": {
+          "avg_daily_demand": {
+            "type": "number",
+            "minimum": 0.1
+          },
+          "std_daily_demand": {
+            "type": "number",
+            "minimum": 0.0
+          },
+          "lead_time_days": {
+            "type": "number",
+            "minimum": 0.5
+          },
+          "service_level": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 0.999
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "z_score",
+          "safety_stock",
+          "reorder_point"
+        ],
+        "properties": {
+          "z_score": {
+            "type": "number"
+          },
+          "safety_stock": {
+            "type": "number"
+          },
+          "reorder_point": {
+            "type": "number"
+          }
+        }
+      },
+      "dependencies": [
+        "scipy"
+      ],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "9a2620ed34b33a02f800565f8179b8c7a93daeb08050eaa9118abb497859eb3a"
+    },
+    {
       "tool_id": "business.ops.tiered_volume_pricing",
       "name": "Graduated Volume Tier Pricing Calculator",
       "version": "1.0.0",
@@ -8376,6 +9443,211 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "18758e1baaed1e2c4a1ad58cc9e45c3328c7f387fb279a27e200727fac47fdd8"
+    },
+    {
+      "tool_id": "business.pricing.van_westendorp_psm",
+      "name": "Van Westendorp Price Sensitivity Meter Analyzer",
+      "version": "1.0.0",
+      "category": "business",
+      "subcategory": "analytics_crm",
+      "description": "Compute median acceptable price band (PMC to PME) and Optimal Price Point (OPP) from Van Westendorp survey responses.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Van Westendorp (1976) Price Sensitivity Meter"
+      ],
+      "implementation_path": "capabilities.business.tools_phase4:van_westendorp_psm",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "too_cheap",
+          "bargain",
+          "expensive",
+          "too_expensive"
+        ],
+        "properties": {
+          "too_cheap": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "bargain": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "expensive": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "too_expensive": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "lower_bound_pmc",
+          "upper_bound_pme",
+          "optimal_price_opp"
+        ],
+        "properties": {
+          "lower_bound_pmc": {
+            "type": "number"
+          },
+          "upper_bound_pme": {
+            "type": "number"
+          },
+          "optimal_price_opp": {
+            "type": "number"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "18e6d5cff3fd3904c5c8d3dd685ce270f88389d6ae1631a1f06f07d313df742d"
+    },
+    {
+      "tool_id": "business.sales.magic_number_saas",
+      "name": "SaaS Go-to-Market Magic Number Efficiency Calculator",
+      "version": "1.0.0",
+      "category": "business",
+      "subcategory": "analytics_crm",
+      "description": "Evaluate quarterly net new ARR growth divided by prior-quarter S&M spend to score GTM scalability.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "ScaleVP SaaS Magic Number Benchmark"
+      ],
+      "implementation_path": "capabilities.business.tools_phase4:magic_number_saas",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "current_q_arr",
+          "prior_q_arr",
+          "prior_q_sm_spend"
+        ],
+        "properties": {
+          "current_q_arr": {
+            "type": "number",
+            "minimum": 0
+          },
+          "prior_q_arr": {
+            "type": "number",
+            "minimum": 0
+          },
+          "prior_q_sm_spend": {
+            "type": "number",
+            "minimum": 1
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "magic_number",
+          "efficiency_rating"
+        ],
+        "properties": {
+          "magic_number": {
+            "type": "number"
+          },
+          "efficiency_rating": {
+            "type": "string"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "677294177677f609a8291d43df649c717301f718120eeded7aa60e4264bedf87"
     },
     {
       "tool_id": "business.sales.weighted_pipeline_forecast",
@@ -8996,6 +10268,92 @@
       "capability_fingerprint": "d602bb190ce55e11cc9771a83fce314a4f4798e78e808636bef02161d586d91a"
     },
     {
+      "tool_id": "communication.a11y.link_purpose_audit",
+      "name": "HTML Descriptive Link Text (WCAG 2.4.4) Auditor",
+      "version": "1.0.0",
+      "category": "communication",
+      "subcategory": "accessibility",
+      "description": "Audit HTML <a> anchor links for ambiguous generic text ('click here', 'read more', 'here') lacking aria-label.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "WCAG 2.2 SC 2.4.4 Link Purpose (In Context)"
+      ],
+      "implementation_path": "capabilities.communication.tools_phase4:link_purpose_audit",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "html"
+        ],
+        "properties": {
+          "html": {
+            "type": "string",
+            "minLength": 5
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "link_count",
+          "ambiguous_links",
+          "compliant"
+        ],
+        "properties": {
+          "link_count": {
+            "type": "integer"
+          },
+          "ambiguous_links": {
+            "type": "array"
+          },
+          "compliant": {
+            "type": "boolean"
+          }
+        }
+      },
+      "dependencies": [
+        "lxml"
+      ],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "40a5c5287545b02140d78b4a46cc2d85a6071fa0910325812d0e4f1a8cca0865"
+    },
+    {
       "tool_id": "communication.a11y.table_headers_audit",
       "name": "Accessible HTML Data Table Structure Auditor",
       "version": "1.0.0",
@@ -9596,6 +10954,90 @@
       "capability_fingerprint": "787b1145da78286674dfb59fd6c4a0e98b8fbb80f4e5cb8582e329a474299fe6"
     },
     {
+      "tool_id": "communication.readability.passive_ratio_score",
+      "name": "English Passive-Voice Sentence Ratio Analyzer",
+      "version": "1.0.0",
+      "category": "communication",
+      "subcategory": "writing_clarity",
+      "description": "Estimate percentage of sentences containing auxiliary-be + past-participle passive constructions.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Plain Writing Passive Voice Heuristic"
+      ],
+      "implementation_path": "capabilities.communication.tools_phase4:passive_ratio_score",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 5
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "sentence_count",
+          "passive_sentences",
+          "passive_pct"
+        ],
+        "properties": {
+          "sentence_count": {
+            "type": "integer"
+          },
+          "passive_sentences": {
+            "type": "integer"
+          },
+          "passive_pct": {
+            "type": "number"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "10525289f8ef35d48794470ecce4348d483508626d248628f7b9109cfcb93403"
+    },
+    {
       "tool_id": "communication.readability.smog_coleman_liau",
       "name": "SMOG & Coleman-Liau Readability Grade Calculator",
       "version": "1.0.0",
@@ -10111,6 +11553,94 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "c1161db5cf6a1d9d816e6afbac22508de23b180943245172def97e02666bbe6a"
+    },
+    {
+      "tool_id": "communication.translation.date_locale_format",
+      "name": "Multi-Locale ISO Date Localization Formatter",
+      "version": "1.0.0",
+      "category": "communication",
+      "subcategory": "translation_i18n",
+      "description": "Format a calendar ISO date (YYYY-MM-DD) into ISO-8601, US (MM/DD/YYYY), EU (DD.MM.YYYY), and JP display strings.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "CLDR / ISO 8601 Date Representation"
+      ],
+      "implementation_path": "capabilities.communication.tools_phase4:date_locale_format",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "iso_date"
+        ],
+        "properties": {
+          "iso_date": {
+            "type": "string",
+            "minLength": 10
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "iso",
+          "us",
+          "eu",
+          "jp"
+        ],
+        "properties": {
+          "iso": {
+            "type": "string"
+          },
+          "us": {
+            "type": "string"
+          },
+          "eu": {
+            "type": "string"
+          },
+          "jp": {
+            "type": "string"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "c65a9c5c2670af3013f50e91ac042af33e82c7da26c80e58c2ab0ac8546cccd8"
     },
     {
       "tool_id": "communication.translation.glossary_enforce",
@@ -10813,6 +12343,89 @@
       "capability_fingerprint": "055c5f6d6ab21f840bd5eaf04039fa1754ea9049c82f1c1c5b967437e9c5434b"
     },
     {
+      "tool_id": "computer.files.line_ending_audit",
+      "name": "Workspace Text File LF vs CRLF Line-Ending Auditor",
+      "version": "1.0.0",
+      "category": "computer",
+      "subcategory": "files_storage",
+      "description": "Inspect text bytes or file paths for LF vs CRLF vs mixed line endings and UTF-8 BOM.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Cross-Platform Git Line-Ending Hygiene"
+      ],
+      "implementation_path": "capabilities.computer.tools_phase4:line_ending_audit",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "text_samples"
+        ],
+        "properties": {
+          "text_samples": {
+            "type": "object"
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "summary",
+          "mixed_files",
+          "consistent"
+        ],
+        "properties": {
+          "summary": {
+            "type": "object"
+          },
+          "mixed_files": {
+            "type": "array"
+          },
+          "consistent": {
+            "type": "boolean"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "5521fc108833f0dcdcd0e8ceef9f01918914410a0ee1c80777686ae3d5ec06db"
+    },
+    {
       "tool_id": "computer.filesystem.directory_index",
       "name": "Local Directory File Indexer",
       "version": "1.0.0",
@@ -11233,6 +12846,97 @@
       "capability_fingerprint": "cf9e8d166816b081d25c96f92d8b6da1073e0af22d09081b7d2eed59e0b2210d"
     },
     {
+      "tool_id": "computer.fs.path_length_windows_audit",
+      "name": "Cross-Platform Path Length & Reserved Filename Auditor",
+      "version": "1.0.0",
+      "category": "computer",
+      "subcategory": "files_storage",
+      "description": "Scan a list of file paths for Windows MAX_PATH (>240 chars) limits and reserved DOS names (CON, PRN, NUL).",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Win32 MAX_PATH & Reserved Device Naming"
+      ],
+      "implementation_path": "capabilities.computer.tools_phase4:path_length_windows_audit",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "paths"
+        ],
+        "properties": {
+          "paths": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "max_len": {
+            "type": "integer",
+            "minimum": 32
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "too_long",
+          "reserved_names",
+          "portable"
+        ],
+        "properties": {
+          "too_long": {
+            "type": "array"
+          },
+          "reserved_names": {
+            "type": "array"
+          },
+          "portable": {
+            "type": "boolean"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "42dda4a3cb2c21b2f27404b811fd1a05d54d2df18ac0a417ae418b878e11f026"
+    },
+    {
       "tool_id": "computer.native.rust_fnv_checksum",
       "name": "Rust Native FNV-1a & Adler-32 Checksum",
       "version": "1.0.0",
@@ -11403,6 +13107,94 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "cea220b77adaa3db260f9fb0d1c71975096407646a6300869eecb72fc901f70f"
+    },
+    {
+      "tool_id": "computer.net.ip_address_classify",
+      "name": "IPv4/IPv6 Address Scope & Reserved Range Classifier",
+      "version": "1.0.0",
+      "category": "computer",
+      "subcategory": "sys_diagnostics",
+      "description": "Classify IP addresses into loopback, private RFC1918, link-local, multicast, or globally routable scope.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Python stdlib ipaddress RFC Classification"
+      ],
+      "implementation_path": "capabilities.computer.tools_phase4:ip_address_classify",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "ip_address"
+        ],
+        "properties": {
+          "ip_address": {
+            "type": "string",
+            "minLength": 2
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "version",
+          "scope",
+          "is_global",
+          "is_private"
+        ],
+        "properties": {
+          "version": {
+            "type": "integer"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "is_global": {
+            "type": "boolean"
+          },
+          "is_private": {
+            "type": "boolean"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "9c771b73261156a9327f21901ed7b3de1a27fefd616ce65539138cd2e522012d"
     },
     {
       "tool_id": "computer.net.tcp_port_probe",
@@ -11748,6 +13540,82 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "f624b57a4d107a17cba1d7207195fb117ac678c3d4a3602e211a4d5108a61ec9"
+    },
+    {
+      "tool_id": "computer.sys.monotonic_clock_probe",
+      "name": "High-Resolution Monotonic & Perf-Counter Timer Diagnostics",
+      "version": "1.0.0",
+      "category": "computer",
+      "subcategory": "sys_diagnostics",
+      "description": "Inspect OS monotonic_ns and perf_counter_ns clock resolution and precision characteristics cleanly.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "PEP 418 OS Clock Resolution Diagnostics"
+      ],
+      "implementation_path": "capabilities.computer.tools_phase4:monotonic_clock_probe",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {}
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "monotonic_resolution_s",
+          "perf_counter_resolution_s",
+          "monotonic_ns"
+        ],
+        "properties": {
+          "monotonic_resolution_s": {
+            "type": "number"
+          },
+          "perf_counter_resolution_s": {
+            "type": "number"
+          },
+          "monotonic_ns": {
+            "type": "integer"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "6229eeb8bd6fba9fb8e4efa35941c25f8f8728e3c5d98f49581dddf6c80ee468"
     },
     {
       "tool_id": "computer.system.checksum_fnv1a_adler",
@@ -12245,6 +14113,112 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "ecd23ad8d6930bd465c46de7d24c69ddf2f7be3f87f91905a81d73e7b2a11bed"
+    },
+    {
+      "tool_id": "cybersecurity.access.least_privilege_diff",
+      "name": "IAM Permission Escalation & Wildcard Diff Auditor",
+      "version": "1.0.0",
+      "category": "cybersecurity",
+      "subcategory": "access_control",
+      "description": "Compare previous and proposed permission lists to flag newly added privileges and wildcard grants.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Least-Privilege IAM Change Review"
+      ],
+      "implementation_path": "capabilities.cybersecurity.tools_phase4:least_privilege_diff",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "before_perms",
+          "after_perms"
+        ],
+        "properties": {
+          "before_perms": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "after_perms": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "added",
+          "removed",
+          "wildcard_added",
+          "escalation_risk"
+        ],
+        "properties": {
+          "added": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "removed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "wildcard_added": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "escalation_risk": {
+            "type": "boolean"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "68338b67dc3dbafccb4d771fd34b2309201b2cf6f527b308c69eeacf8807f391"
     },
     {
       "tool_id": "cybersecurity.audit.log_chain_verify",
@@ -12759,6 +14733,109 @@
       "capability_fingerprint": "fb121c9a8f4c1b1839b1ab4a1cd5e330b06eb3d0b5f99a0e4a8be296cd8ae4ef"
     },
     {
+      "tool_id": "cybersecurity.jwt.claims_exp_audit",
+      "name": "JWT Claims Lifetime & Algorithm Policy Auditor",
+      "version": "1.0.0",
+      "category": "cybersecurity",
+      "subcategory": "web_app_sec",
+      "description": "Audit decoded JWT header algorithm and claims (exp, nbf, iat, iss) against maximum TTL and weak alg='none' rules.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "RFC 8725 JSON Web Token Best Current Practices"
+      ],
+      "implementation_path": "capabilities.cybersecurity.tools_phase4:claims_exp_audit",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "alg",
+          "claims",
+          "now_epoch"
+        ],
+        "properties": {
+          "alg": {
+            "type": "string",
+            "minLength": 1
+          },
+          "claims": {
+            "type": "object"
+          },
+          "now_epoch": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "max_ttl_seconds": {
+            "type": "integer",
+            "minimum": 60
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "valid",
+          "issues",
+          "ttl_seconds"
+        ],
+        "properties": {
+          "valid": {
+            "type": "boolean"
+          },
+          "issues": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "ttl_seconds": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "d2382277f22e4174e6efa7546b4d9c398edfcc8217f68eb9dddf10f8bae9cc39"
+    },
+    {
       "tool_id": "cybersecurity.logs.http_anomaly_scan",
       "name": "HTTP Access Log Anomaly Scanner",
       "version": "1.0.0",
@@ -12843,6 +14920,102 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "99615bbf12a2694a3be2ae5737da3e3a6c873e10adebbbc94c45f405a567bf06"
+    },
+    {
+      "tool_id": "cybersecurity.net.dns_spf_dmarc_lint",
+      "name": "Email DNS SPF & DMARC Policy Linter",
+      "version": "1.0.0",
+      "category": "cybersecurity",
+      "subcategory": "network_diag",
+      "description": "Audit SPF and DMARC DNS TXT records for strict '-all' / 'p=reject|quarantine' and DNS lookup limit <= 10.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "RFC 7208 SPF & RFC 7489 DMARC"
+      ],
+      "implementation_path": "capabilities.cybersecurity.tools_phase4:dns_spf_dmarc_lint",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "spf_record",
+          "dmarc_record"
+        ],
+        "properties": {
+          "spf_record": {
+            "type": "string",
+            "minLength": 5
+          },
+          "dmarc_record": {
+            "type": "string",
+            "minLength": 5
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "spf_lookups",
+          "dmarc_policy",
+          "issues",
+          "strict_posture"
+        ],
+        "properties": {
+          "spf_lookups": {
+            "type": "integer"
+          },
+          "dmarc_policy": {
+            "type": "string"
+          },
+          "issues": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "strict_posture": {
+            "type": "boolean"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "029b0a00c88d606cc26ea787c782912233bae5d81109c9cd6187d8e050b2238a"
     },
     {
       "tool_id": "cybersecurity.network.cidr_analyze",
@@ -13785,6 +15958,97 @@
       "capability_fingerprint": "7ff2738f874afd44b44737880b15faa8901e0a178453c3bfddd06be1862070f9"
     },
     {
+      "tool_id": "cybersecurity.supplychain.typosquat_score",
+      "name": "Package Name Supply-Chain Typosquatting Detector",
+      "version": "1.0.0",
+      "category": "cybersecurity",
+      "subcategory": "supply_chain",
+      "description": "Check candidate package names against trusted canonical package names using Damerau-Levenshtein edit distance.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "PyPI / npm Supply-Chain Typosquat Detection"
+      ],
+      "implementation_path": "capabilities.cybersecurity.tools_phase4:typosquat_score",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "candidate_packages",
+          "trusted_packages"
+        ],
+        "properties": {
+          "candidate_packages": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "trusted_packages": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "suspect_matches",
+          "clean"
+        ],
+        "properties": {
+          "suspect_matches": {
+            "type": "array"
+          },
+          "clean": {
+            "type": "boolean"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "99efd3cb105981f3a5af561bc7201798096cd70214c1bdecaee6299a650a01b4"
+    },
+    {
       "tool_id": "cybersecurity.threat.stride_checklist",
       "name": "STRIDE Threat Model Generator",
       "version": "1.0.0",
@@ -14429,6 +16693,97 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "ba12146f118b2cc7bad1b42099f78340ff7c00c710a167ad0c76989af9c88621"
+    },
+    {
+      "tool_id": "data_science.ml.roc_auc_score",
+      "name": "Trapezoidal ROC-AUC & Youden J Cutoff Calculator",
+      "version": "1.0.0",
+      "category": "data_science",
+      "subcategory": "statistics",
+      "description": "Compute ROC-AUC via trapezoidal integration across sorted probability scores plus optimal Youden J threshold.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Fawcett (2006) Introduction to ROC Analysis"
+      ],
+      "implementation_path": "capabilities.data_science.tools_phase4:roc_auc_score",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "y_true",
+          "y_score"
+        ],
+        "properties": {
+          "y_true": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "integer"
+            }
+          },
+          "y_score": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "roc_auc",
+          "best_youden_threshold"
+        ],
+        "properties": {
+          "roc_auc": {
+            "type": "number"
+          },
+          "best_youden_threshold": {
+            "type": "number"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "7adedd2e14b50ea6bcc87aa10c9c7ac6937f00400f35bade2777e73b53257c5c"
     },
     {
       "tool_id": "data_science.quality.schema_drift_detect",
@@ -15160,6 +17515,99 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "1156b934c6d04a368db9649237ef23d003abb396296be83930eb2f19255f76a9"
+    },
+    {
+      "tool_id": "data_science.stats.psi_population_stability",
+      "name": "Population Stability Index (PSI) Feature Drift Calculator",
+      "version": "1.0.0",
+      "category": "data_science",
+      "subcategory": "statistics",
+      "description": "Compute Population Stability Index (PSI) across aligned baseline vs current bin counts to classify drift severity.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Credit Scoring / ML Monitoring PSI Formula"
+      ],
+      "implementation_path": "capabilities.data_science.tools_phase4:psi_population_stability",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "baseline_counts",
+          "current_counts"
+        ],
+        "properties": {
+          "baseline_counts": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "current_counts": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "psi",
+          "severity"
+        ],
+        "properties": {
+          "psi": {
+            "type": "number"
+          },
+          "severity": {
+            "type": "string"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "0e71a11a7cde110457292586a5ced2dbe93a29be42c601c81fd8ac20792b027a"
     },
     {
       "tool_id": "data_science.stats.scipy_mann_whitney",
@@ -16039,6 +18487,92 @@
       "capability_fingerprint": "8f159a105b60573f960a3dd8a53784defb9310ff21f1972a46a33d344a788f41"
     },
     {
+      "tool_id": "data_science.transforms.one_hot_encode",
+      "name": "Deterministic Categorical Vocabulary One-Hot Encoder",
+      "version": "1.0.0",
+      "category": "data_science",
+      "subcategory": "tabular_etl",
+      "description": "Fit a sorted unique category vocabulary and transform input labels into sparse binary one-hot feature vectors.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "One-Hot Categorical Feature Encoding"
+      ],
+      "implementation_path": "capabilities.data_science.tools_phase4:one_hot_encode",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "values"
+        ],
+        "properties": {
+          "values": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "categories",
+          "matrix"
+        ],
+        "properties": {
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "matrix": {
+            "type": "array"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "6accdd7884e4c134f25ea5553ef29671294a280052c20e0105038bf7d060083c"
+    },
+    {
       "tool_id": "design.a11y.cvd_contrast_audit",
       "name": "Color-Vision Deficiency Pairwise Contrast Verifier",
       "version": "1.0.0",
@@ -16603,6 +19137,86 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "15f5f7b33ff60caafc391f1329880343843fa2cda28ac482dce99b164bf61de4"
+    },
+    {
+      "tool_id": "design.color.tint_shade_ramp",
+      "name": "50-900 Brand Color Tonal Scale Generator",
+      "version": "1.0.0",
+      "category": "design",
+      "subcategory": "color_palette",
+      "description": "Synthesize a 10-step (50..900) HEX tint and shade ramp anchored around a brand primary HEX color.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Design System Tonal Color Ramps"
+      ],
+      "implementation_path": "capabilities.design.tools_phase4:tint_shade_ramp",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "base_hex"
+        ],
+        "properties": {
+          "base_hex": {
+            "type": "string",
+            "minLength": 6
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "scale",
+          "step_count"
+        ],
+        "properties": {
+          "scale": {
+            "type": "object"
+          },
+          "step_count": {
+            "type": "integer"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "da888a33da35bab131263cbb1c945b8005fbea8ecaf872dbe0817b4a96823eb7"
     },
     {
       "tool_id": "design.color.wcag_contrast",
@@ -17429,6 +20043,100 @@
       "capability_fingerprint": "7e694714c0a2be73e78bb1af0d53f7d4613034153bcf5aa546c6e4c7b0588d1e"
     },
     {
+      "tool_id": "design.svg.sparkline_path",
+      "name": "Inline SVG Sparkline Vector Generator",
+      "version": "1.0.0",
+      "category": "design",
+      "subcategory": "vector_svg",
+      "description": "Normalize a numeric time-series into a crisp inline <svg> polyline sparkline scaled cleanly inside viewBox.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Tufte Inline Micro-Sparkline SVG Geometry"
+      ],
+      "implementation_path": "capabilities.design.tools_phase4:sparkline_path",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "values"
+        ],
+        "properties": {
+          "values": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "number"
+            }
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 40
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 16
+          },
+          "stroke_hex": {
+            "type": "string"
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "svg",
+          "points_attribute"
+        ],
+        "properties": {
+          "svg": {
+            "type": "string"
+          },
+          "points_attribute": {
+            "type": "string"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "fea65ea4fdfdff78124dbfa00cb124357865034ea689d7bc520a4ebe5db9ce0e"
+    },
+    {
       "tool_id": "design.tokens.spacing_scale_audit",
       "name": "8pt/4pt Design Spacing Grid Adherence Auditor",
       "version": "1.0.0",
@@ -17601,6 +20309,105 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "761dde20722254dd66272e5a8a50679d14f48f751237bafab47e4d280e0e464a"
+    },
+    {
+      "tool_id": "design.typography.fluid_clamp_css",
+      "name": "Responsive CSS clamp() Fluid Typography Generator",
+      "version": "1.0.0",
+      "category": "design",
+      "subcategory": "layout_typography",
+      "description": "Calculate linear viewport interpolation parameters to emit exact CSS font-size: clamp(min, preferred, max).",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Utopia Fluid Type Scale Interpolation"
+      ],
+      "implementation_path": "capabilities.design.tools_phase4:fluid_clamp_css",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "min_px",
+          "max_px",
+          "min_vw_px",
+          "max_vw_px"
+        ],
+        "properties": {
+          "min_px": {
+            "type": "number",
+            "minimum": 8
+          },
+          "max_px": {
+            "type": "number",
+            "minimum": 10
+          },
+          "min_vw_px": {
+            "type": "number",
+            "minimum": 240
+          },
+          "max_vw_px": {
+            "type": "number",
+            "minimum": 480
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "css_clamp",
+          "slope_vw",
+          "intercept_rem"
+        ],
+        "properties": {
+          "css_clamp": {
+            "type": "string"
+          },
+          "slope_vw": {
+            "type": "number"
+          },
+          "intercept_rem": {
+            "type": "number"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "87dec932c2aba8f1597fcee1eb071b62988b82c5c33c53dcae6b518a8a113259"
     },
     {
       "tool_id": "design.typography.font_metrics_inspect",
@@ -18034,6 +20841,205 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "13ceaf75f94d6f454fef5cc8eedc351d19bc42fb58910ee3aeaf71d61cc55a92"
+    },
+    {
+      "tool_id": "devops.backup.rpo_rto_verify",
+      "name": "Disaster Recovery RPO & RTO SLA Compliance Checker",
+      "version": "1.0.0",
+      "category": "devops",
+      "subcategory": "observability_ops",
+      "description": "Verify backup frequency and archive restore time (size / throughput + startup) satisfy declared RPO/RTO SLAs.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Disaster Recovery RPO/RTO Verification"
+      ],
+      "implementation_path": "capabilities.devops.tools_phase4:rpo_rto_verify",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "backup_interval_min",
+          "snapshot_gb",
+          "restore_mb_per_sec",
+          "target_rpo_min",
+          "target_rto_min"
+        ],
+        "properties": {
+          "backup_interval_min": {
+            "type": "number",
+            "minimum": 1
+          },
+          "snapshot_gb": {
+            "type": "number",
+            "minimum": 0.1
+          },
+          "restore_mb_per_sec": {
+            "type": "number",
+            "minimum": 1
+          },
+          "target_rpo_min": {
+            "type": "number",
+            "minimum": 1
+          },
+          "target_rto_min": {
+            "type": "number",
+            "minimum": 1
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "actual_rpo_min",
+          "estimated_rto_min",
+          "rpo_met",
+          "rto_met"
+        ],
+        "properties": {
+          "actual_rpo_min": {
+            "type": "number"
+          },
+          "estimated_rto_min": {
+            "type": "number"
+          },
+          "rpo_met": {
+            "type": "boolean"
+          },
+          "rto_met": {
+            "type": "boolean"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "69c3105be01afad20a1523d84d3c1bea56114fe84476df8a6d94307339c5a25d"
+    },
+    {
+      "tool_id": "devops.ci.matrix_job_count",
+      "name": "CI Build Matrix Expansion & Runner Wave Estimator",
+      "version": "1.0.0",
+      "category": "devops",
+      "subcategory": "cicd_iac",
+      "description": "Expand axis combinations across OS/language/arch CI matrices minus exclusions and estimate total runner minutes.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "GitHub Actions Strategy Matrix Sizing"
+      ],
+      "implementation_path": "capabilities.devops.tools_phase4:matrix_job_count",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "axes"
+        ],
+        "properties": {
+          "axes": {
+            "type": "object"
+          },
+          "exclude_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "avg_job_minutes": {
+            "type": "number",
+            "minimum": 0.1
+          },
+          "concurrent_runners": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "total_jobs",
+          "estimated_wall_minutes"
+        ],
+        "properties": {
+          "total_jobs": {
+            "type": "integer"
+          },
+          "estimated_wall_minutes": {
+            "type": "number"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "1ca2324021be102b195819a40f9db049b886d7f324839132d7b27e84fb741efd"
     },
     {
       "tool_id": "devops.cicd.gha_workflow_audit",
@@ -18624,6 +21630,110 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "00519eceb8faeb9900b7012d88102bd714a170ebdc9cf066763eba3beba3ae63"
+    },
+    {
+      "tool_id": "devops.k8s.hpa_autoscale_sim",
+      "name": "Kubernetes HPA Desired Replicas Autoscale Calculator",
+      "version": "1.0.0",
+      "category": "devops",
+      "subcategory": "containers_k8s",
+      "description": "Simulate Kubernetes HorizontalPodAutoscaler target replica scaling with 10% deadband tolerance.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Kubernetes HPA Algorithm Specification"
+      ],
+      "implementation_path": "capabilities.devops.tools_phase4:hpa_autoscale_sim",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "current_replicas",
+          "current_util_pct",
+          "target_util_pct",
+          "min_replicas",
+          "max_replicas"
+        ],
+        "properties": {
+          "current_replicas": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "current_util_pct": {
+            "type": "number",
+            "minimum": 0
+          },
+          "target_util_pct": {
+            "type": "number",
+            "minimum": 1
+          },
+          "min_replicas": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "max_replicas": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "desired_replicas",
+          "scaled",
+          "utilization_ratio"
+        ],
+        "properties": {
+          "desired_replicas": {
+            "type": "integer"
+          },
+          "scaled": {
+            "type": "boolean"
+          },
+          "utilization_ratio": {
+            "type": "number"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "bb8a42e42b64d241cfbb5e2362126e80f8015d48fd47444e225689dcc691ab61"
     },
     {
       "tool_id": "devops.k8s.resource_quota_fit",
@@ -19706,6 +22816,97 @@
       "capability_fingerprint": "e453e9177006b76c4792b9b2a0175f19bd4fb14ead2d1cd617e0c49232c729c9"
     },
     {
+      "tool_id": "devops.slo.burn_rate_alert",
+      "name": "SRE Multi-Window SLO Error Budget Burn-Rate Evaluator",
+      "version": "1.0.0",
+      "category": "devops",
+      "subcategory": "observability_ops",
+      "description": "Compute current error budget burn rate relative to 30-day SLO target and classify page/ticket severity.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Google SRE Workbook Ch.5 Multiwindow Burn-Rate Alerts"
+      ],
+      "implementation_path": "capabilities.devops.tools_phase4:burn_rate_alert",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "slo_target_pct",
+          "observed_error_rate"
+        ],
+        "properties": {
+          "slo_target_pct": {
+            "type": "number",
+            "minimum": 90.0,
+            "maximum": 99.999
+          },
+          "observed_error_rate": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "error_budget",
+          "burn_rate",
+          "alert_tier"
+        ],
+        "properties": {
+          "error_budget": {
+            "type": "number"
+          },
+          "burn_rate": {
+            "type": "number"
+          },
+          "alert_tier": {
+            "type": "string"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "ffea18f78fbe8a793a2ee61030ee6f713ba289199d4d50abf125ee15823c21ea"
+    },
+    {
       "tool_id": "devops.sre.mttr_mtbf_calc",
       "name": "SRE Incident MTTR, MTBF & Availability Calculator",
       "version": "1.0.0",
@@ -20051,6 +23252,96 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "5dc03e934011e4e7fe4485fe1945a4aaa3842c2ede64c3b95329a5d20475867a"
+    },
+    {
+      "tool_id": "documents.data.yaml_json_convert",
+      "name": "Lossless YAML <-> Formatted JSON Configuration Converter",
+      "version": "1.0.0",
+      "category": "documents",
+      "subcategory": "markdown_html_text",
+      "description": "Parse YAML and emit canonical formatted JSON, or parse JSON and emit clean YAML cleanly.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "YAML 1.2 & RFC 8259 JSON Interop"
+      ],
+      "implementation_path": "capabilities.documents.tools_phase4:yaml_json_convert",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "content",
+          "target_format"
+        ],
+        "properties": {
+          "content": {
+            "type": "string",
+            "minLength": 2
+          },
+          "target_format": {
+            "type": "string",
+            "enum": [
+              "json",
+              "yaml"
+            ]
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "converted",
+          "target_format"
+        ],
+        "properties": {
+          "converted": {
+            "type": "string"
+          },
+          "target_format": {
+            "type": "string"
+          }
+        }
+      },
+      "dependencies": [
+        "PyYAML"
+      ],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "737b394820cf4ea279bd0ac02a14e1416f92648ac858d3b3ac6eb372c6427a43"
     },
     {
       "tool_id": "documents.files.batch_rename_plan",
@@ -20758,6 +24049,95 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "5fee859c76be77ca8cd6acb3bf4477de8dbc070bb7a27888bf90c2e467dbba74"
+    },
+    {
+      "tool_id": "documents.markdown.frontmatter_inject",
+      "name": "Markdown YAML Frontmatter Property Merger",
+      "version": "1.0.0",
+      "category": "documents",
+      "subcategory": "markdown_html_text",
+      "description": "Merge or prepend canonical YAML frontmatter properties onto a Markdown note cleanly.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Obsidian / Jekyll YAML Frontmatter Properties"
+      ],
+      "implementation_path": "capabilities.documents.tools_phase4:frontmatter_inject",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "markdown",
+          "properties"
+        ],
+        "properties": {
+          "markdown": {
+            "type": "string",
+            "minLength": 1
+          },
+          "properties": {
+            "type": "object"
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "updated_markdown",
+          "property_keys"
+        ],
+        "properties": {
+          "updated_markdown": {
+            "type": "string"
+          },
+          "property_keys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "dependencies": [
+        "PyYAML"
+      ],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "30846251e0f29978ba80584e437211f64ac9d2a980460d8e6916ebfbb9b66318"
     },
     {
       "tool_id": "documents.markdown.frontmatter_parse",
@@ -21486,6 +24866,97 @@
       "capability_fingerprint": "38b13676323ca8e2aff1576c843c01a03c66bc1e6028a6dc0d2a19e8ddc2b77c"
     },
     {
+      "tool_id": "documents.text.diff_patch_stats",
+      "name": "Unified Diff Patch Insertion/Deletion Counter",
+      "version": "1.0.0",
+      "category": "documents",
+      "subcategory": "markdown_html_text",
+      "description": "Parse unified diff patch text to report touched file paths, added lines, deleted lines, and hunk counts.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "POSIX Unified Diff Format"
+      ],
+      "implementation_path": "capabilities.documents.tools_phase4:diff_patch_stats",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "diff_text"
+        ],
+        "properties": {
+          "diff_text": {
+            "type": "string",
+            "minLength": 5
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "added_lines",
+          "deleted_lines",
+          "hunk_count",
+          "files"
+        ],
+        "properties": {
+          "added_lines": {
+            "type": "integer"
+          },
+          "deleted_lines": {
+            "type": "integer"
+          },
+          "hunk_count": {
+            "type": "integer"
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "99517c2af11ffca53a80ef719b841262389a4df43be64049796840bd8e647bf6"
+    },
+    {
       "tool_id": "documents.text.line_patch_apply",
       "name": "Exact Multi-Hunk Text Patcher",
       "version": "1.0.0",
@@ -22125,6 +25596,119 @@
       "capability_fingerprint": "0a1eb5c4258688156b2824ea01eaf5563d5eec401abe7570b02a9901843635aa"
     },
     {
+      "tool_id": "game.gameplay.cooldown_dps_calc",
+      "name": "Ability Rotation Burst & Sustained DPS Simulator",
+      "version": "1.0.0",
+      "category": "game_development",
+      "subcategory": "gameplay_systems",
+      "description": "Compute sustained DPS, mana-per-second drain, and sustainable rotation window from skill damage, cast time, cooldown, and resource regen.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "ARPG / MMO Combat Rotation Economy Balance"
+      ],
+      "implementation_path": "capabilities.game_development.tools_phase4:cooldown_dps_calc",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "damage_per_cast",
+          "cast_time_s",
+          "cooldown_s",
+          "mana_cost",
+          "max_mana",
+          "mana_regen_per_s"
+        ],
+        "properties": {
+          "damage_per_cast": {
+            "type": "number",
+            "minimum": 1
+          },
+          "cast_time_s": {
+            "type": "number",
+            "minimum": 0.05
+          },
+          "cooldown_s": {
+            "type": "number",
+            "minimum": 0.0
+          },
+          "mana_cost": {
+            "type": "number",
+            "minimum": 0.0
+          },
+          "max_mana": {
+            "type": "number",
+            "minimum": 1.0
+          },
+          "mana_regen_per_s": {
+            "type": "number",
+            "minimum": 0.0
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "cycle_seconds",
+          "raw_dps",
+          "net_mana_per_s",
+          "mana_sustainable"
+        ],
+        "properties": {
+          "cycle_seconds": {
+            "type": "number"
+          },
+          "raw_dps": {
+            "type": "number"
+          },
+          "net_mana_per_s": {
+            "type": "number"
+          },
+          "mana_sustainable": {
+            "type": "boolean"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "ae756c32d31c13c7d066b7ebfa7d948d8ea32e14a1947193e0020eb6b0d42713"
+    },
+    {
       "tool_id": "game.gameplay.damage_mitigation_calc",
       "name": "Combat Armor Mitigation & Effective HP Calculator",
       "version": "1.0.0",
@@ -22496,6 +26080,123 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "c0fbc647b9d4de06769feccb780ec18d88483a7483e451d71a3237ba3933e34c"
+    },
+    {
+      "tool_id": "game.math.bezier_cubic_sample",
+      "name": "Cubic Bezier Spline & Tangent Trajectory Sampler",
+      "version": "1.0.0",
+      "category": "game_development",
+      "subcategory": "vfx_animation",
+      "description": "Evaluate cubic Bezier 2D control points across N uniform parametric samples and estimate arc length.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "De Casteljau / Bernstein Cubic Bezier Formulation"
+      ],
+      "implementation_path": "capabilities.game_development.tools_phase4:bezier_cubic_sample",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "p0",
+          "p1",
+          "p2",
+          "p3",
+          "samples"
+        ],
+        "properties": {
+          "p0": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number"
+            }
+          },
+          "p1": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number"
+            }
+          },
+          "p2": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number"
+            }
+          },
+          "p3": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number"
+            }
+          },
+          "samples": {
+            "type": "integer",
+            "minimum": 3,
+            "maximum": 200
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "points",
+          "approx_arc_length"
+        ],
+        "properties": {
+          "points": {
+            "type": "array"
+          },
+          "approx_arc_length": {
+            "type": "number"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "443fe51838a29423f2817337cf5ceb3356bfd5caf482398bff830c0857c78aed"
     },
     {
       "tool_id": "game.math.quaternion_slerp",
@@ -23851,6 +27552,102 @@
       "capability_fingerprint": "d7a5a0c9b386739a04d8038d7abde674c7bb6a15fef3cb8b94112e1e1f573129"
     },
     {
+      "tool_id": "game.world.quadtree_bounds_pack",
+      "name": "2D Spatial Entity Quadtree Quadrant Partitioner",
+      "version": "1.0.0",
+      "category": "game_development",
+      "subcategory": "world_generation",
+      "description": "Bucket 2D world entities into NW/NE/SW/SE quadrants around a spatial midpoint for broadphase culling.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Broadphase 2D Quadtree Spatial Indexing"
+      ],
+      "implementation_path": "capabilities.game_development.tools_phase4:quadtree_bounds_pack",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "center_x",
+          "center_y",
+          "entities"
+        ],
+        "properties": {
+          "center_x": {
+            "type": "number"
+          },
+          "center_y": {
+            "type": "number"
+          },
+          "entities": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "x",
+                "y"
+              ]
+            }
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "quadrants",
+          "max_bucket_size"
+        ],
+        "properties": {
+          "quadrants": {
+            "type": "object"
+          },
+          "max_bucket_size": {
+            "type": "integer"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "0e14eb3d9b01538d8108ea94c06aee85b89136ba464ff40a95325b2c8826ec22"
+    },
+    {
       "tool_id": "game.world.terrain_heightmap",
       "name": "Multi-Octave Terrain Heightmap Generator",
       "version": "1.0.0",
@@ -24208,6 +28005,109 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "436fd4b9a9e5af0836913f367471f3caa486620e60307c360f95fd1d1d773e98"
+    },
+    {
+      "tool_id": "gaming.display.input_to_photon_budget",
+      "name": "End-to-End Click-to-Photon Latency Breakdown Calculator",
+      "version": "1.0.0",
+      "category": "gaming",
+      "subcategory": "telemetry_perf",
+      "description": "Sum average mouse poll delay, simulation/render queue frames, and display refresh scanout into total system latency ms.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "NVIDIA Reflex Click-to-Photon Latency Model"
+      ],
+      "implementation_path": "capabilities.gaming.tools_phase4:input_to_photon_budget",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "mouse_poll_hz",
+          "fps",
+          "render_queue_frames",
+          "monitor_hz"
+        ],
+        "properties": {
+          "mouse_poll_hz": {
+            "type": "number",
+            "minimum": 125
+          },
+          "fps": {
+            "type": "number",
+            "minimum": 15
+          },
+          "render_queue_frames": {
+            "type": "number",
+            "minimum": 0
+          },
+          "monitor_hz": {
+            "type": "number",
+            "minimum": 30
+          },
+          "display_processing_ms": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "total_latency_ms",
+          "frame_pipeline_ms",
+          "display_scanout_ms"
+        ],
+        "properties": {
+          "total_latency_ms": {
+            "type": "number"
+          },
+          "frame_pipeline_ms": {
+            "type": "number"
+          },
+          "display_scanout_ms": {
+            "type": "number"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "8d70fd96f37e58c80718db4b256370b46bd80e377f10048ebe8ae230dcc1e26b"
     },
     {
       "tool_id": "gaming.display.refresh_vrr_window",
@@ -25066,6 +28966,96 @@
       "capability_fingerprint": "95387a9b1513e5a30c9ec5613d3dd6dbfbde2aa9e93959b5893bfa6262baa442"
     },
     {
+      "tool_id": "gaming.mod.load_order_conflicts",
+      "name": "Game Mod Load-Order Override & Dependency Checker",
+      "version": "1.0.0",
+      "category": "gaming",
+      "subcategory": "library_saves",
+      "description": "Detect missing parent mod dependencies and asset path override collisions across ordered mod manifests.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Mod Manager Load Order Dependency & Override Audit"
+      ],
+      "implementation_path": "capabilities.gaming.tools_phase4:load_order_conflicts",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "mods"
+        ],
+        "properties": {
+          "mods": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "id"
+              ]
+            }
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "missing_dependencies",
+          "file_conflicts",
+          "clean"
+        ],
+        "properties": {
+          "missing_dependencies": {
+            "type": "array"
+          },
+          "file_conflicts": {
+            "type": "array"
+          },
+          "clean": {
+            "type": "boolean"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "37a444578137a444e11aa7bffe636cd032407ce6da7c880bb3c6689fb962ffe8"
+    },
+    {
       "tool_id": "gaming.mods.load_order_resolve",
       "name": "Game Mod Load-Order & Conflict Resolver",
       "version": "1.0.0",
@@ -25728,6 +29718,106 @@
       "capability_fingerprint": "111c1201aa1121ff3a98d62c843c4a69d67358ac0dcb3cc800c5f8deeec3760a"
     },
     {
+      "tool_id": "gaming.perf.thermal_throttle_detect",
+      "name": "CPU/GPU Thermal Throttle Correlation Detector",
+      "version": "1.0.0",
+      "category": "gaming",
+      "subcategory": "hardware_bench",
+      "description": "Detect simultaneous high-temperature threshold exceedance (>=tj_limit_c) coupled with clock frequency drops.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Hardware Telemetry Thermal Throttle Detection"
+      ],
+      "implementation_path": "capabilities.gaming.tools_phase4:thermal_throttle_detect",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "temps_c",
+          "clocks_mhz",
+          "throttle_temp_c"
+        ],
+        "properties": {
+          "temps_c": {
+            "type": "array",
+            "minItems": 3,
+            "items": {
+              "type": "number"
+            }
+          },
+          "clocks_mhz": {
+            "type": "array",
+            "minItems": 3,
+            "items": {
+              "type": "number"
+            }
+          },
+          "throttle_temp_c": {
+            "type": "number",
+            "minimum": 60
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "throttled_samples",
+          "peak_temp_c",
+          "throttling_detected"
+        ],
+        "properties": {
+          "throttled_samples": {
+            "type": "integer"
+          },
+          "peak_temp_c": {
+            "type": "number"
+          },
+          "throttling_detected": {
+            "type": "boolean"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "8530a87a345b85ddbc4a0ba1535f308bc68da03f0fa76def4c6093391ed4f208"
+    },
+    {
       "tool_id": "gaming.perf.vram_texture_budget",
       "name": "Game Texture VRAM Footprint Estimator",
       "version": "1.0.0",
@@ -26190,6 +30280,102 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "b7084a62f83f8645c0a67c12e183cc9d60493eb21acbf72d44f33630e462e15f"
+    },
+    {
+      "tool_id": "math.engineering.heat_conduction_fourier",
+      "name": "Multi-Layer 1D Fourier Steady-State Heat Transfer",
+      "version": "1.0.0",
+      "category": "mathematics",
+      "subcategory": "engineering_physics",
+      "description": "Compute composite slab thermal resistance R_total and steady-state Fourier heat transfer watts across material layers.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Incropera & DeWitt Fundamentals of Heat Transfer"
+      ],
+      "implementation_path": "capabilities.mathematics.tools_phase4:heat_conduction_fourier",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "area_m2",
+          "delta_t_k",
+          "layers"
+        ],
+        "properties": {
+          "area_m2": {
+            "type": "number",
+            "minimum": 0.0001
+          },
+          "delta_t_k": {
+            "type": "number"
+          },
+          "layers": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "thickness_m",
+                "k_w_mk"
+              ]
+            }
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "r_total_k_w",
+          "heat_rate_w"
+        ],
+        "properties": {
+          "r_total_k_w": {
+            "type": "number"
+          },
+          "heat_rate_w": {
+            "type": "number"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "b8e2e457fb5466189b92e6014ffe89f5d37c3168c20ae1298aaa9446b8c61eb3"
     },
     {
       "tool_id": "math.engineering.ohms_rlc_resonance",
@@ -26680,6 +30866,102 @@
       "capability_fingerprint": "1ffac499e48b3bd8a51069f97507cf2df48072bbc0e28483a0719bd285fb43d8"
     },
     {
+      "tool_id": "math.linalg.cholesky_spd_check",
+      "name": "Cholesky Symmetric Positive-Definite & Log-Det Analyzer",
+      "version": "1.0.0",
+      "category": "mathematics",
+      "subcategory": "linear_algebra",
+      "description": "Test matrix symmetry and attempt Cholesky decomposition L @ L.T via NumPy, returning log-determinant when SPD.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Golub & Van Loan Cholesky Factorization"
+      ],
+      "implementation_path": "capabilities.mathematics.tools_phase4:cholesky_spd_check",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "matrix"
+        ],
+        "properties": {
+          "matrix": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "is_spd",
+          "symmetric",
+          "log_det"
+        ],
+        "properties": {
+          "is_spd": {
+            "type": "boolean"
+          },
+          "symmetric": {
+            "type": "boolean"
+          },
+          "log_det": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        }
+      },
+      "dependencies": [
+        "numpy"
+      ],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "f425ee9243c6fe8b51078b16581b00176b26770d75b15f344902a8cf06be953b"
+    },
+    {
       "tool_id": "math.linalg.svd_condition_rank",
       "name": "Matrix SVD Singular Values, Rank & Condition Number",
       "version": "1.0.0",
@@ -27161,6 +31443,100 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "a0acf7c8c42104f46e588d0dcafdd8aa6205aa5052a2506a045398354ae493d6"
+    },
+    {
+      "tool_id": "math.numerical.simpson_tabular_integrate",
+      "name": "Tabular Data Simpson & Trapezoidal Integrator",
+      "version": "1.0.0",
+      "category": "mathematics",
+      "subcategory": "numerical_methods",
+      "description": "Integrate experimental (x, y) sample arrays using SciPy Simpson and Trapezoidal quadrature rules.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "SciPy integrate.simpson & trapezoid"
+      ],
+      "implementation_path": "capabilities.mathematics.tools_phase4:simpson_tabular_integrate",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "x",
+          "y"
+        ],
+        "properties": {
+          "x": {
+            "type": "array",
+            "minItems": 3,
+            "items": {
+              "type": "number"
+            }
+          },
+          "y": {
+            "type": "array",
+            "minItems": 3,
+            "items": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "simpson_integral",
+          "trapezoid_integral"
+        ],
+        "properties": {
+          "simpson_integral": {
+            "type": "number"
+          },
+          "trapezoid_integral": {
+            "type": "number"
+          }
+        }
+      },
+      "dependencies": [
+        "scipy",
+        "numpy"
+      ],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "0d56262f59709e3b4ac0374813403f99a17e50a92c156b8ec00036990e4d840a"
     },
     {
       "tool_id": "math.optimization.scipy_curve_fit",
@@ -28503,6 +32879,93 @@
       "capability_fingerprint": "06719aa15f69b45ca4843801bc9dce3b258a7ba47ac2bf255e3c5ca7cb92867c"
     },
     {
+      "tool_id": "multimedia.audio.stereo_phase_balance",
+      "name": "Stereo Audio L/R Balance & Phase Correlation Inspector",
+      "version": "1.0.0",
+      "category": "multimedia",
+      "subcategory": "audio_dsp",
+      "description": "Compute Left/Right channel RMS balance (dB) and stereo Pearson phase correlation [-1, +1] for WAV files.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Broadcast Stereo Phase Correlation Metering"
+      ],
+      "implementation_path": "capabilities.multimedia.tools_phase4:stereo_phase_balance",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "wav_path"
+        ],
+        "properties": {
+          "wav_path": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "channels",
+          "phase_correlation",
+          "mono_compatible"
+        ],
+        "properties": {
+          "channels": {
+            "type": "integer"
+          },
+          "phase_correlation": {
+            "type": "number"
+          },
+          "mono_compatible": {
+            "type": "boolean"
+          }
+        }
+      },
+      "dependencies": [
+        "numpy",
+        "soundfile"
+      ],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "filesystem:read"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "safe_read_only",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "5da6e15a9b6cb0b3044fa765dcb1609ba0a59df3d14a6c887b47a6e7bcd80507"
+    },
+    {
       "tool_id": "multimedia.audio.wav_analyze",
       "name": "PCM WAV Loudness & Metadata Analyzer",
       "version": "1.0.0",
@@ -29185,6 +33648,102 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "813f8896acda915bf184f6e389d23b0ba78f444dede37b5b683a929f6b3fe643"
+    },
+    {
+      "tool_id": "multimedia.image.exif_strip_save",
+      "name": "Privacy-Safe Image EXIF & Metadata Stripper",
+      "version": "1.0.0",
+      "category": "multimedia",
+      "subcategory": "image_video_ops",
+      "description": "Re-encode an image cleanly copying only pixel data without GPS/camera EXIF or ICC metadata blocks.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Privacy Metadata Stripping Best Practices"
+      ],
+      "implementation_path": "capabilities.multimedia.tools_phase4:exif_strip_save",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "input_path",
+          "output_path"
+        ],
+        "properties": {
+          "input_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "output_path": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "output_path",
+          "width",
+          "height",
+          "metadata_cleared"
+        ],
+        "properties": {
+          "output_path": {
+            "type": "string"
+          },
+          "width": {
+            "type": "integer"
+          },
+          "height": {
+            "type": "integer"
+          },
+          "metadata_cleared": {
+            "type": "boolean"
+          }
+        }
+      },
+      "dependencies": [
+        "pillow"
+      ],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "filesystem:read",
+        "filesystem:write"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "workspace_write",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "078ccbcd00238445feb5c96b053f63c7af23565cf8c22c559ef366032c3620f4"
     },
     {
       "tool_id": "multimedia.image.watermark_stamp",
@@ -29891,6 +34450,108 @@
       "capability_fingerprint": "c11c67b483ab0091f5a9215e92125cae4c063efc15886f55d951f78df6930c60"
     },
     {
+      "tool_id": "multimedia.video.color_bars_test_png",
+      "name": "SMPTE-Style Calibrated RGB Color Bar Test Card Generator",
+      "version": "1.0.0",
+      "category": "multimedia",
+      "subcategory": "image_video_ops",
+      "description": "Generate an 8-column color calibration test card PNG (white, yellow, cyan, green, magenta, red, blue, black).",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "EBU / SMPTE Test Pattern Geometry"
+      ],
+      "implementation_path": "capabilities.multimedia.tools_phase4:color_bars_test_png",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "output_path",
+          "width",
+          "height"
+        ],
+        "properties": {
+          "output_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 160,
+            "maximum": 3840
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 90,
+            "maximum": 2160
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "output_path",
+          "width",
+          "height",
+          "bytes_written"
+        ],
+        "properties": {
+          "output_path": {
+            "type": "string"
+          },
+          "width": {
+            "type": "integer"
+          },
+          "height": {
+            "type": "integer"
+          },
+          "bytes_written": {
+            "type": "integer"
+          }
+        }
+      },
+      "dependencies": [
+        "pillow"
+      ],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "filesystem:write"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "workspace_write",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "c058db5a4a571e3fef60241f7e0899f2c47fa975ceba41e7d4e3f91c66007301"
+    },
+    {
       "tool_id": "multimedia.video.ffmpeg_pipeline_build",
       "name": "Safe FFmpeg Argument Vector Builder",
       "version": "1.0.0",
@@ -30469,6 +35130,100 @@
       "capability_fingerprint": "c57d6dda9afd5224c1f90cdbd0d8caf85cd1fe31bf61fa06358da7a17350a15c"
     },
     {
+      "tool_id": "productivity.finance.emergency_fund_target",
+      "name": "Household Emergency Reserve Coverage Estimator",
+      "version": "1.0.0",
+      "category": "productivity",
+      "subcategory": "personal_finance",
+      "description": "Compute liquid savings runway in months against essential living costs and remaining target shortfall.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Personal Financial Cushion Planning"
+      ],
+      "implementation_path": "capabilities.productivity.tools_phase4:emergency_fund_target",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "liquid_savings",
+          "monthly_essentials",
+          "target_months"
+        ],
+        "properties": {
+          "liquid_savings": {
+            "type": "number",
+            "minimum": 0
+          },
+          "monthly_essentials": {
+            "type": "number",
+            "minimum": 1
+          },
+          "target_months": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "covered_months",
+          "shortfall",
+          "funded"
+        ],
+        "properties": {
+          "covered_months": {
+            "type": "number"
+          },
+          "shortfall": {
+            "type": "number"
+          },
+          "funded": {
+            "type": "boolean"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "ad7e8870a5ccf375312af31e571768881e25ed51746149b6e0fd5ed33d86c3ae"
+    },
+    {
       "tool_id": "productivity.finance.expense_split_settle",
       "name": "Group Expense Equal-Split Settlement Solver",
       "version": "1.0.0",
@@ -30746,6 +35501,104 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "7a686ad4b28902d16683a87a58500d6fc3f2d0eeb6e6573371f36d4f03055a6f"
+    },
+    {
+      "tool_id": "productivity.kitchen.nutrition_macro_calc",
+      "name": "Meal Macronutrient & Caloric Split Calculator",
+      "version": "1.0.0",
+      "category": "productivity",
+      "subcategory": "home_daily",
+      "description": "Sum meal protein/carb/fat grams using Atwater factors (4/4/9 kcal/g) and return calorie percentage splits.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Atwater 4-4-9 Nutritional Energy Factors"
+      ],
+      "implementation_path": "capabilities.productivity.tools_phase4:nutrition_macro_calc",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "protein_g",
+          "carbs_g",
+          "fat_g"
+        ],
+        "properties": {
+          "protein_g": {
+            "type": "number",
+            "minimum": 0
+          },
+          "carbs_g": {
+            "type": "number",
+            "minimum": 0
+          },
+          "fat_g": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "total_kcal",
+          "protein_pct",
+          "carbs_pct",
+          "fat_pct"
+        ],
+        "properties": {
+          "total_kcal": {
+            "type": "number"
+          },
+          "protein_pct": {
+            "type": "number"
+          },
+          "carbs_pct": {
+            "type": "number"
+          },
+          "fat_pct": {
+            "type": "number"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "87f307cb36565daa58b573217c2fd449d8832d04a46090eb51d3967030468d6d"
     },
     {
       "tool_id": "productivity.kitchen.recipe_scale",
@@ -31114,6 +35967,100 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "cc9672d8082a2288377b6b88fbdbf9a957b9ce4158b0fdcea4891962a22df7a8"
+    },
+    {
+      "tool_id": "productivity.schedule.free_slot_intersect",
+      "name": "Dual-Calendar Open Meeting Slot Finder",
+      "version": "1.0.0",
+      "category": "productivity",
+      "subcategory": "scheduling",
+      "description": "Compute available [start, end] minute windows across a workday given two busy interval lists and min duration.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Interval Merge Calendar Free-Slot Intersection"
+      ],
+      "implementation_path": "capabilities.productivity.tools_phase4:free_slot_intersect",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "day_start_min",
+          "day_end_min",
+          "busy_intervals",
+          "min_slot_min"
+        ],
+        "properties": {
+          "day_start_min": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "day_end_min": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "busy_intervals": {
+            "type": "array"
+          },
+          "min_slot_min": {
+            "type": "integer",
+            "minimum": 5
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "free_slots",
+          "total_free_minutes"
+        ],
+        "properties": {
+          "free_slots": {
+            "type": "array"
+          },
+          "total_free_minutes": {
+            "type": "integer"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "73ee582fec79c9251d7ebc587c539e353d89345e92578b80b472e8d1f0b04c63"
     },
     {
       "tool_id": "productivity.schedule.ical_generate",
@@ -32640,6 +37587,98 @@
       "capability_fingerprint": "4ad5e3e185f4f7ca8f030e3973410b2a1d6f7f23557d1929b00791de6a6a21bc"
     },
     {
+      "tool_id": "reasoning.decision.regret_minimax",
+      "name": "Savage Minimax Regret Decision Criterion Solver",
+      "version": "1.0.0",
+      "category": "reasoning",
+      "subcategory": "decision_analysis",
+      "description": "Compute column-wise opportunity loss regret table and select the alternative minimizing worst-case regret.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Savage (1951) Minimax Regret Decision Theory"
+      ],
+      "implementation_path": "capabilities.reasoning.tools_phase4:regret_minimax",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "alternatives",
+          "payoff_matrix"
+        ],
+        "properties": {
+          "alternatives": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "string"
+            }
+          },
+          "payoff_matrix": {
+            "type": "array",
+            "minItems": 2
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "best_alternative",
+          "minimax_regret",
+          "max_regrets"
+        ],
+        "properties": {
+          "best_alternative": {
+            "type": "string"
+          },
+          "minimax_regret": {
+            "type": "number"
+          },
+          "max_regrets": {
+            "type": "object"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "16e44611dd4d320f6afb430c625b1421cde6056d4ea290d25a5468eda962aa4e"
+    },
+    {
       "tool_id": "reasoning.decision.topsis_rank",
       "name": "TOPSIS Multi-Criteria Decision Ranker",
       "version": "1.0.0",
@@ -32848,6 +37887,106 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "7fa81572b1d6cc9c69c594b6e473f74b116ee284f164206ba31725ed16f7b359"
+    },
+    {
+      "tool_id": "reasoning.graph.bellman_ford_neg_cycle",
+      "name": "Bellman-Ford Shortest Paths & Negative Cycle Detector",
+      "version": "1.0.0",
+      "category": "reasoning",
+      "subcategory": "search_planning",
+      "description": "Compute single-source shortest paths over signed edge weights and detect reachable negative-weight cycles.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Bellman-Ford Dynamic Programming Shortest Paths"
+      ],
+      "implementation_path": "capabilities.reasoning.tools_phase4:bellman_ford_neg_cycle",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "nodes",
+          "edges",
+          "source"
+        ],
+        "properties": {
+          "nodes": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "edges": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "u",
+                "v",
+                "w"
+              ]
+            }
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "negative_cycle_detected",
+          "distances"
+        ],
+        "properties": {
+          "negative_cycle_detected": {
+            "type": "boolean"
+          },
+          "distances": {
+            "type": "object"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "4622068955f3c69f76d7c56d00da8eb8d44016d83415d070c581db34003a26d4"
     },
     {
       "tool_id": "reasoning.graph.networkx_articulation_bridges",
@@ -33937,6 +39076,86 @@
       "capability_fingerprint": "46a41c1c21c0e2497a438327d5cff79648afbbb0d491d566f760184031af40ba"
     },
     {
+      "tool_id": "reasoning.scheduling.interval_partition_rooms",
+      "name": "Minimum Resource / Interval Graph Coloring Solver",
+      "version": "1.0.0",
+      "category": "reasoning",
+      "subcategory": "planning_scheduling",
+      "description": "Compute exact minimum parallel workers or rooms required to schedule overlapping [start, end] tasks greedily.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Greedy Earliest-Finish Interval Graph Coloring"
+      ],
+      "implementation_path": "capabilities.reasoning.tools_phase4:interval_partition_rooms",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "intervals"
+        ],
+        "properties": {
+          "intervals": {
+            "type": "array",
+            "minItems": 1
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "min_resources_required",
+          "peak_overlap"
+        ],
+        "properties": {
+          "min_resources_required": {
+            "type": "integer"
+          },
+          "peak_overlap": {
+            "type": "integer"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "f89b90fe26dee92754f89c1376cf41bda7e56a1d257b2b06039675faa117aa73"
+    },
+    {
       "tool_id": "reasoning.search.astar_grid",
       "name": "A* 2D Grid Shortest-Path Solver",
       "version": "1.0.0",
@@ -34468,6 +39687,101 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "2817a17dcd2027816e631f8479115085f96687104b9885a107f08207289f145a"
+    },
+    {
+      "tool_id": "research.citation.apa_reference_format",
+      "name": "APA 7th Edition Bibliographic Citation Formatter",
+      "version": "1.0.0",
+      "category": "research",
+      "subcategory": "citations",
+      "description": "Format structured paper metadata (authors, year, title, venue, doi) into canonical APA 7th citation strings.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Publication Manual of the American Psychological Association (7th ed.)"
+      ],
+      "implementation_path": "capabilities.research.tools_phase4:apa_reference_format",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "authors",
+          "year",
+          "title",
+          "venue"
+        ],
+        "properties": {
+          "authors": {
+            "type": "string",
+            "minLength": 2
+          },
+          "year": {
+            "type": "integer",
+            "minimum": 1800,
+            "maximum": 2100
+          },
+          "title": {
+            "type": "string",
+            "minLength": 2
+          },
+          "venue": {
+            "type": "string",
+            "minLength": 2
+          },
+          "doi": {
+            "type": "string"
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "apa_citation"
+        ],
+        "properties": {
+          "apa_citation": {
+            "type": "string"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "e9873cfa23277d00f0f6a1d38085d0396dc2e7f4a9d789fa7ffc5a6199af0f2b"
     },
     {
       "tool_id": "research.citation.bibtex_parse",
@@ -36410,6 +41724,197 @@
       "capability_fingerprint": "6f08899eff9df3111f2d5fa5a89bc9a6000b52d92e58d47697e9a7925f191623"
     },
     {
+      "tool_id": "research.stats.effect_size_hedges_g",
+      "name": "Cohen's d & Small-Sample Hedges' g Effect Size Calculator",
+      "version": "1.0.0",
+      "category": "research",
+      "subcategory": "research_eval",
+      "description": "Compute pooled standard deviation, Cohen's d, and bias-corrected Hedges' g effect sizes between control and treatment groups.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Hedges (1981) Unbiased Effect Size Estimator"
+      ],
+      "implementation_path": "capabilities.research.tools_phase4:effect_size_hedges_g",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "control",
+          "treatment"
+        ],
+        "properties": {
+          "control": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "number"
+            }
+          },
+          "treatment": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "cohens_d",
+          "hedges_g",
+          "magnitude"
+        ],
+        "properties": {
+          "cohens_d": {
+            "type": "number"
+          },
+          "hedges_g": {
+            "type": "number"
+          },
+          "magnitude": {
+            "type": "string"
+          }
+        }
+      },
+      "dependencies": [
+        "numpy"
+      ],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "c513fbee06f600cc42d597206227ef81ce0b5389dd17e8534621891b416f232d"
+    },
+    {
+      "tool_id": "research.stats.power_sample_size",
+      "name": "Statistical Power Two-Sample Sample Size Estimator",
+      "version": "1.0.0",
+      "category": "research",
+      "subcategory": "research_eval",
+      "description": "Estimate required participants per arm for balanced two-group study given effect size d, alpha, and target power.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Cohen Statistical Power Analysis Normal Approximation"
+      ],
+      "implementation_path": "capabilities.research.tools_phase4:power_sample_size",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "effect_size_d",
+          "alpha",
+          "power"
+        ],
+        "properties": {
+          "effect_size_d": {
+            "type": "number",
+            "minimum": 0.05
+          },
+          "alpha": {
+            "type": "number",
+            "minimum": 0.001,
+            "maximum": 0.2
+          },
+          "power": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 0.999
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "n_per_group",
+          "total_sample_size"
+        ],
+        "properties": {
+          "n_per_group": {
+            "type": "integer"
+          },
+          "total_sample_size": {
+            "type": "integer"
+          }
+        }
+      },
+      "dependencies": [
+        "scipy"
+      ],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "750ad89989c1fbb8368979aa43862b8164bc3b344e3e829454175382bf913bdf"
+    },
+    {
       "tool_id": "research.summary.extractive_tfidf",
       "name": "Extractive TF-IDF Text Summarizer",
       "version": "1.0.0",
@@ -37457,6 +42962,90 @@
       "capability_fingerprint": "89a476015abada98464c7479f04380b25e1df324f0bea60a69e941793d7fe94d"
     },
     {
+      "tool_id": "software.code.python_type_coverage",
+      "name": "Python Static Type-Annotation Coverage Auditor",
+      "version": "1.0.0",
+      "category": "software",
+      "subcategory": "code_intelligence",
+      "description": "Compute function parameter & return annotation coverage percentages across Python source via AST.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "PEP 484 Static Type Annotation Coverage"
+      ],
+      "implementation_path": "capabilities.software.tools_phase4:python_type_coverage",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "source"
+        ],
+        "properties": {
+          "source": {
+            "type": "string",
+            "minLength": 5
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "function_count",
+          "typed_return_pct",
+          "typed_param_pct"
+        ],
+        "properties": {
+          "function_count": {
+            "type": "integer"
+          },
+          "typed_return_pct": {
+            "type": "number"
+          },
+          "typed_param_pct": {
+            "type": "number"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "259adf978166d4a983f7ab22bd05a85f6bf55c20c6ca42b0203f74af33d3ae44"
+    },
+    {
       "tool_id": "software.code.unused_imports",
       "name": "Unused Import Detector",
       "version": "1.0.0",
@@ -38055,6 +43644,89 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "3414cfe77849497d804cb6d74562a54e68324da459fed25990631bef2a9d521a"
+    },
+    {
+      "tool_id": "software.repo.conventional_changelog_group",
+      "name": "Conventional Commit Categorizer & Release Notes Formatter",
+      "version": "1.0.0",
+      "category": "software",
+      "subcategory": "repository_management",
+      "description": "Group commit subjects by Conventional Commit prefixes (feat, fix, perf, docs, refactor) into Markdown release notes.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Keep a Changelog & Conventional Commits"
+      ],
+      "implementation_path": "capabilities.software.tools_phase4:conventional_changelog_group",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "commits"
+        ],
+        "properties": {
+          "commits": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "sections",
+          "markdown"
+        ],
+        "properties": {
+          "sections": {
+            "type": "object"
+          },
+          "markdown": {
+            "type": "string"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "325e13de86e17cb751773d928eaa5a8ac236701abfe5bb6d38124c6bb3063711"
     },
     {
       "tool_id": "software.repo.gitignore_coverage_audit",
@@ -39779,6 +45451,103 @@
       "capability_fingerprint": "c81efe640e24c424fd0b2ada412015b7983d160640a862c0f681ee7003eea821"
     },
     {
+      "tool_id": "web.frontend.responsive_srcset_build",
+      "name": "Responsive HTML Image srcset & sizes Markup Builder",
+      "version": "1.0.0",
+      "category": "web_development",
+      "subcategory": "performance_seo",
+      "description": "Generate responsive <img srcset='...' sizes='...'> HTML markup cleanly from width breakpoints.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "HTML Living Standard Responsive Images"
+      ],
+      "implementation_path": "capabilities.web_development.tools_phase4:responsive_srcset_build",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "base_path",
+          "widths",
+          "alt_text"
+        ],
+        "properties": {
+          "base_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "widths": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "integer",
+              "minimum": 100
+            }
+          },
+          "alt_text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ext": {
+            "type": "string"
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "srcset",
+          "img_tag"
+        ],
+        "properties": {
+          "srcset": {
+            "type": "string"
+          },
+          "img_tag": {
+            "type": "string"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "31415a5dbbb12a81874863a666e0a6852eaaa73eadc4e5eee1e78ceb31b9cc8c"
+    },
+    {
       "tool_id": "web.perf.asset_bundle_budget",
       "name": "Frontend JS/CSS/Media Asset Budget Checker",
       "version": "1.0.0",
@@ -39979,6 +45748,106 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "e46b1dca3dad6bc470d0448a2ee6511930670fe388f9eba54f20e6447be8081f"
+    },
+    {
+      "tool_id": "web.security.csrf_samesite_audit",
+      "name": "Session Cookie SameSite & CSRF Token Posture Auditor",
+      "version": "1.0.0",
+      "category": "web_development",
+      "subcategory": "api_security",
+      "description": "Audit session cookie flags (SameSite, HttpOnly, Secure) and CSRF synchronizer token flags against OWASP rules.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "OWASP Cross-Site Request Forgery Prevention Cheat Sheet"
+      ],
+      "implementation_path": "capabilities.web_development.tools_phase4:csrf_samesite_audit",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "samesite",
+          "http_only",
+          "secure",
+          "csrf_token_verified"
+        ],
+        "properties": {
+          "samesite": {
+            "type": "string",
+            "enum": [
+              "Strict",
+              "Lax",
+              "None",
+              "Unset"
+            ]
+          },
+          "http_only": {
+            "type": "boolean"
+          },
+          "secure": {
+            "type": "boolean"
+          },
+          "csrf_token_verified": {
+            "type": "boolean"
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "issues",
+          "csrf_protected"
+        ],
+        "properties": {
+          "issues": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "csrf_protected": {
+            "type": "boolean"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "59ea5f4fdbd2c147328a21f2bd12acd89044a79302b547af9a9ea18c27b0da34"
     },
     {
       "tool_id": "web.seo.hreflang_matrix_audit",
@@ -40241,6 +46110,92 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "b013871097f66808e0e44d78630f4cd0d857f93e8b0eb2b9285eafd355536964"
+    },
+    {
+      "tool_id": "web.seo.open_graph_validate",
+      "name": "HTML OpenGraph & Social Meta Tag Auditor",
+      "version": "1.0.0",
+      "category": "web_development",
+      "subcategory": "performance_seo",
+      "description": "Extract and validate OpenGraph meta tags (og:title, og:description, og:image, og:type) from HTML via lxml.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "OpenGraph Protocol Specification"
+      ],
+      "implementation_path": "capabilities.web_development.tools_phase4:open_graph_validate",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "html"
+        ],
+        "properties": {
+          "html": {
+            "type": "string",
+            "minLength": 10
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "found_tags",
+          "missing_required",
+          "valid"
+        ],
+        "properties": {
+          "found_tags": {
+            "type": "object"
+          },
+          "missing_required": {
+            "type": "array"
+          },
+          "valid": {
+            "type": "boolean"
+          }
+        }
+      },
+      "dependencies": [
+        "lxml"
+      ],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "ab42d93785aafb43056cc4f70ac85f653d83b14731c3c2a4c95fd08c0fcdf564"
     },
     {
       "tool_id": "web.seo.robots_txt_audit",

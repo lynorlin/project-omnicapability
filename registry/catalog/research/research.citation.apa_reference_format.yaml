@@ -1,0 +1,74 @@
+tool_id: research.citation.apa_reference_format
+name: APA 7th Edition Bibliographic Citation Formatter
+version: 1.0.0
+category: research
+subcategory: citations
+description: Format structured paper metadata (authors, year, title, venue, doi) into
+  canonical APA 7th citation strings.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Publication Manual of the American Psychological Association (7th ed.)
+implementation_path: capabilities.research.tools_phase4:apa_reference_format
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - authors
+  - year
+  - title
+  - venue
+  properties:
+    authors:
+      type: string
+      minLength: 2
+    year:
+      type: integer
+      minimum: 1800
+      maximum: 2100
+    title:
+      type: string
+      minLength: 2
+    venue:
+      type: string
+      minLength: 2
+    doi:
+      type: string
+output_schema:
+  type: object
+  required:
+  - apa_citation
+  properties:
+    apa_citation:
+      type: string
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: e9873cfa23277d00f0f6a1d38085d0396dc2e7f4a9d789fa7ffc5a6199af0f2b

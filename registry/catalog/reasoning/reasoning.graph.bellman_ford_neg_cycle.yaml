@@ -1,0 +1,77 @@
+tool_id: reasoning.graph.bellman_ford_neg_cycle
+name: Bellman-Ford Shortest Paths & Negative Cycle Detector
+version: 1.0.0
+category: reasoning
+subcategory: search_planning
+description: Compute single-source shortest paths over signed edge weights and detect
+  reachable negative-weight cycles.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Bellman-Ford Dynamic Programming Shortest Paths
+implementation_path: capabilities.reasoning.tools_phase4:bellman_ford_neg_cycle
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - nodes
+  - edges
+  - source
+  properties:
+    nodes:
+      type: array
+      minItems: 1
+      items:
+        type: string
+    edges:
+      type: array
+      items:
+        type: object
+        required:
+        - u
+        - v
+        - w
+    source:
+      type: string
+      minLength: 1
+output_schema:
+  type: object
+  required:
+  - negative_cycle_detected
+  - distances
+  properties:
+    negative_cycle_detected:
+      type: boolean
+    distances:
+      type: object
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 4622068955f3c69f76d7c56d00da8eb8d44016d83415d070c581db34003a26d4

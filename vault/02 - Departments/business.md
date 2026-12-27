@@ -2,8 +2,8 @@
 department_id: business
 title: "Business and Finance"
 target_tools: 2000
-registered_tools: 21
-verified_tools: 21
+registered_tools: 25
+verified_tools: 25
 tags: [department, business]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, business]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 2,000
-- **Currently Registered:** 21
-- **Verified Countable:** 21
+- **Currently Registered:** 25
+- **Verified Countable:** 25
 - **Module Directory:** `capabilities/business`
 
 ## Taxonomy Subcategories & Families
@@ -37,6 +37,7 @@ Families: `cohort_retention`, `rfm_segmentation`, `okr_progress`
 - **`business.finance.break_even`** (VERIFIED, `local_free`) — Break-Even Volume & Margin Calculator: Calculate break-even units, break-even revenue, and unit contribution margin.
 - **`business.finance.cagr_calculate`** (VERIFIED, `local_free`) — Compound Annual Growth Rate (CAGR) Calculator: Calculate Compound Annual Growth Rate (CAGR) percentage between starting and ending values over N years.
 - **`business.finance.dcf_enterprise_value`** (VERIFIED, `local_free`) — Discounted Cash Flow (DCF) Terminal Valuation Model: Compute PV of explicit free cash flows plus Gordon Growth terminal value discounted at WACC.
+- **`business.finance.dupont_roe_decompose`** (VERIFIED, `local_free`) — 3-Step DuPont Return-on-Equity (ROE) Decomposer: Decompose Return on Equity into Net Profit Margin, Total Asset Turnover, and Financial Leverage multiplier.
 - **`business.finance.loan_amortization`** (VERIFIED, `local_free`) — Fixed-Rate Loan Amortization Schedule: Compute monthly payment, total interest, and principal/interest amortization schedule for a fixed-rate loan.
 - **`business.finance.margin_markup_convert`** (VERIFIED, `local_free`) — Gross Margin <-> Markup Pricing Calculator: Compute selling price, profit, and markup percentage from unit cost and target gross margin percentage.
 - **`business.finance.npv_irr`** (VERIFIED, `local_free`) — NPV & Internal Rate of Return (IRR) Calculator: Compute Net Present Value at a discount rate and solve Internal Rate of Return (IRR) via bisection over cash flows.
@@ -46,7 +47,10 @@ Families: `cohort_retention`, `rfm_segmentation`, `okr_progress`
 - **`business.ops.eoq_inventory`** (VERIFIED, `local_free`) — Economic Order Quantity (EOQ) Optimizer: Compute optimal Economic Order Quantity (EOQ), annual order count, and total inventory holding+ordering cost.
 - **`business.ops.invoice_calculate`** (VERIFIED, `local_free`) — Invoice Line-Item & Tax Calculator: Compute line-item totals, discount amount, sales tax/VAT, and invoice total from structured items.
 - **`business.ops.monte_carlo_runway`** (VERIFIED, `local_free`) — Monte Carlo Cash Runway & Survival Quantile Simulator: Simulate stochastic monthly cashflow trajectories over N trials to report P10, P50, P90 ending cash and survival rate.
+- **`business.ops.safety_stock_rop`** (VERIFIED, `local_free`) — Stochastic Inventory Safety Stock & Reorder Point: Calculate inventory Safety Stock and Reorder Point from daily demand std, lead time, and service level Z-score.
 - **`business.ops.tiered_volume_pricing`** (VERIFIED, `local_free`) — Graduated Volume Tier Pricing Calculator: Compute total order cost and effective unit price across graduated quantity pricing tiers.
 - **`business.ops.unit_price_compare`** (VERIFIED, `local_free`) — Procurement Vendor Unit-Cost Comparator: Normalize vendor quotes across different pack quantities and shipping fees to rank lowest effective unit cost.
 - **`business.planning.okr_progress`** (VERIFIED, `local_free`) — OKR Objective & Key-Result Rollup Scorer: Compute normalized [0.0..1.0] progress for each Key Result, weighted Objective score, and at-risk KRs.
+- **`business.pricing.van_westendorp_psm`** (VERIFIED, `local_free`) — Van Westendorp Price Sensitivity Meter Analyzer: Compute median acceptable price band (PMC to PME) and Optimal Price Point (OPP) from Van Westendorp survey responses.
+- **`business.sales.magic_number_saas`** (VERIFIED, `local_free`) — SaaS Go-to-Market Magic Number Efficiency Calculator: Evaluate quarterly net new ARR growth divided by prior-quarter S&M spend to score GTM scalability.
 - **`business.sales.weighted_pipeline_forecast`** (VERIFIED, `local_free`) — Weighted Sales Pipeline Revenue Forecaster: Calculate stage-probability-weighted expected revenue and unweighted pipeline total across deals.

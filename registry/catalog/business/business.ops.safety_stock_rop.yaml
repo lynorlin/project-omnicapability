@@ -1,0 +1,79 @@
+tool_id: business.ops.safety_stock_rop
+name: Stochastic Inventory Safety Stock & Reorder Point
+version: 1.0.0
+category: business
+subcategory: planning_ops
+description: Calculate inventory Safety Stock and Reorder Point from daily demand
+  std, lead time, and service level Z-score.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Operations Management Normal Demand Safety Stock
+implementation_path: capabilities.business.tools_phase4:safety_stock_rop
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - avg_daily_demand
+  - std_daily_demand
+  - lead_time_days
+  - service_level
+  properties:
+    avg_daily_demand:
+      type: number
+      minimum: 0.1
+    std_daily_demand:
+      type: number
+      minimum: 0.0
+    lead_time_days:
+      type: number
+      minimum: 0.5
+    service_level:
+      type: number
+      minimum: 0.5
+      maximum: 0.999
+output_schema:
+  type: object
+  required:
+  - z_score
+  - safety_stock
+  - reorder_point
+  properties:
+    z_score:
+      type: number
+    safety_stock:
+      type: number
+    reorder_point:
+      type: number
+dependencies:
+- scipy
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 9a2620ed34b33a02f800565f8179b8c7a93daeb08050eaa9118abb497859eb3a

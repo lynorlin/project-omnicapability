@@ -15,3 +15,4 @@ Back to [[00 - Home MOC]]. Full text in `D:\cckkkkk\DECISIONS.md`.
 - **ADR-006:** Batched SQLite FTS5 bulk ingestion (`2.36s` for 50k) & network-gated OpenAPI HTTP executor.
 - **ADR-007:** Deterministic 64-dim dense vector index & process-isolated `execution_mode: "subprocess"`.
 - **ADR-008:** Phase 3 intelligence orchestration, `BundleManager`, Stage A/G factory automation, and `showcase/` end-to-end synthesis.
+- **ADR-009:** GraphQL SDL compiler, OpenTelemetry spans, Dashboard Phase 3 APIs, and >=25 verified floor per department (`502` total).

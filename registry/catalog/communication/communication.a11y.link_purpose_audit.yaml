@@ -1,0 +1,66 @@
+tool_id: communication.a11y.link_purpose_audit
+name: HTML Descriptive Link Text (WCAG 2.4.4) Auditor
+version: 1.0.0
+category: communication
+subcategory: accessibility
+description: Audit HTML <a> anchor links for ambiguous generic text ('click here',
+  'read more', 'here') lacking aria-label.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- WCAG 2.2 SC 2.4.4 Link Purpose (In Context)
+implementation_path: capabilities.communication.tools_phase4:link_purpose_audit
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - html
+  properties:
+    html:
+      type: string
+      minLength: 5
+output_schema:
+  type: object
+  required:
+  - link_count
+  - ambiguous_links
+  - compliant
+  properties:
+    link_count:
+      type: integer
+    ambiguous_links:
+      type: array
+    compliant:
+      type: boolean
+dependencies:
+- lxml
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 40a5c5287545b02140d78b4a46cc2d85a6071fa0910325812d0e4f1a8cca0865

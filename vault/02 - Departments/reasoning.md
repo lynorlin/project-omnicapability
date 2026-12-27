@@ -2,8 +2,8 @@
 department_id: reasoning
 title: "Reasoning and Optimization"
 target_tools: 500
-registered_tools: 22
-verified_tools: 22
+registered_tools: 25
+verified_tools: 25
 tags: [department, reasoning]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, reasoning]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 500
-- **Currently Registered:** 22
-- **Verified Countable:** 22
+- **Currently Registered:** 25
+- **Verified Countable:** 25
 - **Module Directory:** `capabilities/reasoning`
 
 ## Taxonomy Subcategories & Families
@@ -33,8 +33,10 @@ Families: `bayesian_update`, `pareto_frontier`, `topsis_mcda`, `dependency_resol
 - **`reasoning.constraints.dpll_sat_solve`** (VERIFIED, `local_free`) — DPLL Boolean SAT Solver (CNF): Solve a Boolean Conjunctive Normal Form (CNF) formula using Davis-Putnam-Logemann-Loveland (DPLL) with unit propagation.
 - **`reasoning.constraints.job_schedule_edf`** (VERIFIED, `local_free`) — Earliest Deadline First (EDF) Task Scheduler: Schedule single-machine jobs via Earliest Deadline First (minimizing max lateness) and report completion times and tardiness.
 - **`reasoning.decision.pareto_frontier`** (VERIFIED, `local_free`) — Multi-Objective Pareto Frontier Extractor: Identify non-dominated Pareto-optimal candidates across multiple numeric minimization/maximization objectives.
+- **`reasoning.decision.regret_minimax`** (VERIFIED, `local_free`) — Savage Minimax Regret Decision Criterion Solver: Compute column-wise opportunity loss regret table and select the alternative minimizing worst-case regret.
 - **`reasoning.decision.topsis_rank`** (VERIFIED, `local_free`) — TOPSIS Multi-Criteria Decision Ranker: Rank decision alternatives using TOPSIS (Euclidean distance to positive and negative ideal solutions).
 - **`reasoning.game.nash_2x2_mixed`** (VERIFIED, `local_free`) — 2x2 Normal-Form Mixed Nash Equilibrium Solver: Compute exact indifference mixed-strategy probabilities and expected payoffs for a 2x2 bi-matrix game.
+- **`reasoning.graph.bellman_ford_neg_cycle`** (VERIFIED, `local_free`) — Bellman-Ford Shortest Paths & Negative Cycle Detector: Compute single-source shortest paths over signed edge weights and detect reachable negative-weight cycles.
 - **`reasoning.graph.networkx_articulation_bridges`** (VERIFIED, `local_free`) — NetworkX Articulation Points & Bridges Analyzer: Identify critical single-point-of-failure vertices (articulation points) and edges (bridges) in an undirected graph.
 - **`reasoning.graph.networkx_bipartite_match`** (VERIFIED, `local_free`) — NetworkX Maximum Bipartite Matching Solver: Compute maximum cardinality matching between left and right node sets in a bipartite graph via Hopcroft-Karp.
 - **`reasoning.graph.networkx_community_modularity`** (VERIFIED, `local_free`) — NetworkX Greedy Modularity Community Detector: Partition an undirected graph into dense communities via Clauset-Newman-Moore greedy modularity optimization.
@@ -46,6 +48,7 @@ Families: `bayesian_update`, `pareto_frontier`, `topsis_mcda`, `dependency_resol
 - **`reasoning.optimization.linear_program`** (VERIFIED, `local_free`) — SciPy HiGHS Linear Programming Solver: Minimize c^T x subject to A_ub x <= b_ub and non-negativity bounds using SciPy's HiGHS LP solver.
 - **`reasoning.probabilistic.bayesian_update`** (VERIFIED, `local_free`) — Discrete Bayesian Posterior Updater: Compute exact normalized Bayesian posterior probabilities over hypotheses given priors and likelihoods.
 - **`reasoning.schedule.critical_path_cpm`** (VERIFIED, `local_free`) — Critical Path Method (CPM) Slack & Bottleneck Solver: Compute forward/backward passes (ES, EF, LS, LF, total float) across a task DAG and return critical-path tasks.
+- **`reasoning.scheduling.interval_partition_rooms`** (VERIFIED, `local_free`) — Minimum Resource / Interval Graph Coloring Solver: Compute exact minimum parallel workers or rooms required to schedule overlapping [start, end] tasks greedily.
 - **`reasoning.search.astar_grid`** (VERIFIED, `local_free`) — A* 2D Grid Shortest-Path Solver: Find an optimal shortest path on a 2D occupancy grid (0=open, 1=blocked) using A* with Manhattan heuristic.
 - **`reasoning.search.beam_search_graph`** (VERIFIED, `local_free`) — Bounded-Width Heuristic Beam Search Solver: Search a weighted state graph using fixed beam width B with per-state heuristic evaluation.
 - **`reasoning.search.dijkstra_graph`** (VERIFIED, `local_free`) — Dijkstra Weighted Directed Graph Shortest Path: Compute shortest weighted path and distance between source and target nodes in a non-negative weighted graph.

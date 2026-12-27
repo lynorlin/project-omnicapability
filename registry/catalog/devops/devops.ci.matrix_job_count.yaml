@@ -1,0 +1,70 @@
+tool_id: devops.ci.matrix_job_count
+name: CI Build Matrix Expansion & Runner Wave Estimator
+version: 1.0.0
+category: devops
+subcategory: cicd_iac
+description: Expand axis combinations across OS/language/arch CI matrices minus exclusions
+  and estimate total runner minutes.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- GitHub Actions Strategy Matrix Sizing
+implementation_path: capabilities.devops.tools_phase4:matrix_job_count
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - axes
+  properties:
+    axes:
+      type: object
+    exclude_count:
+      type: integer
+      minimum: 0
+    avg_job_minutes:
+      type: number
+      minimum: 0.1
+    concurrent_runners:
+      type: integer
+      minimum: 1
+output_schema:
+  type: object
+  required:
+  - total_jobs
+  - estimated_wall_minutes
+  properties:
+    total_jobs:
+      type: integer
+    estimated_wall_minutes:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 1ca2324021be102b195819a40f9db049b886d7f324839132d7b27e84fb741efd

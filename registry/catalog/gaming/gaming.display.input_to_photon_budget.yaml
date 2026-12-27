@@ -1,0 +1,80 @@
+tool_id: gaming.display.input_to_photon_budget
+name: End-to-End Click-to-Photon Latency Breakdown Calculator
+version: 1.0.0
+category: gaming
+subcategory: telemetry_perf
+description: Sum average mouse poll delay, simulation/render queue frames, and display
+  refresh scanout into total system latency ms.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- NVIDIA Reflex Click-to-Photon Latency Model
+implementation_path: capabilities.gaming.tools_phase4:input_to_photon_budget
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - mouse_poll_hz
+  - fps
+  - render_queue_frames
+  - monitor_hz
+  properties:
+    mouse_poll_hz:
+      type: number
+      minimum: 125
+    fps:
+      type: number
+      minimum: 15
+    render_queue_frames:
+      type: number
+      minimum: 0
+    monitor_hz:
+      type: number
+      minimum: 30
+    display_processing_ms:
+      type: number
+      minimum: 0
+output_schema:
+  type: object
+  required:
+  - total_latency_ms
+  - frame_pipeline_ms
+  - display_scanout_ms
+  properties:
+    total_latency_ms:
+      type: number
+    frame_pipeline_ms:
+      type: number
+    display_scanout_ms:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 8d70fd96f37e58c80718db4b256370b46bd80e377f10048ebe8ae230dcc1e26b

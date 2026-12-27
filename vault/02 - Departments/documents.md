@@ -2,8 +2,8 @@
 department_id: documents
 title: "Documents and Files"
 target_tools: 1500
-registered_tools: 22
-verified_tools: 22
+registered_tools: 25
+verified_tools: 25
 tags: [department, documents]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, documents]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 1,500
-- **Currently Registered:** 22
-- **Verified Countable:** 22
+- **Currently Registered:** 25
+- **Verified Countable:** 25
 - **Module Directory:** `capabilities/documents`
 
 ## Taxonomy Subcategories & Families
@@ -28,6 +28,7 @@ Families: `zip_inspect_pack`, `file_multi_hash`, `duplicate_file_hash`, `batch_r
 
 - **`documents.data.csv_to_markdown_table`** (VERIFIED, `local_free`) — CSV to GitHub-Flavored Markdown Table: Convert CSV rows into a clean, pipe-escaped GitHub-Flavored Markdown table.
 - **`documents.data.jsonl_to_csv_convert`** (VERIFIED, `local_free`) — JSONL Records to Strict RFC-4180 CSV Converter: Convert newline-delimited JSON objects into deterministic column-ordered RFC 4180 CSV text.
+- **`documents.data.yaml_json_convert`** (VERIFIED, `local_free`) — Lossless YAML <-> Formatted JSON Configuration Converter: Parse YAML and emit canonical formatted JSON, or parse JSON and emit clean YAML cleanly.
 - **`documents.files.batch_rename_plan`** (VERIFIED, `local_free`) — Collision-Safe Batch File Rename Planner: Compute a deterministic regex-based batch rename plan for filenames and check for target collisions before touching disk.
 - **`documents.files.checksum_manifest_verify`** (VERIFIED, `local_free`) — Directory SHA-256 Checksum Manifest Verifier: Verify expected relative-path SHA-256 digests against actual files inside a directory.
 - **`documents.files.find_duplicates`** (VERIFIED, `local_free`) — Exact Content Duplicate File Finder: Scan a directory and group byte-identical duplicate files using file-size pre-bucketing and SHA-256 verification.
@@ -36,6 +37,7 @@ Families: `zip_inspect_pack`, `file_multi_hash`, `duplicate_file_hash`, `batch_r
 - **`documents.files.zip_pack_inspect`** (VERIFIED, `local_free`) — ZIP Archive Creator & Inspector: Create a ZIP archive from local source files or inspect the entry manifest and compression ratio of an existing ZIP.
 - **`documents.markdown.cross_ref_validate`** (VERIFIED, `local_free`) — Markdown Heading Anchor Cross-Reference Auditor: Extract Markdown headings as GitHub-style #slug anchors and validate internal (#anchor) links.
 - **`documents.markdown.extract_toc`** (VERIFIED, `local_free`) — Markdown Table of Contents Extractor: Extract headings (H1-H6) outside fenced code blocks and generate GitHub-style anchor slugs.
+- **`documents.markdown.frontmatter_inject`** (VERIFIED, `local_free`) — Markdown YAML Frontmatter Property Merger: Merge or prepend canonical YAML frontmatter properties onto a Markdown note cleanly.
 - **`documents.markdown.frontmatter_parse`** (VERIFIED, `local_free`) — Markdown YAML Frontmatter Parser: Parse YAML frontmatter metadata, extract body text, and compute word count and reading time.
 - **`documents.markdown.link_audit`** (VERIFIED, `local_free`) — Markdown & Obsidian Wikilink Extractor: Extract standard Markdown links [text](url) and Obsidian [[wikilinks]] from Markdown content.
 - **`documents.markdown.to_clean_html`** (VERIFIED, `local_free`) — Markdown to Semantic HTML Converter: Convert Markdown headings, paragraphs, unordered lists, and inline code into escaped semantic HTML.
@@ -44,6 +46,7 @@ Families: `zip_inspect_pack`, `file_multi_hash`, `duplicate_file_hash`, `batch_r
 - **`documents.presentations.pptx_inspect`** (VERIFIED, `local_free`) — PowerPoint (.pptx) Slide Text Extractor: Extract slide titles, text paragraphs, and slide count from a local .pptx presentation via python-pptx.
 - **`documents.spreadsheets.xlsx_build`** (VERIFIED, `local_free`) — Excel (.xlsx) Workbook Builder: Create a real multi-row .xlsx spreadsheet with headers, tabular values, and optional Excel formulas via XlsxWriter.
 - **`documents.spreadsheets.xlsx_inspect`** (VERIFIED, `local_free`) — OOXML Excel (.xlsx) Reader & Sheet Profiler: Inspect real .xlsx workbook sheet names, shared strings, row counts, and first-sheet cell preview via OOXML XML parsing.
+- **`documents.text.diff_patch_stats`** (VERIFIED, `local_free`) — Unified Diff Patch Insertion/Deletion Counter: Parse unified diff patch text to report touched file paths, added lines, deleted lines, and hunk counts.
 - **`documents.text.line_patch_apply`** (VERIFIED, `local_free`) — Exact Multi-Hunk Text Patcher: Apply exact target->replacement text hunks deterministically, aborting atomically if any target is missing.
 - **`documents.text.redact_terms`** (VERIFIED, `local_free`) — Deterministic Term & Pattern Document Redactor: Mask specified sensitive terms in text with a replacement placeholder and report replacement counts.
 - **`documents.xml.html_extract_tables`** (VERIFIED, `local_free`) — HTML Table Structured Extractor: Parse HTML <table> elements cleanly into JSON row matrices via lxml.html.

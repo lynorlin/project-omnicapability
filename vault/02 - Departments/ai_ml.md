@@ -2,8 +2,8 @@
 department_id: ai_ml
 title: "AI and Machine Learning Development"
 target_tools: 4500
-registered_tools: 23
-verified_tools: 23
+registered_tools: 26
+verified_tools: 26
 tags: [department, ai_ml]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, ai_ml]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 4,500
-- **Currently Registered:** 23
-- **Verified Countable:** 23
+- **Currently Registered:** 26
+- **Verified Countable:** 26
 - **Module Directory:** `capabilities/ai_ml`
 
 ## Taxonomy Subcategories & Families
@@ -42,15 +42,18 @@ Families: `experiment_tracking`, `ablation_design`, `learning_curve_analysis`, `
 - **`ai_ml.data.dedup_records`** (VERIFIED, `local_free`) — Near-Duplicate Corpus Deduplicator: Deduplicate text records using normalized token-shingle Jaccard similarity above a configurable threshold.
 - **`ai_ml.data.jsonl_chat_validate`** (VERIFIED, `local_free`) — JSONL Conversational Fine-Tuning Dataset Validator: Validate JSONL chat fine-tuning records for valid JSON, message list schema, valid roles, and non-empty turns.
 - **`ai_ml.data.pii_anonymize`** (VERIFIED, `local_free`) — Corpus PII Redactor: Detect and mask emails, phone numbers, SSNs, and IPv4 addresses in text before training or logging.
+- **`ai_ml.data.token_length_percentiles`** (VERIFIED, `local_free`) — Prompt/Sequence Length Quantiles & Truncation Auditor: Measure P50, P90, P99 estimated token counts and truncation percentage against a target max_seq_len.
 - **`ai_ml.eval.calibration_ece`** (VERIFIED, `local_free`) — Confidence Calibration & ECE Calculator: Compute Expected Calibration Error (ECE) and Brier Score for probabilistic binary predictions.
 - **`ai_ml.eval.classification_metrics`** (VERIFIED, `local_free`) — Multi-Class Classification Metrics: Compute accuracy, macro precision, macro recall, macro F1, and per-class support from ground-truth and predicted labels.
 - **`ai_ml.eval.cosine_similarity_matrix`** (VERIFIED, `local_free`) — Pairwise Embedding Cosine Similarity Matrix: Compute the NxN pairwise cosine similarity matrix for a batch of embedding vectors using NumPy.
 - **`ai_ml.eval.f1_pr_auc_curve`** (VERIFIED, `local_free`) — Binary Classifier PR-AUC & Optimal F1 Threshold Finder: Sweep decision thresholds over predicted probabilities and ground-truth binary labels to compute PR-AUC and best F1.
+- **`ai_ml.eval.ndcg_ranking_score`** (VERIFIED, `local_free`) — Normalized Discounted Cumulative Gain (NDCG@K) Evaluator: Compute DCG@K, IDCG@K, and NDCG@K over a ranked list of graded relevance labels.
 - **`ai_ml.eval.retrieval_metrics`** (VERIFIED, `local_free`) — IR & RAG Retrieval Metrics (MRR, Recall@K, NDCG@K): Evaluate ranked retrieval results against relevant item sets using MRR, Recall@K, and NDCG@K.
 - **`ai_ml.eval.rouge_l_score`** (VERIFIED, `local_free`) — ROUGE-L Longest Common Subsequence Evaluator: Compute token-level ROUGE-L precision, recall, and F1 score via dynamic-programming LCS.
 - **`ai_ml.inference.kv_cache_memory`** (VERIFIED, `local_free`) — Transformer KV-Cache VRAM Calculator: Compute exact Transformer KV-cache memory footprint in GB from layer count, KV heads, head dimension, context length, batch size, and dtype bytes.
 - **`ai_ml.inference.speculative_speedup`** (VERIFIED, `local_free`) — Speculative Decoding Throughput Speedup Estimator: Model expected speedup factor of draft+verifier speculative decoding given draft cost ratio gamma and acceptance alpha.
 - **`ai_ml.model.cosine_embedding_knn`** (VERIFIED, `local_free`) — NumPy Cosine Nearest-Neighbor Vector Search: Find top-K nearest embedding vectors to a query vector using exact NumPy L2-normalized cosine similarity.
+- **`ai_ml.model.gradient_accum_batch`** (VERIFIED, `local_free`) — Distributed Gradient Accumulation & Step Schedule Planner: Compute gradient accumulation steps, total optimizer steps per epoch, and warmup steps from dataset size and target global batch.
 - **`ai_ml.model.lora_vram_estimate`** (VERIFIED, `local_free`) — LLM & LoRA/QLoRA VRAM Estimator: Estimate total GPU VRAM needed for inference or LoRA/QLoRA fine-tuning based on parameters, precision, context length, and batch size.
 - **`ai_ml.model.pytorch_param_counter`** (VERIFIED, `local_free`) — PyTorch MLP Layer Parameter & Memory Footprint Estimator: Construct a real PyTorch Linear+LayerNorm stack from layer widths and count exact parameters and FP16/FP32 MB.
 - **`ai_ml.model.quantization_error_sim`** (VERIFIED, `local_free`) — Uniform Symmetric Quantization SQNR Simulator: Simulate symmetric integer quantization (4-bit or 8-bit) on a float weight vector and measure MSE and SQNR (dB).

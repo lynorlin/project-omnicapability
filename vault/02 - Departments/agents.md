@@ -2,8 +2,8 @@
 department_id: agents
 title: "AI Agent Development"
 target_tools: 3000
-registered_tools: 22
-verified_tools: 22
+registered_tools: 25
+verified_tools: 25
 tags: [department, agents]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, agents]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 3,000
-- **Currently Registered:** 22
-- **Verified Countable:** 22
+- **Currently Registered:** 25
+- **Verified Countable:** 25
 - **Module Directory:** `capabilities/agents`
 
 ## Taxonomy Subcategories & Families
@@ -35,11 +35,13 @@ Families: `working_memory_compact`, `episodic_search`, `tool_ranking`, `executio
 - **`agents.collaboration.consensus_vote`** (VERIFIED, `local_free`) — Multi-Agent Weighted Consensus Aggregator: Aggregate candidate answers from multiple agents using weighted voting and compute agreement entropy.
 - **`agents.collaboration.handoff_pack`** (VERIFIED, `local_free`) — Agent-to-Agent Handoff Packet Builder: Construct a deterministic structured handoff bundle with goal, constraints, verified artifacts, and open risks.
 - **`agents.config.manifest_validate`** (VERIFIED, `local_free`) — Agent Manifest Least-Privilege Validator: Validate an agent manifest for required role/goal fields, unknown permissions, and unguarded wildcard privileges.
+- **`agents.eval.trajectory_efficiency`** (VERIFIED, `local_free`) — Agent Execution Trajectory Step & Error Efficiency Scorer: Score completed agent tool-call trace against optimal step count, penalizing retries and failed calls.
 - **`agents.execution.call_validate`** (VERIFIED, `local_free`) — Structured Tool-Call Argument Verifier: Validate model-generated JSON tool arguments against a target JSON Schema before runtime execution.
 - **`agents.execution.loop_guard`** (VERIFIED, `local_free`) — Agent Action Loop & Oscillation Detector: Detect repeated identical tool invocations or A-B-A oscillation cycles in recent agent execution traces.
 - **`agents.execution.tool_budget_allocate`** (VERIFIED, `local_free`) — Adaptive Subtask Token & Step Budgeter: Distribute a total computation/token budget across weighted subtasks with minimum floor guarantees.
 - **`agents.memory.context_compact`** (VERIFIED, `local_free`) — Salience-Preserving Context Compactor: Compact conversation or memory lines to fit a target word/token budget while preserving decision and constraint lines.
 - **`agents.memory.episodic_dedup_merge`** (VERIFIED, `local_free`) — Episodic Agent Memory Deduplicator: Merge multiple agent episodic records while deduplicating high-overlap events and preserving provenance.
+- **`agents.memory.salience_evict`** (VERIFIED, `local_free`) — Salience-Weighted Working Memory LRU Evictor: Retain top-K agent working memory records under a token budget by priority/salience weight and recency.
 - **`agents.memory.watermark_check`** (VERIFIED, `local_free`) — Context Window High-Watermark Tracker: Compute token saturation across system, tool schemas, memory, and turn history and recommend compaction triggers.
 - **`agents.observability.state_diff`** (VERIFIED, `local_free`) — Agent State Snapshot Diff Analyzer: Compare two structured agent state dictionaries and emit added, removed, and modified keys.
 - **`agents.observability.trace_critical_path`** (VERIFIED, `local_free`) — Execution Trace DAG Critical-Path Analyzer: Compute total critical-path duration and bottleneck span sequence across dependent agent execution spans.
@@ -49,6 +51,7 @@ Families: `working_memory_compact`, `episodic_search`, `tool_ranking`, `executio
 - **`agents.reasoning.critique_parse`** (VERIFIED, `local_free`) — Structured Review Critique Issue Extractor: Parse severity-tagged critique items ([BLOCKER], [WARN], [INFO]) into structured triage counts and pass/fail gates.
 - **`agents.reasoning.goal_decompose`** (VERIFIED, `local_free`) — Deterministic Goal & Constraint Decomposer: Decompose a multi-clause objective string into ordered sub-goals and extracted constraints.
 - **`agents.reasoning.plan_score`** (VERIFIED, `local_free`) — Multi-Criteria Agent Plan Ranker: Rank candidate agent execution plans by weighted expected success, latency, cost, and risk.
+- **`agents.routing.fallback_chain_select`** (VERIFIED, `local_free`) — SLA & Cost-Constrained Tool Fallback Chain Builder: Filter candidate agent tools by local_free preference and latency budget, returning an ordered fallback chain.
 - **`agents.routing.schema_compat`** (VERIFIED, `local_free`) — Tool I/O Schema Compatibility Scorer: Evaluate whether an upstream tool's output_schema satisfies the required input fields and types of a downstream tool.
 - **`agents.routing.specialist_match`** (VERIFIED, `local_free`) — Capability-Constrained Specialist Agent Router: Select the best specialist agent profile matching required capabilities and maximum permitted security tier.
 - **`agents.security.policy_enforce`** (VERIFIED, `local_free`) — Agent Capability Policy Gatekeeper: Evaluate a proposed tool call's required permissions and security tier against an agent's allowed policy.

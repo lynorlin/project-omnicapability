@@ -1,0 +1,71 @@
+tool_id: devops.slo.burn_rate_alert
+name: SRE Multi-Window SLO Error Budget Burn-Rate Evaluator
+version: 1.0.0
+category: devops
+subcategory: observability_ops
+description: Compute current error budget burn rate relative to 30-day SLO target
+  and classify page/ticket severity.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Google SRE Workbook Ch.5 Multiwindow Burn-Rate Alerts
+implementation_path: capabilities.devops.tools_phase4:burn_rate_alert
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - slo_target_pct
+  - observed_error_rate
+  properties:
+    slo_target_pct:
+      type: number
+      minimum: 90.0
+      maximum: 99.999
+    observed_error_rate:
+      type: number
+      minimum: 0.0
+      maximum: 1.0
+output_schema:
+  type: object
+  required:
+  - error_budget
+  - burn_rate
+  - alert_tier
+  properties:
+    error_budget:
+      type: number
+    burn_rate:
+      type: number
+    alert_tier:
+      type: string
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: ffea18f78fbe8a793a2ee61030ee6f713ba289199d4d50abf125ee15823c21ea

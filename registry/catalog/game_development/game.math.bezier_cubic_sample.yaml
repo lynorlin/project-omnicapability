@@ -1,0 +1,91 @@
+tool_id: game.math.bezier_cubic_sample
+name: Cubic Bezier Spline & Tangent Trajectory Sampler
+version: 1.0.0
+category: game_development
+subcategory: vfx_animation
+description: Evaluate cubic Bezier 2D control points across N uniform parametric samples
+  and estimate arc length.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- De Casteljau / Bernstein Cubic Bezier Formulation
+implementation_path: capabilities.game_development.tools_phase4:bezier_cubic_sample
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - p0
+  - p1
+  - p2
+  - p3
+  - samples
+  properties:
+    p0:
+      type: array
+      minItems: 2
+      maxItems: 2
+      items:
+        type: number
+    p1:
+      type: array
+      minItems: 2
+      maxItems: 2
+      items:
+        type: number
+    p2:
+      type: array
+      minItems: 2
+      maxItems: 2
+      items:
+        type: number
+    p3:
+      type: array
+      minItems: 2
+      maxItems: 2
+      items:
+        type: number
+    samples:
+      type: integer
+      minimum: 3
+      maximum: 200
+output_schema:
+  type: object
+  required:
+  - points
+  - approx_arc_length
+  properties:
+    points:
+      type: array
+    approx_arc_length:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 443fe51838a29423f2817337cf5ceb3356bfd5caf482398bff830c0857c78aed

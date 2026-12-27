@@ -1,0 +1,68 @@
+tool_id: documents.markdown.frontmatter_inject
+name: Markdown YAML Frontmatter Property Merger
+version: 1.0.0
+category: documents
+subcategory: markdown_html_text
+description: Merge or prepend canonical YAML frontmatter properties onto a Markdown
+  note cleanly.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Obsidian / Jekyll YAML Frontmatter Properties
+implementation_path: capabilities.documents.tools_phase4:frontmatter_inject
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - markdown
+  - properties
+  properties:
+    markdown:
+      type: string
+      minLength: 1
+    properties:
+      type: object
+output_schema:
+  type: object
+  required:
+  - updated_markdown
+  - property_keys
+  properties:
+    updated_markdown:
+      type: string
+    property_keys:
+      type: array
+      items:
+        type: string
+dependencies:
+- PyYAML
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 30846251e0f29978ba80584e437211f64ac9d2a980460d8e6916ebfbb9b66318

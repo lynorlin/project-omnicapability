@@ -1,0 +1,81 @@
+tool_id: automation.retry.circuit_breaker_state
+name: Service Circuit Breaker State Transition Evaluator
+version: 1.0.0
+category: automation
+subcategory: reliability_queues
+description: Evaluate recent request outcomes against failure-rate threshold to transition
+  circuit breaker CLOSED/OPEN/HALF_OPEN.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Nygard Release It! Circuit Breaker Pattern
+implementation_path: capabilities.automation.tools_phase4:circuit_breaker_state
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - current_state
+  - recent_successes
+  - failure_threshold_pct
+  properties:
+    current_state:
+      type: string
+      enum:
+      - CLOSED
+      - OPEN
+      - HALF_OPEN
+    recent_successes:
+      type: array
+      minItems: 1
+      items:
+        type: boolean
+    failure_threshold_pct:
+      type: number
+      minimum: 1
+      maximum: 100
+    cooldown_elapsed:
+      type: boolean
+output_schema:
+  type: object
+  required:
+  - next_state
+  - failure_rate_pct
+  - allow_traffic
+  properties:
+    next_state:
+      type: string
+    failure_rate_pct:
+      type: number
+    allow_traffic:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: c1d87d8b0ac3de7a6f1431794a68bf1ed18cafcf198b97fa684e67276c130b7a

@@ -2,8 +2,8 @@
 department_id: cybersecurity
 title: "Cybersecurity and Diagnostics"
 target_tools: 2000
-registered_tools: 21
-verified_tools: 21
+registered_tools: 25
+verified_tools: 25
 tags: [department, cybersecurity]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, cybersecurity]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 2,000
-- **Currently Registered:** 21
-- **Verified Countable:** 21
+- **Currently Registered:** 25
+- **Verified Countable:** 25
 - **Module Directory:** `capabilities/cybersecurity`
 
 ## Taxonomy Subcategories & Families
@@ -29,13 +29,16 @@ Families: `merkle_manifest`, `log_anomaly_scan`, `stride_checklist`, `file_integ
 
 ## Implemented Capabilities
 
+- **`cybersecurity.access.least_privilege_diff`** (VERIFIED, `local_free`) — IAM Permission Escalation & Wildcard Diff Auditor: Compare previous and proposed permission lists to flag newly added privileges and wildcard grants.
 - **`cybersecurity.audit.log_chain_verify`** (VERIFIED, `local_free`) — Hash-Chained Audit Log Integrity Verifier: Verify sequential prev_hash -> entry_hash SHA-256 cryptographic chaining across JSONL audit log entries.
 - **`cybersecurity.auth.totp_generate_verify`** (VERIFIED, `local_free`) — RFC 6238 TOTP Generator & Verifier: Generate and constant-time verify RFC 6238 6-digit TOTP codes from a Base32 shared secret at a Unix timestamp.
 - **`cybersecurity.certs.pem_block_inspect`** (VERIFIED, `local_free`) — PEM Certificate / Key Block Inspector: Inspect PEM blocks locally, classify certificate vs public/private key headers, and compute SHA-256 DER fingerprint.
 - **`cybersecurity.crypto.hmac_sign_verify`** (VERIFIED, `local_free`) — Detached HMAC-SHA256 Manifest Signer: Compute or verify a detached HMAC-SHA256 authentication tag over arbitrary UTF-8 content.
 - **`cybersecurity.headers.security_headers_audit`** (VERIFIED, `local_free`) — HTTP Security Response Header Posture Auditor: Audit HTTP response headers for HSTS, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, and CSP.
 - **`cybersecurity.integrity.merkle_manifest`** (VERIFIED, `local_free`) — Directory SHA-256 Merkle Integrity Manifest: Compute SHA-256 hashes of all files in a directory and aggregate them into a deterministic Merkle root hash.
+- **`cybersecurity.jwt.claims_exp_audit`** (VERIFIED, `local_free`) — JWT Claims Lifetime & Algorithm Policy Auditor: Audit decoded JWT header algorithm and claims (exp, nbf, iat, iss) against maximum TTL and weak alg='none' rules.
 - **`cybersecurity.logs.http_anomaly_scan`** (VERIFIED, `local_free`) — HTTP Access Log Anomaly Scanner: Analyze HTTP access log lines for 4xx/5xx error spikes, path traversal attempts, and top source IPs.
+- **`cybersecurity.net.dns_spf_dmarc_lint`** (VERIFIED, `local_free`) — Email DNS SPF & DMARC Policy Linter: Audit SPF and DMARC DNS TXT records for strict '-all' / 'p=reject|quarantine' and DNS lookup limit <= 10.
 - **`cybersecurity.network.cidr_analyze`** (VERIFIED, `local_free`) — IPv4/IPv6 CIDR Subnet Analyzer: Compute network address, broadcast address, netmask, usable host count, and RFC1918 private status for a CIDR block.
 - **`cybersecurity.network.ssrf_url_audit`** (VERIFIED, `local_free`) — URL SSRF & Unsafe Scheme Risk Auditor: Inspect outbound URLs for SSRF risks (loopback, link-local 169.254.169.254 metadata IPs, private RFC1918 IPs, non-HTTPS schemes).
 - **`cybersecurity.policy.csp_audit`** (VERIFIED, `local_free`) — Content-Security-Policy Header Auditor: Audit a Content-Security-Policy header string for unsafe-inline, unsafe-eval, wildcards, and missing directives.
@@ -47,6 +50,7 @@ Families: `merkle_manifest`, `log_anomaly_scan`, `stride_checklist`, `file_integ
 - **`cybersecurity.supplychain.lockfile_hash_audit`** (VERIFIED, `local_free`) — Supply-Chain Lockfile Cryptographic Hash Verifier: Check pip hash-pinned requirements lines for --hash=sha256 entries to enforce reproducible supply-chain installs.
 - **`cybersecurity.supplychain.requirements_pin_audit`** (VERIFIED, `local_free`) — Python Requirements Pinning Auditor: Audit requirements.txt lines for unpinned packages, >= floating ranges, and VCS git+ URLs.
 - **`cybersecurity.supplychain.sbom_cyclonedx`** (VERIFIED, `local_free`) — CycloneDX 1.5 SBOM Generator: Generate a CycloneDX 1.5 JSON Software Bill of Materials from pinned dependency specifications.
+- **`cybersecurity.supplychain.typosquat_score`** (VERIFIED, `local_free`) — Package Name Supply-Chain Typosquatting Detector: Check candidate package names against trusted canonical package names using Damerau-Levenshtein edit distance.
 - **`cybersecurity.threat.stride_checklist`** (VERIFIED, `local_free`) — STRIDE Threat Model Generator: Generate actionable STRIDE threat mitigations tailored to component exposure, auth, storage, and code execution traits.
 - **`cybersecurity.tls.cipher_policy_audit`** (VERIFIED, `local_free`) — TLS Protocol & Cipher Suite Deprecation Checker: Flag deprecated TLS protocol versions (TLSv1.0/1.1, SSLv3) and weak cipher algorithms (RC4, 3DES, EXPORT, NULL).
 - **`cybersecurity.web.sri_hash_generate`** (VERIFIED, `local_free`) — Subresource Integrity (SRI) Digest Generator: Compute W3C Subresource Integrity (sha256/sha384/sha512) attribute strings for static JS/CSS assets.

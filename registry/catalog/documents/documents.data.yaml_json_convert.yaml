@@ -1,0 +1,69 @@
+tool_id: documents.data.yaml_json_convert
+name: Lossless YAML <-> Formatted JSON Configuration Converter
+version: 1.0.0
+category: documents
+subcategory: markdown_html_text
+description: Parse YAML and emit canonical formatted JSON, or parse JSON and emit
+  clean YAML cleanly.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- YAML 1.2 & RFC 8259 JSON Interop
+implementation_path: capabilities.documents.tools_phase4:yaml_json_convert
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - content
+  - target_format
+  properties:
+    content:
+      type: string
+      minLength: 2
+    target_format:
+      type: string
+      enum:
+      - json
+      - yaml
+output_schema:
+  type: object
+  required:
+  - converted
+  - target_format
+  properties:
+    converted:
+      type: string
+    target_format:
+      type: string
+dependencies:
+- PyYAML
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 737b394820cf4ea279bd0ac02a14e1416f92648ac858d3b3ac6eb372c6427a43

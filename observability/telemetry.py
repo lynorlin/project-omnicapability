@@ -68,6 +68,17 @@ class TelemetryStore:
         now = datetime.now(timezone.utc).isoformat()
         is_ok = 1 if status == "success" else 0
         is_fail = 0 if status == "success" else 1
+        try:
+            from opentelemetry import trace as otel_trace  # type: ignore
+
+            tracer = otel_trace.get_tracer("omnicapability.runtime")
+            with tracer.start_as_current_span(f"tool.{tool_id}") as span:
+                span.set_attribute("omni.tool_id", tool_id)
+                span.set_attribute("omni.status", status)
+                span.set_attribute("omni.duration_ms", float(duration_ms))
+                span.set_attribute("omni.cache_hit", bool(cache_hit))
+        except Exception:
+            pass
         with self._conn() as conn:
             conn.execute(
                 """

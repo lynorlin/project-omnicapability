@@ -2,8 +2,8 @@
 department_id: multimedia
 title: "Video and Audio"
 target_tools: 2000
-registered_tools: 22
-verified_tools: 22
+registered_tools: 25
+verified_tools: 25
 tags: [department, multimedia]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, multimedia]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 2,000
-- **Currently Registered:** 22
-- **Verified Countable:** 22
+- **Currently Registered:** 25
+- **Verified Countable:** 25
 - **Module Directory:** `capabilities/multimedia`
 
 ## Taxonomy Subcategories & Families
@@ -33,6 +33,7 @@ Families: `bitrate_calculator`, `aspect_ratio_fit`, `ffmpeg_cmd_builder`, `story
 - **`multimedia.audio.fade_envelope`** (VERIFIED, `local_free`) — WAV Cosine Fade-In & Fade-Out Envelope Processor: Apply smooth half-cosine fade-in and fade-out envelopes to a WAV audio file via soundfile.
 - **`multimedia.audio.fft_spectrum`** (VERIFIED, `local_free`) — Audio FFT Frequency Spectrum & Harmonic Peak Analyzer: Compute FFT magnitude spectrum over WAV file or float samples to find dominant frequency peaks and spectral centroid.
 - **`multimedia.audio.resample_scipy`** (VERIFIED, `local_free`) — Audio Sample-Rate Converter (SciPy Signal): Resample a WAV audio file to a target sample rate cleanly using SciPy bandlimited resampling.
+- **`multimedia.audio.stereo_phase_balance`** (VERIFIED, `local_free`) — Stereo Audio L/R Balance & Phase Correlation Inspector: Compute Left/Right channel RMS balance (dB) and stereo Pearson phase correlation [-1, +1] for WAV files.
 - **`multimedia.audio.wav_analyze`** (VERIFIED, `local_free`) — PCM WAV Loudness & Metadata Analyzer: Inspect a local 16-bit PCM .wav file and compute channels, sample rate, duration, peak dBFS, and RMS dBFS.
 - **`multimedia.audio.wav_generate_tone`** (VERIFIED, `local_free`) — PCM WAV Sine/Square Tone Synthesizer: Synthesize a mono 16-bit PCM .wav audio file at a specified frequency, duration, and sample rate.
 - **`multimedia.audio.wav_normalize_gain`** (VERIFIED, `local_free`) — PCM WAV Peak Normalizer: Peak-normalize a 16-bit PCM .wav file to a target dBFS ceiling and write the normalized .wav output.
@@ -40,6 +41,7 @@ Families: `bitrate_calculator`, `aspect_ratio_fit`, `ffmpeg_cmd_builder`, `story
 - **`multimedia.audio.wav_trim_slice`** (VERIFIED, `local_free`) — PCM WAV Lossless Time Slicer: Trim a 16-bit PCM .wav file cleanly between start_sec and end_sec into a new .wav file.
 - **`multimedia.image.contact_sheet`** (VERIFIED, `local_free`) — Thumbnail Grid Contact Sheet Generator: Compose multiple image files into a uniform labeled contact sheet PNG via Pillow.
 - **`multimedia.image.dhash_compare`** (VERIFIED, `local_free`) — Perceptual dHash Image Similarity Comparator: Compute 64-bit difference hashes (dHash) for two image files and return Hamming distance and similarity.
+- **`multimedia.image.exif_strip_save`** (VERIFIED, `local_free`) — Privacy-Safe Image EXIF & Metadata Stripper: Re-encode an image cleanly copying only pixel data without GPS/camera EXIF or ICC metadata blocks.
 - **`multimedia.image.watermark_stamp`** (VERIFIED, `local_free`) — Image Corner Label Watermark Stamper: Overlay a subtle translucent attribution pill banner in the bottom-right corner of an image.
 - **`multimedia.subtitles.cps_reading_lint`** (VERIFIED, `local_free`) — Subtitle Reading Speed (CPS) & Line Width Linter: Audit SRT subtitle cues for reading speed (characters per second) and line width ergonomics.
 - **`multimedia.subtitles.srt_parse_lint`** (VERIFIED, `local_free`) — SRT Subtitle Timing & Reading-Speed Linter: Parse SRT captions and check for timestamp overlaps, excessive reading speed (>20 cps), and long lines.
@@ -48,6 +50,7 @@ Families: `bitrate_calculator`, `aspect_ratio_fit`, `ffmpeg_cmd_builder`, `story
 - **`multimedia.subtitles.vtt_merge_cues`** (VERIFIED, `local_free`) — WebVTT Cue Transcript Paragraph Merger: Extract clean plain-text transcript paragraphs from a WebVTT (.vtt) subtitle file by stripping timestamps and tags.
 - **`multimedia.video.aspect_letterbox`** (VERIFIED, `local_free`) — Video Aspect-Ratio Fit & Padding Calculator: Calculate even-aligned scaled dimensions and letterbox/pillarbox margins to fit source video into target frame.
 - **`multimedia.video.bitrate_budget`** (VERIFIED, `local_free`) — Video Bitrate & File-Size Planner: Compute video bitrate kbps from target file size MB, duration seconds, and audio bitrate kbps.
+- **`multimedia.video.color_bars_test_png`** (VERIFIED, `local_free`) — SMPTE-Style Calibrated RGB Color Bar Test Card Generator: Generate an 8-column color calibration test card PNG (white, yellow, cyan, green, magenta, red, blue, black).
 - **`multimedia.video.ffmpeg_pipeline_build`** (VERIFIED, `local_free`) — Safe FFmpeg Argument Vector Builder: Construct a shell-safe FFmpeg argv list for transcoding, scaling, CRF compression, or audio extraction.
 - **`multimedia.video.frame_timecode_convert`** (VERIFIED, `local_free`) — SMPTE Frame <-> Timecode Converter: Convert integer frame numbers to SMPTE non-drop-frame HH:MM:SS:FF timecodes and seconds at exact FPS.
 - **`multimedia.video.gop_keyframe_plan`** (VERIFIED, `local_free`) — Video GOP Keyframe & VBV Buffer Planner: Compute optimal H.264/HEVC keyframe interval, GOP frame count, and VBV buffer sizing for streaming targets.

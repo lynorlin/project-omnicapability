@@ -1,0 +1,66 @@
+tool_id: web.seo.open_graph_validate
+name: HTML OpenGraph & Social Meta Tag Auditor
+version: 1.0.0
+category: web_development
+subcategory: performance_seo
+description: Extract and validate OpenGraph meta tags (og:title, og:description, og:image,
+  og:type) from HTML via lxml.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- OpenGraph Protocol Specification
+implementation_path: capabilities.web_development.tools_phase4:open_graph_validate
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - html
+  properties:
+    html:
+      type: string
+      minLength: 10
+output_schema:
+  type: object
+  required:
+  - found_tags
+  - missing_required
+  - valid
+  properties:
+    found_tags:
+      type: object
+    missing_required:
+      type: array
+    valid:
+      type: boolean
+dependencies:
+- lxml
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: ab42d93785aafb43056cc4f70ac85f653d83b14731c3c2a4c95fd08c0fcdf564

@@ -1,0 +1,79 @@
+tool_id: multimedia.video.color_bars_test_png
+name: SMPTE-Style Calibrated RGB Color Bar Test Card Generator
+version: 1.0.0
+category: multimedia
+subcategory: image_video_ops
+description: Generate an 8-column color calibration test card PNG (white, yellow,
+  cyan, green, magenta, red, blue, black).
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- EBU / SMPTE Test Pattern Geometry
+implementation_path: capabilities.multimedia.tools_phase4:color_bars_test_png
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - output_path
+  - width
+  - height
+  properties:
+    output_path:
+      type: string
+      minLength: 1
+    width:
+      type: integer
+      minimum: 160
+      maximum: 3840
+    height:
+      type: integer
+      minimum: 90
+      maximum: 2160
+output_schema:
+  type: object
+  required:
+  - output_path
+  - width
+  - height
+  - bytes_written
+  properties:
+    output_path:
+      type: string
+    width:
+      type: integer
+    height:
+      type: integer
+    bytes_written:
+      type: integer
+dependencies:
+- pillow
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- filesystem:write
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: workspace_write
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: c058db5a4a571e3fef60241f7e0899f2c47fa975ceba41e7d4e3f91c66007301

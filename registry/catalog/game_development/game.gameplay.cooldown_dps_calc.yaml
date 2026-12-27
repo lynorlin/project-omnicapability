@@ -1,0 +1,88 @@
+tool_id: game.gameplay.cooldown_dps_calc
+name: Ability Rotation Burst & Sustained DPS Simulator
+version: 1.0.0
+category: game_development
+subcategory: gameplay_systems
+description: Compute sustained DPS, mana-per-second drain, and sustainable rotation
+  window from skill damage, cast time, cooldown, and resource regen.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- ARPG / MMO Combat Rotation Economy Balance
+implementation_path: capabilities.game_development.tools_phase4:cooldown_dps_calc
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - damage_per_cast
+  - cast_time_s
+  - cooldown_s
+  - mana_cost
+  - max_mana
+  - mana_regen_per_s
+  properties:
+    damage_per_cast:
+      type: number
+      minimum: 1
+    cast_time_s:
+      type: number
+      minimum: 0.05
+    cooldown_s:
+      type: number
+      minimum: 0.0
+    mana_cost:
+      type: number
+      minimum: 0.0
+    max_mana:
+      type: number
+      minimum: 1.0
+    mana_regen_per_s:
+      type: number
+      minimum: 0.0
+output_schema:
+  type: object
+  required:
+  - cycle_seconds
+  - raw_dps
+  - net_mana_per_s
+  - mana_sustainable
+  properties:
+    cycle_seconds:
+      type: number
+    raw_dps:
+      type: number
+    net_mana_per_s:
+      type: number
+    mana_sustainable:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: ae756c32d31c13c7d066b7ebfa7d948d8ea32e14a1947193e0020eb6b0d42713

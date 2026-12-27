@@ -1,0 +1,74 @@
+tool_id: multimedia.image.exif_strip_save
+name: Privacy-Safe Image EXIF & Metadata Stripper
+version: 1.0.0
+category: multimedia
+subcategory: image_video_ops
+description: Re-encode an image cleanly copying only pixel data without GPS/camera
+  EXIF or ICC metadata blocks.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Privacy Metadata Stripping Best Practices
+implementation_path: capabilities.multimedia.tools_phase4:exif_strip_save
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - input_path
+  - output_path
+  properties:
+    input_path:
+      type: string
+      minLength: 1
+    output_path:
+      type: string
+      minLength: 1
+output_schema:
+  type: object
+  required:
+  - output_path
+  - width
+  - height
+  - metadata_cleared
+  properties:
+    output_path:
+      type: string
+    width:
+      type: integer
+    height:
+      type: integer
+    metadata_cleared:
+      type: boolean
+dependencies:
+- pillow
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- filesystem:read
+- filesystem:write
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: workspace_write
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 078ccbcd00238445feb5c96b053f63c7af23565cf8c22c559ef366032c3620f4

@@ -1,0 +1,73 @@
+tool_id: automation.schedule.sla_window_check
+name: Batch Job Completion SLA Deadline Auditor
+version: 1.0.0
+category: automation
+subcategory: scheduling
+description: Verify ISO completion timestamps against scheduled start + max_delay_minutes
+  SLA thresholds.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Airflow / Dagster Job SLA Compliance
+implementation_path: capabilities.automation.tools_phase4:sla_window_check
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - scheduled_iso
+  - completed_iso
+  - max_delay_minutes
+  properties:
+    scheduled_iso:
+      type: string
+      minLength: 10
+    completed_iso:
+      type: string
+      minLength: 10
+    max_delay_minutes:
+      type: number
+      minimum: 0
+output_schema:
+  type: object
+  required:
+  - elapsed_minutes
+  - sla_met
+  - breach_minutes
+  properties:
+    elapsed_minutes:
+      type: number
+    sla_met:
+      type: boolean
+    breach_minutes:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: f59f4019f4a72ea473200e60701f6c40f4cf83861824658dca9095a5e4e4fd48

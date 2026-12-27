@@ -251,6 +251,28 @@ def openapi_import(ctx: click.Context, spec_path: str, namespace: str, register:
         click.echo(json.dumps([{"tool_id": s.tool_id, "name": s.name, "status": s.verification_status} for s in specs], indent=2))
 
 
+@cli.group()
+def graphql() -> None:
+    """Compile GraphQL SDL schemas into unverified connector specs."""
+
+
+@graphql.command("import")
+@click.argument("sdl_path", type=click.Path(exists=True))
+@click.option("--namespace", required=True)
+@click.option("--endpoint-url", default="")
+@click.option("--register", is_flag=True, help="Register generated unverified connectors into the registry.")
+@click.pass_context
+def graphql_import(ctx: click.Context, sdl_path: str, namespace: str, endpoint_url: str, register: bool) -> None:
+    client = _client(ctx.obj.get("workspace"))
+    sdl = client.graphql.load_sdl(sdl_path)
+    specs = client.graphql.compile_connectors(sdl, namespace=namespace, endpoint_url=endpoint_url)
+    if register:
+        res = client.registry.bulk_register(specs, check_duplicates=True)
+        click.echo(json.dumps({"compiled": len(specs), "registered": res}, indent=2))
+    else:
+        click.echo(json.dumps([{"tool_id": s.tool_id, "name": s.name, "status": s.verification_status} for s in specs], indent=2))
+
+
 @cli.command()
 @click.option("--mcp", is_flag=True, help="Serve Model Context Protocol (MCP) JSON-RPC 2.0 over stdio.")
 @click.option("--web", is_flag=True, help="Serve FastAPI Web Workbench.")
@@ -321,6 +343,13 @@ def benchmark(ctx: click.Context) -> None:
     click.echo(json.dumps(res, indent=2))
 
 
+def _asset_file(client_root: Path, *parts: str) -> Path:
+    local = client_root.joinpath(*parts)
+    if local.exists():
+        return local
+    return Path(__file__).resolve().parents[2].joinpath(*parts)
+
+
 @cli.group()
 def bundle() -> None:
     """Inspect and export modular capability bundles."""
@@ -332,7 +361,7 @@ def bundle_list(ctx: click.Context) -> None:
     from packages.manager import BundleManager
 
     client = _client(ctx.obj.get("workspace"))
-    mgr = BundleManager(client.root / "packages" / "bundles.yaml", client.registry)
+    mgr = BundleManager(_asset_file(client.root, "packages", "bundles.yaml"), client.registry)
     items = []
     for bid in mgr.list_bundles():
         r = mgr.resolve_bundle(bid)
@@ -352,7 +381,7 @@ def bundle_inspect(ctx: click.Context, bundle_id: str) -> None:
     from packages.manager import BundleManager
 
     client = _client(ctx.obj.get("workspace"))
-    mgr = BundleManager(client.root / "packages" / "bundles.yaml", client.registry)
+    mgr = BundleManager(_asset_file(client.root, "packages", "bundles.yaml"), client.registry)
     r = mgr.resolve_bundle(bundle_id)
     click.echo(json.dumps({
         "bundle_id": r.bundle_id,
@@ -374,7 +403,7 @@ def bundle_export(ctx: click.Context, bundle_id: str, output: str) -> None:
     from packages.manager import BundleManager
 
     client = _client(ctx.obj.get("workspace"))
-    mgr = BundleManager(client.root / "packages" / "bundles.yaml", client.registry)
+    mgr = BundleManager(_asset_file(client.root, "packages", "bundles.yaml"), client.registry)
     out = mgr.export_bundle_manifest(bundle_id, Path(output))
     click.echo(f"Exported bundle manifest to {out}")
 
@@ -423,7 +452,7 @@ def gateway_status(ctx: click.Context) -> None:
 def factory_gaps(ctx: click.Context) -> None:
     """Discover prioritized taxonomy capability gaps against target allocations."""
     client = _client(ctx.obj.get("workspace"))
-    gaps = client.factory.discover_taxonomy_gaps(client.root / "registry" / "taxonomy" / "departments.yaml")
+    gaps = client.factory.discover_taxonomy_gaps(_asset_file(client.root, "registry", "taxonomy", "departments.yaml"))
     click.echo(json.dumps(gaps, indent=2))
 
 

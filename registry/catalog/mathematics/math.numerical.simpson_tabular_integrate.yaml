@@ -1,0 +1,72 @@
+tool_id: math.numerical.simpson_tabular_integrate
+name: Tabular Data Simpson & Trapezoidal Integrator
+version: 1.0.0
+category: mathematics
+subcategory: numerical_methods
+description: Integrate experimental (x, y) sample arrays using SciPy Simpson and Trapezoidal
+  quadrature rules.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- SciPy integrate.simpson & trapezoid
+implementation_path: capabilities.mathematics.tools_phase4:simpson_tabular_integrate
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - x
+  - y
+  properties:
+    x:
+      type: array
+      minItems: 3
+      items:
+        type: number
+    y:
+      type: array
+      minItems: 3
+      items:
+        type: number
+output_schema:
+  type: object
+  required:
+  - simpson_integral
+  - trapezoid_integral
+  properties:
+    simpson_integral:
+      type: number
+    trapezoid_integral:
+      type: number
+dependencies:
+- scipy
+- numpy
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 0d56262f59709e3b4ac0374813403f99a17e50a92c156b8ec00036990e4d840a

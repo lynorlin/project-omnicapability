@@ -2,8 +2,8 @@
 department_id: automation
 title: "Automation and Workflows"
 target_tools: 3000
-registered_tools: 22
-verified_tools: 22
+registered_tools: 25
+verified_tools: 25
 tags: [department, automation]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, automation]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 3,000
-- **Currently Registered:** 22
-- **Verified Countable:** 22
+- **Currently Registered:** 25
+- **Verified Countable:** 25
 - **Module Directory:** `capabilities/automation`
 
 ## Taxonomy Subcategories & Families
@@ -31,14 +31,17 @@ Families: `batch_chunker`, `state_checkpoint`, `webhook_payload_validate`, `noti
 
 - **`automation.batch.chunk_partition`** (VERIFIED, `local_free`) — Balanced Batch Chunker: Split a list of items into balanced batches of at most chunk_size elements.
 - **`automation.batch.chunk_split`** (VERIFIED, `local_free`) — Workload Batch Partition & ETA Planner: Split a list of items into fixed-size batches respecting concurrency and estimate wave completion count.
+- **`automation.data.json_path_extract`** (VERIFIED, `local_free`) — Safe Dotted Path JSON Field Extractor: Extract values from nested JSON objects/arrays using safe dot + index expressions like 'user.roles.0.name'.
 - **`automation.data.json_transform_map`** (VERIFIED, `local_free`) — Declarative Batch Record Mapper: Transform a list of JSON records using declarative output->input field mappings with fallback defaults.
 - **`automation.notifications.template_render`** (VERIFIED, `local_free`) — Strict Escaped Notification Template Renderer: Render {{variable}} placeholders in a notification template with strict missing-key checking and optional HTML escaping.
 - **`automation.queue.dlq_triage`** (VERIFIED, `local_free`) — Dead-Letter Queue Failure Classifier: Categorize failed queue messages into transient_retryable, auth_expired, schema_poison, or unknown.
 - **`automation.queue.priority_order`** (VERIFIED, `local_free`) — Age-Fair Priority Job Scheduler: Order queued automation jobs using priority plus age-based starvation prevention.
 - **`automation.reliability.idempotency_check`** (VERIFIED, `local_free`) — Idempotency Deduplication Key Evaluators: Classify incoming event keys against a seen ledger to identify first-seen vs duplicate-replay dispatches.
 - **`automation.retry.backoff_plan`** (VERIFIED, `local_free`) — Deterministic Exponential Backoff Schedule Builder: Compute capped exponential backoff delays with deterministic decorrelated jitter offsets per attempt.
+- **`automation.retry.circuit_breaker_state`** (VERIFIED, `local_free`) — Service Circuit Breaker State Transition Evaluator: Evaluate recent request outcomes against failure-rate threshold to transition circuit breaker CLOSED/OPEN/HALF_OPEN.
 - **`automation.routing.event_filter`** (VERIFIED, `local_free`) — Rule-Based Event Payload Router: Route structured event payloads to matching workflow targets using exact field and threshold predicates.
 - **`automation.schedule.cron_next`** (VERIFIED, `local_free`) — Cron Expression Next-Run Evaluator: Validate a 5-field cron expression and compute the next N UTC execution timestamps starting from an ISO instant.
+- **`automation.schedule.sla_window_check`** (VERIFIED, `local_free`) — Batch Job Completion SLA Deadline Auditor: Verify ISO completion timestamps against scheduled start + max_delay_minutes SLA thresholds.
 - **`automation.state.diff_checkpoints`** (VERIFIED, `local_free`) — Workflow Checkpoint Delta Analyzer: Compare two workflow step-status checkpoint maps to identify newly completed, failed, or pending steps.
 - **`automation.throttle.token_bucket`** (VERIFIED, `local_free`) — Token-Bucket API Rate-Limiter Simulator: Simulate token-bucket admission control over timestamped request arrivals to predict throttling.
 - **`automation.trigger.glob_match`** (VERIFIED, `local_free`) — File-Watch Include/Exclude Path Filter: Evaluate candidate file paths against include and exclude glob rules for file-triggered workflows.

@@ -2,8 +2,8 @@
 department_id: software
 title: "Software Development"
 target_tools: 5000
-registered_tools: 24
-verified_tools: 24
+registered_tools: 26
+verified_tools: 26
 tags: [department, software]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, software]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 5,000
-- **Currently Registered:** 24
-- **Verified Countable:** 24
+- **Currently Registered:** 26
+- **Verified Countable:** 26
 - **Module Directory:** `capabilities/software`
 
 ## Taxonomy Subcategories & Families
@@ -43,6 +43,7 @@ Families: `git_operations`, `commit_analysis`, `diff_analysis`, `pr_review`, `ch
 - **`software.code.halstead_metrics`** (VERIFIED, `local_free`) — Halstead Software Complexity Calculator: Calculate Halstead vocabulary, length, volume, difficulty, and effort from Python AST operators and operands.
 - **`software.code.python_call_graph`** (VERIFIED, `local_free`) — Python Intra-Module AST Call Graph Builder: Construct a deterministic intra-module caller->callee call graph over Python functions via AST.
 - **`software.code.python_security_sinks`** (VERIFIED, `local_free`) — Python AST Unsafe Execution & Deserialization Scanner: Inspect Python AST calls for dangerous sinks (eval, exec, pickle.loads, unsafe yaml.load, shell=True).
+- **`software.code.python_type_coverage`** (VERIFIED, `local_free`) — Python Static Type-Annotation Coverage Auditor: Compute function parameter & return annotation coverage percentages across Python source via AST.
 - **`software.code.unused_imports`** (VERIFIED, `local_free`) — Unused Import Detector: Analyze Python AST import bindings against referenced identifiers to detect unused imports.
 - **`software.multilang.bash_ps_lint`** (VERIFIED, `local_free`) — Bash & PowerShell Safety Linter: Audit Bash or PowerShell scripts for dangerous patterns (rm -rf /, Invoke-Expression, missing strict mode, curl|sh).
 - **`software.multilang.go_symbols`** (VERIFIED, `local_free`) — Go Source Symbol Extractor: Extract package name, imports, structs, interfaces, and functions/methods from Go (.go) source code.
@@ -50,6 +51,7 @@ Families: `git_operations`, `commit_analysis`, `diff_analysis`, `pr_review`, `ch
 - **`software.multilang.rust_symbols`** (VERIFIED, `local_free`) — Rust Source Symbol Extractor: Extract use crates, structs, enums, traits, and functions from Rust (.rs) source files.
 - **`software.multilang.sql_ddl_inspect`** (VERIFIED, `local_free`) — SQL CREATE TABLE DDL Schema Inspector: Parse SQL CREATE TABLE statements into structured table names, columns, data types, and constraints.
 - **`software.repo.changelog_generate`** (VERIFIED, `local_free`) — Structured Changelog Generator: Group commit messages by Conventional Commit category into a release Markdown changelog.
+- **`software.repo.conventional_changelog_group`** (VERIFIED, `local_free`) — Conventional Commit Categorizer & Release Notes Formatter: Group commit subjects by Conventional Commit prefixes (feat, fix, perf, docs, refactor) into Markdown release notes.
 - **`software.repo.gitignore_coverage_audit`** (VERIFIED, `local_free`) — Repository .gitignore Hygiene & Secret Exclusion Auditor: Verify .gitignore content covers essential build, database, cache, and credential patterns cleanly.
 - **`software.repo.license_spdx_identify`** (VERIFIED, `local_free`) — SPDX License Text Identifier: Identify common open-source licenses (Apache-2.0, MIT, BSD-3-Clause, GPL-3.0, ISC) from LICENSE file text.
 - **`software.repo.semver_bump`** (VERIFIED, `local_free`) — Conventional Commit SemVer Calculator: Determine the next Semantic Version bump (major, minor, patch) from Conventional Commit messages.

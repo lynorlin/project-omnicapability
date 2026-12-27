@@ -1,0 +1,73 @@
+tool_id: productivity.finance.emergency_fund_target
+name: Household Emergency Reserve Coverage Estimator
+version: 1.0.0
+category: productivity
+subcategory: personal_finance
+description: Compute liquid savings runway in months against essential living costs
+  and remaining target shortfall.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Personal Financial Cushion Planning
+implementation_path: capabilities.productivity.tools_phase4:emergency_fund_target
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - liquid_savings
+  - monthly_essentials
+  - target_months
+  properties:
+    liquid_savings:
+      type: number
+      minimum: 0
+    monthly_essentials:
+      type: number
+      minimum: 1
+    target_months:
+      type: integer
+      minimum: 1
+output_schema:
+  type: object
+  required:
+  - covered_months
+  - shortfall
+  - funded
+  properties:
+    covered_months:
+      type: number
+    shortfall:
+      type: number
+    funded:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: ad7e8870a5ccf375312af31e571768881e25ed51746149b6e0fd5ed33d86c3ae

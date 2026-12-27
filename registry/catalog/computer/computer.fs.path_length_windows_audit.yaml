@@ -1,0 +1,70 @@
+tool_id: computer.fs.path_length_windows_audit
+name: Cross-Platform Path Length & Reserved Filename Auditor
+version: 1.0.0
+category: computer
+subcategory: files_storage
+description: Scan a list of file paths for Windows MAX_PATH (>240 chars) limits and
+  reserved DOS names (CON, PRN, NUL).
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Win32 MAX_PATH & Reserved Device Naming
+implementation_path: capabilities.computer.tools_phase4:path_length_windows_audit
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - paths
+  properties:
+    paths:
+      type: array
+      minItems: 1
+      items:
+        type: string
+    max_len:
+      type: integer
+      minimum: 32
+output_schema:
+  type: object
+  required:
+  - too_long
+  - reserved_names
+  - portable
+  properties:
+    too_long:
+      type: array
+    reserved_names:
+      type: array
+    portable:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 42dda4a3cb2c21b2f27404b811fd1a05d54d2df18ac0a417ae418b878e11f026

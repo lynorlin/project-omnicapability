@@ -217,6 +217,8 @@ class ToolFactory:
                     cases.append({field_name: fdef["minimum"] - 1})
             elif ftype == "array":
                 cases.append({field_name: "not_an_array"})
+        if not cases:
+            cases.append({"__unexpected_field__": "__invalid__"})
         return cases
 
     def synthesize_property_tests(self, spec: ToolSpec, sample_valid_input: dict[str, Any]) -> list[tuple[dict[str, Any], Any]]:

@@ -1,0 +1,77 @@
+tool_id: gaming.perf.thermal_throttle_detect
+name: CPU/GPU Thermal Throttle Correlation Detector
+version: 1.0.0
+category: gaming
+subcategory: hardware_bench
+description: Detect simultaneous high-temperature threshold exceedance (>=tj_limit_c)
+  coupled with clock frequency drops.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Hardware Telemetry Thermal Throttle Detection
+implementation_path: capabilities.gaming.tools_phase4:thermal_throttle_detect
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - temps_c
+  - clocks_mhz
+  - throttle_temp_c
+  properties:
+    temps_c:
+      type: array
+      minItems: 3
+      items:
+        type: number
+    clocks_mhz:
+      type: array
+      minItems: 3
+      items:
+        type: number
+    throttle_temp_c:
+      type: number
+      minimum: 60
+output_schema:
+  type: object
+  required:
+  - throttled_samples
+  - peak_temp_c
+  - throttling_detected
+  properties:
+    throttled_samples:
+      type: integer
+    peak_temp_c:
+      type: number
+    throttling_detected:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 8530a87a345b85ddbc4a0ba1535f308bc68da03f0fa76def4c6093391ed4f208

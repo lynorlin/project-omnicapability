@@ -1,0 +1,81 @@
+tool_id: devops.k8s.hpa_autoscale_sim
+name: Kubernetes HPA Desired Replicas Autoscale Calculator
+version: 1.0.0
+category: devops
+subcategory: containers_k8s
+description: Simulate Kubernetes HorizontalPodAutoscaler target replica scaling with
+  10% deadband tolerance.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Kubernetes HPA Algorithm Specification
+implementation_path: capabilities.devops.tools_phase4:hpa_autoscale_sim
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - current_replicas
+  - current_util_pct
+  - target_util_pct
+  - min_replicas
+  - max_replicas
+  properties:
+    current_replicas:
+      type: integer
+      minimum: 1
+    current_util_pct:
+      type: number
+      minimum: 0
+    target_util_pct:
+      type: number
+      minimum: 1
+    min_replicas:
+      type: integer
+      minimum: 1
+    max_replicas:
+      type: integer
+      minimum: 1
+output_schema:
+  type: object
+  required:
+  - desired_replicas
+  - scaled
+  - utilization_ratio
+  properties:
+    desired_replicas:
+      type: integer
+    scaled:
+      type: boolean
+    utilization_ratio:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: bb8a42e42b64d241cfbb5e2362126e80f8015d48fd47444e225689dcc691ab61

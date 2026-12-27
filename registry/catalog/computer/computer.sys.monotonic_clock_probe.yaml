@@ -1,0 +1,60 @@
+tool_id: computer.sys.monotonic_clock_probe
+name: High-Resolution Monotonic & Perf-Counter Timer Diagnostics
+version: 1.0.0
+category: computer
+subcategory: sys_diagnostics
+description: Inspect OS monotonic_ns and perf_counter_ns clock resolution and precision
+  characteristics cleanly.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- PEP 418 OS Clock Resolution Diagnostics
+implementation_path: capabilities.computer.tools_phase4:monotonic_clock_probe
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  properties: {}
+output_schema:
+  type: object
+  required:
+  - monotonic_resolution_s
+  - perf_counter_resolution_s
+  - monotonic_ns
+  properties:
+    monotonic_resolution_s:
+      type: number
+    perf_counter_resolution_s:
+      type: number
+    monotonic_ns:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 6229eeb8bd6fba9fb8e4efa35941c25f8f8728e3c5d98f49581dddf6c80ee468

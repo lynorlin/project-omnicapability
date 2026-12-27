@@ -178,6 +178,42 @@ def create_app(workspace_root: Path | None = None) -> FastAPI:
             "providers": client.gateway.available_providers(),
         }
 
+    @app.get("/api/bundles")
+    def get_bundles() -> dict[str, Any]:
+        from packages.manager import BundleManager
+
+        mgr = BundleManager(root / "packages" / "bundles.yaml", client.registry)
+        bundles = []
+        for bid in mgr.list_bundles():
+            r = mgr.resolve_bundle(bid)
+            bundles.append({
+                "bundle_id": r.bundle_id,
+                "description": r.description,
+                "departments": r.departments,
+                "verified_tools": r.verified_tool_count,
+                "missing_dependencies": r.missing_dependencies,
+            })
+        return {"bundles": bundles}
+
+    @app.get("/api/plan")
+    def get_plan(objective: str = Query(..., min_length=2), category: str | None = Query(default=None)) -> dict[str, Any]:
+        plan = client.orchestrator.plan(objective, category_hint=category)
+        return {
+            "objective": plan.objective,
+            "complexity": plan.complexity,
+            "selected_tool_id": plan.selected_tool_id,
+            "rationale": plan.rationale,
+            "beam_candidates": plan.beam_candidates,
+        }
+
+    @app.get("/api/factory/gaps")
+    def get_factory_gaps() -> dict[str, Any]:
+        return {"gaps": client.factory.discover_taxonomy_gaps(root / "registry" / "taxonomy" / "departments.yaml")}
+
+    @app.get("/api/factory/maintenance")
+    def get_factory_maintenance() -> dict[str, Any]:
+        return client.factory.run_maintenance_sweep()
+
     return app
 
 

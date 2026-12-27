@@ -16,8 +16,8 @@
     "uvicorn"
   ],
   "missing_dependencies": [],
-  "tool_count": 44,
-  "verified_tool_count": 43,
+  "tool_count": 51,
+  "verified_tool_count": 50,
   "tools": [
     {
       "tool_id": "computer.diagnostics.log_tail_errors",
@@ -446,6 +446,89 @@
       "capability_fingerprint": "055c5f6d6ab21f840bd5eaf04039fa1754ea9049c82f1c1c5b967437e9c5434b"
     },
     {
+      "tool_id": "computer.files.line_ending_audit",
+      "name": "Workspace Text File LF vs CRLF Line-Ending Auditor",
+      "version": "1.0.0",
+      "category": "computer",
+      "subcategory": "files_storage",
+      "description": "Inspect text bytes or file paths for LF vs CRLF vs mixed line endings and UTF-8 BOM.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Cross-Platform Git Line-Ending Hygiene"
+      ],
+      "implementation_path": "capabilities.computer.tools_phase4:line_ending_audit",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "text_samples"
+        ],
+        "properties": {
+          "text_samples": {
+            "type": "object"
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "summary",
+          "mixed_files",
+          "consistent"
+        ],
+        "properties": {
+          "summary": {
+            "type": "object"
+          },
+          "mixed_files": {
+            "type": "array"
+          },
+          "consistent": {
+            "type": "boolean"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "5521fc108833f0dcdcd0e8ceef9f01918914410a0ee1c80777686ae3d5ec06db"
+    },
+    {
       "tool_id": "computer.filesystem.directory_index",
       "name": "Local Directory File Indexer",
       "version": "1.0.0",
@@ -866,6 +949,97 @@
       "capability_fingerprint": "cf9e8d166816b081d25c96f92d8b6da1073e0af22d09081b7d2eed59e0b2210d"
     },
     {
+      "tool_id": "computer.fs.path_length_windows_audit",
+      "name": "Cross-Platform Path Length & Reserved Filename Auditor",
+      "version": "1.0.0",
+      "category": "computer",
+      "subcategory": "files_storage",
+      "description": "Scan a list of file paths for Windows MAX_PATH (>240 chars) limits and reserved DOS names (CON, PRN, NUL).",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Win32 MAX_PATH & Reserved Device Naming"
+      ],
+      "implementation_path": "capabilities.computer.tools_phase4:path_length_windows_audit",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "paths"
+        ],
+        "properties": {
+          "paths": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "max_len": {
+            "type": "integer",
+            "minimum": 32
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "too_long",
+          "reserved_names",
+          "portable"
+        ],
+        "properties": {
+          "too_long": {
+            "type": "array"
+          },
+          "reserved_names": {
+            "type": "array"
+          },
+          "portable": {
+            "type": "boolean"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "42dda4a3cb2c21b2f27404b811fd1a05d54d2df18ac0a417ae418b878e11f026"
+    },
+    {
       "tool_id": "computer.native.rust_fnv_checksum",
       "name": "Rust Native FNV-1a & Adler-32 Checksum",
       "version": "1.0.0",
@@ -1036,6 +1210,94 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "cea220b77adaa3db260f9fb0d1c71975096407646a6300869eecb72fc901f70f"
+    },
+    {
+      "tool_id": "computer.net.ip_address_classify",
+      "name": "IPv4/IPv6 Address Scope & Reserved Range Classifier",
+      "version": "1.0.0",
+      "category": "computer",
+      "subcategory": "sys_diagnostics",
+      "description": "Classify IP addresses into loopback, private RFC1918, link-local, multicast, or globally routable scope.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Python stdlib ipaddress RFC Classification"
+      ],
+      "implementation_path": "capabilities.computer.tools_phase4:ip_address_classify",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "ip_address"
+        ],
+        "properties": {
+          "ip_address": {
+            "type": "string",
+            "minLength": 2
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "version",
+          "scope",
+          "is_global",
+          "is_private"
+        ],
+        "properties": {
+          "version": {
+            "type": "integer"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "is_global": {
+            "type": "boolean"
+          },
+          "is_private": {
+            "type": "boolean"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "9c771b73261156a9327f21901ed7b3de1a27fefd616ce65539138cd2e522012d"
     },
     {
       "tool_id": "computer.net.tcp_port_probe",
@@ -1381,6 +1643,82 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "f624b57a4d107a17cba1d7207195fb117ac678c3d4a3602e211a4d5108a61ec9"
+    },
+    {
+      "tool_id": "computer.sys.monotonic_clock_probe",
+      "name": "High-Resolution Monotonic & Perf-Counter Timer Diagnostics",
+      "version": "1.0.0",
+      "category": "computer",
+      "subcategory": "sys_diagnostics",
+      "description": "Inspect OS monotonic_ns and perf_counter_ns clock resolution and precision characteristics cleanly.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "PEP 418 OS Clock Resolution Diagnostics"
+      ],
+      "implementation_path": "capabilities.computer.tools_phase4:monotonic_clock_probe",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {}
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "monotonic_resolution_s",
+          "perf_counter_resolution_s",
+          "monotonic_ns"
+        ],
+        "properties": {
+          "monotonic_resolution_s": {
+            "type": "number"
+          },
+          "perf_counter_resolution_s": {
+            "type": "number"
+          },
+          "monotonic_ns": {
+            "type": "integer"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "6229eeb8bd6fba9fb8e4efa35941c25f8f8728e3c5d98f49581dddf6c80ee468"
     },
     {
       "tool_id": "computer.system.checksum_fnv1a_adler",
@@ -2042,6 +2380,96 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "5dc03e934011e4e7fe4485fe1945a4aaa3842c2ede64c3b95329a5d20475867a"
+    },
+    {
+      "tool_id": "documents.data.yaml_json_convert",
+      "name": "Lossless YAML <-> Formatted JSON Configuration Converter",
+      "version": "1.0.0",
+      "category": "documents",
+      "subcategory": "markdown_html_text",
+      "description": "Parse YAML and emit canonical formatted JSON, or parse JSON and emit clean YAML cleanly.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "YAML 1.2 & RFC 8259 JSON Interop"
+      ],
+      "implementation_path": "capabilities.documents.tools_phase4:yaml_json_convert",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "content",
+          "target_format"
+        ],
+        "properties": {
+          "content": {
+            "type": "string",
+            "minLength": 2
+          },
+          "target_format": {
+            "type": "string",
+            "enum": [
+              "json",
+              "yaml"
+            ]
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "converted",
+          "target_format"
+        ],
+        "properties": {
+          "converted": {
+            "type": "string"
+          },
+          "target_format": {
+            "type": "string"
+          }
+        }
+      },
+      "dependencies": [
+        "PyYAML"
+      ],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "737b394820cf4ea279bd0ac02a14e1416f92648ac858d3b3ac6eb372c6427a43"
     },
     {
       "tool_id": "documents.files.batch_rename_plan",
@@ -2749,6 +3177,95 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "5fee859c76be77ca8cd6acb3bf4477de8dbc070bb7a27888bf90c2e467dbba74"
+    },
+    {
+      "tool_id": "documents.markdown.frontmatter_inject",
+      "name": "Markdown YAML Frontmatter Property Merger",
+      "version": "1.0.0",
+      "category": "documents",
+      "subcategory": "markdown_html_text",
+      "description": "Merge or prepend canonical YAML frontmatter properties onto a Markdown note cleanly.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Obsidian / Jekyll YAML Frontmatter Properties"
+      ],
+      "implementation_path": "capabilities.documents.tools_phase4:frontmatter_inject",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "markdown",
+          "properties"
+        ],
+        "properties": {
+          "markdown": {
+            "type": "string",
+            "minLength": 1
+          },
+          "properties": {
+            "type": "object"
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "updated_markdown",
+          "property_keys"
+        ],
+        "properties": {
+          "updated_markdown": {
+            "type": "string"
+          },
+          "property_keys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "dependencies": [
+        "PyYAML"
+      ],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "30846251e0f29978ba80584e437211f64ac9d2a980460d8e6916ebfbb9b66318"
     },
     {
       "tool_id": "documents.markdown.frontmatter_parse",
@@ -3475,6 +3992,97 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "38b13676323ca8e2aff1576c843c01a03c66bc1e6028a6dc0d2a19e8ddc2b77c"
+    },
+    {
+      "tool_id": "documents.text.diff_patch_stats",
+      "name": "Unified Diff Patch Insertion/Deletion Counter",
+      "version": "1.0.0",
+      "category": "documents",
+      "subcategory": "markdown_html_text",
+      "description": "Parse unified diff patch text to report touched file paths, added lines, deleted lines, and hunk counts.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "POSIX Unified Diff Format"
+      ],
+      "implementation_path": "capabilities.documents.tools_phase4:diff_patch_stats",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "diff_text"
+        ],
+        "properties": {
+          "diff_text": {
+            "type": "string",
+            "minLength": 5
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "added_lines",
+          "deleted_lines",
+          "hunk_count",
+          "files"
+        ],
+        "properties": {
+          "added_lines": {
+            "type": "integer"
+          },
+          "deleted_lines": {
+            "type": "integer"
+          },
+          "hunk_count": {
+            "type": "integer"
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "99517c2af11ffca53a80ef719b841262389a4df43be64049796840bd8e647bf6"
     },
     {
       "tool_id": "documents.text.line_patch_apply",

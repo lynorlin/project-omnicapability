@@ -1,0 +1,64 @@
+tool_id: software.repo.conventional_changelog_group
+name: Conventional Commit Categorizer & Release Notes Formatter
+version: 1.0.0
+category: software
+subcategory: repository_management
+description: Group commit subjects by Conventional Commit prefixes (feat, fix, perf,
+  docs, refactor) into Markdown release notes.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Keep a Changelog & Conventional Commits
+implementation_path: capabilities.software.tools_phase4:conventional_changelog_group
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - commits
+  properties:
+    commits:
+      type: array
+      minItems: 1
+      items:
+        type: string
+output_schema:
+  type: object
+  required:
+  - sections
+  - markdown
+  properties:
+    sections:
+      type: object
+    markdown:
+      type: string
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 325e13de86e17cb751773d928eaa5a8ac236701abfe5bb6d38124c6bb3063711

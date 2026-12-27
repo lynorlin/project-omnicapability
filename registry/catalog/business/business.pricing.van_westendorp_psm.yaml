@@ -1,0 +1,89 @@
+tool_id: business.pricing.van_westendorp_psm
+name: Van Westendorp Price Sensitivity Meter Analyzer
+version: 1.0.0
+category: business
+subcategory: analytics_crm
+description: Compute median acceptable price band (PMC to PME) and Optimal Price Point
+  (OPP) from Van Westendorp survey responses.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Van Westendorp (1976) Price Sensitivity Meter
+implementation_path: capabilities.business.tools_phase4:van_westendorp_psm
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - too_cheap
+  - bargain
+  - expensive
+  - too_expensive
+  properties:
+    too_cheap:
+      type: array
+      minItems: 2
+      items:
+        type: number
+        minimum: 0
+    bargain:
+      type: array
+      minItems: 2
+      items:
+        type: number
+        minimum: 0
+    expensive:
+      type: array
+      minItems: 2
+      items:
+        type: number
+        minimum: 0
+    too_expensive:
+      type: array
+      minItems: 2
+      items:
+        type: number
+        minimum: 0
+output_schema:
+  type: object
+  required:
+  - lower_bound_pmc
+  - upper_bound_pme
+  - optimal_price_opp
+  properties:
+    lower_bound_pmc:
+      type: number
+    upper_bound_pme:
+      type: number
+    optimal_price_opp:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 18e6d5cff3fd3904c5c8d3dd685ce270f88389d6ae1631a1f06f07d313df742d

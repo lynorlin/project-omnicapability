@@ -2,8 +2,8 @@
 department_id: design
 title: "Graphics and UI/UX"
 target_tools: 2500
-registered_tools: 22
-verified_tools: 22
+registered_tools: 25
+verified_tools: 25
 tags: [department, design]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, design]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 2,500
-- **Currently Registered:** 22
-- **Verified Countable:** 22
+- **Currently Registered:** 25
+- **Verified Countable:** 25
 - **Module Directory:** `capabilities/design`
 
 ## Taxonomy Subcategories & Families
@@ -35,6 +35,7 @@ Families: `image_resize`, `image_histogram`, `thumbnail_gen`, `dominant_colors`,
 - **`design.color.colorblind_simulate`** (VERIFIED, `local_free`) — Color Vision Deficiency Simulator: Transform a hex color through linear-RGB CVD simulation matrices (protanopia, deuteranopia, tritanopia).
 - **`design.color.hex_oklch_convert`** (VERIFIED, `local_free`) — sRGB Hex to Perceptual OKLCH Converter: Convert an sRGB hex color to perceptual OKLab and OKLCH (Lightness, Chroma, Hue degrees) coordinates.
 - **`design.color.palette_harmony`** (VERIFIED, `local_free`) — HSL Harmonic Color Palette Generator: Generate complementary, analogous, triadic, and tint/shade swatches from a base hex color.
+- **`design.color.tint_shade_ramp`** (VERIFIED, `local_free`) — 50-900 Brand Color Tonal Scale Generator: Synthesize a 10-step (50..900) HEX tint and shade ramp anchored around a brand primary HEX color.
 - **`design.color.wcag_contrast`** (VERIFIED, `local_free`) — WCAG 2.2 Color Contrast Checker: Compute exact WCAG 2.2 contrast ratio between foreground and background hex colors and evaluate AA/AAA compliance.
 - **`design.components.elevation_tokens`** (VERIFIED, `local_free`) — Surface Elevation & Layered Shadow Token Generator: Generate physical Y-offset, blur, spread, and 1px hairline border CSS elevation tokens across surface levels.
 - **`design.image.dominant_palette`** (VERIFIED, `local_free`) — Image Dominant Color Palette Extractor: Quantize a local image with Pillow median-cut to extract its top-K dominant hex colors.
@@ -44,8 +45,10 @@ Families: `image_resize`, `image_histogram`, `thumbnail_gen`, `dominant_colors`,
 - **`design.image.visual_regression_diff`** (VERIFIED, `local_free`) — Visual Regression PSNR & Pixel-Diff Comparator: Compare two UI screenshot images pixel-by-pixel via Pillow + NumPy to measure changed percentage and PSNR dB.
 - **`design.layout.aspect_ratio_snap`** (VERIFIED, `local_free`) — UI Frame Dimension & Aspect Ratio Snapper: Snap candidate width/height dimensions onto standard editorial aspect ratios with grid alignment.
 - **`design.layout.grid_columns_calc`** (VERIFIED, `local_free`) — Responsive Editorial Grid Geometry Calculator: Calculate exact column width, content width, and multi-span widths for an N-column responsive layout grid.
+- **`design.svg.sparkline_path`** (VERIFIED, `local_free`) — Inline SVG Sparkline Vector Generator: Normalize a numeric time-series into a crisp inline <svg> polyline sparkline scaled cleanly inside viewBox.
 - **`design.tokens.spacing_scale_audit`** (VERIFIED, `local_free`) — 8pt/4pt Design Spacing Grid Adherence Auditor: Audit pixel spacing measurements extracted from CSS against a base spacing unit (4px or 8px).
 - **`design.tokens.w3c_to_tailwind`** (VERIFIED, `local_free`) — W3C Design Tokens to Tailwind v4 @theme Compiler: Compile W3C Design Token JSON ($value/$type) into a Tailwind CSS v4 @theme block.
+- **`design.typography.fluid_clamp_css`** (VERIFIED, `local_free`) — Responsive CSS clamp() Fluid Typography Generator: Calculate linear viewport interpolation parameters to emit exact CSS font-size: clamp(min, preferred, max).
 - **`design.typography.font_metrics_inspect`** (VERIFIED, `local_free`) — TTF/OTF Font Table & Glyph Metrics Inspector: Inspect OpenType/TrueType font metrics (unitsPerEm, ascender, descender, glyph count, family) using fontTools.
 - **`design.typography.modular_scale`** (VERIFIED, `local_free`) — Modular Typography Scale Generator: Compute a typographic size and line-height hierarchy from a base pixel size and modular ratio.
 - **`design.vector.svg_badge`** (VERIFIED, `local_free`) — Flat Editorial SVG Status Badge Generator: Generate a crisp, zero-gradient flat SVG badge for documentation or status headers.

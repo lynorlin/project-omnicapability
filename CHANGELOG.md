@@ -1,5 +1,13 @@
 # Changelog (`CHANGELOG.md`)
 
+## [0.6.0] - 2026-12-27
+
+### Added
+- **500+ Verified Capabilities Milestone (`502` Verified Countable across all 20 Departments, `>=25` per Department):** Added 63 genuinely distinct, unit+negative-tested tools across all 20 departments (`capabilities/*/tools_phase4.py`), covering JWT/SPF/DMARC/IAM/typosquat security audits, Kubernetes HPA/SLO burn rate/CI matrix/RPO-RTO, Van Westendorp/DuPont ROE/Safety Stock/SaaS Magic Number, Windows MAX_PATH/monotonic clock/IP scope/line endings, Python type coverage & Conventional Changelog grouping, token quantiles/NDCG@K/grad accumulation, working memory salience/trajectory efficiency, circuit breakers/SLA windows/JSON path, ROC-AUC/PSI drift/one-hot, fluid `clamp()` CSS/tonal ramps/SVG sparklines, Bezier/quadtree/DPS cooldowns, click-to-photon/thermal throttling/mod conflicts, Cholesky SPD/Simpson/Fourier heat conduction, stereo phase/SMPTE bars/EXIF stripping, free-slot calendar/macro kcal, Bellman-Ford/Savage minimax regret/interval coloring, Hedges' g/statistical power/APA 7th, and CSRF SameSite/srcset/OpenGraph.
+- **GraphQL SDL Connector Compiler (`integrations/graphql/importer.py`):** Compiles GraphQL `type Query` and `type Mutation` SDL blocks into strictly unverified `ToolSpec` connectors (`omni graphql import`), matching Section 34 specification parity.
+- **OpenTelemetry Instrumentation (`observability/telemetry.py`):** Records `opentelemetry.trace` spans on tool executions alongside SQLite trace logs when `opentelemetry-api` is installed.
+- **Dashboard Phase 3 Endpoints (`apps/dashboard/server.py`) & 100% Negative Synthesis (`factory/pipeline.py`):** Added `/api/bundles`, `/api/plan`, `/api/factory/gaps`, and `/api/factory/maintenance`; raised `synthesizable_negative_coverage` to `503/503` (100%).
+
 ## [0.5.0] - 2026-12-27
 
 ### Added

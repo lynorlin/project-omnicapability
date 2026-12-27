@@ -2,8 +2,8 @@
 department_id: research
 title: "Research and Education"
 target_tools: 2500
-registered_tools: 22
-verified_tools: 22
+registered_tools: 25
+verified_tools: 25
 tags: [department, research]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, research]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 2,500
-- **Currently Registered:** 22
-- **Verified Countable:** 22
+- **Currently Registered:** 25
+- **Verified Countable:** 25
 - **Module Directory:** `capabilities/research`
 
 ## Taxonomy Subcategories & Families
@@ -29,6 +29,7 @@ Families: `entity_cooccurrence`, `extractive_summary`, `glossary_builder`
 
 ## Implemented Capabilities
 
+- **`research.citation.apa_reference_format`** (VERIFIED, `local_free`) — APA 7th Edition Bibliographic Citation Formatter: Format structured paper metadata (authors, year, title, venue, doi) into canonical APA 7th citation strings.
 - **`research.citation.bibtex_parse`** (VERIFIED, `local_free`) — BibTeX Citation Parser & Completeness Auditor: Parse BibTeX entries into structured citation dictionaries and report missing standard bibliographic fields.
 - **`research.citation.id_extract`** (VERIFIED, `local_free`) — DOI, arXiv & PMID Identifier Extractor: Extract and normalize canonical DOIs, arXiv IDs, and PubMed IDs from academic text.
 - **`research.citations.apa_mla_format`** (VERIFIED, `local_free`) — APA 7th / MLA 9th Academic Citation Formatter: Format structured bibliographic metadata (authors, year, title, venue, doi) into APA 7th or MLA 9th citations.
@@ -50,4 +51,6 @@ Families: `entity_cooccurrence`, `extractive_summary`, `glossary_builder`
 - **`research.stats.bonferroni_adjust`** (VERIFIED, `local_free`) — Bonferroni & Holm Multiple-Testing P-Value Adjuster: Control family-wise error rate across multiple hypothesis tests using Bonferroni and Holm-Bonferroni corrections.
 - **`research.stats.cohens_d_effect`** (VERIFIED, `local_free`) — Cohen's d Effect Size Calculator: Compute Cohen's d standardized mean difference, pooled standard deviation, and magnitude tier for two experimental groups.
 - **`research.stats.cohens_kappa`** (VERIFIED, `local_free`) — Cohen's Kappa Inter-Rater Agreement Calculator: Compute observed agreement and Cohen's kappa statistic between two independent annotators.
+- **`research.stats.effect_size_hedges_g`** (VERIFIED, `local_free`) — Cohen's d & Small-Sample Hedges' g Effect Size Calculator: Compute pooled standard deviation, Cohen's d, and bias-corrected Hedges' g effect sizes between control and treatment groups.
+- **`research.stats.power_sample_size`** (VERIFIED, `local_free`) — Statistical Power Two-Sample Sample Size Estimator: Estimate required participants per arm for balanced two-group study given effect size d, alpha, and target power.
 - **`research.summary.extractive_tfidf`** (VERIFIED, `local_free`) — Extractive TF-IDF Text Summarizer: Select the top-K most informative sentences from a document using TF-IDF sentence scoring.

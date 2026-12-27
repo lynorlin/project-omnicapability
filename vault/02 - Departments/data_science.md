@@ -2,8 +2,8 @@
 department_id: data_science
 title: "Data Science and Analytics"
 target_tools: 2500
-registered_tools: 22
-verified_tools: 22
+registered_tools: 25
+verified_tools: 25
 tags: [department, data_science]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, data_science]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 2,500
-- **Currently Registered:** 22
-- **Verified Countable:** 22
+- **Currently Registered:** 25
+- **Verified Countable:** 25
 - **Module Directory:** `capabilities/data_science`
 
 ## Taxonomy Subcategories & Families
@@ -33,6 +33,7 @@ Families: `moving_average_forecast`, `linear_regression`, `kmeans_cluster`, `sql
 - **`data_science.ml.kmeans_cluster`** (VERIFIED, `local_free`) — NumPy K-Means Clustering: Partition multi-dimensional numeric points into K clusters using Lloyd's K-Means algorithm.
 - **`data_science.ml.linear_regression_fit`** (VERIFIED, `local_free`) — Ordinary Least Squares Linear Regression: Fit exact 1D OLS linear regression y = slope * x + intercept and return R-squared and RMSE.
 - **`data_science.ml.pca_variance_ratio`** (VERIFIED, `local_free`) — Standardized NumPy SVD Principal Component Analyzer: Standardize an N x D feature matrix and compute exact SVD explained variance ratios per principal component.
+- **`data_science.ml.roc_auc_score`** (VERIFIED, `local_free`) — Trapezoidal ROC-AUC & Youden J Cutoff Calculator: Compute ROC-AUC via trapezoidal integration across sorted probability scores plus optimal Youden J threshold.
 - **`data_science.quality.schema_drift_detect`** (VERIFIED, `local_free`) — Tabular Dataset Schema & Null-Rate Drift Auditor: Compare two record batches to flag added/missing columns, type changes, and elevated null rates.
 - **`data_science.sql.query_safety_lint`** (VERIFIED, `local_free`) — SQL Query Safety & Quality Linter: Audit SQL statements for DELETE/UPDATE missing WHERE clauses, SELECT *, and unparameterized interpolation.
 - **`data_science.sql.sqlite_memory_query`** (VERIFIED, `local_free`) — In-Memory SQLite Analytical Query Runner: Load JSON records into an ephemeral SQLite table 'records' and execute a validated read-only SELECT SQL query.
@@ -41,6 +42,7 @@ Families: `moving_average_forecast`, `linear_regression`, `kmeans_cluster`, `sql
 - **`data_science.stats.correlation_matrix`** (VERIFIED, `local_free`) — Pearson Correlation Matrix Calculator: Compute pairwise Pearson correlation coefficients across equal-length numeric series.
 - **`data_science.stats.ks_two_sample`** (VERIFIED, `local_free`) — Kolmogorov-Smirnov Two-Sample Distribution Drift Test: Compare baseline vs current numeric samples via SciPy ks_2samp to detect distribution drift.
 - **`data_science.stats.outlier_detect`** (VERIFIED, `local_free`) — IQR & Z-Score Outlier Detector: Identify statistical outliers in a numeric list using Tukey IQR fences and Z-score threshold.
+- **`data_science.stats.psi_population_stability`** (VERIFIED, `local_free`) — Population Stability Index (PSI) Feature Drift Calculator: Compute Population Stability Index (PSI) across aligned baseline vs current bin counts to classify drift severity.
 - **`data_science.stats.scipy_mann_whitney`** (VERIFIED, `local_free`) — SciPy Mann-Whitney U Non-Parametric Test: Compare two independent non-normal samples using the Mann-Whitney U rank test via SciPy.
 - **`data_science.stats.summary_stats`** (VERIFIED, `local_free`) — Descriptive Statistics & Quartile Analyzer: Calculate count, mean, median, sample stdev, min, max, Q1, Q3, and IQR for a numeric series.
 - **`data_science.tabular.csv_profile`** (VERIFIED, `local_free`) — CSV Dataset Profiler: Parse CSV content and compute row count, column types, null counts, unique counts, and numeric ranges.
@@ -51,3 +53,4 @@ Families: `moving_average_forecast`, `linear_regression`, `kmeans_cluster`, `sql
 - **`data_science.timeseries.exponential_smoothing`** (VERIFIED, `local_free`) — Single Exponential Smoothing Time-Series Forecaster: Fit Simple Exponential Smoothing over a scalar time series and report in-sample RMSE plus next-step forecast.
 - **`data_science.timeseries.moving_average`** (VERIFIED, `local_free`) — Time-Series SMA & EMA Smoother: Compute Simple Moving Average (SMA) and Exponential Moving Average (EMA) over a numeric time series.
 - **`data_science.transforms.minmax_zscore_scale`** (VERIFIED, `local_free`) — Numeric Feature Scaler (Min-Max / Z-Score): Scale numeric feature arrays using Min-Max [0, 1] normalization or Z-score standardization with fitted parameters.
+- **`data_science.transforms.one_hot_encode`** (VERIFIED, `local_free`) — Deterministic Categorical Vocabulary One-Hot Encoder: Fit a sorted unique category vocabulary and transform input labels into sparse binary one-hot feature vectors.

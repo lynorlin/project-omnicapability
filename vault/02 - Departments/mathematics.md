@@ -2,8 +2,8 @@
 department_id: mathematics
 title: "Mathematics and Engineering"
 target_tools: 1500
-registered_tools: 22
-verified_tools: 22
+registered_tools: 25
+verified_tools: 25
 tags: [department, mathematics]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, mathematics]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 1,500
-- **Currently Registered:** 22
-- **Verified Countable:** 22
+- **Currently Registered:** 25
+- **Verified Countable:** 25
 - **Module Directory:** `capabilities/mathematics`
 
 ## Taxonomy Subcategories & Families
@@ -31,16 +31,19 @@ Families: `ohms_rlc_calc`, `beam_deflection`, `dimensional_units`, `tolerance_st
 
 - **`math.calculus.jacobian_symbolic`** (VERIFIED, `local_free`) — SymPy Analytical Vector Jacobian & Point Evaluator: Compute exact symbolic Jacobian partial derivative matrix for vector expressions and evaluate at a point.
 - **`math.engineering.beam_simply_supported`** (VERIFIED, `local_free`) — Simply Supported Beam Deflection & Moment: Compute max bending moment, max shear force, and midspan deflection for a simply supported beam under uniform distributed load.
+- **`math.engineering.heat_conduction_fourier`** (VERIFIED, `local_free`) — Multi-Layer 1D Fourier Steady-State Heat Transfer: Compute composite slab thermal resistance R_total and steady-state Fourier heat transfer watts across material layers.
 - **`math.engineering.ohms_rlc_resonance`** (VERIFIED, `local_free`) — Series RLC Resonance & Impedance Calculator: Compute resonant frequency f0, quality factor Q, bandwidth, and impedance magnitude for a series RLC circuit.
 - **`math.geometry.circle_line_intersect`** (VERIFIED, `local_free`) — Analytical 2D Circle-Line Intersection Solver: Compute exact 0, 1, or 2 intersection coordinates between an infinite 2D line (P1->P2) and circle (C, R).
 - **`math.geometry.convex_hull_2d`** (VERIFIED, `local_free`) — 2D Convex Hull (Andrew's Monotone Chain): Compute the counter-clockwise 2D convex hull vertices and enclosed area for a set of 2D points.
 - **`math.geometry.polygon_metrics`** (VERIFIED, `local_free`) — 2D Polygon Area, Perimeter & Centroid: Calculate area, perimeter, and centroid of a simple 2D polygon using the Gauss shoelace formula.
 - **`math.graph.mst_kruskal`** (VERIFIED, `local_free`) — Kruskal Minimum Spanning Tree Solver: Compute a Minimum Spanning Tree (MST) over an undirected weighted graph using Union-Find and Kruskal's algorithm.
+- **`math.linalg.cholesky_spd_check`** (VERIFIED, `local_free`) — Cholesky Symmetric Positive-Definite & Log-Det Analyzer: Test matrix symmetry and attempt Cholesky decomposition L @ L.T via NumPy, returning log-determinant when SPD.
 - **`math.linalg.svd_condition_rank`** (VERIFIED, `local_free`) — Matrix SVD Singular Values, Rank & Condition Number: Compute full Singular Value Decomposition spectrum, numerical rank, 2-norm condition number, and Frobenius norm.
 - **`math.linear_algebra.matrix_solve_eigen`** (VERIFIED, `local_free`) — NumPy Linear System & Eigenvalue Solver: Compute determinant, eigenvalues, and solve linear system Ax = b for a square numeric matrix A using NumPy.
 - **`math.numerical.ode_rk4_linear`** (VERIFIED, `local_free`) — Runge-Kutta 4th-Order Linear ODE Solver: Solve first-order linear ODE dy/dt = a*y + b*t + c from t0 to t1 using classical 4th-order Runge-Kutta (RK4).
 - **`math.numerical.polynomial_roots`** (VERIFIED, `local_free`) — NumPy Polynomial Real & Complex Root Finder: Compute all roots (real parts and imaginary parts) of a univariate polynomial given descending coefficients via NumPy.
 - **`math.numerical.scipy_quad_integrate`** (VERIFIED, `local_free`) — SciPy Adaptive Gauss-Kronrod Numerical Integrator: Numerically integrate a mathematical expression over [lower, upper] using SciPy QUADPACK without eval().
+- **`math.numerical.simpson_tabular_integrate`** (VERIFIED, `local_free`) — Tabular Data Simpson & Trapezoidal Integrator: Integrate experimental (x, y) sample arrays using SciPy Simpson and Trapezoidal quadrature rules.
 - **`math.optimization.scipy_curve_fit`** (VERIFIED, `local_free`) — SciPy Nonlinear Least-Squares Exponential Curve Fit: Fit y = a * exp(b * x) + c to observed (x, y) coordinates via SciPy Levenberg-Marquardt nonlinear least squares.
 - **`math.probability.binomial_normal`** (VERIFIED, `local_free`) — Binomial & Normal Distribution Evaluator: Compute exact Binomial PMF/CDF (for k successes in n trials) and Normal PDF/CDF via math.erf.
 - **`math.signal.fft_dominant_freq`** (VERIFIED, `local_free`) — Real FFT Dominant Frequency Analyzer: Compute real Fast Fourier Transform spectrum of a time-domain signal and return top dominant frequencies.

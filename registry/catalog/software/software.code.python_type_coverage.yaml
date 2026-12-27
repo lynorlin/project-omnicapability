@@ -1,0 +1,65 @@
+tool_id: software.code.python_type_coverage
+name: Python Static Type-Annotation Coverage Auditor
+version: 1.0.0
+category: software
+subcategory: code_intelligence
+description: Compute function parameter & return annotation coverage percentages across
+  Python source via AST.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- PEP 484 Static Type Annotation Coverage
+implementation_path: capabilities.software.tools_phase4:python_type_coverage
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - source
+  properties:
+    source:
+      type: string
+      minLength: 5
+output_schema:
+  type: object
+  required:
+  - function_count
+  - typed_return_pct
+  - typed_param_pct
+  properties:
+    function_count:
+      type: integer
+    typed_return_pct:
+      type: number
+    typed_param_pct:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 259adf978166d4a983f7ab22bd05a85f6bf55c20c6ca42b0203f74af33d3ae44
