@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Project Omnicapability Tool Specification",
+  "type": "object",
+  "required": [
+    "tool_id",
+    "name",
+    "version",
+    "category",
+    "subcategory",
+    "description",
+    "capability_type",
+    "implementation_status",
+    "verification_status",
+    "implementation_path",
+    "supported_platforms",
+    "input_schema",
+    "output_schema",
+    "cost_classification",
+    "license",
+    "security_classification"
+  ],
+  "properties": {
+    "tool_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*){1,4}$"
+    },
+    "name": { "type": "string", "minLength": 2 },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "category": { "type": "string", "minLength": 2 },
+    "subcategory": { "type": "string", "minLength": 2 },
+    "description": { "type": "string", "minLength": 10 },
+    "capability_type": {
+      "type": "string",
+      "enum": ["native", "connector", "composite"]
+    },
+    "implementation_status": {
+      "type": "string",
+      "enum": [
+        "discovered",
+        "researched",
+        "specified",
+        "in_development",
+        "implemented",
+        "unit_tested",
+        "integration_tested",
+        "security_reviewed",
+        "benchmark_tested",
+        "verified",
+        "published",
+        "deprecated",
+        "broken"
+      ]
+    },
+    "verification_status": {
+      "type": "string",
+      "enum": ["unverified", "partial", "verified", "failed"]
+    },
+    "source_references": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "implementation_path": { "type": "string" },
+    "supported_platforms": {
+      "type": "array",
+      "items": { "type": "string", "enum": ["windows", "linux", "macos", "cross_platform"] },
+      "minItems": 1
+    },
+    "input_schema": { "type": "object" },
+    "output_schema": { "type": "object" },
+    "dependencies": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "hardware_requirements": { "type": "object" },
+    "network_requirements": { "type": "object" },
+    "authentication_requirements": { "type": "object" },
+    "permissions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "side_effects": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "cost_classification": {
+      "type": "string",
+      "enum": [
+        "local_free",
+        "free_external",
+        "external_account_required",
+        "hardware_intensive",
+        "optional_commercial_provider"
+      ]
+    },
+    "license": { "type": "string" },
+    "security_classification": {
+      "type": "string",
+      "enum": ["safe_read_only", "local_compute", "workspace_write", "network_egress", "system_privileged"]
+    },
+    "timeout_seconds": { "type": "integer", "minimum": 1, "maximum": 3600 },
+    "retry_policy": { "type": "object" },
+    "cache_policy": { "type": "object" },
+    "concurrency_policy": { "type": "object" },
+    "test_cases": { "type": "array" },
+    "benchmark_results": { "type": "object" },
+    "known_limitations": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "maintainer": { "type": "string" },
+    "documentation_path": { "type": "string" },
+    "capability_fingerprint": { "type": "string" }
+  }
+}

@@ -1,0 +1,77 @@
+tool_id: gaming.display.fov_convert
+name: Horizontal-Vertical Field of View Converter
+version: 1.0.0
+category: gaming
+subcategory: telemetry_perf
+description: Convert between horizontal and vertical camera FOV degrees for any display
+  aspect ratio.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Pin-Hole Camera Aspect Projection Geometry
+implementation_path: capabilities.gaming.tools_ext2:fov_convert
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - fov_degrees
+  - aspect_width
+  - aspect_height
+  - direction
+  properties:
+    fov_degrees:
+      type: number
+      minimum: 10
+      maximum: 170
+    aspect_width:
+      type: number
+      minimum: 1
+    aspect_height:
+      type: number
+      minimum: 1
+    direction:
+      type: string
+      enum:
+      - h_to_v
+      - v_to_h
+output_schema:
+  type: object
+  required:
+  - horizontal_fov_deg
+  - vertical_fov_deg
+  properties:
+    horizontal_fov_deg:
+      type: number
+    vertical_fov_deg:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 436fd4b9a9e5af0836913f367471f3caa486620e60307c360f95fd1d1d773e98

@@ -1,0 +1,71 @@
+tool_id: gaming.perf.frametime_stats
+name: Frame-Time & 1% / 0.1% Low FPS Analyzer
+version: 1.0.0
+category: gaming
+subcategory: performance_telemetry
+description: Compute average FPS, 1% low FPS, 0.1% low FPS, frame-time P99, and stutter
+  spikes from millisecond frame-time samples.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- PresentMon / FrameView telemetry methodology
+implementation_path: capabilities.gaming.tools:frametime_stats
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - frametimes_ms
+  properties:
+    frametimes_ms:
+      type: array
+      items:
+        type: number
+        exclusiveMinimum: 0
+      minItems: 10
+output_schema:
+  type: object
+  required:
+  - avg_fps
+  - one_percent_low_fps
+  - p99_frametime_ms
+  - stutter_count
+  properties:
+    avg_fps:
+      type: number
+    one_percent_low_fps:
+      type: number
+    p99_frametime_ms:
+      type: number
+    stutter_count:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: dd8bb4cd1871401b5262484d6b9e36d69f7ea80c850f5b6cff275f10eafebd96

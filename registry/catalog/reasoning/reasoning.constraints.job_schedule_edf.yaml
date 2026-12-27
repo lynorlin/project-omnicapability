@@ -1,0 +1,79 @@
+tool_id: reasoning.constraints.job_schedule_edf
+name: Earliest Deadline First (EDF) Task Scheduler
+version: 1.0.0
+category: reasoning
+subcategory: constraints_lp
+description: Schedule single-machine jobs via Earliest Deadline First (minimizing
+  max lateness) and report completion times and tardiness.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Jackson 1955 EDD / Liu & Layland EDF
+implementation_path: capabilities.reasoning.tools_ext:job_schedule_edf
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - jobs
+  properties:
+    jobs:
+      type: array
+      minItems: 1
+      items:
+        type: object
+        required:
+        - id
+        - duration
+        - deadline
+        properties:
+          id:
+            type: string
+          duration:
+            type: number
+            exclusiveMinimum: 0
+          deadline:
+            type: number
+output_schema:
+  type: object
+  required:
+  - schedule
+  - max_lateness
+  - all_on_time
+  properties:
+    schedule:
+      type: array
+    max_lateness:
+      type: number
+    all_on_time:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 695ce119d1cc0bbe3e9a494a0a7fc6542df36a502462f614d071934e96f54578

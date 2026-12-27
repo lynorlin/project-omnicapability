@@ -1,0 +1,79 @@
+tool_id: gaming.mods.load_order_resolve
+name: Game Mod Load-Order & Conflict Resolver
+version: 1.0.0
+category: gaming
+subcategory: library_saves
+description: Compute valid topological load order for game mods given dependencies
+  and flag missing masters or incompatibilities.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Mod load-order topological resolution
+implementation_path: capabilities.gaming.tools:load_order_resolve
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - mods
+  properties:
+    mods:
+      type: array
+      items:
+        type: object
+        required:
+        - id
+        properties:
+          id:
+            type: string
+          requires:
+            type: array
+            items:
+              type: string
+          conflicts:
+            type: array
+            items:
+              type: string
+output_schema:
+  type: object
+  required:
+  - load_order
+  - missing_dependencies
+  - conflicts
+  properties:
+    load_order:
+      type: array
+    missing_dependencies:
+      type: array
+    conflicts:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 38a2db81d54698b66496f7a97d2f87a18b06d544abeefeb7ca28e23ce6cb787b

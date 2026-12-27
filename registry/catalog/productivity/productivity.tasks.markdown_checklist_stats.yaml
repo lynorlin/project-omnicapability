@@ -1,0 +1,64 @@
+tool_id: productivity.tasks.markdown_checklist_stats
+name: Markdown Task Checklist Progress Counter
+version: 1.0.0
+category: productivity
+subcategory: time_tasks
+description: Parse Markdown '- [ ]' and '- [x]' task items and compute completion
+  count, open items, and completion percentage.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- GFM Task List Items
+implementation_path: capabilities.productivity.tools_ext2:markdown_checklist_stats
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - markdown
+  properties:
+    markdown:
+      type: string
+output_schema:
+  type: object
+  required:
+  - completed
+  - pending
+  - completion_pct
+  properties:
+    completed:
+      type: integer
+    pending:
+      type: integer
+    completion_pct:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 21e3dbbed1a2da21cd2a006a66289acd22536b863fc74298cbe23352ee1f482f

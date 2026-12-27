@@ -1,0 +1,79 @@
+tool_id: agents.planning.dependency_order
+name: Agent Task DAG Topological Scheduler
+version: 1.0.0
+category: agents
+subcategory: agent_reasoning
+description: Compute a deterministic topological execution wave order across dependent
+  agent subtasks and detect cycles.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Kahn's Topological Wave Algorithm
+implementation_path: capabilities.agents.tools_ext2:dependency_order
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - tasks
+  properties:
+    tasks:
+      type: array
+      minItems: 1
+      items:
+        type: object
+        required:
+        - id
+        properties:
+          id:
+            type: string
+            minLength: 1
+          depends_on:
+            type: array
+            items:
+              type: string
+output_schema:
+  type: object
+  required:
+  - acyclic
+  - waves
+  - flat_order
+  properties:
+    acyclic:
+      type: boolean
+    waves:
+      type: array
+    flat_order:
+      type: array
+      items:
+        type: string
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 8f9a2841a0a649ce3636a4600af0410612e4e9a00d35923ad160d3c8f8d92aea

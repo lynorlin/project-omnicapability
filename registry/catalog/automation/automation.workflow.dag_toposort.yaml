@@ -1,0 +1,65 @@
+tool_id: automation.workflow.dag_toposort
+name: Workflow DAG Topological Wave Planner
+version: 1.0.0
+category: automation
+subcategory: workflow_orchestration
+description: Validate workflow task dependencies for cycles and group tasks into parallel
+  execution waves.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Kahn Topological Sort
+implementation_path: capabilities.automation.tools:dag_toposort
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - dependencies
+  properties:
+    dependencies:
+      type: object
+      additionalProperties:
+        type: array
+        items:
+          type: string
+output_schema:
+  type: object
+  required:
+  - valid_dag
+  - waves
+  properties:
+    valid_dag:
+      type: boolean
+    waves:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 0a0c6ba209bead78d7fbc6d761da8222e785bb66c5ad019dfd1b35a2c1415664

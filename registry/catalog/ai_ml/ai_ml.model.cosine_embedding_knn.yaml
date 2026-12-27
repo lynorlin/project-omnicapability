@@ -1,0 +1,81 @@
+tool_id: ai_ml.model.cosine_embedding_knn
+name: NumPy Cosine Nearest-Neighbor Vector Search
+version: 1.0.0
+category: ai_ml
+subcategory: model_development
+description: Find top-K nearest embedding vectors to a query vector using exact NumPy
+  L2-normalized cosine similarity.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- NumPy exact cosine vector similarity
+implementation_path: capabilities.ai_ml.tools_ext:cosine_embedding_knn
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - query
+  - corpus_vectors
+  properties:
+    query:
+      type: array
+      items:
+        type: number
+      minItems: 1
+    corpus_vectors:
+      type: array
+      minItems: 1
+      items:
+        type: object
+        required:
+        - id
+        - vector
+        properties:
+          id:
+            type: string
+          vector:
+            type: array
+            items:
+              type: number
+    top_k:
+      type: integer
+      minimum: 1
+output_schema:
+  type: object
+  required:
+  - neighbors
+  properties:
+    neighbors:
+      type: array
+dependencies:
+- numpy
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 1fc138560d6260ca21049418316d6b6e7fe3b223c4ab57a28c5c87cbf5bb100d

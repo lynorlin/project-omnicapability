@@ -1,0 +1,90 @@
+tool_id: game.physics.ray_sphere_intersect
+name: 3D Ray-Sphere Hit & Distance Calculator
+version: 1.0.0
+category: game_development
+subcategory: gameplay_systems
+description: Compute exact ray-sphere intersection distance and hit point for game
+  raycasting and hitboxes.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Analytic 3D Ray-Sphere Intersection
+implementation_path: capabilities.game_development.tools_ext2:ray_sphere_intersect
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - origin
+  - direction
+  - center
+  - radius
+  properties:
+    origin:
+      type: array
+      items:
+        type: number
+      minItems: 3
+      maxItems: 3
+    direction:
+      type: array
+      items:
+        type: number
+      minItems: 3
+      maxItems: 3
+    center:
+      type: array
+      items:
+        type: number
+      minItems: 3
+      maxItems: 3
+    radius:
+      type: number
+      exclusiveMinimum: 0
+output_schema:
+  type: object
+  required:
+  - hit
+  - distance
+  - hit_point
+  properties:
+    hit:
+      type: boolean
+    distance:
+      type:
+      - number
+      - 'null'
+    hit_point:
+      type:
+      - array
+      - 'null'
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 9630474ba2ebc9a0d45176c46fd760ff6835badb2cc52d0a914845205c2972ad

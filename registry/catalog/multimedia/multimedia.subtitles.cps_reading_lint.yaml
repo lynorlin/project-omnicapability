@@ -1,0 +1,71 @@
+tool_id: multimedia.subtitles.cps_reading_lint
+name: Subtitle Reading Speed (CPS) & Line Width Linter
+version: 1.0.0
+category: multimedia
+subcategory: subtitles_captions
+description: Audit SRT subtitle cues for reading speed (characters per second) and
+  line width ergonomics.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Netflix Timed Text Style Guide
+implementation_path: capabilities.multimedia.tools_ext2:cps_reading_lint
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - srt_text
+  properties:
+    srt_text:
+      type: string
+      minLength: 5
+    max_cps:
+      type: number
+      minimum: 5
+    max_line_chars:
+      type: integer
+      minimum: 20
+output_schema:
+  type: object
+  required:
+  - cue_count
+  - violations
+  - compliant
+  properties:
+    cue_count:
+      type: integer
+    violations:
+      type: array
+    compliant:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: a447fa6045b1019c5e5539cf99a02a81d98a021329aae3ab05128d13e885baaa

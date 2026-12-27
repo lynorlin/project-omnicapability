@@ -1,0 +1,75 @@
+export interface ToolSummary {
+  tool_id: string;
+  name: string;
+  version: string;
+  category: string;
+  subcategory: string;
+  description: string;
+  capability_type: "native" | "connector" | "composite";
+  implementation_status: string;
+  verification_status: string;
+  verified_countable: boolean;
+  cost_classification: string;
+  security_classification: string;
+  permissions: string[];
+  input_schema: Record<string, unknown>;
+  output_schema: Record<string, unknown>;
+  score: number;
+}
+
+export interface ExecutionResponse {
+  tool_id: string;
+  status: "success" | "error" | "denied";
+  output: Record<string, unknown> | null;
+  error: string | null;
+  duration_ms: number;
+  cache_hit: boolean;
+  cost_classification: string;
+  trace_id: string;
+}
+
+export class OmniHttpClient {
+  private readonly baseUrl: string;
+
+  constructor(baseUrl = "http://127.0.0.1:8420") {
+    this.baseUrl = baseUrl.replace(/\/+$/, "");
+  }
+
+  async searchTools(
+    query: string,
+    options?: { category?: string; verifiedOnly?: boolean; limit?: number }
+  ): Promise<{ count: number; tools: ToolSummary[] }> {
+    const params = new URLSearchParams({ q: query });
+    if (options?.category) params.set("category", options.category);
+    if (options?.verifiedOnly) params.set("verified_only", "true");
+    if (options?.limit) params.set("limit", String(options.limit));
+    const res = await fetch(`${this.baseUrl}/api/tools?${params.toString()}`);
+    if (!res.ok) throw new Error(`searchTools failed: HTTP ${res.status}`);
+    return (await res.json()) as { count: number; tools: ToolSummary[] };
+  }
+
+  async runTool(
+    toolId: string,
+    args: Record<string, unknown> = {}
+  ): Promise<ExecutionResponse> {
+    const res = await fetch(`${this.baseUrl}/api/run`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ tool_id: toolId, arguments: args }),
+    });
+    if (!res.ok) throw new Error(`runTool failed: HTTP ${res.status}`);
+    return (await res.json()) as ExecutionResponse;
+  }
+
+  async getStats(): Promise<Record<string, unknown>> {
+    const res = await fetch(`${this.baseUrl}/api/stats`);
+    if (!res.ok) throw new Error(`getStats failed: HTTP ${res.status}`);
+    return (await res.json()) as Record<string, unknown>;
+  }
+
+  async getDoctor(): Promise<Record<string, unknown>> {
+    const res = await fetch(`${this.baseUrl}/api/doctor`);
+    if (!res.ok) throw new Error(`getDoctor failed: HTTP ${res.status}`);
+    return (await res.json()) as Record<string, unknown>;
+  }
+}

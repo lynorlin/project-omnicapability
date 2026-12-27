@@ -1,0 +1,63 @@
+tool_id: data_science.stats.correlation_matrix
+name: Pearson Correlation Matrix Calculator
+version: 1.0.0
+category: data_science
+subcategory: statistics_outliers
+description: Compute pairwise Pearson correlation coefficients across equal-length
+  numeric series.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Pearson product-moment correlation
+implementation_path: capabilities.data_science.tools:correlation_matrix
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - series
+  properties:
+    series:
+      type: object
+      additionalProperties:
+        type: array
+        items:
+          type: number
+        minItems: 2
+output_schema:
+  type: object
+  required:
+  - matrix
+  properties:
+    matrix:
+      type: object
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 13aceedc0d50e1c72339bc2d88933f1ec0abb256556896cfac01841ec9c822d6

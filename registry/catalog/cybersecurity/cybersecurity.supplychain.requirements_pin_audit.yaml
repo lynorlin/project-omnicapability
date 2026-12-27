@@ -1,0 +1,65 @@
+tool_id: cybersecurity.supplychain.requirements_pin_audit
+name: Python Requirements Pinning Auditor
+version: 1.0.0
+category: cybersecurity
+subcategory: static_secrets
+description: Audit requirements.txt lines for unpinned packages, >= floating ranges,
+  and VCS git+ URLs.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Supply-chain dependency pinning hygiene
+implementation_path: capabilities.cybersecurity.tools_ext2:requirements_pin_audit
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - requirements_text
+  properties:
+    requirements_text:
+      type: string
+      minLength: 1
+output_schema:
+  type: object
+  required:
+  - unpinned
+  - vcs_links
+  - all_pinned
+  properties:
+    unpinned:
+      type: array
+    vcs_links:
+      type: array
+    all_pinned:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: dac2b2062c917e8beebfb249cc06215132b98850c62f9776872175e648399bed

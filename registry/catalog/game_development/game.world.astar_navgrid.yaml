@@ -1,0 +1,84 @@
+tool_id: game.world.astar_navgrid
+name: 8-Directional Octile Tilemap Pathfinder
+version: 1.0.0
+category: game_development
+subcategory: world_generation
+description: Find shortest 8-directional path on a game tilemap using octile heuristic
+  without corner-cutting through walls.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Octile 8-neighbor A* pathfinding
+implementation_path: capabilities.game_development.tools_ext:astar_navgrid
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - grid
+  - start
+  - goal
+  properties:
+    grid:
+      type: array
+      items:
+        type: array
+        items:
+          type: integer
+    start:
+      type: array
+      items:
+        type: integer
+      minItems: 2
+      maxItems: 2
+    goal:
+      type: array
+      items:
+        type: integer
+      minItems: 2
+      maxItems: 2
+output_schema:
+  type: object
+  required:
+  - found
+  - path
+  - distance
+  properties:
+    found:
+      type: boolean
+    path:
+      type: array
+    distance:
+      type:
+      - number
+      - 'null'
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 797aa7cb848b89fbbad869dbbaa11498fd6bbac22828c9d733358eb40181d9cc

@@ -1,0 +1,62 @@
+tool_id: data_science.tabular.csv_profile
+name: CSV Dataset Profiler
+version: 1.0.0
+category: data_science
+subcategory: tabular_formats
+description: Parse CSV content and compute row count, column types, null counts, unique
+  counts, and numeric ranges.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Python csv module
+implementation_path: capabilities.data_science.tools:csv_profile
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - csv_text
+  properties:
+    csv_text:
+      type: string
+      minLength: 1
+output_schema:
+  type: object
+  required:
+  - row_count
+  - columns
+  properties:
+    row_count:
+      type: integer
+    columns:
+      type: object
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 66fed5aa8fbb674d1134a3d87f18d7ad4b647b85a21c35630c686c0fdccf728f

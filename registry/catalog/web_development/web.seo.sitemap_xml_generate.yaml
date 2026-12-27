@@ -1,0 +1,70 @@
+tool_id: web.seo.sitemap_xml_generate
+name: XML Sitemap Generator
+version: 1.0.0
+category: web_development
+subcategory: seo_performance
+description: Generate an XML sitemap conforming to sitemaps.org protocol from a list
+  of URL entries.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- sitemaps.org protocol 0.9
+implementation_path: capabilities.web_development.tools:sitemap_xml_generate
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - urls
+  properties:
+    urls:
+      type: array
+      items:
+        type: string
+      minItems: 1
+    changefreq:
+      type: string
+    priority:
+      type: number
+      minimum: 0.0
+      maximum: 1.0
+output_schema:
+  type: object
+  required:
+  - xml
+  - url_count
+  properties:
+    xml:
+      type: string
+    url_count:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: b78ea30fde0622e28f26491f4ccee1468bacd0cb706bc4f65fbb56b243e81616

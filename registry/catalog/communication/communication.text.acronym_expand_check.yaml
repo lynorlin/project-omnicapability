@@ -1,0 +1,70 @@
+tool_id: communication.text.acronym_expand_check
+name: Undefined Acronym Reader-Friendliness Checker
+version: 1.0.0
+category: communication
+subcategory: writing_clarity
+description: Detect uppercase acronyms used in documentation that lack an inline '(ACRONYM)'
+  expansion.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Plain Writing Act Acronym Guidelines
+implementation_path: capabilities.communication.tools_ext2:acronym_expand_check
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - text
+  properties:
+    text:
+      type: string
+      minLength: 2
+    known_common:
+      type: array
+      items:
+        type: string
+output_schema:
+  type: object
+  required:
+  - undefined_acronyms
+  - defined_acronyms
+  properties:
+    undefined_acronyms:
+      type: array
+      items:
+        type: string
+    defined_acronyms:
+      type: array
+      items:
+        type: string
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 6419408510a37315c2fd98ab185fbb2c1c79796e8bd0aa15d5b0876a1ec3cb3e

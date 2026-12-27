@@ -1,0 +1,82 @@
+tool_id: game.economy.sink_source_sim
+name: Game Economy Faucet-Sink Simulator
+version: 1.0.0
+category: game_development
+subcategory: economy_balancing
+description: Simulate currency supply over days given daily faucets, proportional
+  sinks, and active player count.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Virtual economy stock-flow modeling
+implementation_path: capabilities.game_development.tools:sink_source_sim
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - initial_supply
+  - daily_faucet
+  - daily_fixed_sink
+  - days
+  properties:
+    initial_supply:
+      type: number
+      minimum: 0
+    daily_faucet:
+      type: number
+      minimum: 0
+    daily_fixed_sink:
+      type: number
+      minimum: 0
+    tax_rate:
+      type: number
+      minimum: 0
+      maximum: 0.9
+    days:
+      type: integer
+      minimum: 1
+      maximum: 365
+output_schema:
+  type: object
+  required:
+  - final_supply
+  - net_inflation_percent
+  - trajectory
+  properties:
+    final_supply:
+      type: number
+    net_inflation_percent:
+      type: number
+    trajectory:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 0a1eb5c4258688156b2824ea01eaf5563d5eec401abe7570b02a9901843635aa

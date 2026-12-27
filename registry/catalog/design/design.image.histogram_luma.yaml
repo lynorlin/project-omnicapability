@@ -1,0 +1,67 @@
+tool_id: design.image.histogram_luma
+name: Image Luminance Histogram & Exposure Analyzer
+version: 1.0.0
+category: design
+subcategory: image_processing
+description: Compute mean luminance, shadow clipping (<10), and highlight clipping
+  (>245) percentages via Pillow and NumPy.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Digital imaging tonal luminance histogram
+implementation_path: capabilities.design.tools_ext:histogram_luma
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - image_path
+  properties:
+    image_path:
+      type: string
+      minLength: 1
+output_schema:
+  type: object
+  required:
+  - mean_luma
+  - shadow_clip_pct
+  - highlight_clip_pct
+  properties:
+    mean_luma:
+      type: number
+    shadow_clip_pct:
+      type: number
+    highlight_clip_pct:
+      type: number
+dependencies:
+- pillow
+- numpy
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- filesystem:read
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: safe_read_only
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: ee18b95db5359f8ca11a32eca1fa16f7983e8faf93076428437c5163571743b2

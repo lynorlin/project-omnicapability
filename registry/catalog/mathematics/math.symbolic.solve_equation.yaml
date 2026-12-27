@@ -1,0 +1,66 @@
+tool_id: math.symbolic.solve_equation
+name: SymPy Symbolic Equation Solver
+version: 1.0.0
+category: mathematics
+subcategory: symbolic_calculus
+description: Solve a symbolic algebraic equation (expr = 0) for a given variable using
+  SymPy.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- SymPy symbolic algebra engine
+implementation_path: capabilities.mathematics.tools:solve_equation
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - expression
+  - variable
+  properties:
+    expression:
+      type: string
+      minLength: 1
+    variable:
+      type: string
+      minLength: 1
+output_schema:
+  type: object
+  required:
+  - solutions
+  properties:
+    solutions:
+      type: array
+      items:
+        type: string
+dependencies:
+- sympy
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: c29f32c88ed3e9bc3b4ee556131f41368e5edc615643689e286abb618b256d4e

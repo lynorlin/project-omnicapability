@@ -1,0 +1,65 @@
+---
+department_id: game_development
+title: "Game Development"
+target_tools: 4000
+registered_tools: 22
+verified_tools: 22
+tags: [department, game_development]
+---
+
+# Game Development (`game_development`)
+
+Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
+
+- **Target Allocation:** 4,000
+- **Currently Registered:** 22
+- **Verified Countable:** 22
+- **Module Directory:** `capabilities/game_development`
+
+## Taxonomy Subcategories & Families
+
+### World, Terrain & Level Generation (`world_generation` — Target: 750)
+Families: `terrain_heightmap`, `procedural_dungeon`, `maze_generation`, `road_network`, `biome_distribution`, `navmesh_grid`, `level_validation`
+
+### 3D Asset & Geometry Analysis (`assets_3d` — Target: 650)
+Families: `obj_mesh_analysis`, `polygon_budget`, `mesh_decimation`, `uv_check`, `lod_planning`, `bounding_volume`, `normal_validation`
+
+### VFX, Shaders & Animation Math (`vfx_animation` — Target: 550)
+Families: `easing_curves`, `keyframe_interpolation`, `particle_budget`, `lighting_check`, `shader_lint`
+
+### Gameplay & Progression Frameworks (`gameplay_systems` — Target: 750)
+Families: `inventory_rules`, `crafting_recipes`, `skill_tree_dag`, `loot_tables`, `combat_damage_math`, `dialogue_graph`, `save_schema`
+
+### Game Economy & Telemetry Balancing (`economy_balancing` — Target: 500)
+Families: `drop_rate_sim`, `currency_sink_source`, `inflation_model`, `progression_curve`, `rarity_distribution`
+
+### Multiplayer & Server Authoritative Validation (`multiplayer_infra` — Target: 350)
+Families: `tick_rate_budget`, `snapshot_delta`, `state_reconciliation`, `rate_limiter`
+
+### Roblox Studio & Luau Ecosystem (`roblox_tools` — Target: 450)
+Families: `luau_static_check`, `rojo_project_scaffold`, `remote_event_security`, `datastore_budget`, `ui_scale_audit`, `instance_budget`
+
+## Implemented Capabilities
+
+- **`game.assets.lod_triangle_budget`** (VERIFIED, `local_free`) — 3D Mesh LOD0-LOD3 Triangle Reduction Planner: Compute geometric LOD triangle decimation targets and camera switch thresholds for real-time 3D engines.
+- **`game.assets.obj_mesh_analyze`** (VERIFIED, `local_free`) — Wavefront OBJ Mesh Geometry Analyzer: Parse Wavefront .obj content to count vertices, faces, triangles, UVs, normals, and compute the axis-aligned bounding box.
+- **`game.economy.sink_source_sim`** (VERIFIED, `local_free`) — Game Economy Faucet-Sink Simulator: Simulate currency supply over days given daily faucets, proportional sinks, and active player count.
+- **`game.gameplay.damage_mitigation_calc`** (VERIFIED, `local_free`) — Combat Armor Mitigation & Effective HP Calculator: Compute hyperbolic armor damage multiplier, effective health pool (EHP), and net damage after shields.
+- **`game.gameplay.dialogue_tree_validate`** (VERIFIED, `local_free`) — Branching Dialogue Graph Validator: Audit a game dialogue graph from a start node for broken choice targets and unreachable orphan nodes.
+- **`game.gameplay.loot_drop_sim`** (VERIFIED, `local_free`) — Loot Table Drop & Pity Simulator: Simulate weighted loot table rolls over N trials to validate empirical drop rates and rarity balance.
+- **`game.gameplay.xp_progression_curve`** (VERIFIED, `local_free`) — RPG XP & Level Progression Curve Generator: Generate level-by-level XP requirements and cumulative totals using polynomial or exponential RPG scaling.
+- **`game.math.quaternion_slerp`** (VERIFIED, `local_free`) — 3D Rotation Quaternion SLERP Interpolator: Compute shortest-path Spherical Linear Interpolation (SLERP) between two unit [x, y, z, w] quaternions.
+- **`game.physics.aabb_overlap_3d`** (VERIFIED, `local_free`) — 3D AABB Collision & Penetration Analyzer: Test overlap between two 3D Axis-Aligned Bounding Boxes (min/max XYZ) and compute intersection volume.
+- **`game.physics.ray_sphere_intersect`** (VERIFIED, `local_free`) — 3D Ray-Sphere Hit & Distance Calculator: Compute exact ray-sphere intersection distance and hit point for game raycasting and hitboxes.
+- **`game.roblox.datastore_budget`** (VERIFIED, `local_free`) — Roblox DataStore Request & Key-Size Budgeter: Compute Roblox DataStoreService per-minute request budgets (60 + 10*players) vs autosave demand and 4MB key utilization.
+- **`game.roblox.instance_streaming_budget`** (VERIFIED, `local_free`) — Roblox StreamingEnabled & Instance Budget Estimator: Estimate client memory and StreamingEnabled radius coverage from active BasePart counts and average chunk density.
+- **`game.roblox.luau_audit`** (VERIFIED, `local_free`) — Roblox Luau Static Security & Best-Practice Auditor: Audit Roblox Luau source code for deprecated wait()/spawn(), unsafe loadstring(), unvalidated OnServerEvent, and missing --!strict.
+- **`game.roblox.remote_payload_validate`** (VERIFIED, `local_free`) — Roblox RemoteEvent Bandwidth & Rate Auditor: Measure JSON/Luau RemoteEvent payload size and projected KB/s throughput across active player broadcasts.
+- **`game.roblox.rojo_project_spec`** (VERIFIED, `local_free`) — Roblox Rojo default.project.json Generator: Generate a standard Rojo 7.x default.project.json mapping ServerScriptService, ReplicatedStorage, and StarterPlayerScripts.
+- **`game.roblox.ui_scale_check`** (VERIFIED, `local_free`) — Roblox UI Scale vs Offset Auditor: Audit Roblox UI element definitions for pixel-offset layouts that break across mobile/console/desktop aspect ratios.
+- **`game.vfx.easing_sample`** (VERIFIED, `local_free`) — Animation Easing Curve Sampler: Sample standard game animation easing curves (linear, ease_out_cubic, ease_in_out_quad, ease_out_back) across N frames.
+- **`game.world.astar_navgrid`** (VERIFIED, `local_free`) — 8-Directional Octile Tilemap Pathfinder: Find shortest 8-directional path on a game tilemap using octile heuristic without corner-cutting through walls.
+- **`game.world.cellular_cave`** (VERIFIED, `local_free`) — Cellular Automata Procedural Cave Generator: Generate organic 2D caverns using 4-5 cellular automata smoothing and report open tile ratio and connected region count.
+- **`game.world.dungeon_bsp`** (VERIFIED, `local_free`) — BSP Procedural Dungeon Generator: Generate connected non-overlapping rooms and L-shaped corridors using Binary Space Partitioning.
+- **`game.world.poisson_disc_sample`** (VERIFIED, `local_free`) — 2D Blue-Noise Prop & Foliage Scatter Generator: Generate non-overlapping deterministic 2D Poisson-disc scatter coordinates for trees, rocks, and props.
+- **`game.world.terrain_heightmap`** (VERIFIED, `local_free`) — Multi-Octave Terrain Heightmap Generator: Generate a deterministic 2D multi-octave smoothed value-noise terrain heightmap normalized to [0, 1].

@@ -1,0 +1,72 @@
+tool_id: math.optimization.scipy_curve_fit
+name: SciPy Nonlinear Least-Squares Exponential Curve Fit
+version: 1.0.0
+category: mathematics
+subcategory: numerical_geometry
+description: Fit y = a * exp(b * x) + c to observed (x, y) coordinates via SciPy Levenberg-Marquardt
+  nonlinear least squares.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- SciPy optimize.curve_fit
+implementation_path: capabilities.mathematics.tools_scipy:scipy_curve_fit
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - x
+  - y
+  properties:
+    x:
+      type: array
+      items:
+        type: number
+      minItems: 4
+    y:
+      type: array
+      items:
+        type: number
+      minItems: 4
+output_schema:
+  type: object
+  required:
+  - params
+  - rmse
+  properties:
+    params:
+      type: object
+    rmse:
+      type: number
+dependencies:
+- scipy
+- numpy
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 324ca1fbc6f441d459e55c8a1def9b418a1c89d39abd2a8112fa11c08977e429

@@ -1,0 +1,78 @@
+tool_id: documents.spreadsheets.xlsx_build
+name: Excel (.xlsx) Workbook Builder
+version: 1.0.0
+category: documents
+subcategory: markdown_html_text
+description: Create a real multi-row .xlsx spreadsheet with headers, tabular values,
+  and optional Excel formulas via XlsxWriter.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- XlsxWriter OOXML Spreadsheet Engine
+implementation_path: capabilities.documents.tools_office:xlsx_build
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - output_path
+  - sheet_name
+  - headers
+  - rows
+  properties:
+    output_path:
+      type: string
+      minLength: 1
+    sheet_name:
+      type: string
+      minLength: 1
+    headers:
+      type: array
+      items:
+        type: string
+      minItems: 1
+    rows:
+      type: array
+      items:
+        type: array
+output_schema:
+  type: object
+  required:
+  - output_path
+  - row_count
+  properties:
+    output_path:
+      type: string
+    row_count:
+      type: integer
+dependencies:
+- xlsxwriter
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- filesystem:write
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: workspace_write
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: bf47391a723060241a418b6b227c0b62708d5d7e8232bfbdde9c6bf043fb6aa8

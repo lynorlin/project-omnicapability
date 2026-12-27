@@ -1,0 +1,68 @@
+tool_id: devops.docker.image_layer_audit
+name: Dockerfile Multi-Stage & Layer Cache Auditor
+version: 1.0.0
+category: devops
+subcategory: containers_k8s
+description: Analyze Dockerfile instructions for multi-stage AS builds, non-root USER
+  declaration, and copy-order hygiene.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Docker Multi-Stage & BuildKit Best Practices
+implementation_path: capabilities.devops.tools_phase3:image_layer_audit
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - dockerfile_text
+  properties:
+    dockerfile_text:
+      type: string
+      minLength: 5
+output_schema:
+  type: object
+  required:
+  - stage_count
+  - is_multistage
+  - sets_nonroot_user
+  - uses_latest_tag
+  properties:
+    stage_count:
+      type: integer
+    is_multistage:
+      type: boolean
+    sets_nonroot_user:
+      type: boolean
+    uses_latest_tag:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 54a2827f7e01715858163045c1e2d69915c650deb4a63479e755f7537fcd8cd4

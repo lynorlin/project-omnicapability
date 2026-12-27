@@ -1,0 +1,71 @@
+tool_id: game.gameplay.xp_progression_curve
+name: RPG XP & Level Progression Curve Generator
+version: 1.0.0
+category: game_development
+subcategory: gameplay_systems
+description: Generate level-by-level XP requirements and cumulative totals using polynomial
+  or exponential RPG scaling.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- RPG progression curve balancing
+implementation_path: capabilities.game_development.tools_ext:xp_progression_curve
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - max_level
+  - base_xp
+  properties:
+    max_level:
+      type: integer
+      minimum: 2
+      maximum: 100
+    base_xp:
+      type: number
+      exclusiveMinimum: 0
+    exponent:
+      type: number
+      minimum: 1.0
+      maximum: 3.5
+output_schema:
+  type: object
+  required:
+  - levels
+  - total_xp_to_max
+  properties:
+    levels:
+      type: array
+    total_xp_to_max:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: c0fbc647b9d4de06769feccb780ec18d88483a7483e451d71a3237ba3933e34c

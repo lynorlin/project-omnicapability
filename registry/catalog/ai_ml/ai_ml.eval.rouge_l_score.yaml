@@ -1,0 +1,72 @@
+tool_id: ai_ml.eval.rouge_l_score
+name: ROUGE-L Longest Common Subsequence Evaluator
+version: 1.0.0
+category: ai_ml
+subcategory: evaluation
+description: Compute token-level ROUGE-L precision, recall, and F1 score via dynamic-programming
+  LCS.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Lin 2004 ROUGE Package
+implementation_path: capabilities.ai_ml.tools_ext:rouge_l_score
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - candidate
+  - reference
+  properties:
+    candidate:
+      type: string
+      minLength: 1
+    reference:
+      type: string
+      minLength: 1
+output_schema:
+  type: object
+  required:
+  - lcs_length
+  - precision
+  - recall
+  - f1
+  properties:
+    lcs_length:
+      type: integer
+    precision:
+      type: number
+    recall:
+      type: number
+    f1:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 14b283bad9cc27348e37b447086e928803e28f05121c5d1a5f50ab4c8530fff3

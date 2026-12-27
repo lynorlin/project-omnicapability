@@ -1,0 +1,71 @@
+tool_id: software.code.halstead_metrics
+name: Halstead Software Complexity Calculator
+version: 1.0.0
+category: software
+subcategory: code_intelligence
+description: Calculate Halstead vocabulary, length, volume, difficulty, and effort
+  from Python AST operators and operands.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Halstead 1977 Elements of Software Science
+implementation_path: capabilities.software.tools_ext:halstead_metrics
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - source
+  properties:
+    source:
+      type: string
+      minLength: 1
+output_schema:
+  type: object
+  required:
+  - vocabulary
+  - length
+  - volume
+  - difficulty
+  - effort
+  properties:
+    vocabulary:
+      type: integer
+    length:
+      type: integer
+    volume:
+      type: number
+    difficulty:
+      type: number
+    effort:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: f77bfc8a806e7d70a71cf0633a6097f57a855f1881cef3074f99fbd64cbc6b17

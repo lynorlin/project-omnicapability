@@ -1,0 +1,73 @@
+tool_id: devops.deploy.canary_rollout_steps
+name: Progressive Canary Deployment Schedule Builder
+version: 1.0.0
+category: devops
+subcategory: cicd_iac
+description: Generate deterministic canary traffic weights (e.g. 5%, 25%, 50%, 100%)
+  and cumulative soak minutes.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Argo Rollouts / Flagger Canary Progression
+implementation_path: capabilities.devops.tools_phase3:canary_rollout_steps
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - weights_pct
+  - soak_minutes_per_stage
+  properties:
+    weights_pct:
+      type: array
+      minItems: 2
+      items:
+        type: integer
+        minimum: 1
+        maximum: 100
+    soak_minutes_per_stage:
+      type: integer
+      minimum: 1
+output_schema:
+  type: object
+  required:
+  - stages
+  - total_rollout_minutes
+  - ends_at_100
+  properties:
+    stages:
+      type: array
+    total_rollout_minutes:
+      type: integer
+    ends_at_100:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 934d8e1a782cd789de22cf8fc0b17adb737e8931dfd87e49d7b5c3a69c71cb01

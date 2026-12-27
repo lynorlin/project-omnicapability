@@ -1,0 +1,79 @@
+tool_id: reasoning.constraints.csp_map_color
+name: CSP Backtracking + MRV Graph Assignment Solver
+version: 1.0.0
+category: reasoning
+subcategory: constraints_lp
+description: Solve a finite-domain graph coloring / inequality Constraint Satisfaction
+  Problem using backtracking with Minimum Remaining Values.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Russell & Norvig CSP MRV Backtracking
+implementation_path: capabilities.reasoning.tools:csp_map_color
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - variables
+  - domain
+  - neq_edges
+  properties:
+    variables:
+      type: array
+      items:
+        type: string
+      minItems: 1
+    domain:
+      type: array
+      minItems: 1
+    neq_edges:
+      type: array
+      items:
+        type: array
+        items:
+          type: string
+        minItems: 2
+        maxItems: 2
+output_schema:
+  type: object
+  required:
+  - solved
+  - assignment
+  properties:
+    solved:
+      type: boolean
+    assignment:
+      type:
+      - object
+      - 'null'
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 243203a216b2673ddc74bfdf6f15c6745f5c659badee15776f53896d7b86d9f2

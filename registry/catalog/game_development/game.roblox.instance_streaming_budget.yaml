@@ -1,0 +1,67 @@
+tool_id: game.roblox.instance_streaming_budget
+name: Roblox StreamingEnabled & Instance Budget Estimator
+version: 1.0.0
+category: game_development
+subcategory: roblox_tools
+description: Estimate client memory and StreamingEnabled radius coverage from active
+  BasePart counts and average chunk density.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Roblox Content Streaming & Part Budgeting
+implementation_path: capabilities.game_development.tools_ext2:roblox_instance_budget
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - parts_per_100x100
+  - streaming_target_radius
+  properties:
+    parts_per_100x100:
+      type: number
+      minimum: 1
+    streaming_target_radius:
+      type: number
+      minimum: 64
+      maximum: 4096
+output_schema:
+  type: object
+  required:
+  - estimated_streamed_parts
+  - recommended_mode
+  properties:
+    estimated_streamed_parts:
+      type: integer
+    recommended_mode:
+      type: string
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 29c0ed48fbd018fee8a650e1a0fb829000fed093b460dbb748321d8dec7d4345

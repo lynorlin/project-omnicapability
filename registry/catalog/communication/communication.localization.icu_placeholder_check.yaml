@@ -1,0 +1,67 @@
+tool_id: communication.localization.icu_placeholder_check
+name: i18n Translation Placeholder Parity Checker
+version: 1.0.0
+category: communication
+subcategory: readability_clarity
+description: Verify that translated UI/localization strings preserve the exact set
+  of {variable} placeholders from the source string.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- ICU MessageFormat / gettext variable parity
+implementation_path: capabilities.communication.tools_ext:icu_placeholder_check
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - source_text
+  - translated_text
+  properties:
+    source_text:
+      type: string
+    translated_text:
+      type: string
+output_schema:
+  type: object
+  required:
+  - valid
+  - missing_placeholders
+  - extra_placeholders
+  properties:
+    valid:
+      type: boolean
+    missing_placeholders:
+      type: array
+    extra_placeholders:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: f8f2291a64371fe444f030a358dd02600cb018aa7ae4981e66499bafbb3c8f52

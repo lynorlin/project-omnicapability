@@ -1,0 +1,65 @@
+tool_id: cybersecurity.integrity.merkle_manifest
+name: Directory SHA-256 Merkle Integrity Manifest
+version: 1.0.0
+category: cybersecurity
+subcategory: integrity_logs
+description: Compute SHA-256 hashes of all files in a directory and aggregate them
+  into a deterministic Merkle root hash.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Merkle Hash Tree integrity
+implementation_path: capabilities.cybersecurity.tools:merkle_manifest
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - directory
+  properties:
+    directory:
+      type: string
+      minLength: 1
+output_schema:
+  type: object
+  required:
+  - merkle_root
+  - file_count
+  - files
+  properties:
+    merkle_root:
+      type: string
+    file_count:
+      type: integer
+    files:
+      type: object
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- filesystem:read
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: safe_read_only
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: fb121c9a8f4c1b1839b1ab4a1cd5e330b06eb3d0b5f99a0e4a8be296cd8ae4ef

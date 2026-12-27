@@ -1,0 +1,78 @@
+tool_id: productivity.study.pomodoro_plan
+name: Pomodoro Focus & Break Session Planner
+version: 1.0.0
+category: productivity
+subcategory: time_tasks
+description: Generate a structured Pomodoro study/focus timeline with short breaks
+  and periodic long breaks.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Cirillo Pomodoro Technique
+implementation_path: capabilities.productivity.tools_ext:pomodoro_plan
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - cycles
+  properties:
+    cycles:
+      type: integer
+      minimum: 1
+      maximum: 16
+    focus_minutes:
+      type: integer
+      minimum: 10
+      maximum: 90
+    short_break:
+      type: integer
+      minimum: 1
+      maximum: 30
+    long_break:
+      type: integer
+      minimum: 5
+      maximum: 60
+output_schema:
+  type: object
+  required:
+  - blocks
+  - total_minutes
+  - focus_total_minutes
+  properties:
+    blocks:
+      type: array
+    total_minutes:
+      type: integer
+    focus_total_minutes:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: c31c00bac248df55b065654e70deb05b2be86f118ac61d8891a0f14b3941045c

@@ -1,0 +1,69 @@
+tool_id: software.test.unified_diff
+name: Unified Diff & Churn Analyzer
+version: 1.0.0
+category: software
+subcategory: testing_debugging
+description: Compute unified diff patch and exact line addition/deletion churn metrics
+  between two text versions.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Python difflib
+implementation_path: capabilities.software.tools:unified_diff
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - before
+  - after
+  properties:
+    before:
+      type: string
+    after:
+      type: string
+    filename:
+      type: string
+output_schema:
+  type: object
+  required:
+  - diff
+  - added_lines
+  - removed_lines
+  properties:
+    diff:
+      type: string
+    added_lines:
+      type: integer
+    removed_lines:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 2b0dfc4d7c09dad649b420fd45289e168e59f5296cab5c9342ec091e033bcc4b

@@ -1,0 +1,61 @@
+tool_id: design.color.hex_oklch_convert
+name: sRGB Hex to Perceptual OKLCH Converter
+version: 1.0.0
+category: design
+subcategory: color_accessibility
+description: Convert an sRGB hex color to perceptual OKLab and OKLCH (Lightness, Chroma,
+  Hue degrees) coordinates.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Bjorn Ottosson 2020 OKLab Color Space
+implementation_path: capabilities.design.tools_ext:hex_oklch_convert
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - hex_color
+  properties:
+    hex_color:
+      type: string
+output_schema:
+  type: object
+  required:
+  - oklch
+  - css_string
+  properties:
+    oklch:
+      type: object
+    css_string:
+      type: string
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 94be80130406047386ca02c99f0cabb96e23530a143f4f3ca0eba7d115a074b6

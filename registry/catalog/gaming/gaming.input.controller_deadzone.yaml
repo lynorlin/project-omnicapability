@@ -1,0 +1,79 @@
+tool_id: gaming.input.controller_deadzone
+name: Analog Stick Radial Deadzone & Response Curve
+version: 1.0.0
+category: gaming
+subcategory: network_diagnostics
+description: Apply scaled radial deadzone and power response curve to raw analog stick
+  (x, y) coordinates in [-1, 1].
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Scaled radial deadzone geometry
+implementation_path: capabilities.gaming.tools:controller_deadzone
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - x
+  - y
+  properties:
+    x:
+      type: number
+      minimum: -1
+      maximum: 1
+    y:
+      type: number
+      minimum: -1
+      maximum: 1
+    deadzone:
+      type: number
+      minimum: 0
+      maximum: 0.6
+    curve_exponent:
+      type: number
+      minimum: 1
+      maximum: 4
+output_schema:
+  type: object
+  required:
+  - out_x
+  - out_y
+  - magnitude
+  properties:
+    out_x:
+      type: number
+    out_y:
+      type: number
+    magnitude:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 921c07265d82569005b22d77fb4b3aea79bd79aff28c330bc2043fa430a814fe

@@ -1,0 +1,50 @@
+# Changelog (`CHANGELOG.md`)
+
+## [0.5.0] - 2026-12-27
+
+### Added
+- **Phase 3 Intelligence Infrastructure Upgrades:**
+  - `ModelGateway` (`models/gateway/gateway.py`): Added hardware-aware recommendations, local server probes (Ollama, vLLM, llama.cpp), streaming generation (`generate_stream`), strict JSON-Schema validation (`generate_structured`), and ordered fallback chains (`generate_with_fallback`).
+  - `CognitiveOrchestrator` (`core/cognition/orchestrator.py`): Added beam-style candidate ranking, compound multi-step planning/execution (`execute_compound_objective`), and independent multi-tool consensus (`cross_verify_candidates`).
+  - `BundleManager` (`packages/manager.py`): Added inherited bundle dependency verification & subset manifest export (`omni bundle list|inspect|export`).
+  - `ToolFactory` (`factory/pipeline.py`): Added Stage A taxonomy gap discovery (`discover_taxonomy_gaps`), Stage D property test synthesis (`synthesize_property_tests`), batch auditing, and Stage G / Phase 7 continuous integrity sweeps (`run_maintenance_sweep`).
+- **137 New Verified Capabilities (`437` Verified Countable Total across all 20 Departments):** Expanded every department to 21–24 verified tools (except `computer` at 21 verified / 22 registered due to host-unlinked Rust crate), covering audio DSP/FFT/resampling (`soundfile` + `scipy`), perceptual dHash & contact sheets (`pillow`), Matplotlib charts, `fontTools` OpenType inspection, PyTorch parameter counting, SciPy KS-drift / Black-Scholes / Bayesian A/B, SymPy Jacobians & propositional truth tables, CPM critical path, 2x2 mixed Nash equilibrium, APCA/WCAG accessibility, security header/TLS/lockfile/audit-chain verification, and Python AST call graphs.
+- **End-to-End Release Showcase Studio (`examples/create_release_showcase.py` -> `showcase/`):** Real autonomous multi-layer execution synthesizing Matplotlib PNG analytics, Pillow hero card, contact sheet gallery, `.xlsx` telemetry workbook, `.pptx` executive deck, print-ready A4 HTML brief, Core bundle manifest, MCP JSON-RPC verification, and an editorial web UI (`showcase/index.html`).
+
+## [0.4.0] - 2026-12-27
+
+### Added
+- **54 New Verified Capabilities (`300` Verified Total):** Multi-language parsers (JS/TS, Rust, Go, SQL DDL, Bash/PowerShell), NetworkX graph solvers (PageRank, articulation/bridges, bipartite matching, greedy modularity, max-flow), Office/XML builders (`python-pptx`, `xlsxwriter`, `lxml` XXE-safe XPath/HTML tables), PyTorch/SciPy tensor & signal tools, in-memory SQLite OLAP querying, and 24 tools across cybersecurity, web, game physics/Roblox, DevOps, business, and productivity.
+- **Dense Vector Index (`registry/discovery/vectors.py`):** Deterministic 64-dim float32 embedding projection persisted in SQLite (`tool_vectors`) and fused into `DiscoveryEngine`.
+- **Subprocess Execution Mode (`ToolSpec.execution_mode`):** Supports `subprocess` execution with OS process timeout killing directly in `ToolRuntime`.
+- **Planning, Scheduling & Review Coordination (`core/planning/`, `core/scheduling/`, `core/orchestration/`):** Added `TaskPlanner`, `ExecutionScheduler`, and `ReviewCoordinator`.
+- **Infrastructure, Desktop & Packaging:** Added `apps/desktop/launcher.py`, `packages/bundles.yaml`, `infrastructure/Dockerfile`, `infrastructure/docker-compose.yml`, `.github/workflows/ci.yml`, `documentation/`, `community/`, and `research/README.md`.
+
+## [0.3.0] - 2026-12-27
+
+### Added
+- **50 New Verified Capabilities Across Remaining 10 Departments** (`agents`, `automation`, `research`, `design`, `devops`, `gaming`, `multimedia`, `business`, `computer`, `communication`), bringing total verified countable tools to `246` (`247` registered).
+- **Subprocess Worker Isolation (`sandbox/runner.py`):** Added `run_python_worker_subprocess` with scrubbed environment, `PYTHONPATH` scoping, JSON stdin/stdout IPC, and OS process timeout kill.
+- **Workbench Workflow & Feedback UI (`apps/dashboard/`):** Added DAG **Workflow Runner** tab (`/api/workflow/run`) and **Helpful (+1) / Poor (-1)** discovery feedback controls (`/api/feedback` + `omni feedback`).
+
+## [0.2.0] - 2026-12-27
+
+### Added
+- **48 New Verified Native Tools** across 10 departments (`capabilities/*/tools_ext.py`), growing verified countable tools from `148` to `196` (`197` total registered).
+- **Live OpenAPI HTTP Connector Executor (`integrations/openapi/executor.py`):** Executes authorized HTTP requests with path/query parameter substitution, timeout enforcement, and `tag_untrusted_content` provenance wrapping, blocked by default unless `PermissionPolicy.allow_network` is granted.
+- **Registry Verifier (`core/verification/verifier.py`) & `omni tools verify` CLI:** Audits schema validity, fingerprint uniqueness, and handler resolution across the registry.
+- **Operational Learning Store (`learning/feedback.py`):** Tracks bounded `[-1, +1]` execution feedback priors integrated into `DiscoveryEngine` ranking.
+- **TypeScript Client SDK (`sdk/typescript/`):** Strongly typed HTTP client for the Workbench REST API.
+- **Obsidian Vault Enhancements:** Added live `Departments Tracker.base` and 16-hex JSON Canvas (`Omnicapability Architecture.canvas`).
+
+### Changed
+- **Batched SQLite+FTS5 Bulk Ingestion (`registry/store.py`):** Replaced row-by-row FTS5 updates with batched `executemany`, cutting 50,000-entry bulk ingestion from `460,771.42 ms` to `2,359.55 ms`.
+
+## [0.1.0] - 2026-12-27
+
+### Added
+- **Foundation & Governance (Phase 0):** Apache-2.0 `LICENSE`, `pyproject.toml`, 20-department hierarchical `registry/taxonomy/departments.yaml` (50,000 target allocation), canonical `ToolSpec` JSON Schema, `RESEARCH_INDEX.md`, `DECISIONS.md`, `SECURITY.md`, `GOVERNANCE.md`, `CONTRIBUTING.md`, `ROADMAP.md`, and complete `vault/` Obsidian knowledge base with `.canvas` map.
+- **Core Runtime & Registry (Phase 1):** SQLite + FTS5 `CapabilityRegistry` with semantic/structural duplicate rejection, hybrid `DiscoveryEngine`, least-privilege `PermissionPolicy`, SHA-256 hash-chained `AuditLogger`, scrubbed `sandbox/runner.py`, and `TelemetryStore`.
+- **Orchestration, Workflows & Integrations:** Typed DAG `WorkflowEngine` (parallel waves, conditional branching, bounded `for_each`, checkpoints, approval gates), provider-independent `ModelGateway`, `MemoryStore`, `CognitiveOrchestrator`, Stage A–F `ToolFactory`, `OpenAPIImporter`, JSON-RPC 2.0 `OmniMCPServer`, and `OmniClient` Python SDK.
+- **Interfaces:** `omni` CLI (`apps/cli/main.py`) and FastAPI editorial minimalist Web Workbench (`apps/dashboard/`).
+- **Verified Capabilities:** Real, locally executable, unit-tested tools implemented across all 20 departments (`capabilities/`), plus `crates/omni_native_hash` Rust crate (tracked as `implemented/unverified` pending host C linker).

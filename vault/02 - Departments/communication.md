@@ -1,0 +1,50 @@
+---
+department_id: communication
+title: "Communication and Accessibility"
+target_tools: 1000
+registered_tools: 22
+verified_tools: 22
+tags: [department, communication]
+---
+
+# Communication and Accessibility (`communication`)
+
+Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
+
+- **Target Allocation:** 1,000
+- **Currently Registered:** 22
+- **Verified Countable:** 22
+- **Module Directory:** `capabilities/communication`
+
+## Taxonomy Subcategories & Families
+
+### Readability, Simplification & Language Stats (`readability_clarity` — Target: 500)
+Families: `flesch_kincaid`, `language_script_detect`, `jargon_audit`, `plain_language_score`
+
+### Accessible Markup, Captions & Alt Checks (`accessibility_structure` — Target: 500)
+Families: `html_a11y_landmarks`, `caption_readability`, `keyboard_tabindex_audit`, `heading_hierarchy`
+
+## Implemented Capabilities
+
+- **`communication.a11y.alt_text_lint`** (VERIFIED, `local_free`) — Image Alt-Text Quality Auditor: Audit image alt texts for redundant 'image of'/'picture of' prefixes, raw filenames, and excessive length (>125 chars).
+- **`communication.a11y.apca_contrast`** (VERIFIED, `local_free`) — APCA (WCAG 3 Draft) Perceptual Contrast Scorer: Compute polarity-aware APCA lightness contrast (Lc) between foreground text and background HEX colors.
+- **`communication.a11y.aria_role_validate`** (VERIFIED, `local_free`) — WAI-ARIA Role & Required Attribute Validator: Validate HTML element ARIA role names and required attributes (e.g. checkbox->aria-checked, slider->aria-valuenow).
+- **`communication.a11y.focus_order_lint`** (VERIFIED, `local_free`) — HTML Interactive Control & Focus Order Auditor: Audit HTML buttons, links, and form inputs for missing accessible text/labels and positive tabindex traps.
+- **`communication.a11y.heading_outline_check`** (VERIFIED, `local_free`) — Document Heading Outline Hierarchy Validator: Verify that a document's heading levels (1..6) start at H1, avoid multiple H1s, and never skip levels.
+- **`communication.a11y.keyboard_tabindex_audit`** (VERIFIED, `local_free`) — Keyboard Focus & Tabindex Accessibility Auditor: Detect positive tabindex (>0) anti-patterns and clickable non-semantic div/span elements in HTML.
+- **`communication.a11y.table_headers_audit`** (VERIFIED, `local_free`) — Accessible HTML Data Table Structure Auditor: Verify HTML data tables include <thead>, header <th> cells, scope attributes, and descriptive <caption>.
+- **`communication.captions.vtt_timing_lint`** (VERIFIED, `local_free`) — WebVTT Caption Cue Overlap & Order Validator: Validate WebVTT cues for monotonic ordering, positive cue durations, and zero overlapping ranges.
+- **`communication.clarity.jargon_passive_audit`** (VERIFIED, `local_free`) — Plain-Language Jargon & Sentence-Length Auditor: Flag overly long sentences (>28 words) and corporate/AI cliché phrases to improve clarity.
+- **`communication.i18n.bidi_isolation_check`** (VERIFIED, `local_free`) — Unicode Bidirectional (BiDi) Override Safety Checker: Detect balanced vs unclosed Unicode BiDi isolates/overrides (Trojan Source style control chars).
+- **`communication.language.script_detect`** (VERIFIED, `local_free`) — Unicode Writing Script & Character Detector: Classify text character distributions across Unicode scripts (Latin, Cyrillic, Arabic, Devanagari, CJK, Hangul).
+- **`communication.localization.icu_placeholder_check`** (VERIFIED, `local_free`) — i18n Translation Placeholder Parity Checker: Verify that translated UI/localization strings preserve the exact set of {variable} placeholders from the source string.
+- **`communication.readability.flesch_kincaid`** (VERIFIED, `local_free`) — Flesch-Kincaid Readability Analyzer: Compute Flesch Reading Ease, Flesch-Kincaid Grade Level, average sentence length, and syllable density.
+- **`communication.readability.smog_coleman_liau`** (VERIFIED, `local_free`) — SMOG & Coleman-Liau Readability Grade Calculator: Compute Coleman-Liau Index and SMOG readability grade levels from character, word, and sentence counts.
+- **`communication.summary.meeting_action_extract`** (VERIFIED, `local_free`) — Meeting Notes Action-Item Extractor: Extract explicit action items, owners (@mentions), and checklists from raw meeting notes.
+- **`communication.text.acronym_expand_check`** (VERIFIED, `local_free`) — Undefined Acronym Reader-Friendliness Checker: Detect uppercase acronyms used in documentation that lack an inline '(ACRONYM)' expansion.
+- **`communication.text.key_takeaway_rank`** (VERIFIED, `local_free`) — Extractive Key-Sentence Summarizer (TF Scoring): Score and extract the top K most representative sentences from multi-sentence prose using content-word frequencies.
+- **`communication.text.plain_language_metrics`** (VERIFIED, `local_free`) — Lexical Diversity & Reading-Time Estimator: Compute word count, unique words, type-token ratio, and estimated silent reading / speaking durations.
+- **`communication.text.sentence_split_stats`** (VERIFIED, `local_free`) — Abbreviation-Aware Sentence Segmenter: Segment prose into sentences while respecting common abbreviations (Dr., Mr., e.g., i.e.) and compute length stats.
+- **`communication.translation.glossary_enforce`** (VERIFIED, `local_free`) — Translation Glossary & Numeric Literal Preservation Audit: Verify translated strings preserve required untranslatable brand tokens and numeric literals from the source.
+- **`communication.writing.inclusive_terms_lint`** (VERIFIED, `local_free`) — Inclusive Documentation Language Linter: Detect legacy non-inclusive engineering terms and propose neutral clear-language replacements.
+- **`communication.writing.tone_politeness_score`** (VERIFIED, `local_free`) — Message Tone & Friction Signal Analyzer: Measure all-caps shouting words, exclamation density, hedging markers, and politeness cues in draft text.

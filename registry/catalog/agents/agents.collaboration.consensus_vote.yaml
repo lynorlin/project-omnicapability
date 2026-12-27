@@ -1,0 +1,78 @@
+tool_id: agents.collaboration.consensus_vote
+name: Multi-Agent Weighted Consensus Aggregator
+version: 1.0.0
+category: agents
+subcategory: agent_collaboration
+description: Aggregate candidate answers from multiple agents using weighted voting
+  and compute agreement entropy.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Weighted ensemble voting
+implementation_path: capabilities.agents.tools:consensus_vote
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - votes
+  properties:
+    votes:
+      type: array
+      minItems: 1
+      items:
+        type: object
+        required:
+        - agent
+        - choice
+        properties:
+          agent:
+            type: string
+          choice:
+            type: string
+          weight:
+            type: number
+            minimum: 0
+output_schema:
+  type: object
+  required:
+  - winner
+  - tallies
+  - consensus_ratio
+  properties:
+    winner:
+      type: string
+    tallies:
+      type: object
+    consensus_ratio:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: cc1a3be341c17773f3dc1fda544ebb85e8d9a7128d54c1402bed062e0cc80cda

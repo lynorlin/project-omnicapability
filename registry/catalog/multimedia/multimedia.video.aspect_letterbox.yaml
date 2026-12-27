@@ -1,0 +1,80 @@
+tool_id: multimedia.video.aspect_letterbox
+name: Video Aspect-Ratio Fit & Padding Calculator
+version: 1.0.0
+category: multimedia
+subcategory: video_planning
+description: Calculate even-aligned scaled dimensions and letterbox/pillarbox margins
+  to fit source video into target frame.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- FFmpeg scale/pad geometry
+implementation_path: capabilities.multimedia.tools:aspect_letterbox
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - src_w
+  - src_h
+  - dst_w
+  - dst_h
+  properties:
+    src_w:
+      type: integer
+      minimum: 2
+    src_h:
+      type: integer
+      minimum: 2
+    dst_w:
+      type: integer
+      minimum: 2
+    dst_h:
+      type: integer
+      minimum: 2
+output_schema:
+  type: object
+  required:
+  - scaled_w
+  - scaled_h
+  - pad_x
+  - pad_y
+  properties:
+    scaled_w:
+      type: integer
+    scaled_h:
+      type: integer
+    pad_x:
+      type: integer
+    pad_y:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: e32e582992c4f20197cc08603b7b032b2e27ab31d3bb9ead2eaf11918693d26f

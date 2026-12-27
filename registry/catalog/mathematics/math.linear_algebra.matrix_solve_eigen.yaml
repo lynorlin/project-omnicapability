@@ -1,0 +1,76 @@
+tool_id: math.linear_algebra.matrix_solve_eigen
+name: NumPy Linear System & Eigenvalue Solver
+version: 1.0.0
+category: mathematics
+subcategory: numerical_geometry
+description: Compute determinant, eigenvalues, and solve linear system Ax = b for
+  a square numeric matrix A using NumPy.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- NumPy linalg
+implementation_path: capabilities.mathematics.tools:matrix_solve_eigen
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - matrix_a
+  properties:
+    matrix_a:
+      type: array
+      items:
+        type: array
+        items:
+          type: number
+      minItems: 1
+    vector_b:
+      type: array
+      items:
+        type: number
+output_schema:
+  type: object
+  required:
+  - determinant
+  - eigenvalues_real
+  - solution_x
+  properties:
+    determinant:
+      type: number
+    eigenvalues_real:
+      type: array
+    solution_x:
+      type:
+      - array
+      - 'null'
+dependencies:
+- numpy
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 19c8f13ace97f0a4e3e050e8aa3aa2f2f9b74ccd15576b5f1e671ff29fe771cf

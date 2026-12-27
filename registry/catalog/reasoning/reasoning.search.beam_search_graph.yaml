@@ -1,0 +1,84 @@
+tool_id: reasoning.search.beam_search_graph
+name: Bounded-Width Heuristic Beam Search Solver
+version: 1.0.0
+category: reasoning
+subcategory: search_planning
+description: Search a weighted state graph using fixed beam width B with per-state
+  heuristic evaluation.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Bounded Heuristic Beam Search
+implementation_path: capabilities.reasoning.tools_phase3:beam_search_graph
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - start
+  - goal
+  - edges
+  - heuristics
+  - beam_width
+  properties:
+    start:
+      type: string
+      minLength: 1
+    goal:
+      type: string
+      minLength: 1
+    edges:
+      type: object
+    heuristics:
+      type: object
+    beam_width:
+      type: integer
+      minimum: 1
+      maximum: 20
+output_schema:
+  type: object
+  required:
+  - found
+  - path
+  - total_cost
+  properties:
+    found:
+      type: boolean
+    path:
+      type: array
+      items:
+        type: string
+    total_cost:
+      type:
+      - number
+      - 'null'
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 6f0cf12e6d67730214ee0015713a1e7aebb637eba45685424347eebc9e9a61e1

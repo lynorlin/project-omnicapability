@@ -1,0 +1,71 @@
+tool_id: cybersecurity.tls.cipher_policy_audit
+name: TLS Protocol & Cipher Suite Deprecation Checker
+version: 1.0.0
+category: cybersecurity
+subcategory: network_diag
+description: Flag deprecated TLS protocol versions (TLSv1.0/1.1, SSLv3) and weak cipher
+  algorithms (RC4, 3DES, EXPORT, NULL).
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- RFC 8996 Deprecating TLS 1.0 & 1.1
+implementation_path: capabilities.cybersecurity.tools_phase3:cipher_policy_audit
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - protocols
+  - ciphers
+  properties:
+    protocols:
+      type: array
+      items:
+        type: string
+    ciphers:
+      type: array
+      items:
+        type: string
+output_schema:
+  type: object
+  required:
+  - weak_protocols
+  - weak_ciphers
+  - compliant
+  properties:
+    weak_protocols:
+      type: array
+    weak_ciphers:
+      type: array
+    compliant:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 18f97fa171563fc6de70a93e37be28d5dadfe1beb500ab43de64dd2d06eb50a5

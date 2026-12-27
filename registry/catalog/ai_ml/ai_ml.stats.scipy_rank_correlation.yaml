@@ -1,0 +1,71 @@
+tool_id: ai_ml.stats.scipy_rank_correlation
+name: Spearman & Kendall Rank Correlation
+version: 1.0.0
+category: ai_ml
+subcategory: evaluation
+description: Compute Spearman rho and Kendall tau rank correlations between predicted
+  rankings and human reference scores.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- SciPy spearmanr & kendalltau
+implementation_path: capabilities.ai_ml.tools_torch:scipy_rank_correlation
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - scores_a
+  - scores_b
+  properties:
+    scores_a:
+      type: array
+      items:
+        type: number
+      minItems: 3
+    scores_b:
+      type: array
+      items:
+        type: number
+      minItems: 3
+output_schema:
+  type: object
+  required:
+  - spearman_rho
+  - kendall_tau
+  properties:
+    spearman_rho:
+      type: number
+    kendall_tau:
+      type: number
+dependencies:
+- scipy
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: fc2719e77d75787ffa67c333d5057a74cb07d0e7dcbe5d3e5b89620da9506826

@@ -1,0 +1,72 @@
+tool_id: gaming.hardware.bottleneck_ratio
+name: CPU vs GPU Frame-Time Bottleneck Analyzer
+version: 1.0.0
+category: gaming
+subcategory: hardware_bench
+description: Compare CPU render-thread vs GPU frame times to identify which subsystem
+  limits frame rate and headroom.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- GPU vs CPU Bound Frame Profiling
+implementation_path: capabilities.gaming.tools_ext2:bottleneck_ratio
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - cpu_ms
+  - gpu_ms
+  properties:
+    cpu_ms:
+      type: number
+      minimum: 0.1
+    gpu_ms:
+      type: number
+      minimum: 0.1
+    target_fps:
+      type: number
+      minimum: 15
+output_schema:
+  type: object
+  required:
+  - bound_by
+  - effective_fps
+  - target_met
+  properties:
+    bound_by:
+      type: string
+    effective_fps:
+      type: number
+    target_met:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: f15f25115089c414f017850768f8218b09a565ec373413d6c9cccc10995dfe05

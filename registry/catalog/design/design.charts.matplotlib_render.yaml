@@ -1,0 +1,90 @@
+tool_id: design.charts.matplotlib_render
+name: Editorial Matplotlib PNG/SVG Chart Renderer
+version: 1.0.0
+category: design
+subcategory: layout_typography
+description: Render clean editorial bar or line charts to PNG or SVG via Matplotlib
+  using warm minimal styling.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Matplotlib Agg Vector/Raster Renderer
+implementation_path: capabilities.design.tools_ext2:matplotlib_render
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - output_path
+  - title
+  - labels
+  - values
+  properties:
+    output_path:
+      type: string
+      minLength: 1
+    title:
+      type: string
+      minLength: 1
+    labels:
+      type: array
+      minItems: 1
+      items:
+        type: string
+    values:
+      type: array
+      minItems: 1
+      items:
+        type: number
+    chart_type:
+      type: string
+      enum:
+      - bar
+      - barh
+      - line
+    accent_hex:
+      type: string
+output_schema:
+  type: object
+  required:
+  - output_path
+  - point_count
+  - bytes_written
+  properties:
+    output_path:
+      type: string
+    point_count:
+      type: integer
+    bytes_written:
+      type: integer
+dependencies:
+- matplotlib
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- filesystem:write
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: workspace_write
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: d0f8555015d1d1f67d6755292d6decd384f30bfc079b9dacc060f855c6f90254

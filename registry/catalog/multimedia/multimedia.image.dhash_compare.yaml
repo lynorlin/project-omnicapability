@@ -1,0 +1,73 @@
+tool_id: multimedia.image.dhash_compare
+name: Perceptual dHash Image Similarity Comparator
+version: 1.0.0
+category: multimedia
+subcategory: image_video_ops
+description: Compute 64-bit difference hashes (dHash) for two image files and return
+  Hamming distance and similarity.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Neal Krawetz Perceptual dHash
+implementation_path: capabilities.multimedia.tools_ext2:dhash_compare
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - image_a
+  - image_b
+  properties:
+    image_a:
+      type: string
+      minLength: 1
+    image_b:
+      type: string
+      minLength: 1
+output_schema:
+  type: object
+  required:
+  - hash_a
+  - hash_b
+  - hamming_distance
+  - similarity
+  properties:
+    hash_a:
+      type: string
+    hash_b:
+      type: string
+    hamming_distance:
+      type: integer
+    similarity:
+      type: number
+dependencies:
+- pillow
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- filesystem:read
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: safe_read_only
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 813f8896acda915bf184f6e389d23b0ba78f444dede37b5b683a929f6b3fe643

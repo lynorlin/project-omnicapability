@@ -1,0 +1,62 @@
+tool_id: devops.kubernetes.manifest_audit
+name: Kubernetes Workload Hardening Auditor
+version: 1.0.0
+category: devops
+subcategory: containers_iac
+description: Audit Kubernetes Deployment/Pod YAML for missing CPU/memory limits, latest
+  image tags, and runAsNonRoot.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Kubernetes Pod Security Standards
+implementation_path: capabilities.devops.tools:k8s_manifest_audit
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - manifest_yaml
+  properties:
+    manifest_yaml:
+      type: string
+      minLength: 10
+output_schema:
+  type: object
+  required:
+  - findings
+  - compliant
+  properties:
+    findings:
+      type: array
+    compliant:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 136c5f25641faa54297d10933fd1ed9416f950c884df019134a2d099a886bce4

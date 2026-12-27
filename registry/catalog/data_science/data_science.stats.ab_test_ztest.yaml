@@ -1,0 +1,83 @@
+tool_id: data_science.stats.ab_test_ztest
+name: A/B Test Two-Proportion Z-Test
+version: 1.0.0
+category: data_science
+subcategory: statistics_outliers
+description: Compute conversion rates, relative lift, pooled Z-statistic, and two-tailed
+  p-value for A/B experiments.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Two-proportion Z-test
+implementation_path: capabilities.data_science.tools:ab_test_ztest
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - control_visitors
+  - control_conversions
+  - variant_visitors
+  - variant_conversions
+  properties:
+    control_visitors:
+      type: integer
+      minimum: 1
+    control_conversions:
+      type: integer
+      minimum: 0
+    variant_visitors:
+      type: integer
+      minimum: 1
+    variant_conversions:
+      type: integer
+      minimum: 0
+output_schema:
+  type: object
+  required:
+  - control_rate
+  - variant_rate
+  - z_score
+  - p_value
+  - significant_95
+  properties:
+    control_rate:
+      type: number
+    variant_rate:
+      type: number
+    z_score:
+      type: number
+    p_value:
+      type: number
+    significant_95:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: d36be7460fdf02592a5e8eb0a0c561d1b169759b38fe3c161891d715f6dff2ba

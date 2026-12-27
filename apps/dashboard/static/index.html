@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Project Omnicapability — Registry & Runtime Workbench</title>
+  <style>
+    :root {
+      --canvas: #FBFBFA;
+      --surface: #FFFFFF;
+      --subtle: #F7F6F3;
+      --border: #EAEAEA;
+      --ink: #1A1C1D;
+      --ink-muted: #6E6E6A;
+      --btn-bg: #111111;
+      --btn-hover: #2E2E2E;
+      --green-bg: #EDF3EC;
+      --green-fg: #346538;
+      --amber-bg: #FBF3DB;
+      --amber-fg: #956400;
+      --red-bg: #FDEBEC;
+      --red-fg: #9F2F2D;
+      --blue-bg: #E1F3FE;
+      --blue-fg: #1F6C9F;
+      --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Geist Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+
+    header.topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .brand h1 {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: 28px;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin: 0 0 4px;
+    }
+
+    .brand p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 13px;
+    }
+
+    nav.tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 160ms var(--ease-out), transform 120ms var(--ease-out);
+    }
+
+    .tab-btn:hover { background: var(--subtle); }
+    .tab-btn:active { transform: scale(0.98); }
+    .tab-btn[aria-selected="true"] {
+      background: var(--btn-bg);
+      color: #FFFFFF;
+      border-color: var(--btn-bg);
+    }
+
+    :focus-visible {
+      outline: 2px solid #111111;
+      outline-offset: 2px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .split-layout { grid-template-columns: 1fr; }
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    input[type="text"], select, textarea {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      padding: 8px 11px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    input[type="text"] { flex: 1 1 220px; }
+
+    textarea.code-input {
+      width: 100%;
+      min-height: 150px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.5;
+      background: var(--subtle);
+      resize: vertical;
+    }
+
+    .btn-primary {
+      appearance: none;
+      background: var(--btn-bg);
+      color: #FFFFFF;
+      border: 1px solid var(--btn-bg);
+      border-radius: 6px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 160ms var(--ease-out), transform 120ms var(--ease-out);
+    }
+    .btn-primary:hover { background: var(--btn-hover); }
+    .btn-primary:active { transform: scale(0.98); }
+
+    .tool-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 620px;
+      overflow-y: auto;
+    }
+
+    .tool-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 13px 15px;
+      background: var(--surface);
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      transition: border-color 140ms var(--ease-out), background 140ms var(--ease-out);
+    }
+    .tool-item:hover { background: var(--subtle); }
+    .tool-item.active { border-color: #111111; background: var(--subtle); }
+
+    .tool-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .tool-id {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .tool-name {
+      font-weight: 600;
+      font-size: 14px;
+      margin: 0 0 4px;
+    }
+
+    .tool-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+    .badge-green { background: var(--green-bg); color: var(--green-fg); }
+    .badge-amber { background: var(--amber-bg); color: var(--amber-fg); }
+    .badge-red { background: var(--red-bg); color: var(--red-fg); }
+    .badge-blue { background: var(--blue-bg); color: var(--blue-fg); }
+
+    pre.output-box {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 320px;
+      margin: 10px 0 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    td.mono { font-family: var(--font-mono); font-size: 12px; }
+
+    .hidden { display: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <h1>Project Omnicapability</h1>
+        <p>Open-Source Universal Tool Registry, Runtime &amp; Discovery Workbench</p>
+      </div>
+      <nav class="tabs" role="tablist" aria-label="Workbench sections">
+        <button class="tab-btn" role="tab" aria-selected="true" data-tab="marketplace">Tool Marketplace</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="workflows">Workflow Runner</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="departments">20 Departments</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="telemetry">Traces &amp; Audit</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="doctor">System &amp; Providers</button>
+      </nav>
+    </header>
+
+    <section class="kpi-grid" aria-label="Registry summary metrics">
+      <div class="card">
+        <div class="kpi-label">Verified Countable Tools</div>
+        <div class="kpi-value" id="kpi-verified">--</div>
+        <div class="kpi-sub" id="kpi-target">Target: 50,000 verified</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Total Registered Specs</div>
+        <div class="kpi-value" id="kpi-registered">--</div>
+        <div class="kpi-sub" id="kpi-dups">Duplicates rejected: --</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Local Free Capabilities</div>
+        <div class="kpi-value" id="kpi-local-free">--</div>
+        <div class="kpi-sub">Zero mandatory subscriptions</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Runtime Executions</div>
+        <div class="kpi-value" id="kpi-execs">--</div>
+        <div class="kpi-sub" id="kpi-latency">Avg latency: -- ms</div>
+      </div>
+    </section>
+
+    <main>
+      <section id="panel-marketplace">
+        <div class="split-layout">
+          <div class="card">
+            <div class="controls">
+              <label for="search-input" class="hidden">Search tools</label>
+              <input id="search-input" type="text" placeholder="Search capabilities (e.g. AST, SAT solver, WCAG, Luau, WAV, NPV)..." />
+              <label for="dept-filter" class="hidden">Filter by department</label>
+              <select id="dept-filter">
+                <option value="">All 20 departments</option>
+              </select>
+              <button class="btn-primary" id="search-btn" type="button">Search</button>
+            </div>
+            <div class="tool-list" id="tool-list" aria-live="polite"></div>
+          </div>
+
+          <div class="card" id="runner-panel">
+            <div id="runner-empty">
+              <h2 style="font-family: var(--font-serif); font-weight: 500; margin-top: 0;">Interactive Tool Runner</h2>
+              <p style="color: var(--ink-muted);">Select any tool from the catalog to inspect its schema, permissions, cost classification, and execute it directly against the local runtime.</p>
+            </div>
+            <div id="runner-active" class="hidden">
+              <div class="tool-id" id="detail-id"></div>
+              <h2 id="detail-name" style="font-family: var(--font-serif); font-weight: 500; margin: 4px 0 8px;"></h2>
+              <p id="detail-desc" style="color: var(--ink-muted); margin: 0 0 10px;"></p>
+              <div class="badges" id="detail-badges"></div>
+
+              <div style="margin-top: 16px;">
+                <label for="args-editor" style="display:block; font-size:12px; color:var(--ink-muted); margin-bottom:6px;">Arguments (JSON conforming to input_schema)</label>
+                <textarea id="args-editor" class="code-input" spellcheck="false">{}</textarea>
+              </div>
+              <div style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+                <button class="btn-primary" id="execute-btn" type="button">Execute Tool</button>
+                <button class="tab-btn" id="fb-up-btn" type="button" title="Boost ranking prior">Helpful (+1)</button>
+                <button class="tab-btn" id="fb-down-btn" type="button" title="Lower ranking prior">Poor (-1)</button>
+                <span id="exec-meta" style="font-size: 12px; color: var(--ink-muted);"></span>
+              </div>
+              <pre id="exec-output" class="output-box hidden"></pre>
+              <details style="margin-top: 14px;">
+                <summary style="cursor:pointer; font-size:12px; color:var(--ink-muted);">Inspect input_schema &amp; output_schema</summary>
+                <pre id="detail-schema" class="output-box"></pre>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="panel-workflows" class="card hidden">
+        <h2 style="font-family: var(--font-serif); font-weight: 500; margin-top: 0;">DAG Workflow Composer &amp; Runner</h2>
+        <p style="color: var(--ink-muted); margin-top: 0;">Execute typed multi-step workflows with parallel waves, data mapping, and checkpoints.</p>
+        <div class="split-layout">
+          <div>
+            <label for="wf-spec-editor" style="display:block; font-size:12px; color:var(--ink-muted); margin-bottom:6px;">WorkflowSpec JSON</label>
+            <textarea id="wf-spec-editor" class="code-input" style="min-height: 240px;" spellcheck="false">{
+  "workflow_id": "workbench_demo",
+  "name": "Code Symbols & Contrast Check",
+  "steps": [
+    { "id": "ast", "tool_id": "software.code.ast_symbols", "inputs": { "source": "$inputs.code" } },
+    { "id": "wcag", "tool_id": "design.color.wcag_contrast", "inputs": { "foreground": "#111111", "background": "#FFFFFF" } }
+  ]
+}</textarea>
+          </div>
+          <div>
+            <label for="wf-inputs-editor" style="display:block; font-size:12px; color:var(--ink-muted); margin-bottom:6px;">Workflow Inputs JSON</label>
+            <textarea id="wf-inputs-editor" class="code-input" style="min-height: 120px;" spellcheck="false">{
+  "code": "def hello(name):\n    return name\n"
+}</textarea>
+            <div style="margin-top: 10px; display:flex; gap:10px; align-items:center;">
+              <button class="btn-primary" id="run-wf-btn" type="button">Run Workflow</button>
+              <span id="wf-meta" style="font-size:12px; color:var(--ink-muted);"></span>
+            </div>
+            <pre id="wf-output" class="output-box hidden"></pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="panel-departments" class="card hidden">
+        <h2 style="font-family: var(--font-serif); font-weight: 500; margin-top: 0;">Master 20-Department Taxonomy &amp; Progress</h2>
+        <div style="overflow-x: auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Department</th>
+                <th>ID</th>
+                <th>Target (50k)</th>
+                <th>Registered</th>
+                <th>Verified Countable</th>
+                <th>Coverage</th>
+              </tr>
+            </thead>
+            <tbody id="dept-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="panel-telemetry" class="hidden">
+        <div class="split-layout">
+          <div class="card">
+            <h2 style="font-family: var(--font-serif); font-weight: 500; margin-top: 0;">Recent Execution Traces</h2>
+            <div style="overflow-x:auto;">
+              <table>
+                <thead><tr><th>Tool ID</th><th>Status</th><th>Latency</th><th>Timestamp</th></tr></thead>
+                <tbody id="traces-body"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <h2 style="font-family: var(--font-serif); font-weight: 500; margin-top: 0;">Hash-Chained Audit Log</h2>
+            <p id="audit-chain-status" style="font-size: 13px; color: var(--ink-muted);"></p>
+            <div style="overflow-x:auto;">
+              <table>
+                <thead><tr><th>Event</th><th>Tool</th><th>Status</th><th>Hash Prefix</th></tr></thead>
+                <tbody id="audit-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="panel-doctor" class="card hidden">
+        <h2 style="font-family: var(--font-serif); font-weight: 500; margin-top: 0;">Host Environment, Toolchains &amp; Model Providers</h2>
+        <pre id="doctor-json" class="output-box"></pre>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    let selectedTool = null;
+
+    function buildExampleFromSchema(schema) {
+      const props = (schema && schema.properties) || {};
+      const out = {};
+      for (const [k, def] of Object.entries(props)) {
+        const t = Array.isArray(def.type) ? def.type[0] : def.type;
+        if (def.enum && def.enum.length) out[k] = def.enum[0];
+        else if (t === 'string') out[k] = '';
+        else if (t === 'integer') out[k] = def.minimum ?? 1;
+        else if (t === 'number') out[k] = def.minimum ?? 1.0;
+        else if (t === 'boolean') out[k] = false;
+        else if (t === 'array') out[k] = [];
+        else if (t === 'object') out[k] = {};
+      }
+      return out;
+    }
+
+    async function loadStats() {
+      const res = await fetch('/api/stats');
+      const data = await res.json();
+      const s = data.summary;
+      document.getElementById('kpi-verified').textContent = s.verified_countable.toLocaleString();
+      document.getElementById('kpi-target').textContent = `Target: 50,000 (${s.completion_percent}%)`;
+      document.getElementById('kpi-registered').textContent = s.total_registered.toLocaleString();
+      document.getElementById('kpi-dups').textContent = `Duplicates rejected: ${s.duplicates_rejected}`;
+      document.getElementById('kpi-local-free').textContent = (s.by_cost_classification.local_free || 0).toLocaleString();
+      document.getElementById('kpi-execs').textContent = data.telemetry.total_executions.toLocaleString();
+      document.getElementById('kpi-latency').textContent = `Avg latency: ${data.telemetry.avg_latency_ms} ms`;
+
+      const sel = document.getElementById('dept-filter');
+      const existing = new Set([...sel.options].map(o => o.value));
+      const tbody = document.getElementById('dept-table-body');
+      tbody.innerHTML = '';
+      for (const d of data.departments) {
+        if (!existing.has(d.id)) {
+          const opt = document.createElement('option');
+          opt.value = d.id;
+          opt.textContent = `${d.name} (${d.verified}/${d.target})`;
+          sel.appendChild(opt);
+        }
+        const pct = ((d.verified / d.target) * 100).toFixed(2);
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${d.name}</td><td class="mono">${d.id}</td><td class="mono">${d.target.toLocaleString()}</td><td class="mono">${d.registered}</td><td class="mono">${d.verified}</td><td class="mono">${pct}%</td>`;
+        tbody.appendChild(tr);
+      }
+    }
+
+    async function loadTools() {
+      const q = document.getElementById('search-input').value;
+      const cat = document.getElementById('dept-filter').value;
+      const url = `/api/tools?q=${encodeURIComponent(q)}&category=${encodeURIComponent(cat)}&limit=100`;
+      const res = await fetch(url);
+      const data = await res.json();
+      const list = document.getElementById('tool-list');
+      list.innerHTML = '';
+      if (!data.tools.length) {
+        list.innerHTML = '<p style="color:var(--ink-muted); padding:12px;">No matching tools found.</p>';
+        return;
+      }
+      for (const t of data.tools) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tool-item' + (selectedTool && selectedTool.tool_id === t.tool_id ? ' active' : '');
+        const verBadge = t.verified_countable
+          ? '<span class="badge badge-green">verified</span>'
+          : `<span class="badge badge-amber">${t.verification_status}</span>`;
+        btn.innerHTML = `
+          <div class="tool-top">
+            <span class="tool-id">${t.tool_id}</span>
+            ${verBadge}
+          </div>
+          <div class="tool-name">${t.name}</div>
+          <p class="tool-desc">${t.description}</p>
+          <div class="badges">
+            <span class="badge badge-blue">${t.category}</span>
+            <span class="badge badge-green">${t.cost_classification}</span>
+          </div>
+        `;
+        btn.onclick = () => selectTool(t, btn);
+        list.appendChild(btn);
+      }
+    }
+
+    function selectTool(tool, btnEl) {
+      selectedTool = tool;
+      document.querySelectorAll('.tool-item').forEach(el => el.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      document.getElementById('runner-empty').classList.add('hidden');
+      document.getElementById('runner-active').classList.remove('hidden');
+      document.getElementById('detail-id').textContent = tool.tool_id;
+      document.getElementById('detail-name').textContent = tool.name;
+      document.getElementById('detail-desc').textContent = tool.description;
+      document.getElementById('detail-badges').innerHTML = `
+        <span class="badge badge-blue">${tool.category} / ${tool.subcategory}</span>
+        <span class="badge ${tool.verified_countable ? 'badge-green' : 'badge-amber'}">${tool.implementation_status}</span>
+        <span class="badge badge-green">${tool.cost_classification}</span>
+        <span class="badge badge-amber">${tool.security_classification}</span>
+      `;
+      document.getElementById('args-editor').value = JSON.stringify(buildExampleFromSchema(tool.input_schema), null, 2);
+      document.getElementById('detail-schema').textContent = JSON.stringify({
+        input_schema: tool.input_schema,
+        output_schema: tool.output_schema,
+        permissions: tool.permissions,
+        known_limitations: tool.known_limitations
+      }, null, 2);
+      document.getElementById('exec-output').classList.add('hidden');
+      document.getElementById('exec-meta').textContent = '';
+    }
+
+    async function executeSelected() {
+      if (!selectedTool) return;
+      const outEl = document.getElementById('exec-output');
+      const metaEl = document.getElementById('exec-meta');
+      let args = {};
+      try {
+        args = JSON.parse(document.getElementById('args-editor').value || '{}');
+      } catch (err) {
+        outEl.textContent = 'Invalid JSON arguments: ' + err.message;
+        outEl.classList.remove('hidden');
+        return;
+      }
+      metaEl.textContent = 'Running...';
+      const res = await fetch('/api/run', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ tool_id: selectedTool.tool_id, arguments: args })
+      });
+      const data = await res.json();
+      metaEl.textContent = `${data.status} in ${data.duration_ms} ms (${data.cost_classification})`;
+      outEl.textContent = JSON.stringify(data, null, 2);
+      outEl.classList.remove('hidden');
+      loadStats();
+    }
+
+    async function loadTelemetry() {
+      const [trRes, auRes] = await Promise.all([fetch('/api/traces'), fetch('/api/audit')]);
+      const trData = await trRes.json();
+      const auData = await auRes.json();
+      document.getElementById('traces-body').innerHTML = trData.traces.map(t =>
+        `<tr><td class="mono">${t.tool_id}</td><td>${t.status}</td><td class="mono">${t.duration_ms} ms</td><td class="mono">${t.started_at}</td></tr>`
+      ).join('') || '<tr><td colspan="4">No traces recorded yet.</td></tr>';
+      document.getElementById('audit-chain-status').textContent =
+        `Hash chain integrity: ${auData.chain_valid ? 'VERIFIED' : 'BROKEN'} (${auData.total_entries} entries)`;
+      document.getElementById('audit-body').innerHTML = auData.recent.map(a =>
+        `<tr><td>${a.event_type}</td><td class="mono">${a.tool_id}</td><td>${a.status}</td><td class="mono">${(a.entry_hash || '').slice(0, 12)}</td></tr>`
+      ).join('') || '<tr><td colspan="4">No audit entries yet.</td></tr>';
+    }
+
+    async function loadDoctor() {
+      const res = await fetch('/api/doctor');
+      const data = await res.json();
+      document.getElementById('doctor-json').textContent = JSON.stringify(data, null, 2);
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.setAttribute('aria-selected', 'false'));
+        btn.setAttribute('aria-selected', 'true');
+        const tab = btn.dataset.tab;
+        ['marketplace', 'workflows', 'departments', 'telemetry', 'doctor'].forEach(p => {
+          document.getElementById('panel-' + p).classList.toggle('hidden', p !== tab);
+        });
+        if (tab === 'telemetry') loadTelemetry();
+        if (tab === 'doctor') loadDoctor();
+      };
+    });
+
+    async function sendFeedback(rating) {
+      if (!selectedTool) return;
+      const q = document.getElementById('search-input').value || selectedTool.name;
+      const res = await fetch('/api/feedback', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ tool_id: selectedTool.tool_id, query: q, rating })
+      });
+      const data = await res.json();
+      document.getElementById('exec-meta').textContent = `Feedback saved (ranking prior: ${data.new_prior})`;
+    }
+
+    async function runWorkflowUI() {
+      const outEl = document.getElementById('wf-output');
+      const metaEl = document.getElementById('wf-meta');
+      try {
+        const wf = JSON.parse(document.getElementById('wf-spec-editor').value);
+        const inputs = JSON.parse(document.getElementById('wf-inputs-editor').value || '{}');
+        metaEl.textContent = 'Running DAG...';
+        const res = await fetch('/api/workflow/run', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ workflow: wf, inputs })
+        });
+        const data = await res.json();
+        metaEl.textContent = `Status: ${data.status} (run ${data.run_id || '-'})`;
+        outEl.textContent = JSON.stringify(data, null, 2);
+        outEl.classList.remove('hidden');
+      } catch (err) {
+        metaEl.textContent = 'Error';
+        outEl.textContent = err.message;
+        outEl.classList.remove('hidden');
+      }
+    }
+
+    document.getElementById('search-btn').onclick = loadTools;
+    document.getElementById('dept-filter').onchange = loadTools;
+    document.getElementById('search-input').addEventListener('keydown', e => { if (e.key === 'Enter') loadTools(); });
+    document.getElementById('execute-btn').onclick = executeSelected;
+    document.getElementById('fb-up-btn').onclick = () => sendFeedback(1);
+    document.getElementById('fb-down-btn').onclick = () => sendFeedback(-1);
+    document.getElementById('run-wf-btn').onclick = runWorkflowUI;
+
+    loadStats();
+    loadTools();
+  </script>
+</body>
+</html>

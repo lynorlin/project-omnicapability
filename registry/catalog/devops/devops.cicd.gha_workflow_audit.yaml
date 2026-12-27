@@ -1,0 +1,62 @@
+tool_id: devops.cicd.gha_workflow_audit
+name: GitHub Actions Workflow Security Linter
+version: 1.0.0
+category: devops
+subcategory: cicd_observability
+description: Audit GitHub Actions YAML for unpinned third-party actions, missing top-level
+  permissions, and pull_request_target risk.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- GitHub Actions Security Hardening
+implementation_path: capabilities.devops.tools:gha_workflow_audit
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - workflow_yaml
+  properties:
+    workflow_yaml:
+      type: string
+      minLength: 10
+output_schema:
+  type: object
+  required:
+  - findings
+  - secure
+  properties:
+    findings:
+      type: array
+    secure:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: cc44a77604fd10f5f40b183e8fb4ae73ff4bf4d1df5f40c4c2fd78031496a36c

@@ -1,0 +1,184 @@
+"""FastAPI backend serving the Project Omnicapability Workbench UI and real execution endpoints."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+import yaml
+from fastapi import FastAPI, HTTPException, Query
+from fastapi.responses import HTMLResponse
+from pydantic import BaseModel
+
+from models.gateway.gateway import detect_hardware_profile
+from sdk.client import OmniClient
+from workflows.engine import WorkflowSpec
+
+
+class ExecuteRequest(BaseModel):
+    tool_id: str
+    arguments: dict[str, Any] = {}
+
+
+class WorkflowExecuteRequest(BaseModel):
+    workflow: dict[str, Any]
+    inputs: dict[str, Any] = {}
+
+
+class FeedbackRequest(BaseModel):
+    tool_id: str
+    query: str = ""
+    rating: int
+    note: str = ""
+
+
+def create_app(workspace_root: Path | None = None) -> FastAPI:
+    root = (workspace_root or Path(__file__).resolve().parents[2]).resolve()
+    client = OmniClient(workspace_root=root, auto_sync=True)
+    app = FastAPI(title="Project Omnicapability Workbench", version="0.1.0")
+    static_dir = Path(__file__).resolve().parent / "static"
+
+    @app.get("/", response_class=HTMLResponse)
+    def index() -> str:
+        html_path = static_dir / "index.html"
+        return html_path.read_text(encoding="utf-8")
+
+    @app.get("/api/stats")
+    def get_stats() -> dict[str, Any]:
+        stats = client.stats()
+        tax_path = root / "registry" / "taxonomy" / "departments.yaml"
+        departments = []
+        if tax_path.exists():
+            tax = yaml.safe_load(tax_path.read_text(encoding="utf-8")) or {}
+            for d in tax.get("departments", []):
+                did = d["id"]
+                departments.append({
+                    "id": did,
+                    "name": d["name"],
+                    "target": d["target"],
+                    "registered": stats["by_department"].get(did, 0),
+                    "verified": stats["by_department_verified"].get(did, 0),
+                })
+        return {"summary": stats, "departments": departments, "telemetry": client.telemetry.get_summary()}
+
+    @app.get("/api/tools")
+    def search_tools(
+        q: str = Query(default=""),
+        category: str | None = Query(default=None),
+        verified_only: bool = Query(default=False),
+        limit: int = Query(default=40, ge=1, le=200),
+    ) -> dict[str, Any]:
+        matches = client.discovery.search(
+            q,
+            limit=limit,
+            category=category or None,
+            verified_only=verified_only,
+        )
+        return {
+            "count": len(matches),
+            "tools": [
+                {
+                    "tool_id": m.spec.tool_id,
+                    "name": m.spec.name,
+                    "version": m.spec.version,
+                    "category": m.spec.category,
+                    "subcategory": m.spec.subcategory,
+                    "description": m.spec.description,
+                    "capability_type": m.spec.capability_type,
+                    "implementation_status": m.spec.implementation_status,
+                    "verification_status": m.spec.verification_status,
+                    "verified_countable": m.spec.is_verified_countable(),
+                    "cost_classification": m.spec.cost_classification,
+                    "security_classification": m.spec.security_classification,
+                    "permissions": m.spec.permissions,
+                    "supported_platforms": m.spec.supported_platforms,
+                    "input_schema": m.spec.input_schema,
+                    "output_schema": m.spec.output_schema,
+                    "known_limitations": m.spec.known_limitations,
+                    "score": m.score,
+                }
+                for m in matches
+            ],
+        }
+
+    @app.get("/api/tools/{tool_id}")
+    def get_tool(tool_id: str) -> dict[str, Any]:
+        spec = client.registry.get(tool_id)
+        if spec is None:
+            raise HTTPException(status_code=404, detail=f"Tool not found: {tool_id}")
+        return json.loads(spec.model_dump_json())
+
+    @app.post("/api/run")
+    def run_tool(req: ExecuteRequest) -> dict[str, Any]:
+        res = client.run(req.tool_id, req.arguments)
+        return {
+            "tool_id": res.tool_id,
+            "status": res.status,
+            "output": res.output,
+            "error": res.error,
+            "duration_ms": res.duration_ms,
+            "cache_hit": res.cache_hit,
+            "cost_classification": res.cost_classification,
+            "trace_id": res.trace_id,
+        }
+
+    @app.post("/api/workflow/run")
+    def run_workflow_api(req: WorkflowExecuteRequest) -> dict[str, Any]:
+        try:
+            spec = WorkflowSpec(**req.workflow)
+            res = client.run_workflow(spec, req.inputs)
+        except Exception as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        return {
+            "run_id": res.run_id,
+            "workflow_id": res.workflow_id,
+            "status": res.status,
+            "step_statuses": res.step_statuses,
+            "step_outputs": res.step_outputs,
+            "error": res.error,
+            "checkpoint_path": res.checkpoint_path,
+        }
+
+    @app.post("/api/feedback")
+    def post_feedback(req: FeedbackRequest) -> dict[str, Any]:
+        try:
+            client.learning.record_feedback(req.tool_id, req.query, req.rating, req.note)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        return {"recorded": True, "new_prior": client.learning.get_ranking_prior(req.tool_id)}
+
+    @app.get("/api/traces")
+    def get_traces(limit: int = Query(default=25, ge=1, le=100)) -> dict[str, Any]:
+        return {"traces": client.telemetry.get_recent_traces(limit=limit)}
+
+    @app.get("/api/audit")
+    def get_audit() -> dict[str, Any]:
+        valid, count = client.audit_logger.verify_chain()
+        recent = []
+        if client.audit_logger.log_path.exists():
+            lines = client.audit_logger.log_path.read_text(encoding="utf-8").splitlines()
+            recent = [json.loads(ln) for ln in lines[-20:] if ln.strip()]
+            recent.reverse()
+        return {"chain_valid": valid, "total_entries": count, "recent": recent}
+
+    @app.get("/api/doctor")
+    def get_doctor() -> dict[str, Any]:
+        hw = detect_hardware_profile()
+        probe = client.run("computer.system.installed_tools_probe", {})
+        return {
+            "hardware": {
+                "os": hw.os_name,
+                "cpu_cores": hw.cpu_cores,
+                "has_cuda_gpu": hw.has_cuda_gpu,
+                "gpu_name": hw.gpu_name,
+                "recommended_tier": hw.recommended_tier,
+            },
+            "toolchains": probe.output if probe.status == "success" else {},
+            "providers": client.gateway.available_providers(),
+        }
+
+    return app
+
+
+app = create_app()

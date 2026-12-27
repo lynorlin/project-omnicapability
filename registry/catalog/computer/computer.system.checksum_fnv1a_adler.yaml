@@ -1,0 +1,65 @@
+tool_id: computer.system.checksum_fnv1a_adler
+name: FNV-1a 64-bit & Adler-32 Pure-Python Checksum
+version: 1.0.0
+category: computer
+subcategory: system_inspection
+description: Compute exact 64-bit FNV-1a and Adler-32 checksums in pure Python matching
+  crates/omni_native_hash.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- FNV-1a 64-bit
+- RFC 1950 Adler-32
+implementation_path: capabilities.computer.tools_ext:checksum_fnv1a_adler
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - payload
+  properties:
+    payload:
+      type: string
+output_schema:
+  type: object
+  required:
+  - bytes
+  - fnv1a_64
+  - adler32
+  properties:
+    bytes:
+      type: integer
+    fnv1a_64:
+      type: string
+    adler32:
+      type: string
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 600b0414a359b7c0c318122369919304bfaeda11cfa342c1795b632e785c5add

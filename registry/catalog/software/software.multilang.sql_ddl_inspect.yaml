@@ -1,0 +1,59 @@
+tool_id: software.multilang.sql_ddl_inspect
+name: SQL CREATE TABLE DDL Schema Inspector
+version: 1.0.0
+category: software
+subcategory: code_intelligence
+description: Parse SQL CREATE TABLE statements into structured table names, columns,
+  data types, and constraints.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- ANSI SQL DDL Grammar
+implementation_path: capabilities.software.tools_lang:sql_ddl_inspect
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - ddl_sql
+  properties:
+    ddl_sql:
+      type: string
+      minLength: 10
+output_schema:
+  type: object
+  required:
+  - tables
+  properties:
+    tables:
+      type: object
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 1405fd17464bea0999a370ce3ee943c7bc738f44b5c1e97fdf59a87bfa039eb4

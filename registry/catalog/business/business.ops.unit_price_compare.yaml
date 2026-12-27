@@ -1,0 +1,80 @@
+tool_id: business.ops.unit_price_compare
+name: Procurement Vendor Unit-Cost Comparator
+version: 1.0.0
+category: business
+subcategory: invoicing_ops
+description: Normalize vendor quotes across different pack quantities and shipping
+  fees to rank lowest effective unit cost.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Procurement unit-cost normalization
+implementation_path: capabilities.business.tools_ext2:unit_price_compare
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - quotes
+  properties:
+    quotes:
+      type: array
+      minItems: 1
+      items:
+        type: object
+        required:
+        - vendor
+        - price
+        - units
+        properties:
+          vendor:
+            type: string
+          price:
+            type: number
+            minimum: 0
+          shipping:
+            type: number
+            minimum: 0
+          units:
+            type: number
+            exclusiveMinimum: 0
+output_schema:
+  type: object
+  required:
+  - ranked
+  - best_vendor
+  properties:
+    ranked:
+      type: array
+    best_vendor:
+      type: string
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: dcce9e2a99797b49a45405f714c510db4ef5ab8e6118816409e733201fd1bb75

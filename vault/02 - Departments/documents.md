@@ -1,0 +1,50 @@
+---
+department_id: documents
+title: "Documents and Files"
+target_tools: 1500
+registered_tools: 22
+verified_tools: 22
+tags: [department, documents]
+---
+
+# Documents and Files (`documents`)
+
+Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
+
+- **Target Allocation:** 1,500
+- **Currently Registered:** 22
+- **Verified Countable:** 22
+- **Module Directory:** `capabilities/documents`
+
+## Taxonomy Subcategories & Families
+
+### Markdown, HTML & Structured Text (`markdown_html_text` — Target: 600)
+Families: `markdown_toc`, `markdown_to_html`, `frontmatter_extract`, `redaction_mask`
+
+### Archives, Hashing, Diff & Batch Rename (`archives_hashing` — Target: 900)
+Families: `zip_inspect_pack`, `file_multi_hash`, `duplicate_file_hash`, `batch_rename_plan`, `line_diff_patch`
+
+## Implemented Capabilities
+
+- **`documents.data.csv_to_markdown_table`** (VERIFIED, `local_free`) — CSV to GitHub-Flavored Markdown Table: Convert CSV rows into a clean, pipe-escaped GitHub-Flavored Markdown table.
+- **`documents.data.jsonl_to_csv_convert`** (VERIFIED, `local_free`) — JSONL Records to Strict RFC-4180 CSV Converter: Convert newline-delimited JSON objects into deterministic column-ordered RFC 4180 CSV text.
+- **`documents.files.batch_rename_plan`** (VERIFIED, `local_free`) — Collision-Safe Batch File Rename Planner: Compute a deterministic regex-based batch rename plan for filenames and check for target collisions before touching disk.
+- **`documents.files.checksum_manifest_verify`** (VERIFIED, `local_free`) — Directory SHA-256 Checksum Manifest Verifier: Verify expected relative-path SHA-256 digests against actual files inside a directory.
+- **`documents.files.find_duplicates`** (VERIFIED, `local_free`) — Exact Content Duplicate File Finder: Scan a directory and group byte-identical duplicate files using file-size pre-bucketing and SHA-256 verification.
+- **`documents.files.multi_hash`** (VERIFIED, `local_free`) — Cryptographic Multi-Hash Calculator: Compute SHA-256, SHA-512, and BLAKE2b cryptographic digests for a UTF-8 string or local file.
+- **`documents.files.tree_snapshot`** (VERIFIED, `local_free`) — Directory Tree Snapshot Generator: Render an ASCII directory tree up to max_depth while skipping .git and __pycache__ folders.
+- **`documents.files.zip_pack_inspect`** (VERIFIED, `local_free`) — ZIP Archive Creator & Inspector: Create a ZIP archive from local source files or inspect the entry manifest and compression ratio of an existing ZIP.
+- **`documents.markdown.cross_ref_validate`** (VERIFIED, `local_free`) — Markdown Heading Anchor Cross-Reference Auditor: Extract Markdown headings as GitHub-style #slug anchors and validate internal (#anchor) links.
+- **`documents.markdown.extract_toc`** (VERIFIED, `local_free`) — Markdown Table of Contents Extractor: Extract headings (H1-H6) outside fenced code blocks and generate GitHub-style anchor slugs.
+- **`documents.markdown.frontmatter_parse`** (VERIFIED, `local_free`) — Markdown YAML Frontmatter Parser: Parse YAML frontmatter metadata, extract body text, and compute word count and reading time.
+- **`documents.markdown.link_audit`** (VERIFIED, `local_free`) — Markdown & Obsidian Wikilink Extractor: Extract standard Markdown links [text](url) and Obsidian [[wikilinks]] from Markdown content.
+- **`documents.markdown.to_clean_html`** (VERIFIED, `local_free`) — Markdown to Semantic HTML Converter: Convert Markdown headings, paragraphs, unordered lists, and inline code into escaped semantic HTML.
+- **`documents.pdf.print_html_build`** (VERIFIED, `local_free`) — Print-Ready @page CSS HTML Document Generator: Render structured sections into print-ready semantic HTML with A4/Letter @page margins and clean typography.
+- **`documents.presentations.pptx_build`** (VERIFIED, `local_free`) — PowerPoint (.pptx) Presentation Builder: Generate a real .pptx PowerPoint presentation file from structured slide titles and bullet points via python-pptx.
+- **`documents.presentations.pptx_inspect`** (VERIFIED, `local_free`) — PowerPoint (.pptx) Slide Text Extractor: Extract slide titles, text paragraphs, and slide count from a local .pptx presentation via python-pptx.
+- **`documents.spreadsheets.xlsx_build`** (VERIFIED, `local_free`) — Excel (.xlsx) Workbook Builder: Create a real multi-row .xlsx spreadsheet with headers, tabular values, and optional Excel formulas via XlsxWriter.
+- **`documents.spreadsheets.xlsx_inspect`** (VERIFIED, `local_free`) — OOXML Excel (.xlsx) Reader & Sheet Profiler: Inspect real .xlsx workbook sheet names, shared strings, row counts, and first-sheet cell preview via OOXML XML parsing.
+- **`documents.text.line_patch_apply`** (VERIFIED, `local_free`) — Exact Multi-Hunk Text Patcher: Apply exact target->replacement text hunks deterministically, aborting atomically if any target is missing.
+- **`documents.text.redact_terms`** (VERIFIED, `local_free`) — Deterministic Term & Pattern Document Redactor: Mask specified sensitive terms in text with a replacement placeholder and report replacement counts.
+- **`documents.xml.html_extract_tables`** (VERIFIED, `local_free`) — HTML Table Structured Extractor: Parse HTML <table> elements cleanly into JSON row matrices via lxml.html.
+- **`documents.xml.xpath_query`** (VERIFIED, `local_free`) — Safe lxml XPath XML Query Engine: Evaluate XPath 1.0 expressions over XML documents with entity resolution disabled (XXE-safe) via lxml.

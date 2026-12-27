@@ -1,0 +1,63 @@
+tool_id: web.frontend.css_token_compile
+name: Design Token to CSS Variable Compiler
+version: 1.0.0
+category: web_development
+subcategory: frontend_markup
+description: Compile a nested design token dictionary into clean :root CSS custom
+  properties.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- W3C Design Tokens Format
+implementation_path: capabilities.web_development.tools:css_token_compile
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - tokens
+  properties:
+    tokens:
+      type: object
+    prefix:
+      type: string
+output_schema:
+  type: object
+  required:
+  - css
+  - variable_count
+  properties:
+    css:
+      type: string
+    variable_count:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 700b827685027b983625e6e1b4d9daee576dfc129d74dd3551f04bb9e773ee60

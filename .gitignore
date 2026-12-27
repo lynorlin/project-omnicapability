@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local runtime state & databases
+*.db
+*.db-wal
+*.db-shm
+.omni/
+logs/
+tmp/
+
+# Rust build artifacts
+crates/**/target/
+
+# Secrets & environment
+.env
+.env.*
+*.key
+*.pem
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json

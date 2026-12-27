@@ -1,0 +1,77 @@
+tool_id: productivity.finance.compound_interest
+name: Compound Interest & Contribution Growth Calculator
+version: 1.0.0
+category: productivity
+subcategory: personal_finance_home
+description: Compute final balance, total contributions, and interest earned with
+  monthly compounding and monthly deposits.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Standard compound interest annuity math
+implementation_path: capabilities.productivity.tools_ext:compound_interest
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - principal
+  - annual_rate_pct
+  - years
+  properties:
+    principal:
+      type: number
+      minimum: 0
+    annual_rate_pct:
+      type: number
+      minimum: 0
+    years:
+      type: integer
+      minimum: 1
+      maximum: 100
+    monthly_contribution:
+      type: number
+      minimum: 0
+output_schema:
+  type: object
+  required:
+  - final_balance
+  - total_contributed
+  - total_interest
+  properties:
+    final_balance:
+      type: number
+    total_contributed:
+      type: number
+    total_interest:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: f78d42e2e7e54a679c7cfac9246f22d052cef4691ff6603aa5658deca26a25bf

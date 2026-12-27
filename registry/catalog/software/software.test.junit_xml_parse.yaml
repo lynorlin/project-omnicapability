@@ -1,0 +1,74 @@
+tool_id: software.test.junit_xml_parse
+name: JUnit XML CI Test Report Summarizer
+version: 1.0.0
+category: software
+subcategory: testing_debugging
+description: Parse standard JUnit XML suite results into pass/fail/error/skip counts,
+  total time, and failing testcase IDs.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- JUnit XML CI Telemetry Format
+implementation_path: capabilities.software.tools_phase3:junit_xml_parse
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - xml_text
+  properties:
+    xml_text:
+      type: string
+      minLength: 10
+output_schema:
+  type: object
+  required:
+  - total_tests
+  - failures
+  - errors
+  - skipped
+  - failed_cases
+  properties:
+    total_tests:
+      type: integer
+    failures:
+      type: integer
+    errors:
+      type: integer
+    skipped:
+      type: integer
+    failed_cases:
+      type: array
+      items:
+        type: string
+dependencies:
+- lxml
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 386d38f5fa6708f8075a039769f20d5ee0216d05f8fe89875ee32ecb813ade3b

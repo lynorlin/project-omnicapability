@@ -1,0 +1,62 @@
+tool_id: research.knowledge.glossary_extract
+name: Acronym & Definition Glossary Extractor
+version: 1.0.0
+category: research
+subcategory: knowledge_synthesis
+description: Extract parenthetical acronyms 'Full Phrase (ACR)' from technical documents
+  into a sorted glossary.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Schwartz & Hearst Acronym Extraction
+implementation_path: capabilities.research.tools_ext:glossary_extract
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - text
+  properties:
+    text:
+      type: string
+      minLength: 5
+output_schema:
+  type: object
+  required:
+  - glossary
+  - count
+  properties:
+    glossary:
+      type: object
+    count:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 1e373a1896925abe4200da1e0313c3a9aad30d6bd3d8fe547b7177678299004c

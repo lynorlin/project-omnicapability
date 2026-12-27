@@ -1,0 +1,72 @@
+tool_id: data_science.timeseries.exponential_smoothing
+name: Single Exponential Smoothing Time-Series Forecaster
+version: 1.0.0
+category: data_science
+subcategory: timeseries
+description: Fit Simple Exponential Smoothing over a scalar time series and report
+  in-sample RMSE plus next-step forecast.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Brown Simple Exponential Smoothing
+implementation_path: capabilities.data_science.tools_phase3:exponential_smoothing
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - series
+  - alpha
+  properties:
+    series:
+      type: array
+      minItems: 3
+      items:
+        type: number
+    alpha:
+      type: number
+      minimum: 0.01
+      maximum: 0.99
+output_schema:
+  type: object
+  required:
+  - next_forecast
+  - rmse
+  - smoothed_tail
+  properties:
+    next_forecast:
+      type: number
+    rmse:
+      type: number
+    smoothed_tail:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: a74b7773a19bb3b60143c9f26cd6ac498715b3d7b0991747212174662885d300

@@ -1,0 +1,68 @@
+tool_id: software.repo.semver_bump
+name: Conventional Commit SemVer Calculator
+version: 1.0.0
+category: software
+subcategory: repository_management
+description: Determine the next Semantic Version bump (major, minor, patch) from Conventional
+  Commit messages.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- SemVer 2.0.0
+- Conventional Commits 1.0.0
+implementation_path: capabilities.software.tools:semver_bump
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - current_version
+  - commits
+  properties:
+    current_version:
+      type: string
+      pattern: ^\d+\.\d+\.\d+$
+    commits:
+      type: array
+      items:
+        type: string
+output_schema:
+  type: object
+  required:
+  - next_version
+  - bump_type
+  properties:
+    next_version:
+      type: string
+    bump_type:
+      type: string
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 519543d29c22465aba7fd6c3690c99d628048b794010b0047a4ebc5d238808f7

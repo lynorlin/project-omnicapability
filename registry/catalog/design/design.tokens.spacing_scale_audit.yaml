@@ -1,0 +1,73 @@
+tool_id: design.tokens.spacing_scale_audit
+name: 8pt/4pt Design Spacing Grid Adherence Auditor
+version: 1.0.0
+category: design
+subcategory: design_systems
+description: Audit pixel spacing measurements extracted from CSS against a base spacing
+  unit (4px or 8px).
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Material / Apple 4pt & 8pt Spatial Grid
+implementation_path: capabilities.design.tools_ext2:spacing_scale_audit
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - spacing_values_px
+  properties:
+    spacing_values_px:
+      type: array
+      minItems: 1
+      items:
+        type: number
+        minimum: 0
+    base_unit_px:
+      type: integer
+      minimum: 2
+output_schema:
+  type: object
+  required:
+  - adherence_pct
+  - off_grid_values
+  - compliant
+  properties:
+    adherence_pct:
+      type: number
+    off_grid_values:
+      type: array
+      items:
+        type: number
+    compliant:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 67b6fa0c1527fc72994a26e8144f8291606f7b1f44001246b5ef682a528fc32c

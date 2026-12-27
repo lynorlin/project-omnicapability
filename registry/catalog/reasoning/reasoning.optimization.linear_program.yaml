@@ -1,0 +1,84 @@
+tool_id: reasoning.optimization.linear_program
+name: SciPy HiGHS Linear Programming Solver
+version: 1.0.0
+category: reasoning
+subcategory: constraints_lp
+description: Minimize c^T x subject to A_ub x <= b_ub and non-negativity bounds using
+  SciPy's HiGHS LP solver.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- SciPy optimize.linprog (HiGHS)
+implementation_path: capabilities.reasoning.tools:linear_program
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - c
+  - a_ub
+  - b_ub
+  properties:
+    c:
+      type: array
+      items:
+        type: number
+      minItems: 1
+    a_ub:
+      type: array
+      items:
+        type: array
+        items:
+          type: number
+    b_ub:
+      type: array
+      items:
+        type: number
+output_schema:
+  type: object
+  required:
+  - success
+  - objective_value
+  - x
+  properties:
+    success:
+      type: boolean
+    objective_value:
+      type:
+      - number
+      - 'null'
+    x:
+      type:
+      - array
+      - 'null'
+dependencies:
+- scipy
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 5e7bbc39593ec5b6766e63c87b25aa542cc0d2cb381b18784537775b32a492fa

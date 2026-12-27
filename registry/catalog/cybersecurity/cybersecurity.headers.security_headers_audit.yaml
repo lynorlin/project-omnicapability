@@ -1,0 +1,64 @@
+tool_id: cybersecurity.headers.security_headers_audit
+name: HTTP Security Response Header Posture Auditor
+version: 1.0.0
+category: cybersecurity
+subcategory: web_app_sec
+description: Audit HTTP response headers for HSTS, X-Content-Type-Options, X-Frame-Options,
+  Referrer-Policy, and CSP.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- OWASP Secure Headers Project
+implementation_path: capabilities.cybersecurity.tools_phase3:security_headers_audit
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - headers
+  properties:
+    headers:
+      type: object
+output_schema:
+  type: object
+  required:
+  - score_pct
+  - present
+  - missing
+  properties:
+    score_pct:
+      type: number
+    present:
+      type: array
+    missing:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 703576c8955a4afa56adfaf5b11f64231e426810899d845418a0ba08b23433e8

@@ -1,0 +1,63 @@
+tool_id: data_science.tabular.json_flatten
+name: Nested JSON Flattener
+version: 1.0.0
+category: data_science
+subcategory: tabular_formats
+description: Flatten nested dictionaries and lists into a single-level dot-separated
+  key-value dictionary.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Tabular JSON normalization
+implementation_path: capabilities.data_science.tools:json_flatten
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - data
+  properties:
+    data:
+      type: object
+    separator:
+      type: string
+output_schema:
+  type: object
+  required:
+  - flattened
+  - key_count
+  properties:
+    flattened:
+      type: object
+    key_count:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: d958b6332ee9506597329c0abbd273dcbc6ff4ee3205774c809739e50b7045b2

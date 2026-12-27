@@ -1,0 +1,52 @@
+---
+department_id: devops
+title: "Cloud and DevOps"
+target_tools: 2000
+registered_tools: 21
+verified_tools: 21
+tags: [department, devops]
+---
+
+# Cloud and DevOps (`devops`)
+
+Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
+
+- **Target Allocation:** 2,000
+- **Currently Registered:** 21
+- **Verified Countable:** 21
+- **Module Directory:** `capabilities/devops`
+
+## Taxonomy Subcategories & Families
+
+### Containers, Compose & Kubernetes Lint (`containers_iac` — Target: 800)
+Families: `dockerfile_lint`, `compose_validate`, `k8s_manifest_audit`, `env_template_check`
+
+### CI/CD, Health Checks & Monitoring (`cicd_observability` — Target: 700)
+Families: `github_actions_lint`, `slo_error_budget`, `log_parser`, `healthcheck_probe`
+
+### Capacity Planning & Self-Hosted Ops (`capacity_cost` — Target: 500)
+Families: `resource_sizing`, `port_conflict_check`, `backup_retention_plan`
+
+## Implemented Capabilities
+
+- **`devops.cicd.gha_workflow_audit`** (VERIFIED, `local_free`) — GitHub Actions Workflow Security Linter: Audit GitHub Actions YAML for unpinned third-party actions, missing top-level permissions, and pull_request_target risk.
+- **`devops.cicd.yaml_policy_check`** (VERIFIED, `local_free`) — Declarative YAML Prohibited-Key Policy Checker: Recursively scan any YAML configuration document against a list of forbidden keys (e.g. hostPID, privileged).
+- **`devops.containers.compose_audit`** (VERIFIED, `local_free`) — Docker Compose Configuration Auditor: Parse docker-compose YAML and flag privileged services, host networking, and missing restart policies.
+- **`devops.containers.dockerfile_lint`** (VERIFIED, `local_free`) — Dockerfile Best-Practice & Security Linter: Lint a Dockerfile for unpinned :latest tags, root execution, ADD misuse, and missing HEALTHCHECK.
+- **`devops.deploy.canary_rollout_steps`** (VERIFIED, `local_free`) — Progressive Canary Deployment Schedule Builder: Generate deterministic canary traffic weights (e.g. 5%, 25%, 50%, 100%) and cumulative soak minutes.
+- **`devops.docker.image_layer_audit`** (VERIFIED, `local_free`) — Dockerfile Multi-Stage & Layer Cache Auditor: Analyze Dockerfile instructions for multi-stage AS builds, non-root USER declaration, and copy-order hygiene.
+- **`devops.iac.terraform_vars_audit`** (VERIFIED, `local_free`) — Terraform Variable & Secret Hygiene Auditor: Scan Terraform HCL variable blocks for missing descriptions, unflagged sensitive secrets, and hardcoded defaults.
+- **`devops.k8s.resource_quota_fit`** (VERIFIED, `local_free`) — Kubernetes Pod CPU/Memory Request & Overcommit Calculator: Sum Kubernetes Pod container requests/limits and verify node CPU millicores & memory MiB fit cleanly.
+- **`devops.kubernetes.manifest_audit`** (VERIFIED, `local_free`) — Kubernetes Workload Hardening Auditor: Audit Kubernetes Deployment/Pod YAML for missing CPU/memory limits, latest image tags, and runAsNonRoot.
+- **`devops.linux.systemd_unit_audit`** (VERIFIED, `local_free`) — Systemd Service Unit Hardening Auditor: Audit a systemd .service unit file for missing Restart policy, root execution, and sandboxing directives.
+- **`devops.logs.structured_json_aggregate`** (VERIFIED, `local_free`) — JSONL Service Log Level & Error Aggregator: Parse JSON-lines application logs, aggregate counts by log level and service, and compute error rate percentage.
+- **`devops.networking.nginx_audit`** (VERIFIED, `local_free`) — Nginx TLS & Security Header Auditor: Audit nginx.conf text for deprecated TLSv1/TLSv1.1 protocols, exposed server_tokens, and missing security headers.
+- **`devops.observability.prometheus_metric_lint`** (VERIFIED, `local_free`) — Prometheus Metric Name & Exposition Linter: Validate Prometheus metric names against naming conventions (snake_case, _total on counters, base units).
+- **`devops.ops.backup_retention_gfs`** (VERIFIED, `local_free`) — GFS Backup Retention & Storage Planner: Compute retained snapshot counts and estimated backup storage under Grandfather-Father-Son retention rules.
+- **`devops.ops.capacity_pod_sizing`** (VERIFIED, `local_free`) — Kubernetes Replica & Node Bin-Packing Calculator: Compute required pod replicas for target RPS and minimum cluster nodes given per-node CPU/memory budgets.
+- **`devops.ops.env_diff_template`** (VERIFIED, `local_free`) — Environment Template Key Parity Checker: Compare key names between .env.example and active .env text without returning or logging any secret values.
+- **`devops.ops.port_conflict_matrix`** (VERIFIED, `local_free`) — Service Port Allocation Conflict Detector: Detect duplicate host port bindings across a list of service definitions.
+- **`devops.release.changelog_semver_check`** (VERIFIED, `local_free`) — Conventional Commits Release Bump Calculator: Inspect commit titles against Conventional Commits 1.0 to determine major/minor/patch SemVer bump.
+- **`devops.release.semver_range_check`** (VERIFIED, `local_free`) — SemVer Version Range Satisfiability Checker: Evaluate whether a semantic version X.Y.Z satisfies ^, ~, >=, <=, >, <, or exact range constraints.
+- **`devops.sre.mttr_mtbf_calc`** (VERIFIED, `local_free`) — SRE Incident MTTR, MTBF & Availability Calculator: Compute Mean Time To Recovery (MTTR), Mean Time Between Failures (MTBF), and uptime percentage.
+- **`devops.sre.slo_error_budget`** (VERIFIED, `local_free`) — SRE SLO Error Budget Calculator: Compute allowable downtime seconds/minutes and error budget over a rolling window from an availability SLO percentage.

@@ -1,0 +1,52 @@
+---
+department_id: business
+title: "Business and Finance"
+target_tools: 2000
+registered_tools: 21
+verified_tools: 21
+tags: [department, business]
+---
+
+# Business and Finance (`business`)
+
+Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
+
+- **Target Allocation:** 2,000
+- **Currently Registered:** 21
+- **Verified Countable:** 21
+- **Module Directory:** `capabilities/business`
+
+## Taxonomy Subcategories & Families
+
+### NPV, IRR, Amortization & Cash Flow (`financial_modeling` — Target: 800)
+Families: `npv_irr`, `loan_amortization`, `break_even`, `runway_burn`, `compound_interest`
+
+### Invoicing, Pricing & Inventory (`invoicing_ops` — Target: 700)
+Families: `invoice_calculator`, `eoq_inventory`, `saas_unit_economics`, `margin_markup`
+
+### Market, OKRs & Cohort Analytics (`planning_analytics` — Target: 500)
+Families: `cohort_retention`, `rfm_segmentation`, `okr_progress`
+
+## Implemented Capabilities
+
+- **`business.analytics.cohort_retention`** (VERIFIED, `local_free`) — Cohort Retention Percentage Matrix: Compute normalized percentage retention curves and period averages across user cohorts.
+- **`business.analytics.ltv_cac_payback`** (VERIFIED, `local_free`) — SaaS Customer LTV, LTV:CAC & CAC Payback Calculator: Calculate customer lifetime value, LTV:CAC multiple, and gross-margin-adjusted CAC payback months cleanly.
+- **`business.analytics.rfm_segment`** (VERIFIED, `local_free`) — Customer RFM Segmentation Scorer: Score customers by Recency (lower days = better), Frequency, and Monetary spend into actionable segments.
+- **`business.analytics.saas_unit_economics`** (VERIFIED, `local_free`) — SaaS Unit Economics (LTV, CAC, Payback) Calculator: Compute customer Lifetime Value (LTV), LTV:CAC ratio, and CAC payback months from ARPU, gross margin, and churn.
+- **`business.finance.black_scholes_option`** (VERIFIED, `local_free`) — Black-Scholes European Option Pricer & Delta: Compute exact Black-Scholes European Call and Put option prices and Delta Greeks using SciPy normal CDF.
+- **`business.finance.break_even`** (VERIFIED, `local_free`) — Break-Even Volume & Margin Calculator: Calculate break-even units, break-even revenue, and unit contribution margin.
+- **`business.finance.cagr_calculate`** (VERIFIED, `local_free`) — Compound Annual Growth Rate (CAGR) Calculator: Calculate Compound Annual Growth Rate (CAGR) percentage between starting and ending values over N years.
+- **`business.finance.dcf_enterprise_value`** (VERIFIED, `local_free`) — Discounted Cash Flow (DCF) Terminal Valuation Model: Compute PV of explicit free cash flows plus Gordon Growth terminal value discounted at WACC.
+- **`business.finance.loan_amortization`** (VERIFIED, `local_free`) — Fixed-Rate Loan Amortization Schedule: Compute monthly payment, total interest, and principal/interest amortization schedule for a fixed-rate loan.
+- **`business.finance.margin_markup_convert`** (VERIFIED, `local_free`) — Gross Margin <-> Markup Pricing Calculator: Compute selling price, profit, and markup percentage from unit cost and target gross margin percentage.
+- **`business.finance.npv_irr`** (VERIFIED, `local_free`) — NPV & Internal Rate of Return (IRR) Calculator: Compute Net Present Value at a discount rate and solve Internal Rate of Return (IRR) via bisection over cash flows.
+- **`business.finance.payback_period`** (VERIFIED, `local_free`) — Investment Payback Period Calculator: Compute exact fractional payback period in periods from an initial outlay and periodic cash inflows.
+- **`business.finance.runway_burn`** (VERIFIED, `local_free`) — Cash Runway & Net Burn Modeler: Simulate monthly cash balance and runway duration given starting cash, operating burn, revenue, and monthly revenue growth.
+- **`business.metrics.rule_of_40_score`** (VERIFIED, `local_free`) — SaaS Rule of 40 Growth + Profitability Evaluator: Compute combined YoY revenue growth percentage plus operating margin percentage against the 40% SaaS benchmark.
+- **`business.ops.eoq_inventory`** (VERIFIED, `local_free`) — Economic Order Quantity (EOQ) Optimizer: Compute optimal Economic Order Quantity (EOQ), annual order count, and total inventory holding+ordering cost.
+- **`business.ops.invoice_calculate`** (VERIFIED, `local_free`) — Invoice Line-Item & Tax Calculator: Compute line-item totals, discount amount, sales tax/VAT, and invoice total from structured items.
+- **`business.ops.monte_carlo_runway`** (VERIFIED, `local_free`) — Monte Carlo Cash Runway & Survival Quantile Simulator: Simulate stochastic monthly cashflow trajectories over N trials to report P10, P50, P90 ending cash and survival rate.
+- **`business.ops.tiered_volume_pricing`** (VERIFIED, `local_free`) — Graduated Volume Tier Pricing Calculator: Compute total order cost and effective unit price across graduated quantity pricing tiers.
+- **`business.ops.unit_price_compare`** (VERIFIED, `local_free`) — Procurement Vendor Unit-Cost Comparator: Normalize vendor quotes across different pack quantities and shipping fees to rank lowest effective unit cost.
+- **`business.planning.okr_progress`** (VERIFIED, `local_free`) — OKR Objective & Key-Result Rollup Scorer: Compute normalized [0.0..1.0] progress for each Key Result, weighted Objective score, and at-risk KRs.
+- **`business.sales.weighted_pipeline_forecast`** (VERIFIED, `local_free`) — Weighted Sales Pipeline Revenue Forecaster: Calculate stage-probability-weighted expected revenue and unweighted pipeline total across deals.

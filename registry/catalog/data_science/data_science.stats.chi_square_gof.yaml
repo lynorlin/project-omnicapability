@@ -1,0 +1,72 @@
+tool_id: data_science.stats.chi_square_gof
+name: Chi-Square Goodness-of-Fit Calculator
+version: 1.0.0
+category: data_science
+subcategory: statistics_outliers
+description: Compute Pearson's Chi-Square statistic and degrees of freedom comparing
+  observed vs expected counts.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Pearson 1900 Chi-Square Test
+implementation_path: capabilities.data_science.tools_ext:chi_square_gof
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - observed
+  - expected
+  properties:
+    observed:
+      type: array
+      items:
+        type: number
+        minimum: 0
+      minItems: 2
+    expected:
+      type: array
+      items:
+        type: number
+        exclusiveMinimum: 0
+      minItems: 2
+output_schema:
+  type: object
+  required:
+  - chi_square
+  - degrees_of_freedom
+  properties:
+    chi_square:
+      type: number
+    degrees_of_freedom:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 69247a83c78d11f41607f966eb3996803c6a2f2d53e2c4f5070d575ec28055fc

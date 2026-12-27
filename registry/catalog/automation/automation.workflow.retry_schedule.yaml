@@ -1,0 +1,70 @@
+tool_id: automation.workflow.retry_schedule
+name: Exponential Backoff Retry Schedule Calculator
+version: 1.0.0
+category: automation
+subcategory: workflow_orchestration
+description: Compute bounded exponential backoff retry delays in seconds with optional
+  deterministic jitter.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- AWS Architecture Exponential Backoff
+implementation_path: capabilities.automation.tools:retry_schedule
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - max_retries
+  - base_seconds
+  properties:
+    max_retries:
+      type: integer
+      minimum: 1
+      maximum: 15
+    base_seconds:
+      type: number
+      exclusiveMinimum: 0
+    max_delay_seconds:
+      type: number
+      exclusiveMinimum: 0
+output_schema:
+  type: object
+  required:
+  - delays_seconds
+  - total_wait_seconds
+  properties:
+    delays_seconds:
+      type: array
+    total_wait_seconds:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 7ff327f6c067768ea48074bcec34cd75c38ec12e6d74147405d5e6707b3cddaf

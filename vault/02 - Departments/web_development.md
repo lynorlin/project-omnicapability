@@ -1,0 +1,53 @@
+---
+department_id: web_development
+title: "Website Development"
+target_tools: 3500
+registered_tools: 22
+verified_tools: 22
+tags: [department, web_development]
+---
+
+# Website Development (`web_development`)
+
+Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
+
+- **Target Allocation:** 3,500
+- **Currently Registered:** 22
+- **Verified Countable:** 22
+- **Module Directory:** `capabilities/web_development`
+
+## Taxonomy Subcategories & Families
+
+### Semantic HTML, CSS & Accessibility (`frontend_markup` — Target: 1,100)
+Families: `html_audit`, `css_specificity`, `design_tokens`, `contrast_check`, `aria_audit`, `responsive_breakpoints`
+
+### Backend APIs, Auth & Real-Time (`web_backend_apis` — Target: 1,200)
+Families: `rest_scaffold`, `graphql_schema_parse`, `jwt_inspection`, `cors_audit`, `rate_limit_policy`, `openapi_validate`
+
+### SEO, Structured Data & Web Performance (`seo_performance` — Target: 1,200)
+Families: `sitemap_gen`, `json_ld_gen`, `robots_txt_check`, `bundle_budget`, `meta_tag_audit`, `asset_manifest`
+
+## Implemented Capabilities
+
+- **`web.api.graphql_sdl_inspect`** (VERIFIED, `local_free`) — GraphQL SDL Schema Inspector: Parse GraphQL Schema Definition Language (SDL) text to extract types, queries, mutations, and enums.
+- **`web.api.openapi_coverage_audit`** (VERIFIED, `local_free`) — OpenAPI Spec Completeness Auditor: Audit an OpenAPI JSON document for operations missing operationId, summary/description, or 4xx/5xx error responses.
+- **`web.api.pagination_cursor_codec`** (VERIFIED, `local_free`) — HMAC-Signed Keyset Pagination Cursor Codec: Encode or verify an opaque base64url + HMAC-SHA256 keyset pagination cursor cleanly.
+- **`web.api.rate_limit_simulate`** (VERIFIED, `local_free`) — Token-Bucket API Rate Limiter Simulator: Simulate a token-bucket rate limiter over request timestamps in seconds, reporting allowed vs HTTP 429 throttled counts.
+- **`web.backend.cache_control_parse`** (VERIFIED, `local_free`) — HTTP Cache-Control Header Analyzer: Parse HTTP Cache-Control directives and evaluate public CDN cacheability, max-age TTL, and contradictions.
+- **`web.backend.cookie_security_audit`** (VERIFIED, `local_free`) — Set-Cookie Security Header Auditor: Audit HTTP Set-Cookie header strings for missing Secure, HttpOnly, and SameSite attributes.
+- **`web.backend.cors_policy_audit`** (VERIFIED, `local_free`) — CORS Configuration Security Auditor: Audit CORS allow_origins and allow_credentials policies for wildcard+credential or insecure HTTP risks.
+- **`web.backend.jwt_inspect`** (VERIFIED, `local_free`) — JWT Structural & Security Inspector: Decode a JWT token's header and payload locally without verifying signatures, flagging alg=none or missing exp claims.
+- **`web.backend.openapi_breaking_diff`** (VERIFIED, `local_free`) — OpenAPI Schema Breaking-Change Diff Detector: Compare baseline and candidate OpenAPI specification paths/methods to flag removed endpoints or deleted operations.
+- **`web.frontend.css_contrast_token_audit`** (VERIFIED, `local_free`) — CSS Custom Property Foreground-Background Contrast Audit: Extract HEX custom properties (--bg, --fg, --accent) from CSS text and verify paired contrast meets WCAG AA.
+- **`web.frontend.css_specificity`** (VERIFIED, `local_free`) — CSS Selector Specificity Calculator: Compute W3C CSS Selectors Level 4 specificity tuples (id, class/attr/pseudo-class, type/pseudo-element) and rank selectors.
+- **`web.frontend.css_token_compile`** (VERIFIED, `local_free`) — Design Token to CSS Variable Compiler: Compile a nested design token dictionary into clean :root CSS custom properties.
+- **`web.frontend.html_a11y_audit`** (VERIFIED, `local_free`) — HTML Accessibility (WCAG) Auditor: Audit HTML markup for missing html[lang], missing img[alt], unlabelled inputs, and skipped heading hierarchy.
+- **`web.frontend.html_landmarks_check`** (VERIFIED, `local_free`) — HTML5 Semantic Landmarks Auditor: Check HTML documents for core semantic landmarks (<header>, <nav>, <main>, <footer>) for screen-reader navigation.
+- **`web.perf.asset_bundle_budget`** (VERIFIED, `local_free`) — Frontend JS/CSS/Media Asset Budget Checker: Audit frontend asset sizes in KB by type (js, css, image, font) against strict web performance budgets.
+- **`web.security.cors_preflight_eval`** (VERIFIED, `local_free`) — CORS Preflight Origin & Credentials Simulator: Evaluate whether a CORS policy permits an incoming Origin + HTTP method safely without wildcard+credentials bugs.
+- **`web.seo.hreflang_matrix_audit`** (VERIFIED, `local_free`) — Multilingual Hreflang Reciprocity Validator: Check URL-to-hreflang link mappings for x-default fallback and reciprocal bi-directional confirmations.
+- **`web.seo.json_ld_generate`** (VERIFIED, `local_free`) — Schema.org JSON-LD Structured Data Generator: Generate valid Schema.org JSON-LD metadata blocks for SoftwareApplication, Article, or Organization.
+- **`web.seo.meta_audit`** (VERIFIED, `local_free`) — HTML Head SEO Metadata Auditor: Check title length, meta description presence/length, canonical link, and viewport meta tag in HTML.
+- **`web.seo.robots_txt_audit`** (VERIFIED, `local_free`) — robots.txt Directive Parser & Path Tester: Parse robots.txt User-agent, Allow, Disallow, and Sitemap rules and evaluate whether a URL path is crawlable.
+- **`web.seo.sitemap_xml_generate`** (VERIFIED, `local_free`) — XML Sitemap Generator: Generate an XML sitemap conforming to sitemaps.org protocol from a list of URL entries.
+- **`web.seo.url_canonicalize`** (VERIFIED, `local_free`) — SEO URL Query Canonicalizer: Normalize URLs by lowercasing scheme/host, stripping tracking params (utm_*, fbclid, gclid), and sorting query params.

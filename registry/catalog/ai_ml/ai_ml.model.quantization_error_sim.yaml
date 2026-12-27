@@ -1,0 +1,74 @@
+tool_id: ai_ml.model.quantization_error_sim
+name: Uniform Symmetric Quantization SQNR Simulator
+version: 1.0.0
+category: ai_ml
+subcategory: model_development
+description: Simulate symmetric integer quantization (4-bit or 8-bit) on a float weight
+  vector and measure MSE and SQNR (dB).
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Symmetric uniform affine quantization
+implementation_path: capabilities.ai_ml.tools_torch:quantization_error_sim
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - weights
+  - bits
+  properties:
+    weights:
+      type: array
+      items:
+        type: number
+      minItems: 2
+    bits:
+      type: integer
+      enum:
+      - 4
+      - 8
+output_schema:
+  type: object
+  required:
+  - mse
+  - sqnr_db
+  - scale
+  properties:
+    mse:
+      type: number
+    sqnr_db:
+      type: number
+    scale:
+      type: number
+dependencies:
+- numpy
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 1f7e63cf223f07ae0e3884e9566770543c29e80c85db6e968d3200d80c537d80

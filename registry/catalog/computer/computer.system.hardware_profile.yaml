@@ -1,0 +1,70 @@
+tool_id: computer.system.hardware_profile
+name: Host Hardware & Runtime Profiler
+version: 1.0.0
+category: computer
+subcategory: system_inspection
+description: Inspect local OS, CPU architecture, logical core count, Python version,
+  CUDA GPU availability, and disk free space.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Python platform, os, shutil
+implementation_path: capabilities.computer.tools:hardware_profile
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  properties:
+    path:
+      type: string
+output_schema:
+  type: object
+  required:
+  - os
+  - machine
+  - cpu_cores
+  - python_version
+  - disk_free_gb
+  properties:
+    os:
+      type: string
+    machine:
+      type: string
+    cpu_cores:
+      type: integer
+    python_version:
+      type: string
+    disk_free_gb:
+      type: number
+    cuda_available:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- system:inspect
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: safe_read_only
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 5cd5a9b2d36dfb27f30d42d9b1f059b3cffe0af597ae548de9e07653b745b689

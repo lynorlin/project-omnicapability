@@ -1,0 +1,72 @@
+tool_id: ai_ml.data.contamination_check
+name: Train-Eval Benchmark Contamination Detector
+version: 1.0.0
+category: ai_ml
+subcategory: data_engineering
+description: Detect n-gram overlap contamination between training examples and held-out
+  evaluation prompts.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Brown et al. GPT-3 13-gram contamination check
+implementation_path: capabilities.ai_ml.tools:contamination_check
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - train_texts
+  - eval_texts
+  properties:
+    train_texts:
+      type: array
+      items:
+        type: string
+    eval_texts:
+      type: array
+      items:
+        type: string
+    ngram_n:
+      type: integer
+      minimum: 3
+      maximum: 15
+output_schema:
+  type: object
+  required:
+  - contaminated_eval_indices
+  - contamination_rate
+  properties:
+    contaminated_eval_indices:
+      type: array
+    contamination_rate:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 0516b6493b5b4dc693f230636f8d116abc6773f61facde5804125e7a2b8b18d6

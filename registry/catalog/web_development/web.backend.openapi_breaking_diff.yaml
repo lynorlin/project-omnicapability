@@ -1,0 +1,67 @@
+tool_id: web.backend.openapi_breaking_diff
+name: OpenAPI Schema Breaking-Change Diff Detector
+version: 1.0.0
+category: web_development
+subcategory: api_security
+description: Compare baseline and candidate OpenAPI specification paths/methods to
+  flag removed endpoints or deleted operations.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- API Contract Backward Compatibility Diff
+implementation_path: capabilities.web_development.tools_phase3:openapi_breaking_diff
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - old_spec
+  - new_spec
+  properties:
+    old_spec:
+      type: object
+    new_spec:
+      type: object
+output_schema:
+  type: object
+  required:
+  - breaking_changes
+  - added_operations
+  - backward_compatible
+  properties:
+    breaking_changes:
+      type: array
+    added_operations:
+      type: array
+    backward_compatible:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 50e0747f5aa6295d2351287b19382e325b5ee458a9efbd78edc96a1d3dd1727f

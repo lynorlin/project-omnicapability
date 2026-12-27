@@ -1,0 +1,68 @@
+tool_id: documents.spreadsheets.xlsx_inspect
+name: OOXML Excel (.xlsx) Reader & Sheet Profiler
+version: 1.0.0
+category: documents
+subcategory: markdown_html_text
+description: Inspect real .xlsx workbook sheet names, shared strings, row counts,
+  and first-sheet cell preview via OOXML XML parsing.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- ECMA-376 SpreadsheetML OOXML Standard
+implementation_path: capabilities.documents.tools_phase3:xlsx_inspect
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - xlsx_path
+  properties:
+    xlsx_path:
+      type: string
+      minLength: 1
+output_schema:
+  type: object
+  required:
+  - sheet_names
+  - first_sheet_rows
+  - preview_rows
+  properties:
+    sheet_names:
+      type: array
+      items:
+        type: string
+    first_sheet_rows:
+      type: integer
+    preview_rows:
+      type: array
+dependencies:
+- lxml
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- filesystem:read
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: safe_read_only
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 38b13676323ca8e2aff1576c843c01a03c66bc1e6028a6dc0d2a19e8ddc2b77c

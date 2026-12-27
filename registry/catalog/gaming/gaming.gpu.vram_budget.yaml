@@ -1,0 +1,80 @@
+tool_id: gaming.gpu.vram_budget
+name: VRAM Render Target & Texture Pool Estimator
+version: 1.0.0
+category: gaming
+subcategory: hardware_bench
+description: Estimate total GPU framebuffer, shadow map, and streamed texture memory
+  against available card VRAM.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Real-Time GPU Memory Budgeting
+implementation_path: capabilities.gaming.tools_ext2:vram_budget
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - width
+  - height
+  - texture_pool_mb
+  - vram_gb
+  properties:
+    width:
+      type: integer
+      minimum: 320
+    height:
+      type: integer
+      minimum: 240
+    msaa_samples:
+      type: integer
+      minimum: 1
+    texture_pool_mb:
+      type: number
+      minimum: 0
+    vram_gb:
+      type: number
+      minimum: 1
+output_schema:
+  type: object
+  required:
+  - estimated_vram_mb
+  - utilization_pct
+  - fits_comfortably
+  properties:
+    estimated_vram_mb:
+      type: number
+    utilization_pct:
+      type: number
+    fits_comfortably:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 1a1e362f1a3a1a463244c9c39b9621d3419f555b951a9555ef7746f31dfb7b37

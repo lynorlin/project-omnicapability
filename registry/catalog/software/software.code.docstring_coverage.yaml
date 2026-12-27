@@ -1,0 +1,68 @@
+tool_id: software.code.docstring_coverage
+name: Python Docstring Coverage Analyzer
+version: 1.0.0
+category: software
+subcategory: code_intelligence
+description: Compute docstring coverage across modules, classes, and functions in
+  Python source code via AST.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- PEP 257 Docstring Conventions
+implementation_path: capabilities.software.tools_ext:docstring_coverage
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - source
+  properties:
+    source:
+      type: string
+      minLength: 1
+output_schema:
+  type: object
+  required:
+  - total_items
+  - documented
+  - coverage_pct
+  - missing
+  properties:
+    total_items:
+      type: integer
+    documented:
+      type: integer
+    coverage_pct:
+      type: number
+    missing:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 261b24cda926aefef9ccdd91e4ace5c8b71a3d81b3ed47305abd4141e89859a8

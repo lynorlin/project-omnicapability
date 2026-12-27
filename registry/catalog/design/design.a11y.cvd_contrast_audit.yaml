@@ -1,0 +1,69 @@
+tool_id: design.a11y.cvd_contrast_audit
+name: Color-Vision Deficiency Pairwise Contrast Verifier
+version: 1.0.0
+category: design
+subcategory: color_palette
+description: Transform foreground/background colors under protanopia/deuteranopia
+  matrices and verify AA readability.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Machado et al. (2009) CVD Simulation + WCAG Contrast
+implementation_path: capabilities.design.tools_ext2:cvd_contrast_audit
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - fg_hex
+  - bg_hex
+  properties:
+    fg_hex:
+      type: string
+      minLength: 6
+    bg_hex:
+      type: string
+      minLength: 6
+output_schema:
+  type: object
+  required:
+  - deuteranopia_ratio
+  - protanopia_ratio
+  - cvd_safe_aa
+  properties:
+    deuteranopia_ratio:
+      type: number
+    protanopia_ratio:
+      type: number
+    cvd_safe_aa:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: b3ec16f8e05f747376404e65cca4e0957fc24619af6b4c14a8203d3d4d22e885

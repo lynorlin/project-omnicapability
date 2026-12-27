@@ -1,0 +1,65 @@
+tool_id: computer.diagnostics.log_tail_errors
+name: Structured System Log Severity & Error Triage
+version: 1.0.0
+category: computer
+subcategory: sys_diagnostics
+description: Classify log stream lines into ERROR, WARNING, and INFO buckets and rank
+  repeated failure signatures.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Log Severity Frequency Aggregation
+implementation_path: capabilities.computer.tools_ext2:log_tail_errors
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - log_text
+  properties:
+    log_text:
+      type: string
+      minLength: 1
+output_schema:
+  type: object
+  required:
+  - error_count
+  - warning_count
+  - top_errors
+  properties:
+    error_count:
+      type: integer
+    warning_count:
+      type: integer
+    top_errors:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: f42444c29f45af136286e6308e10fe89e36e8a0c73a6dacb5f8d4c0b8c068e7b

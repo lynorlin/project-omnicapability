@@ -1,0 +1,88 @@
+tool_id: multimedia.image.contact_sheet
+name: Thumbnail Grid Contact Sheet Generator
+version: 1.0.0
+category: multimedia
+subcategory: image_video_ops
+description: Compose multiple image files into a uniform labeled contact sheet PNG
+  via Pillow.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Pillow Grid Image Composition
+implementation_path: capabilities.multimedia.tools_ext2:contact_sheet
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - image_paths
+  - output_path
+  properties:
+    image_paths:
+      type: array
+      minItems: 1
+      items:
+        type: string
+    output_path:
+      type: string
+      minLength: 1
+    columns:
+      type: integer
+      minimum: 1
+      maximum: 10
+    thumb_width:
+      type: integer
+      minimum: 64
+      maximum: 1024
+    thumb_height:
+      type: integer
+      minimum: 64
+      maximum: 1024
+output_schema:
+  type: object
+  required:
+  - output_path
+  - width
+  - height
+  - tile_count
+  properties:
+    output_path:
+      type: string
+    width:
+      type: integer
+    height:
+      type: integer
+    tile_count:
+      type: integer
+dependencies:
+- pillow
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- filesystem:read
+- filesystem:write
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: workspace_write
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 62ee8fda975a73f742014b9879bc4b818e995980850256bfc20b2a5e42982250

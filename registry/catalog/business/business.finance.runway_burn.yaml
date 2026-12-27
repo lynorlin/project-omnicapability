@@ -1,0 +1,74 @@
+tool_id: business.finance.runway_burn
+name: Cash Runway & Net Burn Modeler
+version: 1.0.0
+category: business
+subcategory: financial_modeling
+description: Simulate monthly cash balance and runway duration given starting cash,
+  operating burn, revenue, and monthly revenue growth.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Operating cash runway projection
+implementation_path: capabilities.business.tools:runway_burn
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - cash_balance
+  - monthly_burn
+  - monthly_revenue
+  properties:
+    cash_balance:
+      type: number
+      minimum: 0
+    monthly_burn:
+      type: number
+      exclusiveMinimum: 0
+    monthly_revenue:
+      type: number
+      minimum: 0
+    monthly_rev_growth:
+      type: number
+      minimum: 0
+      maximum: 1.0
+output_schema:
+  type: object
+  required:
+  - runway_months
+  - cash_flow_positive_reached
+  properties:
+    runway_months:
+      type: integer
+    cash_flow_positive_reached:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 684577c17d499194a6957702e21371d635491640059ab4d08771ab83232da1fe

@@ -1,0 +1,78 @@
+tool_id: design.layout.grid_columns_calc
+name: Responsive Editorial Grid Geometry Calculator
+version: 1.0.0
+category: design
+subcategory: vector_layout
+description: Calculate exact column width, content width, and multi-span widths for
+  an N-column responsive layout grid.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Swiss typographic grid systems
+implementation_path: capabilities.design.tools_ext:grid_columns_calc
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - container_px
+  - columns
+  - gutter_px
+  - margin_px
+  properties:
+    container_px:
+      type: number
+      exclusiveMinimum: 0
+    columns:
+      type: integer
+      minimum: 1
+      maximum: 24
+    gutter_px:
+      type: number
+      minimum: 0
+    margin_px:
+      type: number
+      minimum: 0
+output_schema:
+  type: object
+  required:
+  - inner_width_px
+  - column_width_px
+  - span_widths
+  properties:
+    inner_width_px:
+      type: number
+    column_width_px:
+      type: number
+    span_widths:
+      type: object
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 7e694714c0a2be73e78bb1af0d53f7d4613034153bcf5aa546c6e4c7b0588d1e

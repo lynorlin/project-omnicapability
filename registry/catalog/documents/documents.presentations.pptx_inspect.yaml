@@ -1,0 +1,63 @@
+tool_id: documents.presentations.pptx_inspect
+name: PowerPoint (.pptx) Slide Text Extractor
+version: 1.0.0
+category: documents
+subcategory: markdown_html_text
+description: Extract slide titles, text paragraphs, and slide count from a local .pptx
+  presentation via python-pptx.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- python-pptx
+implementation_path: capabilities.documents.tools_office:pptx_inspect
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - pptx_path
+  properties:
+    pptx_path:
+      type: string
+      minLength: 1
+output_schema:
+  type: object
+  required:
+  - slide_count
+  - slides
+  properties:
+    slide_count:
+      type: integer
+    slides:
+      type: array
+dependencies:
+- python-pptx
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- filesystem:read
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: safe_read_only
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 5ee3934ac65c517a8b5d38735922b3d4e1ed76092040a465ab3eaa26914e9723

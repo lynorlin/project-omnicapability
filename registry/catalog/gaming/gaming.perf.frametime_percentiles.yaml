@@ -1,0 +1,71 @@
+tool_id: gaming.perf.frametime_percentiles
+name: Frame-Time P99 / 0.1% Low & Stutter Analyzer
+version: 1.0.0
+category: gaming
+subcategory: telemetry_perf
+description: Compute average FPS, 1% low, 0.1% low FPS, and stutter spike count (>2x
+  median) from raw frame times in ms.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Real-Time Frame Pacing Analytics
+implementation_path: capabilities.gaming.tools_ext2:frametime_percentiles
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - frametimes_ms
+  properties:
+    frametimes_ms:
+      type: array
+      minItems: 5
+      items:
+        type: number
+        minimum: 0.1
+output_schema:
+  type: object
+  required:
+  - avg_fps
+  - one_percent_low_fps
+  - point_one_percent_low_fps
+  - stutter_spikes
+  properties:
+    avg_fps:
+      type: number
+    one_percent_low_fps:
+      type: number
+    point_one_percent_low_fps:
+      type: number
+    stutter_spikes:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: c0145ba64e4324484b4af4451c551b8d114a7439dce48740d9f51034048a84b6

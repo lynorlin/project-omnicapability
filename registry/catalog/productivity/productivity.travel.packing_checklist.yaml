@@ -1,0 +1,73 @@
+tool_id: productivity.travel.packing_checklist
+name: Trip Packing Checklist Generator
+version: 1.0.0
+category: productivity
+subcategory: personal_finance_home
+description: Generate a deterministic packing checklist scaled by trip length, climate,
+  and trip purpose.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Structured travel checklist rules
+implementation_path: capabilities.productivity.tools:packing_checklist
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - days
+  - climate
+  properties:
+    days:
+      type: integer
+      minimum: 1
+      maximum: 60
+    climate:
+      type: string
+      enum:
+      - warm
+      - temperate
+      - cold
+      - rainy
+    work_trip:
+      type: boolean
+output_schema:
+  type: object
+  required:
+  - items
+  - total_items
+  properties:
+    items:
+      type: array
+    total_items:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: dcbdddf738b7281a9463591661f55e3360d9afaad128f2633584426c5d95502c

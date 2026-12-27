@@ -1,0 +1,85 @@
+tool_id: reasoning.decision.topsis_rank
+name: TOPSIS Multi-Criteria Decision Ranker
+version: 1.0.0
+category: reasoning
+subcategory: probabilistic_decision
+description: Rank decision alternatives using TOPSIS (Euclidean distance to positive
+  and negative ideal solutions).
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Hwang & Yoon 1981 TOPSIS MCDA
+implementation_path: capabilities.reasoning.tools_ext:topsis_rank
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - alternatives
+  - weights
+  - benefit_criteria
+  properties:
+    alternatives:
+      type: array
+      minItems: 2
+      items:
+        type: object
+        required:
+        - id
+        - values
+        properties:
+          id:
+            type: string
+          values:
+            type: array
+            items:
+              type: number
+    weights:
+      type: array
+      items:
+        type: number
+        minimum: 0
+    benefit_criteria:
+      type: array
+      items:
+        type: boolean
+output_schema:
+  type: object
+  required:
+  - ranking
+  - best_id
+  properties:
+    ranking:
+      type: array
+    best_id:
+      type: string
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: f35fcacbac295e2a846d6a5a7b12d2ed1ce3c1b0a4e6c2ab59947afc97a4b8dc

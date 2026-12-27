@@ -1,0 +1,73 @@
+tool_id: ai_ml.inference.speculative_speedup
+name: Speculative Decoding Throughput Speedup Estimator
+version: 1.0.0
+category: ai_ml
+subcategory: inference_deployment
+description: Model expected speedup factor of draft+verifier speculative decoding
+  given draft cost ratio gamma and acceptance alpha.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Leviathan et al. (2023) Fast Inference via Speculative Decoding
+implementation_path: capabilities.ai_ml.tools_phase3:speculative_speedup
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - alpha_accept
+  - gamma_draft_tokens
+  - draft_to_target_cost
+  properties:
+    alpha_accept:
+      type: number
+      minimum: 0.05
+      maximum: 0.99
+    gamma_draft_tokens:
+      type: integer
+      minimum: 1
+      maximum: 16
+    draft_to_target_cost:
+      type: number
+      minimum: 0.01
+      maximum: 0.8
+output_schema:
+  type: object
+  required:
+  - expected_tokens_per_step
+  - estimated_speedup
+  properties:
+    expected_tokens_per_step:
+      type: number
+    estimated_speedup:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 5d2f815b7d8147dc6636e9e8bcb4343c10956bd03ccb963f1b1e2a7f47d71d4b

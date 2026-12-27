@@ -1,0 +1,69 @@
+tool_id: productivity.study.reading_pace_plan
+name: Book / Course Reading Pace Planner
+version: 1.0.0
+category: productivity
+subcategory: time_tasks
+description: Calculate daily pages/chapters required and estimated daily minutes to
+  finish reading material by a target day count.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Study pacing math
+implementation_path: capabilities.productivity.tools_ext2:reading_pace_plan
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - total_pages
+  - days
+  properties:
+    total_pages:
+      type: integer
+      minimum: 1
+    days:
+      type: integer
+      minimum: 1
+    minutes_per_page:
+      type: number
+      exclusiveMinimum: 0
+output_schema:
+  type: object
+  required:
+  - pages_per_day
+  - minutes_per_day
+  properties:
+    pages_per_day:
+      type: integer
+    minutes_per_day:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: aa6f6f86d5725c242b5e3dc7f2c0dae151e3ce1cd123d899db26bc362fbf9c7e

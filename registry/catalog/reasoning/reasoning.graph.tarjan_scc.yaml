@@ -1,0 +1,65 @@
+tool_id: reasoning.graph.tarjan_scc
+name: Tarjan Strongly Connected Components Analyzer
+version: 1.0.0
+category: reasoning
+subcategory: search_graphs
+description: Compute Strongly Connected Components (SCCs) of a directed graph in O(V
+  + E) time using Tarjan's algorithm.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Tarjan 1972 Strongly Connected Components
+implementation_path: capabilities.reasoning.tools_ext:tarjan_scc
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - adjacency
+  properties:
+    adjacency:
+      type: object
+      additionalProperties:
+        type: array
+        items:
+          type: string
+output_schema:
+  type: object
+  required:
+  - sccs
+  - has_cycles
+  properties:
+    sccs:
+      type: array
+    has_cycles:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 8aa5bd63bbc70050ef66bfa240faab603af205dad5c8821f7e869a921be69f50

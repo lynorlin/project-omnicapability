@@ -1,0 +1,56 @@
+filters:
+  and:
+    - file.inFolder("02 - Departments")
+    - 'file.ext == "md"'
+
+formulas:
+  completion_pct: 'if(target_tools > 0, ((verified_tools / target_tools) * 100).round(2), 0)'
+  remaining_tools: 'target_tools - verified_tools'
+
+properties:
+  note.department_id:
+    displayName: "Department ID"
+  note.target_tools:
+    displayName: "50k Target"
+  note.registered_tools:
+    displayName: "Registered"
+  note.verified_tools:
+    displayName: "Verified"
+  formula.completion_pct:
+    displayName: "Completion %"
+  formula.remaining_tools:
+    displayName: "Remaining"
+
+views:
+  - type: table
+    name: "All 20 Departments"
+    sort:
+      - property: target_tools
+        direction: DESC
+      - property: department_id
+        direction: ASC
+    order:
+      - file.name
+      - department_id
+      - target_tools
+      - registered_tools
+      - verified_tools
+      - formula.completion_pct
+      - formula.remaining_tools
+    summaries:
+      target_tools: Sum
+      registered_tools: Sum
+      verified_tools: Sum
+      formula.remaining_tools: Sum
+
+  - type: cards
+    name: "Department Cards"
+    sort:
+      - property: department_id
+        direction: ASC
+    order:
+      - file.name
+      - department_id
+      - verified_tools
+      - target_tools
+      - formula.completion_pct

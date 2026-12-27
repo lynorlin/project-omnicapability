@@ -1,0 +1,83 @@
+tool_id: agents.routing.specialist_match
+name: Capability-Constrained Specialist Agent Router
+version: 1.0.0
+category: agents
+subcategory: agent_collaboration
+description: Select the best specialist agent profile matching required capabilities
+  and maximum permitted security tier.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Capability-based multi-agent routing
+implementation_path: capabilities.agents.tools_ext:specialist_match
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - required_skills
+  - agents
+  properties:
+    required_skills:
+      type: array
+      items:
+        type: string
+      minItems: 1
+    agents:
+      type: array
+      items:
+        type: object
+        required:
+        - id
+        - skills
+        properties:
+          id:
+            type: string
+          skills:
+            type: array
+            items:
+              type: string
+          latency_ms:
+            type: number
+output_schema:
+  type: object
+  required:
+  - selected_agent
+  - candidates
+  properties:
+    selected_agent:
+      type:
+      - string
+      - 'null'
+    candidates:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 98c0657cf1bf32d2c26368a9f23c6d1717cda23ebd7245fc8bae9030c34f94ff

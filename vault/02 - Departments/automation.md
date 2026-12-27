@@ -1,0 +1,53 @@
+---
+department_id: automation
+title: "Automation and Workflows"
+target_tools: 3000
+registered_tools: 22
+verified_tools: 22
+tags: [department, automation]
+---
+
+# Automation and Workflows (`automation`)
+
+Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
+
+- **Target Allocation:** 3,000
+- **Currently Registered:** 22
+- **Verified Countable:** 22
+- **Module Directory:** `capabilities/automation`
+
+## Taxonomy Subcategories & Families
+
+### Cron, File & Event Triggers (`triggers_schedules` — Target: 900)
+Families: `cron_parser`, `cron_next_runs`, `file_watch_rules`, `webhook_signature`, `event_routing`
+
+### DAG Workflows, Branching & Retries (`workflow_orchestration` — Target: 1,200)
+Families: `dag_validation`, `topological_sort`, `retry_backoff`, `idempotency_key`, `queue_prioritization`
+
+### Batch Processing & Reporting (`reporting_notifications` — Target: 900)
+Families: `batch_chunker`, `state_checkpoint`, `webhook_payload_validate`, `notification_template`
+
+## Implemented Capabilities
+
+- **`automation.batch.chunk_partition`** (VERIFIED, `local_free`) — Balanced Batch Chunker: Split a list of items into balanced batches of at most chunk_size elements.
+- **`automation.batch.chunk_split`** (VERIFIED, `local_free`) — Workload Batch Partition & ETA Planner: Split a list of items into fixed-size batches respecting concurrency and estimate wave completion count.
+- **`automation.data.json_transform_map`** (VERIFIED, `local_free`) — Declarative Batch Record Mapper: Transform a list of JSON records using declarative output->input field mappings with fallback defaults.
+- **`automation.notifications.template_render`** (VERIFIED, `local_free`) — Strict Escaped Notification Template Renderer: Render {{variable}} placeholders in a notification template with strict missing-key checking and optional HTML escaping.
+- **`automation.queue.dlq_triage`** (VERIFIED, `local_free`) — Dead-Letter Queue Failure Classifier: Categorize failed queue messages into transient_retryable, auth_expired, schema_poison, or unknown.
+- **`automation.queue.priority_order`** (VERIFIED, `local_free`) — Age-Fair Priority Job Scheduler: Order queued automation jobs using priority plus age-based starvation prevention.
+- **`automation.reliability.idempotency_check`** (VERIFIED, `local_free`) — Idempotency Deduplication Key Evaluators: Classify incoming event keys against a seen ledger to identify first-seen vs duplicate-replay dispatches.
+- **`automation.retry.backoff_plan`** (VERIFIED, `local_free`) — Deterministic Exponential Backoff Schedule Builder: Compute capped exponential backoff delays with deterministic decorrelated jitter offsets per attempt.
+- **`automation.routing.event_filter`** (VERIFIED, `local_free`) — Rule-Based Event Payload Router: Route structured event payloads to matching workflow targets using exact field and threshold predicates.
+- **`automation.schedule.cron_next`** (VERIFIED, `local_free`) — Cron Expression Next-Run Evaluator: Validate a 5-field cron expression and compute the next N UTC execution timestamps starting from an ISO instant.
+- **`automation.state.diff_checkpoints`** (VERIFIED, `local_free`) — Workflow Checkpoint Delta Analyzer: Compare two workflow step-status checkpoint maps to identify newly completed, failed, or pending steps.
+- **`automation.throttle.token_bucket`** (VERIFIED, `local_free`) — Token-Bucket API Rate-Limiter Simulator: Simulate token-bucket admission control over timestamped request arrivals to predict throttling.
+- **`automation.trigger.glob_match`** (VERIFIED, `local_free`) — File-Watch Include/Exclude Path Filter: Evaluate candidate file paths against include and exclude glob rules for file-triggered workflows.
+- **`automation.triggers.cron_next_runs`** (VERIFIED, `local_free`) — 5-Field Cron Expression Next-Run Calculator: Parse a standard 5-field cron expression and compute the next N scheduled ISO timestamps from a start time.
+- **`automation.triggers.file_glob_match`** (VERIFIED, `local_free`) — File-Watcher Include/Exclude Glob Filter: Filter relative file paths using include and exclude fnmatch glob patterns for event-driven automation.
+- **`automation.triggers.webhook_hmac_verify`** (VERIFIED, `local_free`) — Webhook HMAC-SHA256 Signer & Verifier: Compute or constant-time verify an HMAC-SHA256 webhook signature over a raw payload.
+- **`automation.webhook.hmac_verify`** (VERIFIED, `local_free`) — Webhook HMAC-SHA256 Signer & Verifier: Compute and constant-time verify an HMAC-SHA256 webhook signature over a raw payload body.
+- **`automation.workflow.dag_toposort`** (VERIFIED, `local_free`) — Workflow DAG Topological Wave Planner: Validate workflow task dependencies for cycles and group tasks into parallel execution waves.
+- **`automation.workflow.fsm_validate`** (VERIFIED, `local_free`) — Finite State Machine Transition Auditor: Verify workflow finite state machine reachability, terminal states, and trace transitions.
+- **`automation.workflow.idempotency_digest`** (VERIFIED, `local_free`) — Canonical Idempotency Key Generator: Generate a deterministic SHA-256 idempotency key from an action name and canonicalized JSON payload.
+- **`automation.workflow.retry_schedule`** (VERIFIED, `local_free`) — Exponential Backoff Retry Schedule Calculator: Compute bounded exponential backoff retry delays in seconds with optional deterministic jitter.
+- **`automation.workflow.sla_deadline_check`** (VERIFIED, `local_free`) — Workflow Step SLA & Breach Analyzer: Compare observed step latencies against SLA thresholds and flag breached steps and remaining margin.

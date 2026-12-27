@@ -1,0 +1,88 @@
+tool_id: devops.ops.capacity_pod_sizing
+name: Kubernetes Replica & Node Bin-Packing Calculator
+version: 1.0.0
+category: devops
+subcategory: capacity_cost
+description: Compute required pod replicas for target RPS and minimum cluster nodes
+  given per-node CPU/memory budgets.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Kubernetes capacity planning
+implementation_path: capabilities.devops.tools_ext:capacity_pod_sizing
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - target_rps
+  - rps_per_pod
+  - pod_cpu_cores
+  - pod_mem_gb
+  - node_cpu_cores
+  - node_mem_gb
+  properties:
+    target_rps:
+      type: number
+      exclusiveMinimum: 0
+    rps_per_pod:
+      type: number
+      exclusiveMinimum: 0
+    pod_cpu_cores:
+      type: number
+      exclusiveMinimum: 0
+    pod_mem_gb:
+      type: number
+      exclusiveMinimum: 0
+    node_cpu_cores:
+      type: number
+      exclusiveMinimum: 0
+    node_mem_gb:
+      type: number
+      exclusiveMinimum: 0
+output_schema:
+  type: object
+  required:
+  - replicas_needed
+  - min_nodes_needed
+  - total_cpu_cores
+  - total_mem_gb
+  properties:
+    replicas_needed:
+      type: integer
+    min_nodes_needed:
+      type: integer
+    total_cpu_cores:
+      type: number
+    total_mem_gb:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 2a64f68faef54a019c94a06466f65c019c4bc9bdf43afa542ac41ad7df17b8f2

@@ -1,0 +1,71 @@
+tool_id: multimedia.audio.wav_analyze
+name: PCM WAV Loudness & Metadata Analyzer
+version: 1.0.0
+category: multimedia
+subcategory: audio_dsp
+description: Inspect a local 16-bit PCM .wav file and compute channels, sample rate,
+  duration, peak dBFS, and RMS dBFS.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- ITU/EBU digital dBFS metering
+implementation_path: capabilities.multimedia.tools:wav_analyze
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - wav_path
+  properties:
+    wav_path:
+      type: string
+      minLength: 1
+output_schema:
+  type: object
+  required:
+  - channels
+  - sample_rate
+  - duration_seconds
+  - peak_dbfs
+  - rms_dbfs
+  properties:
+    channels:
+      type: integer
+    sample_rate:
+      type: integer
+    duration_seconds:
+      type: number
+    peak_dbfs:
+      type: number
+    rms_dbfs:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- filesystem:read
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: safe_read_only
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 642d014a22fea67ea8fde23bd227a40f7837970db41a71c9f907396478452396

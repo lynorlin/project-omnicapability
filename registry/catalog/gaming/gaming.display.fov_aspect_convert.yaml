@@ -1,0 +1,71 @@
+tool_id: gaming.display.fov_aspect_convert
+name: Horizontal <-> Vertical Game FOV Converter
+version: 1.0.0
+category: gaming
+subcategory: performance_telemetry
+description: Convert Horizontal Field of View (HFOV) to Vertical FOV (VFOV) and 21:9
+  ultrawide equivalent using exact trigonometry.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Hor+ FOV aspect ratio projection math
+implementation_path: capabilities.gaming.tools_ext:fov_aspect_convert
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - hfov_deg
+  - aspect_w
+  - aspect_h
+  properties:
+    hfov_deg:
+      type: number
+      exclusiveMinimum: 10
+      maximum: 170
+    aspect_w:
+      type: number
+      exclusiveMinimum: 0
+    aspect_h:
+      type: number
+      exclusiveMinimum: 0
+output_schema:
+  type: object
+  required:
+  - vfov_deg
+  - ultrawide_21_9_hfov_deg
+  properties:
+    vfov_deg:
+      type: number
+    ultrawide_21_9_hfov_deg:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: f1cae36242c93b7099c3c9fa87962184047891c4c50e7096692c7a1a10744aec

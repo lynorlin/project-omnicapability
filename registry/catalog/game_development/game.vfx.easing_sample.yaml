@@ -1,0 +1,70 @@
+tool_id: game.vfx.easing_sample
+name: Animation Easing Curve Sampler
+version: 1.0.0
+category: game_development
+subcategory: vfx_animation
+description: Sample standard game animation easing curves (linear, ease_out_cubic,
+  ease_in_out_quad, ease_out_back) across N frames.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Robert Penner Easing Equations
+implementation_path: capabilities.game_development.tools:easing_sample
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - curve
+  - frames
+  properties:
+    curve:
+      type: string
+      enum:
+      - linear
+      - ease_out_cubic
+      - ease_in_out_quad
+      - ease_out_back
+    frames:
+      type: integer
+      minimum: 2
+      maximum: 240
+output_schema:
+  type: object
+  required:
+  - samples
+  properties:
+    samples:
+      type: array
+      items:
+        type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: b098e282defc638fe05635a0902476a7efb1b3e5249ffbf27b54e2cfe22922a2

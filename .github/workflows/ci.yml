@@ -1,0 +1,44 @@
+name: Project Omnicapability CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  python-tests:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install package and optional test libs
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+          pip install numpy scipy sympy pillow opencv-python networkx python-pptx xlsxwriter lxml matplotlib fonttools soundfile
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - name: Run full unittest suite
+        run: python -m unittest discover -s tests -v
+      - name: Run registry integrity verification
+        run: omni tools verify
+      - name: Run diagnostics
+        run: omni doctor
+
+  rust-native-crate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and test omni_native_hash
+        run: |
+          cargo build --release --manifest-path crates/omni_native_hash/Cargo.toml
+          echo -n "abc" | ./crates/omni_native_hash/target/release/omni_native_hash

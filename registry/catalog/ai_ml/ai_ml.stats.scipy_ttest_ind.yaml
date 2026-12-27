@@ -1,0 +1,75 @@
+tool_id: ai_ml.stats.scipy_ttest_ind
+name: SciPy Welch Two-Sample t-Test
+version: 1.0.0
+category: ai_ml
+subcategory: ai_research
+description: Test statistical significance between two model evaluation score samples
+  using Welch's unequal-variance t-test.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Welch 1947 t-test
+- SciPy stats.ttest_ind
+implementation_path: capabilities.ai_ml.tools_torch:scipy_ttest_ind
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - sample_a
+  - sample_b
+  properties:
+    sample_a:
+      type: array
+      items:
+        type: number
+      minItems: 2
+    sample_b:
+      type: array
+      items:
+        type: number
+      minItems: 2
+output_schema:
+  type: object
+  required:
+  - t_statistic
+  - p_value
+  - significant_95
+  properties:
+    t_statistic:
+      type: number
+    p_value:
+      type: number
+    significant_95:
+      type: boolean
+dependencies:
+- scipy
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 4cbff8ee77a5df87fe3a0446c682b7f256950e6718733bf6b7eca4a636b04a40

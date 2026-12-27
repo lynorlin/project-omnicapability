@@ -1,0 +1,82 @@
+tool_id: math.probability.binomial_normal
+name: Binomial & Normal Distribution Evaluator
+version: 1.0.0
+category: mathematics
+subcategory: numerical_geometry
+description: Compute exact Binomial PMF/CDF (for k successes in n trials) and Normal
+  PDF/CDF via math.erf.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Exact discrete Binomial & Gaussian CDF
+implementation_path: capabilities.mathematics.tools_ext:binomial_normal
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - distribution
+  properties:
+    distribution:
+      type: string
+      enum:
+      - binomial
+      - normal
+    n:
+      type: integer
+      minimum: 1
+      maximum: 500
+    p:
+      type: number
+      minimum: 0
+      maximum: 1
+    k:
+      type: integer
+      minimum: 0
+    x:
+      type: number
+    mean:
+      type: number
+    std:
+      type: number
+      exclusiveMinimum: 0
+output_schema:
+  type: object
+  required:
+  - density_or_pmf
+  - cdf
+  properties:
+    density_or_pmf:
+      type: number
+    cdf:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 09664d1c690ce4358819233f7309bd44605150b288445123d122fcca3e7aafb0

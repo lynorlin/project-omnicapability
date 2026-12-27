@@ -1,0 +1,67 @@
+tool_id: software.code.duplicate_blocks
+name: Duplicate Code Block Detector
+version: 1.0.0
+category: software
+subcategory: code_intelligence
+description: Detect repeated normalized line blocks across source files using sliding-window
+  SHA-256 hashing.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Rolling window block hashing
+implementation_path: capabilities.software.tools:duplicate_blocks
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - files
+  properties:
+    files:
+      type: object
+      additionalProperties:
+        type: string
+    window_lines:
+      type: integer
+      minimum: 2
+      maximum: 30
+output_schema:
+  type: object
+  required:
+  - duplicates
+  - duplicate_count
+  properties:
+    duplicates:
+      type: array
+    duplicate_count:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: b153249c834c3fd8dffbcceb4c3c4b0b46a745b7af03ab1f5468ee1ec8bde726

@@ -1,0 +1,81 @@
+tool_id: math.numerical.ode_rk4_linear
+name: Runge-Kutta 4th-Order Linear ODE Solver
+version: 1.0.0
+category: mathematics
+subcategory: numerical_geometry
+description: Solve first-order linear ODE dy/dt = a*y + b*t + c from t0 to t1 using
+  classical 4th-order Runge-Kutta (RK4).
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Classical RK4 numerical integration
+implementation_path: capabilities.mathematics.tools_ext:ode_rk4_linear
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - a
+  - b
+  - c
+  - y0
+  - t0
+  - t1
+  - steps
+  properties:
+    a:
+      type: number
+    b:
+      type: number
+    c:
+      type: number
+    y0:
+      type: number
+    t0:
+      type: number
+    t1:
+      type: number
+    steps:
+      type: integer
+      minimum: 1
+      maximum: 5000
+output_schema:
+  type: object
+  required:
+  - y_final
+  - samples
+  properties:
+    y_final:
+      type: number
+    samples:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: b68486f7f2f2f3e0ef404bf0d4fb1c059236e725b19f06619f8812c4fdfe670d

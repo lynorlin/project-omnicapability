@@ -1,0 +1,84 @@
+tool_id: business.finance.black_scholes_option
+name: Black-Scholes European Option Pricer & Delta
+version: 1.0.0
+category: business
+subcategory: financial_math
+description: Compute exact Black-Scholes European Call and Put option prices and Delta
+  Greeks using SciPy normal CDF.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Black & Scholes (1973) Option Pricing Model
+implementation_path: capabilities.business.tools_phase3:black_scholes_option
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - spot
+  - strike
+  - time_years
+  - rate
+  - volatility
+  properties:
+    spot:
+      type: number
+      minimum: 0.01
+    strike:
+      type: number
+      minimum: 0.01
+    time_years:
+      type: number
+      minimum: 0.001
+    rate:
+      type: number
+      minimum: -0.1
+      maximum: 0.5
+    volatility:
+      type: number
+      minimum: 0.001
+      maximum: 5.0
+output_schema:
+  type: object
+  required:
+  - call_price
+  - put_price
+  - call_delta
+  properties:
+    call_price:
+      type: number
+    put_price:
+      type: number
+    call_delta:
+      type: number
+dependencies:
+- scipy
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 02a036b91979ce46a8ca95981b4cd3b0832396a2a177f65f7e531b1f0e958084

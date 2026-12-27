@@ -1,0 +1,65 @@
+tool_id: web.seo.meta_audit
+name: HTML Head SEO Metadata Auditor
+version: 1.0.0
+category: web_development
+subcategory: seo_performance
+description: Check title length, meta description presence/length, canonical link,
+  and viewport meta tag in HTML.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Web SEO technical checklist
+implementation_path: capabilities.web_development.tools:meta_audit
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - html
+  properties:
+    html:
+      type: string
+      minLength: 1
+output_schema:
+  type: object
+  required:
+  - title
+  - warnings
+  - score
+  properties:
+    title:
+      type: string
+    warnings:
+      type: array
+    score:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: b013871097f66808e0e44d78630f4cd0d857f93e8b0eb2b9285eafd355536964

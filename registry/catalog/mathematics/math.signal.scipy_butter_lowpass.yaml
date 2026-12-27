@@ -1,0 +1,78 @@
+tool_id: math.signal.scipy_butter_lowpass
+name: SciPy Zero-Phase Butterworth Low-Pass Filter
+version: 1.0.0
+category: mathematics
+subcategory: numerical_geometry
+description: Design and apply a zero-phase digital Butterworth low-pass filter (filtfilt)
+  to smooth high-frequency signal noise.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- SciPy signal.butter & filtfilt
+implementation_path: capabilities.mathematics.tools_scipy:scipy_butter_lowpass
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - samples
+  - sample_rate_hz
+  - cutoff_hz
+  properties:
+    samples:
+      type: array
+      items:
+        type: number
+      minItems: 16
+    sample_rate_hz:
+      type: number
+      exclusiveMinimum: 0
+    cutoff_hz:
+      type: number
+      exclusiveMinimum: 0
+    order:
+      type: integer
+      minimum: 1
+      maximum: 6
+output_schema:
+  type: object
+  required:
+  - filtered
+  - variance_reduction_pct
+  properties:
+    filtered:
+      type: array
+    variance_reduction_pct:
+      type: number
+dependencies:
+- scipy
+- numpy
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 1cdd0ad8a4a29e63c2d9c55aeba729a2f1c6554009ea2af6ee85325139726422

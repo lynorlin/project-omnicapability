@@ -1,0 +1,83 @@
+tool_id: productivity.finance.subscription_audit
+name: Recurring Subscription Cost Auditor
+version: 1.0.0
+category: productivity
+subcategory: personal_finance_home
+description: Normalize recurring subscriptions across weekly, monthly, and annual
+  billing cycles into annualized cost.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Personal cash-flow normalization
+implementation_path: capabilities.productivity.tools:subscription_audit
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - subscriptions
+  properties:
+    subscriptions:
+      type: array
+      items:
+        type: object
+        required:
+        - name
+        - amount
+        - cycle
+        properties:
+          name:
+            type: string
+          amount:
+            type: number
+            minimum: 0
+          cycle:
+            type: string
+            enum:
+            - weekly
+            - monthly
+            - quarterly
+            - yearly
+output_schema:
+  type: object
+  required:
+  - annual_total
+  - monthly_average
+  - items
+  properties:
+    annual_total:
+      type: number
+    monthly_average:
+      type: number
+    items:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 48975e4936992549d8523a0bdbd42412699534967ae78baee9cc3e93d1cab444

@@ -1,0 +1,74 @@
+tool_id: agents.reasoning.critique_parse
+name: Structured Review Critique Issue Extractor
+version: 1.0.0
+category: agents
+subcategory: agent_reasoning
+description: Parse severity-tagged critique items ([BLOCKER], [WARN], [INFO]) into
+  structured triage counts and pass/fail gates.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Automated Critique Gate Triage
+implementation_path: capabilities.agents.tools_ext2:critique_parse
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - review_text
+  properties:
+    review_text:
+      type: string
+      minLength: 1
+output_schema:
+  type: object
+  required:
+  - gate_passed
+  - blockers
+  - warnings
+  - infos
+  properties:
+    gate_passed:
+      type: boolean
+    blockers:
+      type: array
+      items:
+        type: string
+    warnings:
+      type: array
+      items:
+        type: string
+    infos:
+      type: array
+      items:
+        type: string
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: ce00121afd63a3238300b001c1e69ed13ca17fd3dd49a976142f9de800f43e43

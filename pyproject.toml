@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "omnicapability"
+version = "0.1.0"
+description = "Universal Open-Source Intelligence, Tooling and Execution Infrastructure"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+authors = [
+  { name = "Project Omnicapability Contributors" }
+]
+dependencies = [
+  "PyYAML>=6.0",
+  "pydantic>=2.0",
+  "click>=8.1",
+  "fastapi>=0.110",
+  "uvicorn>=0.27",
+]
+
+[project.optional-dependencies]
+scientific = ["numpy", "scipy", "sympy", "networkx", "torch", "matplotlib"]
+vision = ["pillow", "opencv-python", "fonttools"]
+documents = ["lxml", "python-pptx", "xlsxwriter"]
+multimedia = ["soundfile"]
+all = [
+  "numpy", "scipy", "sympy", "networkx", "torch", "matplotlib",
+  "pillow", "opencv-python", "fonttools", "lxml", "python-pptx", "xlsxwriter", "soundfile",
+]
+
+[project.scripts]
+omni = "apps.cli.main:cli"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = [
+  "apps*",
+  "core*",
+  "registry*",
+  "capabilities*",
+  "factory*",
+  "integrations*",
+  "models*",
+  "memory*",
+  "workflows*",
+  "security*",
+  "sandbox*",
+  "learning*",
+  "observability*",
+  "packages*",
+  "sdk*",
+]

@@ -1,0 +1,66 @@
+tool_id: multimedia.audio.wav_silence_detect
+name: WAV Silence Window Detector
+version: 1.0.0
+category: multimedia
+subcategory: audio_dsp
+description: Detect contiguous silence regions in a 16-bit PCM .wav file below an
+  RMS dBFS threshold.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Windowed RMS silence thresholding
+implementation_path: capabilities.multimedia.tools:wav_silence_detect
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - wav_path
+  properties:
+    wav_path:
+      type: string
+      minLength: 1
+    threshold_dbfs:
+      type: number
+      maximum: 0
+    window_ms:
+      type: integer
+      minimum: 20
+      maximum: 1000
+output_schema:
+  type: object
+  required:
+  - silent_intervals
+  properties:
+    silent_intervals:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- filesystem:read
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: safe_read_only
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 6963b3dfed85bc50088f49ce5b0da3ad1cfb7412dc76f172b00f5bba224525b9

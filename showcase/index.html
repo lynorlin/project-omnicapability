@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Omnicapability — Release Intelligence Studio</title>
+<style>
+  :root {
+    --bg: #FBFBFA;
+    --surface: #FFFFFF;
+    --muted-surface: #F7F6F3;
+    --ink: #111111;
+    --muted: #6E6D6A;
+    --border: #EAEAEA;
+    --accent: #1F4E5F;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'SF Pro Display', 'Helvetica Neue', system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 48px 28px 72px; }
+  header { border-bottom: 1px solid var(--border); padding-bottom: 28px; margin-bottom: 32px; }
+  .eyebrow {
+    font-family: 'Geist Mono', 'JetBrains Mono', Consolas, monospace;
+    font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); font-weight: 600;
+  }
+  h1 {
+    font-family: Georgia, 'Newsreader', 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; letter-spacing: -0.03em; margin: 10px 0 12px;
+  }
+  .subtitle { color: var(--muted); font-size: 1.05rem; max-width: 780px; margin: 0; }
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 32px;
+  }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 22px 24px;
+  }
+  .kpi-val {
+    font-family: Georgia, serif; font-size: 2rem; line-height: 1.15; letter-spacing: -0.02em; font-weight: 700;
+  }
+  .kpi-lbl { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .bento { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; margin-bottom: 28px; }
+  @media (max-width: 900px) { .bento { grid-template-columns: 1fr; } }
+  h2 {
+    font-family: Georgia, serif; font-size: 1.35rem; letter-spacing: -0.02em; margin: 0 0 14px;
+  }
+  img.artifact { width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; display: block; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .btn {
+    display: inline-block; padding: 9px 14px; border-radius: 6px; font-size: 13px; font-weight: 500;
+    text-decoration: none; border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+    transition: transform 0.12s ease, background 0.12s ease;
+  }
+  .btn:hover { background: var(--muted-surface); }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: #111111; color: #FFFFFF; border-color: #111111; }
+  .btn-primary:hover { background: #2D2D2A; }
+  .controls { display: flex; gap: 12px; margin-bottom: 14px; align-items: center; }
+  input[type="search"] {
+    flex: 1; padding: 9px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; background: var(--surface);
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+  th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .mono { font-family: 'Geist Mono', Consolas, monospace; font-size: 12.5px; }
+  .tag {
+    display: inline-block; padding: 2px 9px; border-radius: 9999px; font-size: 10.5px; font-weight: 600;
+    letter-spacing: 0.05em; text-transform: uppercase;
+  }
+  .tag-green { background: #EDF3EC; color: #346538; }
+  .tag-blue { background: #E1F3FE; color: #1F6C9F; }
+  .tag-yellow { background: #FBF3DB; color: #956400; }
+  footer { margin-top: 40px; border-top: 1px solid var(--border); padding-top: 20px; font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Generated Autonomously by Project Omnicapability DAG Workflow Engine</div>
+    <h1>Omnicapability Release Intelligence Studio</h1>
+    <p class="subtitle">
+      Every chart, workbook, slide deck, metric, and verification badge on this page was synthesized
+      end-to-end by Project Omnicapability's own orchestrator, discovery engine, security policy layer,
+      scheduler, Tool Factory, MCP server, and verified multi-department tools.
+    </p>
+    <div class="links">
+      <a class="btn btn-primary" href="SHOWCASE_DOSSIER.json">Inspect Complete Trace Dossier (JSON)</a>
+      <a class="btn" href="OMNICAPABILITY_TELEMETRY.xlsx">Download Department Workbook (.xlsx)</a>
+      <a class="btn" href="OMNICAPABILITY_EXECUTIVE_DECK.pptx">Download Executive Deck (.pptx)</a>
+      <a class="btn" href="OMNICAPABILITY_PRINT_BRIEF.html">Open Print-Ready Brief (A4 HTML)</a>
+      <a class="btn" href="bundles/core_manifest.json">Inspect Core Bundle Manifest</a>
+    </div>
+  </header>
+
+  <section class="kpi-grid" aria-label="Measured Telemetry Metrics">
+    <div class="card"><div class="kpi-val">439</div><div class="kpi-lbl">Verified Countable Tools (0 Errors)</div></div>
+    <div class="card"><div class="kpi-val">854</div><div class="kpi-lbl">Workspace Source &amp; Spec Files</div></div>
+    <div class="card"><div class="kpi-val">207</div><div class="kpi-lbl">SHA-256 Hash-Chained Audit Entries</div></div>
+    <div class="card"><div class="kpi-val">10 / 10</div><div class="kpi-lbl">Parallel Workflow DAG Steps Passed</div></div>
+  </section>
+
+  <section class="bento">
+    <div class="card">
+      <h2>Department Verified Capability Distribution</h2>
+      <img class="artifact" src="charts/department_distribution.png" alt="Top 10 Departments by Verified Capabilities">
+    </div>
+    <div class="card">
+      <h2>Repository Size Footprint by Extension</h2>
+      <img class="artifact" src="charts/extension_bytes.png" alt="Repository File Size Footprint by Extension">
+    </div>
+  </section>
+
+  <section class="bento">
+    <div class="card">
+      <h2>Generated OpenGraph Release Card &amp; Gallery</h2>
+      <img class="artifact" src="assets/omnicapability_hero_card.png" alt="Omnicapability Release Summary Hero Card">
+    </div>
+    <div class="card">
+      <h2>Verified Orchestration &amp; Cross-Check Proof</h2>
+      <p><span class="tag tag-green">AUDIT CHAIN VALID</span> <span class="tag tag-blue">GPU_WORKSTATION</span> <span class="tag tag-yellow">CPM: registry_audit -> artifact_build -> qa_cross_verify</span></p>
+      <table>
+        <tbody>
+          <tr><td>Orchestrator Beam Top Match</td><td class="mono">reasoning.schedule.critical_path_cpm</td></tr>
+          <tr><td>Subprocess Cross-Verify</td><td class="mono">agreed=True (1.0)</td></tr>
+          <tr><td>Core AST Functions / Sinks</td><td class="mono">9 funcs / 0 unsafe</td></tr>
+          <tr><td>Generated XLSX Sheets</td><td class="mono">Departments</td></tr>
+          <tr><td>Generated PPTX Slides</td><td class="mono">3 slides verified</td></tr>
+          <tr><td>MCP JSON-RPC 2.0 Call</td><td class="mono">ok=True</td></tr>
+          <tr><td>Tool Factory Stage D/E</td><td class="mono">passed=True (6 cases)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>All 20 Departments — Live Registry Breakdown</h2>
+    <div class="controls">
+      <input id="filter" type="search" placeholder="Filter departments by ID or name..." aria-label="Filter departments">
+    </div>
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Department</th><th class="num">Verified</th><th class="num">Phase 6 Target</th><th class="num">Coverage</th><th>Tier</th></tr>
+      </thead>
+      <tbody id="dept-rows">
+        <tr data-dept="software">
+          <td class="mono">software</td>
+          <td>Software Development</td>
+          <td class="num">24</td>
+          <td class="num">5,000</td>
+          <td class="num">0.48%</td>
+          <td><span class="tag tag-green">EXPANDED</span></td>
+        </tr>
+<tr data-dept="ai_ml">
+          <td class="mono">ai_ml</td>
+          <td>AI and Machine Learning Development</td>
+          <td class="num">23</td>
+          <td class="num">4,500</td>
+          <td class="num">0.511%</td>
+          <td><span class="tag tag-green">EXPANDED</span></td>
+        </tr>
+<tr data-dept="game_development">
+          <td class="mono">game_development</td>
+          <td>Game Development</td>
+          <td class="num">22</td>
+          <td class="num">4,000</td>
+          <td class="num">0.55%</td>
+          <td><span class="tag tag-green">EXPANDED</span></td>
+        </tr>
+<tr data-dept="web_development">
+          <td class="mono">web_development</td>
+          <td>Website Development</td>
+          <td class="num">22</td>
+          <td class="num">3,500</td>
+          <td class="num">0.629%</td>
+          <td><span class="tag tag-green">EXPANDED</span></td>
+        </tr>
+<tr data-dept="productivity">
+          <td class="mono">productivity</td>
+          <td>Everyday Productivity</td>
+          <td class="num">22</td>
+          <td class="num">3,500</td>
+          <td class="num">0.629%</td>
+          <td><span class="tag tag-green">EXPANDED</span></td>
+        </tr>
+<tr data-dept="agents">
+          <td class="mono">agents</td>
+          <td>AI Agent Development</td>
+          <td class="num">22</td>
+          <td class="num">3,000</td>
+          <td class="num">0.733%</td>
+          <td><span class="tag tag-green">EXPANDED</span></td>
+        </tr>
+<tr data-dept="automation">
+          <td class="mono">automation</td>
+          <td>Automation and Workflows</td>
+          <td class="num">22</td>
+          <td class="num">3,000</td>
+          <td class="num">0.733%</td>
+          <td><span class="tag tag-green">EXPANDED</span></td>
+        </tr>
+<tr data-dept="data_science">
+          <td class="mono">data_science</td>
+          <td>Data Science and Analytics</td>
+          <td class="num">22</td>
+          <td class="num">2,500</td>
+          <td class="num">0.88%</td>
+          <td><span class="tag tag-green">EXPANDED</span></td>
+        </tr>
+<tr data-dept="research">
+          <td class="mono">research</td>
+          <td>Research and Education</td>
+          <td class="num">22</td>
+          <td class="num">2,500</td>
+          <td class="num">0.88%</td>
+          <td><span class="tag tag-green">EXPANDED</span></td>
+        </tr>
+<tr data-dept="design">
+          <td class="mono">design</td>
+          <td>Graphics and UI/UX</td>
+          <td class="num">22</td>
+          <td class="num">2,500</td>
+          <td class="num">0.88%</td>
+          <td><span class="tag tag-green">EXPANDED</span></td>
+        </tr>
+<tr data-dept="cybersecurity">
+          <td class="mono">cybersecurity</td>
+          <td>Cybersecurity and Diagnostics</td>
+          <td class="num">21</td>
+          <td class="num">2,000</td>
+          <td class="num">1.05%</td>
+          <td><span class="tag tag-green">EXPANDED</span></td>
+        </tr>
+<tr data-dept="devops">
+          <td class="mono">devops</td>
+          <td>Cloud and DevOps</td>
+          <td class="num">21</td>
+          <td class="num">2,000</td>
+          <td class="num">1.05%</td>
+          <td><span class="tag tag-green">EXPANDED</span></td>
+        </tr>
+<tr data-dept="business">
+          <td class="mono">business</td>
+          <td>Business and Finance</td>
+          <td class="num">21</td>
+          <td class="num">2,000</td>
+          <td class="num">1.05%</td>
+          <td><span class="tag tag-green">EXPANDED</span></td>
+        </tr>
+<tr data-dept="gaming">
+          <td class="mono">gaming</td>
+          <td>Gaming Utilities</td>
+          <td class="num">22</td>
+          <td class="num">2,000</td>
+          <td class="num">1.1%</td>
+          <td><span class="tag tag-green">EXPANDED</span></td>
+        </tr>
+<tr data-dept="multimedia">
+          <td class="mono">multimedia</td>
+          <td>Video and Audio</td>
+          <td class="num">22</td>
+          <td class="num">2,000</td>
+          <td class="num">1.1%</td>
+          <td><span class="tag tag-green">EXPANDED</span></td>
+        </tr>
+<tr data-dept="computer">
+          <td class="mono">computer</td>
+          <td>Computer and Operating Systems</td>
+          <td class="num">21</td>
+          <td class="num">1,500</td>
+          <td class="num">1.4%</td>
+          <td><span class="tag tag-green">EXPANDED</span></td>
+        </tr>
+<tr data-dept="documents">
+          <td class="mono">documents</td>
+          <td>Documents and Files</td>
+          <td class="num">22</td>
+          <td class="num">1,500</td>
+          <td class="num">1.467%</td>
+          <td><span class="tag tag-green">EXPANDED</span></td>
+        </tr>
+<tr data-dept="mathematics">
+          <td class="mono">mathematics</td>
+          <td>Mathematics and Engineering</td>
+          <td class="num">22</td>
+          <td class="num">1,500</td>
+          <td class="num">1.467%</td>
+          <td><span class="tag tag-green">EXPANDED</span></td>
+        </tr>
+<tr data-dept="communication">
+          <td class="mono">communication</td>
+          <td>Communication and Accessibility</td>
+          <td class="num">22</td>
+          <td class="num">1,000</td>
+          <td class="num">2.2%</td>
+          <td><span class="tag tag-green">EXPANDED</span></td>
+        </tr>
+<tr data-dept="reasoning">
+          <td class="mono">reasoning</td>
+          <td>Reasoning and Optimization</td>
+          <td class="num">22</td>
+          <td class="num">500</td>
+          <td class="num">4.4%</td>
+          <td><span class="tag tag-green">EXPANDED</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    Project Omnicapability — Apache-2.0 Open-Source Infrastructure. Built locally without proprietary lock-in.
+  </footer>
+</div>
+<script>
+  const input = document.getElementById('filter');
+  const rows = Array.from(document.querySelectorAll('#dept-rows tr'));
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    rows.forEach(r => {
+      r.style.display = r.textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+  });
+</script>
+</body>
+</html>

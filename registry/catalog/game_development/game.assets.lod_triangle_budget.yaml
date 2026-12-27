@@ -1,0 +1,67 @@
+tool_id: game.assets.lod_triangle_budget
+name: 3D Mesh LOD0-LOD3 Triangle Reduction Planner
+version: 1.0.0
+category: game_development
+subcategory: assets_3d
+description: Compute geometric LOD triangle decimation targets and camera switch thresholds
+  for real-time 3D engines.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Real-Time Engine Geometric LOD Chains
+implementation_path: capabilities.game_development.tools_phase3:lod_triangle_budget
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - base_triangles
+  - levels
+  properties:
+    base_triangles:
+      type: integer
+      minimum: 100
+    levels:
+      type: integer
+      minimum: 2
+      maximum: 6
+output_schema:
+  type: object
+  required:
+  - lods
+  - total_lod_triangles
+  properties:
+    lods:
+      type: array
+    total_lod_triangles:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: be3956bc7ffd06ab7944fb799d203cac72b7db1166d55e700ca13f45d554f683

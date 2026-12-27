@@ -1,0 +1,74 @@
+tool_id: multimedia.audio.clipping_detect
+name: Digital Audio Clipping & DC Offset Inspector
+version: 1.0.0
+category: multimedia
+subcategory: audio_dsp
+description: Scan a WAV file for full-scale digital clipping peaks (|sample| >= threshold)
+  and DC offset bias.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- ITU-R BS.1770 Digital Audio QC
+implementation_path: capabilities.multimedia.tools_ext2:clipping_detect
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - wav_path
+  properties:
+    wav_path:
+      type: string
+      minLength: 1
+    clip_threshold:
+      type: number
+      minimum: 0.5
+      maximum: 1.0
+output_schema:
+  type: object
+  required:
+  - clipped_samples
+  - dc_offset
+  - peak_dbfs
+  - clean
+  properties:
+    clipped_samples:
+      type: integer
+    dc_offset:
+      type: number
+    peak_dbfs:
+      type: number
+    clean:
+      type: boolean
+dependencies:
+- numpy
+- soundfile
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- filesystem:read
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: safe_read_only
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 1f18b11fabb5638e12ebf61c79537994d1c6f376860f247266c5187ef78ebc75

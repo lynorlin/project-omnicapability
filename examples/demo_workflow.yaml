@@ -1,0 +1,23 @@
+workflow_id: code_and_security_audit
+name: Source Code & Security Static Audit Pipeline
+description: Analyze Python code AST symbols, cyclomatic complexity, and static secrets in parallel.
+steps:
+  - id: symbols
+    tool_id: software.code.ast_symbols
+    inputs:
+      source: $inputs.source
+  - id: complexity
+    tool_id: software.code.cyclomatic_complexity
+    inputs:
+      source: $inputs.source
+  - id: secrets
+    tool_id: cybersecurity.secrets.scan_text
+    inputs:
+      text: $inputs.source
+  - id: sbom
+    tool_id: cybersecurity.supplychain.sbom_cyclonedx
+    depends_on: [symbols, complexity, secrets]
+    when: "$steps.secrets.output.finding_count == 0"
+    inputs:
+      project_name: $inputs.project_name
+      dependencies: $inputs.dependencies

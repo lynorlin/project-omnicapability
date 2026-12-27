@@ -1,0 +1,69 @@
+tool_id: multimedia.video.bitrate_budget
+name: Video Bitrate & File-Size Planner
+version: 1.0.0
+category: multimedia
+subcategory: video_planning
+description: Compute video bitrate kbps from target file size MB, duration seconds,
+  and audio bitrate kbps.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Multimedia encoding bitrate budgeting
+implementation_path: capabilities.multimedia.tools:bitrate_budget
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - target_size_mb
+  - duration_seconds
+  properties:
+    target_size_mb:
+      type: number
+      exclusiveMinimum: 0
+    duration_seconds:
+      type: number
+      exclusiveMinimum: 0
+    audio_kbps:
+      type: number
+      minimum: 0
+output_schema:
+  type: object
+  required:
+  - video_kbps
+  - total_kbps
+  properties:
+    video_kbps:
+      type: number
+    total_kbps:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: c11c67b483ab0091f5a9215e92125cae4c063efc15886f55d951f78df6930c60

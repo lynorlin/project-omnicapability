@@ -1,0 +1,81 @@
+tool_id: web.security.cors_preflight_eval
+name: CORS Preflight Origin & Credentials Simulator
+version: 1.0.0
+category: web_development
+subcategory: api_security
+description: Evaluate whether a CORS policy permits an incoming Origin + HTTP method
+  safely without wildcard+credentials bugs.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Fetch Standard CORS Preflight Rules
+implementation_path: capabilities.web_development.tools_phase3:cors_preflight_eval
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - request_origin
+  - request_method
+  - allowed_origins
+  - allowed_methods
+  properties:
+    request_origin:
+      type: string
+      minLength: 1
+    request_method:
+      type: string
+      minLength: 3
+    allowed_origins:
+      type: array
+      items:
+        type: string
+    allowed_methods:
+      type: array
+      items:
+        type: string
+    allow_credentials:
+      type: boolean
+output_schema:
+  type: object
+  required:
+  - allowed
+  - spec_violation
+  - reason
+  properties:
+    allowed:
+      type: boolean
+    spec_violation:
+      type: boolean
+    reason:
+      type: string
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: e46b1dca3dad6bc470d0448a2ee6511930670fe388f9eba54f20e6447be8081f

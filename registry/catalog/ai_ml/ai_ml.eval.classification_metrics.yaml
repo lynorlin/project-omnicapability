@@ -1,0 +1,69 @@
+tool_id: ai_ml.eval.classification_metrics
+name: Multi-Class Classification Metrics
+version: 1.0.0
+category: ai_ml
+subcategory: evaluation
+description: Compute accuracy, macro precision, macro recall, macro F1, and per-class
+  support from ground-truth and predicted labels.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Standard multiclass evaluation
+implementation_path: capabilities.ai_ml.tools:classification_metrics
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - y_true
+  - y_pred
+  properties:
+    y_true:
+      type: array
+      minItems: 1
+    y_pred:
+      type: array
+      minItems: 1
+output_schema:
+  type: object
+  required:
+  - accuracy
+  - macro_f1
+  - per_class
+  properties:
+    accuracy:
+      type: number
+    macro_f1:
+      type: number
+    per_class:
+      type: object
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 7f1ea40d88b0766fa4d5873c752da6257a6f5ef5740eb7ee54c019b05324cfaf

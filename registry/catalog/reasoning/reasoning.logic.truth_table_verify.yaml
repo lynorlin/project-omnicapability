@@ -1,0 +1,76 @@
+tool_id: reasoning.logic.truth_table_verify
+name: Propositional Formula Tautology & Satisfiability Checker
+version: 1.0.0
+category: reasoning
+subcategory: constraints_sat
+description: Exhaustively evaluate a propositional expression over boolean variables
+  via SymPy logic to classify tautology/contradiction/contingent.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Propositional Boolean Truth Table Verification
+implementation_path: capabilities.reasoning.tools_phase3:truth_table_verify
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - variables
+  - formula
+  properties:
+    variables:
+      type: array
+      minItems: 1
+      maxItems: 6
+      items:
+        type: string
+    formula:
+      type: string
+      minLength: 1
+output_schema:
+  type: object
+  required:
+  - classification
+  - true_rows
+  - total_rows
+  - satisfiable
+  properties:
+    classification:
+      type: string
+    true_rows:
+      type: integer
+    total_rows:
+      type: integer
+    satisfiable:
+      type: boolean
+dependencies:
+- sympy
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 17037a5bdcf790d46c0f8fd54cca80166cb472715a6df2fdfe9c6dbcebb75115

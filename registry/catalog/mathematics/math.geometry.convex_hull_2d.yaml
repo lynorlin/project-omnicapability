@@ -1,0 +1,68 @@
+tool_id: math.geometry.convex_hull_2d
+name: 2D Convex Hull (Andrew's Monotone Chain)
+version: 1.0.0
+category: mathematics
+subcategory: numerical_geometry
+description: Compute the counter-clockwise 2D convex hull vertices and enclosed area
+  for a set of 2D points.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Andrew 1979 Monotone Chain Convex Hull
+implementation_path: capabilities.mathematics.tools_ext:convex_hull_2d
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - points
+  properties:
+    points:
+      type: array
+      minItems: 3
+      items:
+        type: array
+        items:
+          type: number
+        minItems: 2
+        maxItems: 2
+output_schema:
+  type: object
+  required:
+  - hull_vertices
+  - hull_area
+  properties:
+    hull_vertices:
+      type: array
+    hull_area:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 4cbd87c3f3fe914754c7b30408231b096d5d00008b53ee5a9ead26d0e0ec6b18

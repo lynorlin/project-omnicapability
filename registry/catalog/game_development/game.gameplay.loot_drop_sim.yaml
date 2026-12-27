@@ -1,0 +1,70 @@
+tool_id: game.gameplay.loot_drop_sim
+name: Loot Table Drop & Pity Simulator
+version: 1.0.0
+category: game_development
+subcategory: gameplay_systems
+description: Simulate weighted loot table rolls over N trials to validate empirical
+  drop rates and rarity balance.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Weighted Monte Carlo sampling
+implementation_path: capabilities.game_development.tools:loot_drop_sim
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - weights
+  properties:
+    weights:
+      type: object
+      additionalProperties:
+        type: number
+        exclusiveMinimum: 0
+    trials:
+      type: integer
+      minimum: 10
+      maximum: 50000
+    seed:
+      type: integer
+output_schema:
+  type: object
+  required:
+  - counts
+  - empirical_rates
+  properties:
+    counts:
+      type: object
+    empirical_rates:
+      type: object
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: bf3f6d122d80eb9f5705b889c705a42225896cee309259bb2d4f236f485bbce5

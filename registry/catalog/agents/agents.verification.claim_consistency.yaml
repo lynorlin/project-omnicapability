@@ -1,0 +1,63 @@
+tool_id: agents.verification.claim_consistency
+name: Multi-Agent Output Consistency Checker
+version: 1.0.0
+category: agents
+subcategory: agent_collaboration
+description: Detect conflicting key-value assertions produced across independent agent
+  reviews.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Cross-agent assertion conflict detection
+implementation_path: capabilities.agents.tools_ext:claim_consistency
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - agent_outputs
+  properties:
+    agent_outputs:
+      type: object
+      additionalProperties:
+        type: object
+output_schema:
+  type: object
+  required:
+  - consistent
+  - conflicts
+  properties:
+    consistent:
+      type: boolean
+    conflicts:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: d468cdbad4dcbb68e1806f440358706a2ad7cafd1c8ecd7d1400ac0aaa5273aa

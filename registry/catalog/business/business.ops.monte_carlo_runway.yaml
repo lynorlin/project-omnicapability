@@ -1,0 +1,86 @@
+tool_id: business.ops.monte_carlo_runway
+name: Monte Carlo Cash Runway & Survival Quantile Simulator
+version: 1.0.0
+category: business
+subcategory: planning_ops
+description: Simulate stochastic monthly cashflow trajectories over N trials to report
+  P10, P50, P90 ending cash and survival rate.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Stochastic Treasury Runway Stress Testing
+implementation_path: capabilities.business.tools_phase3:monte_carlo_runway
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - starting_cash
+  - mean_monthly_net
+  - std_monthly_net
+  - months
+  properties:
+    starting_cash:
+      type: number
+      minimum: 0
+    mean_monthly_net:
+      type: number
+    std_monthly_net:
+      type: number
+      minimum: 0
+    months:
+      type: integer
+      minimum: 1
+      maximum: 60
+    trials:
+      type: integer
+      minimum: 20
+      maximum: 2000
+    seed:
+      type: integer
+output_schema:
+  type: object
+  required:
+  - survival_rate_pct
+  - p10_ending_cash
+  - p50_ending_cash
+  - p90_ending_cash
+  properties:
+    survival_rate_pct:
+      type: number
+    p10_ending_cash:
+      type: number
+    p50_ending_cash:
+      type: number
+    p90_ending_cash:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: a49189ff7285fe02148e496502805187f4ec956d4bf0f0f3d398c5ff338cc504

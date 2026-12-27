@@ -1,0 +1,62 @@
+tool_id: documents.files.find_duplicates
+name: Exact Content Duplicate File Finder
+version: 1.0.0
+category: documents
+subcategory: archives_hashing
+description: Scan a directory and group byte-identical duplicate files using file-size
+  pre-bucketing and SHA-256 verification.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Two-phase size+SHA256 deduplication
+implementation_path: capabilities.documents.tools:find_duplicates
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - directory
+  properties:
+    directory:
+      type: string
+      minLength: 1
+output_schema:
+  type: object
+  required:
+  - duplicate_groups
+  - reclaimable_bytes
+  properties:
+    duplicate_groups:
+      type: array
+    reclaimable_bytes:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- filesystem:read
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: safe_read_only
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 79706abeb1299d9b13c48ddaca8fcb5b96e062527d43a347f3727c578132b881

@@ -1,0 +1,77 @@
+tool_id: game.roblox.datastore_budget
+name: Roblox DataStore Request & Key-Size Budgeter
+version: 1.0.0
+category: game_development
+subcategory: roblox_tools
+description: Compute Roblox DataStoreService per-minute request budgets (60 + 10*players)
+  vs autosave demand and 4MB key utilization.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Roblox DataStore Service Limits
+implementation_path: capabilities.game_development.tools_ext:roblox_datastore_budget
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - players_per_server
+  - autosave_interval_sec
+  - avg_payload_kb
+  properties:
+    players_per_server:
+      type: integer
+      minimum: 1
+      maximum: 700
+    autosave_interval_sec:
+      type: number
+      exclusiveMinimum: 0
+    avg_payload_kb:
+      type: number
+      minimum: 0
+output_schema:
+  type: object
+  required:
+  - budget_rpm
+  - estimated_rpm
+  - within_budget
+  - key_limit_utilization_pct
+  properties:
+    budget_rpm:
+      type: integer
+    estimated_rpm:
+      type: number
+    within_budget:
+      type: boolean
+    key_limit_utilization_pct:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: fbee701184b71f860f8697d9ab522c8ce1b596d4c5cf147eb30892534fb42d5f

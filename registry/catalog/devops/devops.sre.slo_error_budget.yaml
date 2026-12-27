@@ -1,0 +1,70 @@
+tool_id: devops.sre.slo_error_budget
+name: SRE SLO Error Budget Calculator
+version: 1.0.0
+category: devops
+subcategory: cicd_observability
+description: Compute allowable downtime seconds/minutes and error budget over a rolling
+  window from an availability SLO percentage.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Google SRE Workbook Error Budgets
+implementation_path: capabilities.devops.tools:slo_error_budget
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - slo_percent
+  properties:
+    slo_percent:
+      type: number
+      exclusiveMinimum: 0
+      maximum: 99.9999
+    window_days:
+      type: integer
+      minimum: 1
+      maximum: 365
+output_schema:
+  type: object
+  required:
+  - error_budget_fraction
+  - allowed_downtime_minutes
+  - allowed_downtime_seconds
+  properties:
+    error_budget_fraction:
+      type: number
+    allowed_downtime_minutes:
+      type: number
+    allowed_downtime_seconds:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 3d062dbe0076896a0659b890a3bde79c8bbf954b88feeff86793df6b3c7a97b3

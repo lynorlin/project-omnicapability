@@ -1,0 +1,49 @@
+# Architectural Decision Records (`DECISIONS.md`)
+
+## ADR-001 — Python 3.12 Core Runtime with Optional Rust Native Acceleration
+- **Status:** Accepted
+- **Context:** The project must run locally cross-platform without mandatory commercial SDKs or heavy pre-build toolchains.
+- **Decision:** Implement the core orchestration, registry, runtime, discovery, CLI, MCP server, and FastAPI workbench in Python 3.12 (`PyYAML`, `Pydantic`, `Click`, `FastAPI`, `Uvicorn`), while supporting compiled native binaries via `sandbox/runner.py` (with `crates/omni_native_hash` as our first Rust crate).
+- **Consequences:** Core installs and runs offline in seconds. Native Rust compilation requires an external system linker (`link.exe` on Windows / `ld` on Unix), documented in `KNOWN_LIMITATIONS.md`.
+
+## ADR-002 — SQLite + FTS5 Registry with Canonical Fingerprinting
+- **Status:** Accepted
+- **Context:** Managing 50,000+ tool specifications requires fast search, low memory overhead, and strict duplicate rejection without loading all definitions into an LLM context.
+- **Decision:** Back `CapabilityRegistry` with SQLite WAL + FTS5 BM25 (`tools_fts`), combined with `registry/fingerprint.py` structural + semantic shingle similarity checks.
+- **Consequences:** Sub-20ms dynamic discovery over 50,000 entries locally with zero external vector-DB daemon required.
+
+## ADR-003 — Strict Verification Counting Gate
+- **Status:** Accepted
+- **Context:** Section 2 & Section 4 forbid inflating tool counts with aliases, stubs, or unverified API connectors.
+- **Decision:** Only tools with `verification_status == "verified"` and `implementation_status in ("verified", "published")` increment `verified_countable`. OpenAPI-imported connectors and Tool Factory scaffolds remain `unverified` until verified by automated test suites.
+- **Consequences:** Registry metrics are 100% auditable and never overstate completion.
+
+## ADR-004 — Least-Privilege Capability Security Independent of LLM Decisions
+- **Status:** Accepted
+- **Context:** Prompt injection or model hallucination must never bypass filesystem, network, or process boundaries.
+- **Decision:** `PermissionPolicy.authorize_tool` and `resolve_confined_path` run deterministically in `ToolRuntime` prior to tool execution, paired with `build_scrubbed_env` and SHA-256 hash-chained `AuditLogger`.
+- **Consequences:** Security guarantees hold even under untrusted retrieved inputs.
+
+## ADR-005 — Editorial Utilitarian Workbench UI (Zero AI-Slop)
+- **Status:** Accepted
+- **Context:** The web workbench must serve real operational data cleanly without decorative templates or mock buttons.
+- **Decision:** Build a single-file responsive vanilla HTML/CSS/JS frontend served by FastAPI (`apps/dashboard/`) with warm bone `#FBFBFA` / `#FFFFFF` surfaces, `1px solid #EAEAEA` borders, serif/sans/mono typography, and direct bindings to `/api/stats`, `/api/tools`, `/api/run`, `/api/traces`, `/api/audit`, and `/api/doctor`.
+- **Consequences:** Zero Node/npm build requirement and 100% live backend-backed UI.
+
+## ADR-006 — Batched SQLite FTS5 Ingestion & Network-Gated OpenAPI Execution
+- **Status:** Accepted
+- **Context:** Row-by-row FTS5 updates scaled poorly at 50,000 entries (`460s`), and OpenAPI connectors needed a real HTTP executor without relaxing network security.
+- **Decision:** Batch `CapabilityRegistry.bulk_register` via `executemany`, and execute OpenAPI connectors through `integrations/openapi/executor.py` strictly gated by `PermissionPolicy.allow_network` with `tag_untrusted_content` provenance wrapping.
+- **Consequences:** 50k bulk ingest drops to `2.36s`, and external API payloads remain isolated as untrusted data.
+
+## ADR-007 — Deterministic Dense Vector Projection & Process-Isolated Execution Mode
+- **Status:** Accepted
+- **Context:** Hybrid tool discovery needed lightweight semantic vector retrieval without forcing heavy PyTorch/HuggingFace embedding model downloads, and untrusted or resource-bounded Python capabilities needed optional OS-level process isolation.
+- **Decision:** Add a 64-dimensional SQLite + NumPy `DenseVectorIndex` (`registry/discovery/vectors.py`) integrated into `DiscoveryEngine`, alongside `run_python_worker_subprocess` (`sandbox/runner.py`) with scrubbed environment variables (`SAFE_ENV_KEYS`) and process-level timeouts.
+- **Consequences:** Zero-network hybrid lexical + semantic search runs locally in milliseconds, and high-risk Python tools can execute in isolated worker subprocesses with deterministic cleanup.
+
+## ADR-008 — Phase 3 Intelligence Infrastructure, Bundle Management & Autonomous Showcase Synthesis
+- **Status:** Accepted
+- **Context:** Scaling toward 1,000–50,000 tools requires unified multi-step orchestration, model hardware-aware routing with structured output validation, modular bundle distribution, automated taxonomy gap/maintenance sweeps, and end-to-end self-hosting verification.
+- **Decision:** Integrate `TaskPlanner`, `WorkflowEngine`, and `ReviewCoordinator` inside `CognitiveOrchestrator`; add streaming/structured/fallback execution to `ModelGateway`; add `BundleManager` (`packages/manager.py`); add Stage A gap discovery and Stage G maintenance sweeps to `ToolFactory`; and validate the full 18-layer stack by building `showcase/` via `examples/create_release_showcase.py`.
+- **Consequences:** All architectural layers from Phases 0–7 (discovery, runtime, planning, workflows, memory, factory, maintenance, MCP, gateway, CI) operate cohesively on real workloads while maintaining zero fake verified tools (`437` verified / `50,000` long-term roadmap target).

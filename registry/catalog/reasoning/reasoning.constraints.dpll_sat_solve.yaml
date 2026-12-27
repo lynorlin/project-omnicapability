@@ -1,0 +1,68 @@
+tool_id: reasoning.constraints.dpll_sat_solve
+name: DPLL Boolean SAT Solver (CNF)
+version: 1.0.0
+category: reasoning
+subcategory: constraints_lp
+description: Solve a Boolean Conjunctive Normal Form (CNF) formula using Davis-Putnam-Logemann-Loveland
+  (DPLL) with unit propagation.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Davis, Logemann, Loveland 1962 DPLL
+implementation_path: capabilities.reasoning.tools:dpll_sat_solve
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - clauses
+  properties:
+    clauses:
+      type: array
+      items:
+        type: array
+        items:
+          type: integer
+      minItems: 1
+output_schema:
+  type: object
+  required:
+  - satisfiable
+  - assignment
+  properties:
+    satisfiable:
+      type: boolean
+    assignment:
+      type:
+      - object
+      - 'null'
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: fcde07890cd251f7d8261aaf3815c938e3f403cbe66adb94887bce1e9a8633c6

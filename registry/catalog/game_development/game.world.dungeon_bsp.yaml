@@ -1,0 +1,71 @@
+tool_id: game.world.dungeon_bsp
+name: BSP Procedural Dungeon Generator
+version: 1.0.0
+category: game_development
+subcategory: world_generation
+description: Generate connected non-overlapping rooms and L-shaped corridors using
+  Binary Space Partitioning.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- RogueBasin BSP Dungeon Algorithm
+implementation_path: capabilities.game_development.tools:dungeon_bsp
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  properties:
+    width:
+      type: integer
+      minimum: 16
+      maximum: 120
+    height:
+      type: integer
+      minimum: 16
+      maximum: 120
+    room_count:
+      type: integer
+      minimum: 2
+      maximum: 30
+    seed:
+      type: integer
+output_schema:
+  type: object
+  required:
+  - rooms
+  - ascii_map
+  properties:
+    rooms:
+      type: array
+    ascii_map:
+      type: string
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 26f46a24b6e4dc3d3628e50f6cef04e991efb2233c12c406025311cdcc016885

@@ -1,0 +1,68 @@
+tool_id: ai_ml.data.class_balance_audit
+name: Dataset Class Balance & Weight Calculator
+version: 1.0.0
+category: ai_ml
+subcategory: data_engineering
+description: Compute class counts, imbalance ratio, normalized Shannon entropy, and
+  inverse-frequency class weights.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Balanced cross-entropy class weighting
+implementation_path: capabilities.ai_ml.tools_ext:class_balance_audit
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - labels
+  properties:
+    labels:
+      type: array
+      minItems: 2
+output_schema:
+  type: object
+  required:
+  - counts
+  - imbalance_ratio
+  - balance_entropy
+  - class_weights
+  properties:
+    counts:
+      type: object
+    imbalance_ratio:
+      type: number
+    balance_entropy:
+      type: number
+    class_weights:
+      type: object
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 3f77a36be963b36b8061701a786b7f53b1cd621744750642877dbfcc0c0d16da

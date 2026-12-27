@@ -1,0 +1,76 @@
+tool_id: gaming.display.vrr_window
+name: Variable Refresh Rate (FreeSync / G-Sync) Window Analyzer
+version: 1.0.0
+category: gaming
+subcategory: telemetry_perf
+description: Measure percentage of observed frame rates inside a monitor's VRR active
+  window vs LFC/tearing zones.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- VESA Adaptive-Sync / VRR Range Engineering
+implementation_path: capabilities.gaming.tools_ext2:vrr_window
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - fps_samples
+  - vrr_min_hz
+  - vrr_max_hz
+  properties:
+    fps_samples:
+      type: array
+      minItems: 1
+      items:
+        type: number
+        minimum: 1
+    vrr_min_hz:
+      type: number
+      minimum: 20
+    vrr_max_hz:
+      type: number
+      minimum: 48
+output_schema:
+  type: object
+  required:
+  - in_vrr_pct
+  - below_vrr_count
+  - above_vrr_count
+  properties:
+    in_vrr_pct:
+      type: number
+    below_vrr_count:
+      type: integer
+    above_vrr_count:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 764166018838927a681f95a5c188cb4cc0797ddef70f67b0b9685b0a855a7e5a

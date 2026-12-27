@@ -1,0 +1,73 @@
+tool_id: gaming.perf.bottleneck_balance
+name: CPU vs GPU Frame-Time Bottleneck Analyzer
+version: 1.0.0
+category: gaming
+subcategory: performance_telemetry
+description: Identify whether CPU simulation or GPU rendering limits target FPS and
+  calculate frame-time headroom.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Real-time rendering frame pipeline budgeting
+implementation_path: capabilities.gaming.tools:bottleneck_balance
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - cpu_ms
+  - gpu_ms
+  - target_fps
+  properties:
+    cpu_ms:
+      type: number
+      exclusiveMinimum: 0
+    gpu_ms:
+      type: number
+      exclusiveMinimum: 0
+    target_fps:
+      type: number
+      exclusiveMinimum: 0
+output_schema:
+  type: object
+  required:
+  - limiting_component
+  - achieved_fps
+  - target_budget_ms
+  properties:
+    limiting_component:
+      type: string
+    achieved_fps:
+      type: number
+    target_budget_ms:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 501d406f15134889d655c9dffdd3398e73f1a9035b6392f6a303be0c38ab941f

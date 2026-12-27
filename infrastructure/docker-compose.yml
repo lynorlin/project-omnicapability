@@ -1,0 +1,13 @@
+services:
+  omnicapability-workbench:
+    build:
+      context: ..
+      dockerfile: infrastructure/Dockerfile
+    ports:
+      - "8420:8420"
+    volumes:
+      - omni_state:/app/.omni
+    restart: unless-stopped
+
+volumes:
+  omni_state:

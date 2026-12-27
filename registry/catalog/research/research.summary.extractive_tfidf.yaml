@@ -1,0 +1,66 @@
+tool_id: research.summary.extractive_tfidf
+name: Extractive TF-IDF Text Summarizer
+version: 1.0.0
+category: research
+subcategory: knowledge_synthesis
+description: Select the top-K most informative sentences from a document using TF-IDF
+  sentence scoring.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Extractive TF-IDF summarization
+implementation_path: capabilities.research.tools:extractive_tfidf
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - text
+  properties:
+    text:
+      type: string
+      minLength: 10
+    max_sentences:
+      type: integer
+      minimum: 1
+      maximum: 20
+output_schema:
+  type: object
+  required:
+  - summary
+  - selected_count
+  properties:
+    summary:
+      type: string
+    selected_count:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 6a241ddeb6898bbd73c12c8c30eb3cbe3f1ddf74205207a06307b120301296e1

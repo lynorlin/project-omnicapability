@@ -1,0 +1,371 @@
+{
+  "project": "Project Omnicapability Showcase Studio",
+  "registry_summary": {
+    "total_audited": 440,
+    "verified_countable": 439,
+    "integrity_failed": 0,
+    "completion_percent": 0.878
+  },
+  "workspace_telemetry": {
+    "total_files": 854,
+    "total_bytes": 5045459,
+    "reclaimable_cache_bytes": 1329976,
+    "core_runtime_functions": 9,
+    "core_runtime_security_clean": true,
+    "gitignore_hygiene_pct": 100.0
+  },
+  "orchestration_proof": {
+    "beam_top_match": "reasoning.schedule.critical_path_cpm",
+    "beam_candidates": [
+      {
+        "tool_id": "reasoning.schedule.critical_path_cpm",
+        "category": "reasoning",
+        "discovery_score": 0.878,
+        "beam_score": 1.228,
+        "verified": true
+      },
+      {
+        "tool_id": "agents.observability.trace_critical_path",
+        "category": "agents",
+        "discovery_score": 0.858,
+        "beam_score": 1.208,
+        "verified": true
+      },
+      {
+        "tool_id": "cybersecurity.audit.log_chain_verify",
+        "category": "cybersecurity",
+        "discovery_score": 0.8522,
+        "beam_score": 1.2022,
+        "verified": true
+      }
+    ],
+    "cross_verify_agreed": true,
+    "cross_verify_ratio": 1.0,
+    "cpm_critical_path": [
+      "registry_audit",
+      "artifact_build",
+      "qa_cross_verify"
+    ],
+    "cpm_duration": 8.0,
+    "structured_gateway_output": {
+      "verified_tools": 439,
+      "departments": 20,
+      "audit_clean": true
+    },
+    "hardware_tier": "gpu_workstation",
+    "gpu_name": "NVIDIA GeForce RTX 2060",
+    "factory_gate_passed": true,
+    "factory_tests_passed": 6,
+    "factory_badge": "**Omnicapability Release**: `439` verified tools | Integrity: `PASS`",
+    "mcp_server_name": "omnicapability-mcp",
+    "mcp_tool_call_ok": true,
+    "bundle_manifest": "bundles\\core_manifest.json",
+    "audit_chain_valid": true,
+    "audit_chain_entries": 207,
+    "workflow_run_id": "0474c567d8f8",
+    "workflow_step_statuses": {
+      "chart_depts": "completed",
+      "chart_exts": "completed",
+      "hero_card": "completed",
+      "build_xlsx": "completed",
+      "build_pptx": "completed",
+      "build_print_brief": "completed",
+      "audit_palette_cvd": "completed",
+      "contact_sheet": "completed",
+      "audit_xlsx": "completed",
+      "audit_pptx": "completed"
+    },
+    "xlsx_verified_sheets": [
+      "Departments"
+    ],
+    "pptx_verified_slides": 3,
+    "cvd_safe_aa": true
+  },
+  "departments": [
+    {
+      "department_id": "software",
+      "name": "Software Development",
+      "target": 5000,
+      "registered": 24,
+      "verified": 24,
+      "remaining_gap": 4976,
+      "completion_percent": 0.48,
+      "subcategories": [
+        "code_intelligence",
+        "development_generation",
+        "testing_debugging",
+        "repository_management"
+      ]
+    },
+    {
+      "department_id": "ai_ml",
+      "name": "AI and Machine Learning Development",
+      "target": 4500,
+      "registered": 23,
+      "verified": 23,
+      "remaining_gap": 4477,
+      "completion_percent": 0.511,
+      "subcategories": [
+        "data_engineering",
+        "model_development",
+        "evaluation",
+        "inference_deployment",
+        "ai_research"
+      ]
+    },
+    {
+      "department_id": "game_development",
+      "name": "Game Development",
+      "target": 4000,
+      "registered": 22,
+      "verified": 22,
+      "remaining_gap": 3978,
+      "completion_percent": 0.55,
+      "subcategories": [
+        "world_generation",
+        "assets_3d",
+        "vfx_animation",
+        "gameplay_systems",
+        "economy_balancing",
+        "multiplayer_infra",
+        "roblox_tools"
+      ]
+    },
+    {
+      "department_id": "web_development",
+      "name": "Website Development",
+      "target": 3500,
+      "registered": 22,
+      "verified": 22,
+      "remaining_gap": 3478,
+      "completion_percent": 0.629,
+      "subcategories": [
+        "frontend_markup",
+        "web_backend_apis",
+        "seo_performance"
+      ]
+    },
+    {
+      "department_id": "productivity",
+      "name": "Everyday Productivity",
+      "target": 3500,
+      "registered": 22,
+      "verified": 22,
+      "remaining_gap": 3478,
+      "completion_percent": 0.629,
+      "subcategories": [
+        "time_tasks",
+        "personal_finance_home",
+        "writing_organization"
+      ]
+    },
+    {
+      "department_id": "agents",
+      "name": "AI Agent Development",
+      "target": 3000,
+      "registered": 22,
+      "verified": 22,
+      "remaining_gap": 2978,
+      "completion_percent": 0.733,
+      "subcategories": [
+        "agent_construction",
+        "agent_reasoning",
+        "agent_collaboration",
+        "agent_memory_exec"
+      ]
+    },
+    {
+      "department_id": "automation",
+      "name": "Automation and Workflows",
+      "target": 3000,
+      "registered": 22,
+      "verified": 22,
+      "remaining_gap": 2978,
+      "completion_percent": 0.733,
+      "subcategories": [
+        "triggers_schedules",
+        "workflow_orchestration",
+        "reporting_notifications"
+      ]
+    },
+    {
+      "department_id": "data_science",
+      "name": "Data Science and Analytics",
+      "target": 2500,
+      "registered": 22,
+      "verified": 22,
+      "remaining_gap": 2478,
+      "completion_percent": 0.88,
+      "subcategories": [
+        "tabular_formats",
+        "statistics_outliers",
+        "forecasting_ml"
+      ]
+    },
+    {
+      "department_id": "research",
+      "name": "Research and Education",
+      "target": 2500,
+      "registered": 22,
+      "verified": 22,
+      "remaining_gap": 2478,
+      "completion_percent": 0.88,
+      "subcategories": [
+        "citations_literature",
+        "learning_pedagogy",
+        "knowledge_synthesis"
+      ]
+    },
+    {
+      "department_id": "design",
+      "name": "Graphics and UI/UX",
+      "target": 2500,
+      "registered": 22,
+      "verified": 22,
+      "remaining_gap": 2478,
+      "completion_percent": 0.88,
+      "subcategories": [
+        "color_accessibility",
+        "vector_layout",
+        "image_processing"
+      ]
+    },
+    {
+      "department_id": "cybersecurity",
+      "name": "Cybersecurity and Diagnostics",
+      "target": 2000,
+      "registered": 21,
+      "verified": 21,
+      "remaining_gap": 1979,
+      "completion_percent": 1.05,
+      "subcategories": [
+        "static_secrets",
+        "policy_config",
+        "integrity_logs"
+      ]
+    },
+    {
+      "department_id": "devops",
+      "name": "Cloud and DevOps",
+      "target": 2000,
+      "registered": 21,
+      "verified": 21,
+      "remaining_gap": 1979,
+      "completion_percent": 1.05,
+      "subcategories": [
+        "containers_iac",
+        "cicd_observability",
+        "capacity_cost"
+      ]
+    },
+    {
+      "department_id": "business",
+      "name": "Business and Finance",
+      "target": 2000,
+      "registered": 21,
+      "verified": 21,
+      "remaining_gap": 1979,
+      "completion_percent": 1.05,
+      "subcategories": [
+        "financial_modeling",
+        "invoicing_ops",
+        "planning_analytics"
+      ]
+    },
+    {
+      "department_id": "gaming",
+      "name": "Gaming Utilities",
+      "target": 2000,
+      "registered": 22,
+      "verified": 22,
+      "remaining_gap": 1978,
+      "completion_percent": 1.1,
+      "subcategories": [
+        "performance_telemetry",
+        "library_saves",
+        "network_diagnostics"
+      ]
+    },
+    {
+      "department_id": "multimedia",
+      "name": "Video and Audio",
+      "target": 2000,
+      "registered": 22,
+      "verified": 22,
+      "remaining_gap": 1978,
+      "completion_percent": 1.1,
+      "subcategories": [
+        "audio_dsp",
+        "subtitles_captions",
+        "video_planning"
+      ]
+    },
+    {
+      "department_id": "computer",
+      "name": "Computer and Operating Systems",
+      "target": 1500,
+      "registered": 22,
+      "verified": 21,
+      "remaining_gap": 1479,
+      "completion_percent": 1.4,
+      "subcategories": [
+        "system_inspection",
+        "filesystem_utilities"
+      ]
+    },
+    {
+      "department_id": "documents",
+      "name": "Documents and Files",
+      "target": 1500,
+      "registered": 22,
+      "verified": 22,
+      "remaining_gap": 1478,
+      "completion_percent": 1.467,
+      "subcategories": [
+        "markdown_html_text",
+        "archives_hashing"
+      ]
+    },
+    {
+      "department_id": "mathematics",
+      "name": "Mathematics and Engineering",
+      "target": 1500,
+      "registered": 22,
+      "verified": 22,
+      "remaining_gap": 1478,
+      "completion_percent": 1.467,
+      "subcategories": [
+        "symbolic_calculus",
+        "numerical_geometry",
+        "engineering_units"
+      ]
+    },
+    {
+      "department_id": "communication",
+      "name": "Communication and Accessibility",
+      "target": 1000,
+      "registered": 22,
+      "verified": 22,
+      "remaining_gap": 978,
+      "completion_percent": 2.2,
+      "subcategories": [
+        "readability_clarity",
+        "accessibility_structure"
+      ]
+    },
+    {
+      "department_id": "reasoning",
+      "name": "Reasoning and Optimization",
+      "target": 500,
+      "registered": 22,
+      "verified": 22,
+      "remaining_gap": 478,
+      "completion_percent": 4.4,
+      "subcategories": [
+        "search_graphs",
+        "constraints_lp",
+        "probabilistic_decision"
+      ]
+    }
+  ]
+}

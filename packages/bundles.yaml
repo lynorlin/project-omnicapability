@@ -1,0 +1,29 @@
+version: "1.0.0"
+bundles:
+  core:
+    description: Minimal runtime, registry, discovery, security, CLI, and MCP server.
+    dependencies: [PyYAML, pydantic, click, fastapi, uvicorn]
+    departments: [computer, documents]
+
+  software_engineering:
+    description: Multi-language code intelligence, complexity, diffs, SemVer, and security hygiene.
+    extends: core
+    departments: [software, cybersecurity, devops]
+
+  ai_and_data:
+    description: ML data engineering, evaluation metrics, statistics, clustering, and symbolic/numerical math.
+    extends: core
+    dependencies: [numpy, scipy, sympy, networkx, torch]
+    departments: [ai_ml, data_science, mathematics, reasoning]
+
+  creative_and_games:
+    description: Procedural worlds, Roblox Luau audits, telemetry, audio DSP, design tokens, and image analysis.
+    extends: core
+    dependencies: [pillow, opencv-python]
+    departments: [game_development, gaming, design, multimedia, web_development]
+
+  productivity_and_knowledge:
+    description: Everyday productivity, research citations, business finance, and accessibility tools.
+    extends: core
+    dependencies: [python-pptx, xlsxwriter]
+    departments: [productivity, research, business, communication, agents, automation]

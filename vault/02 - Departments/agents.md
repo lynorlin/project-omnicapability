@@ -1,0 +1,56 @@
+---
+department_id: agents
+title: "AI Agent Development"
+target_tools: 3000
+registered_tools: 22
+verified_tools: 22
+tags: [department, agents]
+---
+
+# AI Agent Development (`agents`)
+
+Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
+
+- **Target Allocation:** 3,000
+- **Currently Registered:** 22
+- **Verified Countable:** 22
+- **Module Directory:** `capabilities/agents`
+
+## Taxonomy Subcategories & Families
+
+### Agent Configuration & Role Specs (`agent_construction` — Target: 750)
+Families: `agent_manifest`, `role_prompt_lint`, `permission_scope`, `tool_binding`
+
+### Task Decomposition & Planning (`agent_reasoning` — Target: 850)
+Families: `goal_decomposition`, `constraint_extraction`, `plan_ranking`, `verification_checklist`
+
+### Multi-Agent Coordination & Review (`agent_collaboration` — Target: 650)
+Families: `delegation_routing`, `consensus_aggregation`, `conflict_detection`
+
+### Agent Memory & Execution Controls (`agent_memory_exec` — Target: 750)
+Families: `working_memory_compact`, `episodic_search`, `tool_ranking`, `execution_replay`
+
+## Implemented Capabilities
+
+- **`agents.collaboration.consensus_vote`** (VERIFIED, `local_free`) — Multi-Agent Weighted Consensus Aggregator: Aggregate candidate answers from multiple agents using weighted voting and compute agreement entropy.
+- **`agents.collaboration.handoff_pack`** (VERIFIED, `local_free`) — Agent-to-Agent Handoff Packet Builder: Construct a deterministic structured handoff bundle with goal, constraints, verified artifacts, and open risks.
+- **`agents.config.manifest_validate`** (VERIFIED, `local_free`) — Agent Manifest Least-Privilege Validator: Validate an agent manifest for required role/goal fields, unknown permissions, and unguarded wildcard privileges.
+- **`agents.execution.call_validate`** (VERIFIED, `local_free`) — Structured Tool-Call Argument Verifier: Validate model-generated JSON tool arguments against a target JSON Schema before runtime execution.
+- **`agents.execution.loop_guard`** (VERIFIED, `local_free`) — Agent Action Loop & Oscillation Detector: Detect repeated identical tool invocations or A-B-A oscillation cycles in recent agent execution traces.
+- **`agents.execution.tool_budget_allocate`** (VERIFIED, `local_free`) — Adaptive Subtask Token & Step Budgeter: Distribute a total computation/token budget across weighted subtasks with minimum floor guarantees.
+- **`agents.memory.context_compact`** (VERIFIED, `local_free`) — Salience-Preserving Context Compactor: Compact conversation or memory lines to fit a target word/token budget while preserving decision and constraint lines.
+- **`agents.memory.episodic_dedup_merge`** (VERIFIED, `local_free`) — Episodic Agent Memory Deduplicator: Merge multiple agent episodic records while deduplicating high-overlap events and preserving provenance.
+- **`agents.memory.watermark_check`** (VERIFIED, `local_free`) — Context Window High-Watermark Tracker: Compute token saturation across system, tool schemas, memory, and turn history and recommend compaction triggers.
+- **`agents.observability.state_diff`** (VERIFIED, `local_free`) — Agent State Snapshot Diff Analyzer: Compare two structured agent state dictionaries and emit added, removed, and modified keys.
+- **`agents.observability.trace_critical_path`** (VERIFIED, `local_free`) — Execution Trace DAG Critical-Path Analyzer: Compute total critical-path duration and bottleneck span sequence across dependent agent execution spans.
+- **`agents.planning.dependency_order`** (VERIFIED, `local_free`) — Agent Task DAG Topological Scheduler: Compute a deterministic topological execution wave order across dependent agent subtasks and detect cycles.
+- **`agents.planning.gap_detect`** (VERIFIED, `local_free`) — Capability Coverage Gap Analyzer: Compare required subtask capabilities against available registered tool tags to identify unmet needs.
+- **`agents.planning.htn_expand`** (VERIFIED, `local_free`) — Hierarchical Task Network (HTN) Plan Expander: Recursively expand a compound HTN task into ordered primitive actions with cycle and max-depth protection.
+- **`agents.reasoning.critique_parse`** (VERIFIED, `local_free`) — Structured Review Critique Issue Extractor: Parse severity-tagged critique items ([BLOCKER], [WARN], [INFO]) into structured triage counts and pass/fail gates.
+- **`agents.reasoning.goal_decompose`** (VERIFIED, `local_free`) — Deterministic Goal & Constraint Decomposer: Decompose a multi-clause objective string into ordered sub-goals and extracted constraints.
+- **`agents.reasoning.plan_score`** (VERIFIED, `local_free`) — Multi-Criteria Agent Plan Ranker: Rank candidate agent execution plans by weighted expected success, latency, cost, and risk.
+- **`agents.routing.schema_compat`** (VERIFIED, `local_free`) — Tool I/O Schema Compatibility Scorer: Evaluate whether an upstream tool's output_schema satisfies the required input fields and types of a downstream tool.
+- **`agents.routing.specialist_match`** (VERIFIED, `local_free`) — Capability-Constrained Specialist Agent Router: Select the best specialist agent profile matching required capabilities and maximum permitted security tier.
+- **`agents.security.policy_enforce`** (VERIFIED, `local_free`) — Agent Capability Policy Gatekeeper: Evaluate a proposed tool call's required permissions and security tier against an agent's allowed policy.
+- **`agents.security.prompt_injection_scan`** (VERIFIED, `local_free`) — Untrusted Content Prompt-Injection Scanner: Scan retrieved web/document text for embedded instruction-override and credential-exfiltration patterns.
+- **`agents.verification.claim_consistency`** (VERIFIED, `local_free`) — Multi-Agent Output Consistency Checker: Detect conflicting key-value assertions produced across independent agent reviews.

@@ -1,0 +1,78 @@
+tool_id: business.analytics.rfm_segment
+name: Customer RFM Segmentation Scorer
+version: 1.0.0
+category: business
+subcategory: planning_analytics
+description: Score customers by Recency (lower days = better), Frequency, and Monetary
+  spend into actionable segments.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- RFM Customer Value Segmentation
+implementation_path: capabilities.business.tools_ext:rfm_segment
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - customers
+  properties:
+    customers:
+      type: array
+      minItems: 1
+      items:
+        type: object
+        required:
+        - id
+        - recency_days
+        - frequency
+        - monetary
+        properties:
+          id:
+            type: string
+          recency_days:
+            type: number
+            minimum: 0
+          frequency:
+            type: number
+            minimum: 0
+          monetary:
+            type: number
+            minimum: 0
+output_schema:
+  type: object
+  required:
+  - segments
+  properties:
+    segments:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 54417bc47cdb39d886f2c069660b1c6906922e348ea484e8d4936193d2990d89

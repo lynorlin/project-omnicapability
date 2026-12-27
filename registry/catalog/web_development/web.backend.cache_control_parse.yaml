@@ -1,0 +1,67 @@
+tool_id: web.backend.cache_control_parse
+name: HTTP Cache-Control Header Analyzer
+version: 1.0.0
+category: web_development
+subcategory: seo_performance
+description: Parse HTTP Cache-Control directives and evaluate public CDN cacheability,
+  max-age TTL, and contradictions.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- RFC 9111 HTTP Caching
+implementation_path: capabilities.web_development.tools_ext2:cache_control_parse
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - header
+  properties:
+    header:
+      type: string
+      minLength: 2
+output_schema:
+  type: object
+  required:
+  - directives
+  - max_age_seconds
+  - cacheable_public
+  properties:
+    directives:
+      type: object
+    max_age_seconds:
+      type:
+      - integer
+      - 'null'
+    cacheable_public:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: f92b61b9bc0f7b5f9eaab907477dab88dc3fa321ca29d5efb79bd1ac886f5ad6

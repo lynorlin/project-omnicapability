@@ -1,0 +1,27 @@
+{
+  "collapse-filter": false,
+  "search": "",
+  "showTags": true,
+  "showAttachments": false,
+  "hideUnresolved": false,
+  "showOrphans": true,
+  "collapse-color-groups": false,
+  "colorGroups": [
+    { "query": "path:\"00 - Home MOC\"", "color": { "a": 1, "rgb": 2059167 } },
+    { "query": "path:\"01 - Architecture\"", "color": { "a": 1, "rgb": 3433784 } },
+    { "query": "path:\"02 - Departments\"", "color": { "a": 1, "rgb": 9790464 } },
+    { "query": "path:\"03 - Research Ecosystem\"", "color": { "a": 1, "rgb": 10432299 } },
+    { "query": "path:\"04 - Decisions (ADRs)\"", "color": { "a": 1, "rgb": 6053023 } },
+    { "query": "path:\"05 - Security & Governance\"", "color": { "a": 1, "rgb": 10432299 } }
+  ],
+  "showArrow": true,
+  "textFadeMultiplier": 0,
+  "nodeSizeMultiplier": 1.1,
+  "lineSizeMultiplier": 1,
+  "collapse-display": false,
+  "collapse-forces": false,
+  "centerStrength": 0.45,
+  "repelStrength": 10,
+  "linkStrength": 1,
+  "linkDistance": 220
+}

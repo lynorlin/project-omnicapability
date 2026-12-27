@@ -1,0 +1,72 @@
+tool_id: gaming.input.edpi_cm360
+name: Mouse eDPI & cm/360 Sensitivity Converter
+version: 1.0.0
+category: gaming
+subcategory: peripherals
+description: Compute effective DPI (eDPI) and physical centimeters per 360-degree
+  turn from mouse DPI, in-game sensitivity, and yaw.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- FPS Angular Yaw Kinematics
+implementation_path: capabilities.gaming.tools_ext2:edpi_cm360
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - dpi
+  - sensitivity
+  properties:
+    dpi:
+      type: number
+      minimum: 50
+    sensitivity:
+      type: number
+      minimum: 0.01
+    yaw_deg_per_count:
+      type: number
+      minimum: 0.001
+output_schema:
+  type: object
+  required:
+  - edpi
+  - cm_per_360
+  - inches_per_360
+  properties:
+    edpi:
+      type: number
+    cm_per_360:
+      type: number
+    inches_per_360:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 1e012b37c97141e140b7b27e666c36878b0b3c19ef100d9e8c4bd11b95dffa79

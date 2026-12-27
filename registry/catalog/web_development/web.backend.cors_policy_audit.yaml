@@ -1,0 +1,66 @@
+tool_id: web.backend.cors_policy_audit
+name: CORS Configuration Security Auditor
+version: 1.0.0
+category: web_development
+subcategory: web_backend_apis
+description: Audit CORS allow_origins and allow_credentials policies for wildcard+credential
+  or insecure HTTP risks.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Fetch Standard CORS
+implementation_path: capabilities.web_development.tools:cors_policy_audit
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - allow_origins
+  - allow_credentials
+  properties:
+    allow_origins:
+      type: array
+      items:
+        type: string
+    allow_credentials:
+      type: boolean
+output_schema:
+  type: object
+  required:
+  - risks
+  - secure
+  properties:
+    risks:
+      type: array
+    secure:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 4c376d293e3fb34390cffe6155025c0ef5e56e9c6917ed46a93546469b8a4f45

@@ -1,0 +1,67 @@
+tool_id: automation.webhook.hmac_verify
+name: Webhook HMAC-SHA256 Signer & Verifier
+version: 1.0.0
+category: automation
+subcategory: triggers_webhooks
+description: Compute and constant-time verify an HMAC-SHA256 webhook signature over
+  a raw payload body.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- RFC 2104 HMAC Constant-Time Verification
+implementation_path: capabilities.automation.tools_ext2:hmac_verify
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - payload
+  - secret
+  properties:
+    payload:
+      type: string
+    secret:
+      type: string
+      minLength: 1
+    expected_hex:
+      type: string
+output_schema:
+  type: object
+  required:
+  - signature_hex
+  - verified
+  properties:
+    signature_hex:
+      type: string
+    verified:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: a657bccbdd8e2520a601e97e253d130d1002f6dadffba5ff92283f9c737a9be2

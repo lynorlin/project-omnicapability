@@ -1,0 +1,83 @@
+tool_id: productivity.kitchen.recipe_scale
+name: Recipe Ingredient Scaler
+version: 1.0.0
+category: productivity
+subcategory: personal_finance_home
+description: Scale recipe ingredient quantities proportionally from base servings
+  to target servings.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Culinary ratio scaling
+implementation_path: capabilities.productivity.tools:recipe_scale
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - base_servings
+  - target_servings
+  - ingredients
+  properties:
+    base_servings:
+      type: number
+      exclusiveMinimum: 0
+    target_servings:
+      type: number
+      exclusiveMinimum: 0
+    ingredients:
+      type: array
+      items:
+        type: object
+        required:
+        - name
+        - quantity
+        - unit
+        properties:
+          name:
+            type: string
+          quantity:
+            type: number
+            minimum: 0
+          unit:
+            type: string
+output_schema:
+  type: object
+  required:
+  - scale_factor
+  - scaled_ingredients
+  properties:
+    scale_factor:
+      type: number
+    scaled_ingredients:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 4bcfbb7c4c1da8de554d0e4f4c1d10c27e09a0fae73ebf207da16731bb130bba

@@ -1,0 +1,66 @@
+tool_id: cybersecurity.logs.http_anomaly_scan
+name: HTTP Access Log Anomaly Scanner
+version: 1.0.0
+category: cybersecurity
+subcategory: integrity_logs
+description: Analyze HTTP access log lines for 4xx/5xx error spikes, path traversal
+  attempts, and top source IPs.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Defensive web access log triage
+implementation_path: capabilities.cybersecurity.tools_ext:http_log_anomaly_scan
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - log_lines
+  properties:
+    log_lines:
+      type: array
+      items:
+        type: string
+output_schema:
+  type: object
+  required:
+  - total_lines
+  - suspicious_events
+  - status_counts
+  properties:
+    total_lines:
+      type: integer
+    suspicious_events:
+      type: array
+    status_counts:
+      type: object
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 99615bbf12a2694a3be2ae5737da3e3a6c873e10adebbbc94c45f405a567bf06

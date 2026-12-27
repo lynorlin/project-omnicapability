@@ -1,0 +1,68 @@
+tool_id: communication.text.key_takeaway_rank
+name: Extractive Key-Sentence Summarizer (TF Scoring)
+version: 1.0.0
+category: communication
+subcategory: summarization
+description: Score and extract the top K most representative sentences from multi-sentence
+  prose using content-word frequencies.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Luhn Extractive Sentence Scoring
+implementation_path: capabilities.communication.tools_ext2:key_takeaway_rank
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - text
+  properties:
+    text:
+      type: string
+      minLength: 10
+    max_sentences:
+      type: integer
+      minimum: 1
+      maximum: 10
+output_schema:
+  type: object
+  required:
+  - top_sentences
+  - total_sentences
+  properties:
+    top_sentences:
+      type: array
+      items:
+        type: string
+    total_sentences:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: f2df0fce5d9578546cb2498b409be284d4b28049bb942aa4fbd0b3e618c1309b

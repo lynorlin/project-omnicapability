@@ -1,0 +1,86 @@
+tool_id: game.physics.aabb_overlap_3d
+name: 3D AABB Collision & Penetration Analyzer
+version: 1.0.0
+category: game_development
+subcategory: gameplay_systems
+description: Test overlap between two 3D Axis-Aligned Bounding Boxes (min/max XYZ)
+  and compute intersection volume.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Ericson Real-Time Collision Detection
+implementation_path: capabilities.game_development.tools_ext2:aabb_overlap_3d
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - box_a_min
+  - box_a_max
+  - box_b_min
+  - box_b_max
+  properties:
+    box_a_min:
+      type: array
+      items:
+        type: number
+      minItems: 3
+      maxItems: 3
+    box_a_max:
+      type: array
+      items:
+        type: number
+      minItems: 3
+      maxItems: 3
+    box_b_min:
+      type: array
+      items:
+        type: number
+      minItems: 3
+      maxItems: 3
+    box_b_max:
+      type: array
+      items:
+        type: number
+      minItems: 3
+      maxItems: 3
+output_schema:
+  type: object
+  required:
+  - overlaps
+  - intersection_volume
+  properties:
+    overlaps:
+      type: boolean
+    intersection_volume:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 0786f71d76f893ea3c3e22c9483bb4e65333b73b746f00d5e468441d80ec433d

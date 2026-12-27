@@ -1,0 +1,67 @@
+tool_id: multimedia.video.frame_timecode_convert
+name: SMPTE Frame <-> Timecode Converter
+version: 1.0.0
+category: multimedia
+subcategory: video_planning
+description: Convert integer frame numbers to SMPTE non-drop-frame HH:MM:SS:FF timecodes
+  and seconds at exact FPS.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- SMPTE ST 12-1 Non-Drop-Frame Timecode
+implementation_path: capabilities.multimedia.tools_ext:frame_timecode_convert
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - frame
+  - fps
+  properties:
+    frame:
+      type: integer
+      minimum: 0
+    fps:
+      type: integer
+      minimum: 1
+      maximum: 240
+output_schema:
+  type: object
+  required:
+  - timecode
+  - seconds
+  properties:
+    timecode:
+      type: string
+    seconds:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 74937942e5908837854d3f324e81180cc68c4057a9b7ce44583ade8e6de26f90

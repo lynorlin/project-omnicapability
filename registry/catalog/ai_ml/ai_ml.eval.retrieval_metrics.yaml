@@ -1,0 +1,74 @@
+tool_id: ai_ml.eval.retrieval_metrics
+name: IR & RAG Retrieval Metrics (MRR, Recall@K, NDCG@K)
+version: 1.0.0
+category: ai_ml
+subcategory: evaluation
+description: Evaluate ranked retrieval results against relevant item sets using MRR,
+  Recall@K, and NDCG@K.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Jarvelin & Kekalainen NDCG
+implementation_path: capabilities.ai_ml.tools:retrieval_metrics
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - ranked_ids
+  - relevant_ids
+  properties:
+    ranked_ids:
+      type: array
+      items:
+        type: string
+    relevant_ids:
+      type: array
+      items:
+        type: string
+    k:
+      type: integer
+      minimum: 1
+output_schema:
+  type: object
+  required:
+  - mrr
+  - recall_at_k
+  - ndcg_at_k
+  properties:
+    mrr:
+      type: number
+    recall_at_k:
+      type: number
+    ndcg_at_k:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 3dd62376a921119f6fbb2d39627ad256ca6f1c87a87b86ddc4c591f8c7e88ccb

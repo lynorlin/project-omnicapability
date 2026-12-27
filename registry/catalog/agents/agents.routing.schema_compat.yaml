@@ -1,0 +1,74 @@
+tool_id: agents.routing.schema_compat
+name: Tool I/O Schema Compatibility Scorer
+version: 1.0.0
+category: agents
+subcategory: agent_collaboration
+description: Evaluate whether an upstream tool's output_schema satisfies the required
+  input fields and types of a downstream tool.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- JSON Schema Structural Type Compatibility
+implementation_path: capabilities.agents.tools_ext2:schema_compat
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - upstream_output_schema
+  - downstream_input_schema
+  properties:
+    upstream_output_schema:
+      type: object
+    downstream_input_schema:
+      type: object
+output_schema:
+  type: object
+  required:
+  - compatible
+  - compatibility_score
+  - matched_fields
+  - missing_required
+  properties:
+    compatible:
+      type: boolean
+    compatibility_score:
+      type: number
+    matched_fields:
+      type: array
+      items:
+        type: string
+    missing_required:
+      type: array
+      items:
+        type: string
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 83017433a42761deae23a1d04d9ec21193b84e60cca2a56ef41b7c43ed44bf96

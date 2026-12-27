@@ -1,0 +1,66 @@
+tool_id: computer.native.rust_fnv_checksum
+name: Rust Native FNV-1a & Adler-32 Checksum
+version: 1.0.0
+category: computer
+subcategory: system_inspection
+description: Execute the compiled zero-dependency Rust binary (omni_native_hash) in
+  a scrubbed sandbox to compute FNV-1a 64-bit and Adler-32 checksums.
+capability_type: native
+implementation_status: implemented
+verification_status: unverified
+source_references:
+- crates/omni_native_hash/src/main.rs
+implementation_path: capabilities.computer.tools:rust_fnv_checksum
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - payload
+  properties:
+    payload:
+      type: string
+output_schema:
+  type: object
+  required:
+  - bytes
+  - fnv1a_64
+  - adler32
+  properties:
+    bytes:
+      type: integer
+    fnv1a_64:
+      type: string
+    adler32:
+      type: string
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- process:exec
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations:
+- Requires a system linker (MSVC link.exe + Windows SDK on Windows, or ld on Linux/macOS)
+  to compile crates/omni_native_hash.
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: fd15b33161419cb34ae177f39a6e936fb9ee0bd8eda9bef81388855b2fd99173

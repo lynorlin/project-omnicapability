@@ -1,0 +1,62 @@
+tool_id: software.code.unused_imports
+name: Unused Import Detector
+version: 1.0.0
+category: software
+subcategory: code_intelligence
+description: Analyze Python AST import bindings against referenced identifiers to
+  detect unused imports.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Python ast
+implementation_path: capabilities.software.tools:unused_imports
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - source
+  properties:
+    source:
+      type: string
+      minLength: 1
+output_schema:
+  type: object
+  required:
+  - unused_imports
+  - total_imports
+  properties:
+    unused_imports:
+      type: array
+    total_imports:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: daab6320bcbdee1ff2cb0ddf933d6b5a795fdc451bf3b34422e0e99201d7109f

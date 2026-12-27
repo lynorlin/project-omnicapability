@@ -1,0 +1,88 @@
+tool_id: productivity.schedule.timetable_pack
+name: Priority Daily Timetable Scheduler
+version: 1.0.0
+category: productivity
+subcategory: time_tasks
+description: Pack prioritized tasks with durations into available daily time windows
+  without overlaps.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Priority greedy interval packing
+implementation_path: capabilities.productivity.tools:timetable_pack
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - tasks
+  - start_hour
+  - end_hour
+  properties:
+    tasks:
+      type: array
+      items:
+        type: object
+        required:
+        - title
+        - minutes
+        properties:
+          title:
+            type: string
+          minutes:
+            type: integer
+            minimum: 5
+          priority:
+            type: integer
+    start_hour:
+      type: integer
+      minimum: 0
+      maximum: 23
+    end_hour:
+      type: integer
+      minimum: 1
+      maximum: 24
+    break_minutes:
+      type: integer
+      minimum: 0
+      maximum: 60
+output_schema:
+  type: object
+  required:
+  - scheduled
+  - unscheduled
+  properties:
+    scheduled:
+      type: array
+    unscheduled:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: b813a1247847fd44cf2e300ef6aba97ece68bad1b003d336604023a6f09a2c7f

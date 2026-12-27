@@ -1,0 +1,67 @@
+tool_id: math.symbolic.sympy_taylor_series
+name: SymPy Symbolic Taylor Series Expander
+version: 1.0.0
+category: mathematics
+subcategory: symbolic_calculus
+description: Compute exact symbolic Taylor polynomial expansion of an expression around
+  x0 up to degree N via SymPy.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- SymPy Expr.series
+implementation_path: capabilities.mathematics.tools_scipy:sympy_taylor_series
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - expression
+  - order
+  properties:
+    expression:
+      type: string
+      minLength: 1
+    x0:
+      type: number
+    order:
+      type: integer
+      minimum: 1
+      maximum: 12
+output_schema:
+  type: object
+  required:
+  - polynomial
+  properties:
+    polynomial:
+      type: string
+dependencies:
+- sympy
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 45ec2d55f6ccde2aa09c22e0eff1f3702296c45ca4e7ee642dd3df09e6824938

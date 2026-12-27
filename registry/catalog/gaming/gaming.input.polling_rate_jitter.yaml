@@ -1,0 +1,68 @@
+tool_id: gaming.input.polling_rate_jitter
+name: Mouse/Controller Polling Rate & Jitter Analyzer
+version: 1.0.0
+category: gaming
+subcategory: network_diagnostics
+description: Compute effective USB polling frequency (Hz) and interval standard deviation
+  from microsecond inter-event deltas.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- HID USB polling interval analysis
+implementation_path: capabilities.gaming.tools_ext:polling_rate_jitter
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - intervals_us
+  properties:
+    intervals_us:
+      type: array
+      items:
+        type: number
+        exclusiveMinimum: 0
+      minItems: 2
+output_schema:
+  type: object
+  required:
+  - effective_hz
+  - mean_interval_us
+  - jitter_stdev_us
+  properties:
+    effective_hz:
+      type: number
+    mean_interval_us:
+      type: number
+    jitter_stdev_us:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 95387a9b1513e5a30c9ec5613d3dd6dbfbde2aa9e93959b5893bfa6262baa442

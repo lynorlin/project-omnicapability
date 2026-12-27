@@ -1,0 +1,83 @@
+tool_id: business.planning.okr_progress
+name: OKR Objective & Key-Result Rollup Scorer
+version: 1.0.0
+category: business
+subcategory: planning_analytics
+description: Compute normalized [0.0..1.0] progress for each Key Result, weighted
+  Objective score, and at-risk KRs.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- OKR Objective Scoring
+implementation_path: capabilities.business.tools_ext:okr_progress
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - key_results
+  properties:
+    key_results:
+      type: array
+      minItems: 1
+      items:
+        type: object
+        required:
+        - name
+        - current
+        - target
+        properties:
+          name:
+            type: string
+          start:
+            type: number
+          current:
+            type: number
+          target:
+            type: number
+          weight:
+            type: number
+            exclusiveMinimum: 0
+output_schema:
+  type: object
+  required:
+  - objective_score
+  - kr_scores
+  - at_risk
+  properties:
+    objective_score:
+      type: number
+    kr_scores:
+      type: array
+    at_risk:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 18758e1baaed1e2c4a1ad58cc9e45c3328c7f387fb279a27e200727fac47fdd8

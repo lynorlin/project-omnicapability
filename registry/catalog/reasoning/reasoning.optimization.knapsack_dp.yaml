@@ -1,0 +1,84 @@
+tool_id: reasoning.optimization.knapsack_dp
+name: 0/1 Knapsack Dynamic Programming Optimizer
+version: 1.0.0
+category: reasoning
+subcategory: constraints_lp
+description: Find the exact maximum-value subset of items fitting within integer weight
+  capacity via dynamic programming.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- 0/1 Knapsack Bellman DP
+implementation_path: capabilities.reasoning.tools:knapsack_dp
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - capacity
+  - items
+  properties:
+    capacity:
+      type: integer
+      minimum: 0
+      maximum: 10000
+    items:
+      type: array
+      items:
+        type: object
+        required:
+        - id
+        - weight
+        - value
+        properties:
+          id:
+            type: string
+          weight:
+            type: integer
+            minimum: 1
+          value:
+            type: number
+            minimum: 0
+output_schema:
+  type: object
+  required:
+  - max_value
+  - selected_ids
+  - total_weight
+  properties:
+    max_value:
+      type: number
+    selected_ids:
+      type: array
+    total_weight:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: cd8c0bed61f01f106e725f6265e044ae3e3f98da7faf4cbff6e4e2e758092072

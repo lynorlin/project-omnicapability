@@ -1,0 +1,59 @@
+tool_id: game.roblox.rojo_project_spec
+name: Roblox Rojo default.project.json Generator
+version: 1.0.0
+category: game_development
+subcategory: roblox_tools
+description: Generate a standard Rojo 7.x default.project.json mapping ServerScriptService,
+  ReplicatedStorage, and StarterPlayerScripts.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Rojo Project Format Specification
+implementation_path: capabilities.game_development.tools_ext2:rojo_project_spec
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - project_name
+  properties:
+    project_name:
+      type: string
+      minLength: 1
+output_schema:
+  type: object
+  required:
+  - project_json
+  properties:
+    project_json:
+      type: object
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 0d6270709da28570c1cda87c65e3bccab97e9a38eb83f27d571bb3830f451e79

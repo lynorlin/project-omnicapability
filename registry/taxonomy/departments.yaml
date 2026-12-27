@@ -1,0 +1,382 @@
+version: "1.0.0"
+total_target: 50000
+departments:
+  - id: software
+    name: Software Development
+    target: 5000
+    module_dir: capabilities/software
+    subcategories:
+      - id: code_intelligence
+        name: Code Intelligence & Static Analysis
+        target: 1400
+        families: [ast_parsing, semantic_search, symbol_discovery, dependency_graph, call_graph, complexity_metrics, dead_code, duplicate_code, code_smells, type_inference, refactoring, formatting]
+      - id: development_generation
+        name: Development & Code Generation
+        target: 1300
+        families: [scaffolding, api_generation, sdk_generation, schema_generation, cli_generation, migration_generation, build_configuration]
+      - id: testing_debugging
+        name: Testing, Profiling & Debugging
+        target: 1200
+        families: [unit_test_gen, property_testing, mutation_testing, fuzz_testing, stack_trace_analysis, profiling, regression_detection, dependency_resolution]
+      - id: repository_management
+        name: Repository & Release Management
+        target: 1100
+        families: [git_operations, commit_analysis, diff_analysis, pr_review, changelog_gen, semver, license_audit, repo_health]
+
+  - id: ai_ml
+    name: AI and Machine Learning Development
+    target: 4500
+    module_dir: capabilities/ai_ml
+    subcategories:
+      - id: data_engineering
+        name: ML Data Engineering
+        target: 1100
+        families: [dataset_validation, cleaning, deduplication, augmentation, balancing, anonymization, splitting, contamination_check, tokenization]
+      - id: model_development
+        name: Model Architecture & Training
+        target: 1200
+        families: [architecture_spec, param_estimation, hyperparameter_opt, lora_config, quantization, pruning, distillation, embeddings]
+      - id: evaluation
+        name: Model Evaluation & Benchmarking
+        target: 900
+        families: [classification_metrics, retrieval_metrics, calibration, hallucination_checks, bias_audit, latency_benchmark, throughput_benchmark]
+      - id: inference_deployment
+        name: Local Inference & Model Serving
+        target: 750
+        families: [hardware_fit, gguf_inspection, context_budgeting, batch_scheduling, kv_cache_sizing]
+      - id: ai_research
+        name: AI Experimentation & Research
+        target: 550
+        families: [experiment_tracking, ablation_design, learning_curve_analysis, significance_testing]
+
+  - id: game_development
+    name: Game Development
+    target: 4000
+    module_dir: capabilities/game_development
+    subcategories:
+      - id: world_generation
+        name: World, Terrain & Level Generation
+        target: 750
+        families: [terrain_heightmap, procedural_dungeon, maze_generation, road_network, biome_distribution, navmesh_grid, level_validation]
+      - id: assets_3d
+        name: 3D Asset & Geometry Analysis
+        target: 650
+        families: [obj_mesh_analysis, polygon_budget, mesh_decimation, uv_check, lod_planning, bounding_volume, normal_validation]
+      - id: vfx_animation
+        name: VFX, Shaders & Animation Math
+        target: 550
+        families: [easing_curves, keyframe_interpolation, particle_budget, lighting_check, shader_lint]
+      - id: gameplay_systems
+        name: Gameplay & Progression Frameworks
+        target: 750
+        families: [inventory_rules, crafting_recipes, skill_tree_dag, loot_tables, combat_damage_math, dialogue_graph, save_schema]
+      - id: economy_balancing
+        name: Game Economy & Telemetry Balancing
+        target: 500
+        families: [drop_rate_sim, currency_sink_source, inflation_model, progression_curve, rarity_distribution]
+      - id: multiplayer_infra
+        name: Multiplayer & Server Authoritative Validation
+        target: 350
+        families: [tick_rate_budget, snapshot_delta, state_reconciliation, rate_limiter]
+      - id: roblox_tools
+        name: Roblox Studio & Luau Ecosystem
+        target: 450
+        families: [luau_static_check, rojo_project_scaffold, remote_event_security, datastore_budget, ui_scale_audit, instance_budget]
+
+  - id: web_development
+    name: Website Development
+    target: 3500
+    module_dir: capabilities/web_development
+    subcategories:
+      - id: frontend_markup
+        name: Semantic HTML, CSS & Accessibility
+        target: 1100
+        families: [html_audit, css_specificity, design_tokens, contrast_check, aria_audit, responsive_breakpoints]
+      - id: web_backend_apis
+        name: Backend APIs, Auth & Real-Time
+        target: 1200
+        families: [rest_scaffold, graphql_schema_parse, jwt_inspection, cors_audit, rate_limit_policy, openapi_validate]
+      - id: seo_performance
+        name: SEO, Structured Data & Web Performance
+        target: 1200
+        families: [sitemap_gen, json_ld_gen, robots_txt_check, bundle_budget, meta_tag_audit, asset_manifest]
+
+  - id: productivity
+    name: Everyday Productivity
+    target: 3500
+    module_dir: capabilities/productivity
+    subcategories:
+      - id: time_tasks
+        name: Scheduling, Timetables & Task Planning
+        target: 1000
+        families: [timetable_gen, task_prioritization, habit_streak, pomodoro_plan, calendar_ics, study_schedule]
+      - id: personal_finance_home
+        name: Budgets, Expenses, Recipes & Travel
+        target: 1200
+        families: [budget_planner, expense_categorizer, subscription_audit, unit_converter, recipe_scaler, packing_list]
+      - id: writing_organization
+        name: Writing, Resumes, Notes & Cleanup
+        target: 1300
+        families: [grammar_style_check, text_diff_summary, resume_ats_check, contact_vcard, reminder_schedule, duplicate_finder]
+
+  - id: agents
+    name: AI Agent Development
+    target: 3000
+    module_dir: capabilities/agents
+    subcategories:
+      - id: agent_construction
+        name: Agent Configuration & Role Specs
+        target: 750
+        families: [agent_manifest, role_prompt_lint, permission_scope, tool_binding]
+      - id: agent_reasoning
+        name: Task Decomposition & Planning
+        target: 850
+        families: [goal_decomposition, constraint_extraction, plan_ranking, verification_checklist]
+      - id: agent_collaboration
+        name: Multi-Agent Coordination & Review
+        target: 650
+        families: [delegation_routing, consensus_aggregation, conflict_detection]
+      - id: agent_memory_exec
+        name: Agent Memory & Execution Controls
+        target: 750
+        families: [working_memory_compact, episodic_search, tool_ranking, execution_replay]
+
+  - id: automation
+    name: Automation and Workflows
+    target: 3000
+    module_dir: capabilities/automation
+    subcategories:
+      - id: triggers_schedules
+        name: Cron, File & Event Triggers
+        target: 900
+        families: [cron_parser, cron_next_runs, file_watch_rules, webhook_signature, event_routing]
+      - id: workflow_orchestration
+        name: DAG Workflows, Branching & Retries
+        target: 1200
+        families: [dag_validation, topological_sort, retry_backoff, idempotency_key, queue_prioritization]
+      - id: reporting_notifications
+        name: Batch Processing & Reporting
+        target: 900
+        families: [batch_chunker, state_checkpoint, webhook_payload_validate, notification_template]
+
+  - id: data_science
+    name: Data Science and Analytics
+    target: 2500
+    module_dir: capabilities/data_science
+    subcategories:
+      - id: tabular_formats
+        name: CSV, JSON, XML & Tabular Processing
+        target: 800
+        families: [csv_profiler, json_flatten, xml_to_json, schema_inference, missing_value_impute]
+      - id: statistics_outliers
+        name: Descriptive Statistics, Outliers & Testing
+        target: 900
+        families: [summary_stats, outlier_iqr_zscore, correlation_matrix, ab_test_significance, normalization]
+      - id: forecasting_ml
+        name: Time-Series, Regression & Clustering
+        target: 800
+        families: [moving_average_forecast, linear_regression, kmeans_cluster, sql_query_lint]
+
+  - id: research
+    name: Research and Education
+    target: 2500
+    module_dir: capabilities/research
+    subcategories:
+      - id: citations_literature
+        name: Citations, Bibliography & Claim Verification
+        target: 1000
+        families: [bibtex_parser, citation_formatter, doi_validator, claim_evidence_link, contradiction_scan]
+      - id: learning_pedagogy
+        name: Study Guides, Flashcards & Curricula
+        target: 1000
+        families: [flashcard_sm2, quiz_generator, concept_dependency_map, curriculum_sequencer]
+      - id: knowledge_synthesis
+        name: Knowledge Graphs & Summarization
+        target: 500
+        families: [entity_cooccurrence, extractive_summary, glossary_builder]
+
+  - id: design
+    name: Graphics and UI/UX
+    target: 2500
+    module_dir: capabilities/design
+    subcategories:
+      - id: color_accessibility
+        name: Color Science, Palettes & WCAG Contrast
+        target: 900
+        families: [wcag_contrast, palette_harmony, color_blind_sim, hex_oklch_convert]
+      - id: vector_layout
+        name: SVG, Icons, Grids & Design Tokens
+        target: 850
+        families: [svg_optimize, svg_badge_gen, modular_type_scale, token_export, grid_calculator]
+      - id: image_processing
+        name: Local Raster Image Processing
+        target: 750
+        families: [image_resize, image_histogram, thumbnail_gen, dominant_colors, image_diff]
+
+  - id: cybersecurity
+    name: Cybersecurity and Diagnostics
+    target: 2000
+    module_dir: capabilities/cybersecurity
+    subcategories:
+      - id: static_secrets
+        name: Secret Scanning, SBOM & Supply Chain
+        target: 750
+        families: [secret_scanner, sbom_cyclonedx, entropy_analyzer, lockfile_audit]
+      - id: policy_config
+        name: Permissions, Config & Policy Auditing
+        target: 650
+        families: [permission_audit, csp_analyzer, password_strength, tls_cert_inspect]
+      - id: integrity_logs
+        name: Integrity Hashing, Logs & Threat Modeling
+        target: 600
+        families: [merkle_manifest, log_anomaly_scan, stride_checklist, file_integrity_verify]
+
+  - id: devops
+    name: Cloud and DevOps
+    target: 2000
+    module_dir: capabilities/devops
+    subcategories:
+      - id: containers_iac
+        name: Containers, Compose & Kubernetes Lint
+        target: 800
+        families: [dockerfile_lint, compose_validate, k8s_manifest_audit, env_template_check]
+      - id: cicd_observability
+        name: CI/CD, Health Checks & Monitoring
+        target: 700
+        families: [github_actions_lint, slo_error_budget, log_parser, healthcheck_probe]
+      - id: capacity_cost
+        name: Capacity Planning & Self-Hosted Ops
+        target: 500
+        families: [resource_sizing, port_conflict_check, backup_retention_plan]
+
+  - id: gaming
+    name: Gaming Utilities
+    target: 2000
+    module_dir: capabilities/gaming
+    subcategories:
+      - id: performance_telemetry
+        name: FPS, Frame-Time & Bottleneck Analysis
+        target: 800
+        families: [frametime_percentiles, bottleneck_estimator, sensitivity_edpi, display_refresh_math]
+      - id: library_saves
+        name: Save Backups, Mods & Compatibility
+        target: 700
+        families: [save_snapshot_backup, mod_load_order, ini_config_diff, storage_footprint]
+      - id: network_diagnostics
+        name: Network Jitter, Latency & Input Polling
+        target: 500
+        families: [ping_jitter_stats, packet_loss_calc, controller_deadzone_curve]
+
+  - id: multimedia
+    name: Video and Audio
+    target: 2000
+    module_dir: capabilities/multimedia
+    subcategories:
+      - id: audio_dsp
+        name: WAV/Audio Analysis & DSP
+        target: 800
+        families: [wav_metadata, rms_lufs_meter, silence_detector, tone_generator, audio_trim]
+      - id: subtitles_captions
+        name: SRT/VTT Subtitles & Synchronization
+        target: 650
+        families: [srt_vtt_convert, subtitle_timeshift, subtitle_lint, reading_speed_cps]
+      - id: video_planning
+        name: Video Bitrate, Frames & FFmpeg Pipelines
+        target: 550
+        families: [bitrate_calculator, aspect_ratio_fit, ffmpeg_cmd_builder, storyboard_timing]
+
+  - id: business
+    name: Business and Finance
+    target: 2000
+    module_dir: capabilities/business
+    subcategories:
+      - id: financial_modeling
+        name: NPV, IRR, Amortization & Cash Flow
+        target: 800
+        families: [npv_irr, loan_amortization, break_even, runway_burn, compound_interest]
+      - id: invoicing_ops
+        name: Invoicing, Pricing & Inventory
+        target: 700
+        families: [invoice_calculator, eoq_inventory, saas_unit_economics, margin_markup]
+      - id: planning_analytics
+        name: Market, OKRs & Cohort Analytics
+        target: 500
+        families: [cohort_retention, rfm_segmentation, okr_progress]
+
+  - id: computer
+    name: Computer and Operating Systems
+    target: 1500
+    module_dir: capabilities/computer
+    subcategories:
+      - id: system_inspection
+        name: OS, CPU, Disk & Environment Inspection
+        target: 700
+        families: [system_profile, disk_usage_tree, env_path_audit, process_snapshot]
+      - id: filesystem_utilities
+        name: Local Indexing, Sync & Backup Manifests
+        target: 800
+        families: [directory_index, incremental_backup_plan, symlink_audit, file_age_report]
+
+  - id: documents
+    name: Documents and Files
+    target: 1500
+    module_dir: capabilities/documents
+    subcategories:
+      - id: markdown_html_text
+        name: Markdown, HTML & Structured Text
+        target: 600
+        families: [markdown_toc, markdown_to_html, frontmatter_extract, redaction_mask]
+      - id: archives_hashing
+        name: Archives, Hashing, Diff & Batch Rename
+        target: 900
+        families: [zip_inspect_pack, file_multi_hash, duplicate_file_hash, batch_rename_plan, line_diff_patch]
+
+  - id: mathematics
+    name: Mathematics and Engineering
+    target: 1500
+    module_dir: capabilities/mathematics
+    subcategories:
+      - id: symbolic_calculus
+        name: Symbolic Algebra, Calculus & Equations
+        target: 550
+        families: [symbolic_solve, symbolic_diff_int, expression_simplify, matrix_eigen]
+      - id: numerical_geometry
+        name: Numerical Methods, Geometry & Signal Math
+        target: 550
+        families: [root_finding, fft_spectrum, polygon_area_centroid, numerical_ode]
+      - id: engineering_units
+        name: Electrical, Mechanical & Unit Dimensional Math
+        target: 400
+        families: [ohms_rlc_calc, beam_deflection, dimensional_units, tolerance_stackup]
+
+  - id: communication
+    name: Communication and Accessibility
+    target: 1000
+    module_dir: capabilities/communication
+    subcategories:
+      - id: readability_clarity
+        name: Readability, Simplification & Language Stats
+        target: 500
+        families: [flesch_kincaid, language_script_detect, jargon_audit, plain_language_score]
+      - id: accessibility_structure
+        name: Accessible Markup, Captions & Alt Checks
+        target: 500
+        families: [html_a11y_landmarks, caption_readability, keyboard_tabindex_audit, heading_hierarchy]
+
+  - id: reasoning
+    name: Reasoning and Optimization
+    target: 500
+    module_dir: capabilities/reasoning
+    subcategories:
+      - id: search_graphs
+        name: Graph Search & Combinatorial Optimization
+        target: 200
+        families: [astar_grid, dijkstra_shortest_path, topological_scheduler, beam_search]
+      - id: constraints_lp
+        name: Constraint Satisfaction, SAT & Linear Programming
+        target: 180
+        families: [dpll_sat_solver, csp_backtracking, simplex_lp, knapsack_dp]
+      - id: probabilistic_decision
+        name: Bayesian Inference & Multi-Criteria Decisions
+        target: 120
+        families: [bayesian_update, pareto_frontier, topsis_mcda, dependency_resolver]

@@ -1,0 +1,72 @@
+tool_id: automation.retry.backoff_plan
+name: Deterministic Exponential Backoff Schedule Builder
+version: 1.0.0
+category: automation
+subcategory: reliability_queues
+description: Compute capped exponential backoff delays with deterministic decorrelated
+  jitter offsets per attempt.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- AWS Architecture Exponential Backoff & Jitter
+implementation_path: capabilities.automation.tools_ext2:backoff_plan
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - attempts
+  - base_seconds
+  properties:
+    attempts:
+      type: integer
+      minimum: 1
+      maximum: 20
+    base_seconds:
+      type: number
+      minimum: 0.01
+    max_seconds:
+      type: number
+      minimum: 0.1
+output_schema:
+  type: object
+  required:
+  - delays_seconds
+  - total_wait_seconds
+  properties:
+    delays_seconds:
+      type: array
+      items:
+        type: number
+    total_wait_seconds:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 1247ee2137dad7a255ce753c989cfc0795806c0cf7133bc08c0a2282e31515e8

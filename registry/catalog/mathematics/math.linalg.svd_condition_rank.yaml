@@ -1,0 +1,76 @@
+tool_id: math.linalg.svd_condition_rank
+name: Matrix SVD Singular Values, Rank & Condition Number
+version: 1.0.0
+category: mathematics
+subcategory: linear_algebra
+description: Compute full Singular Value Decomposition spectrum, numerical rank, 2-norm
+  condition number, and Frobenius norm.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- NumPy Golub-Reinsch SVD Decomposition
+implementation_path: capabilities.mathematics.tools_phase3:svd_condition_rank
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - matrix
+  properties:
+    matrix:
+      type: array
+      minItems: 1
+      items:
+        type: array
+        minItems: 1
+        items:
+          type: number
+output_schema:
+  type: object
+  required:
+  - singular_values
+  - matrix_rank
+  - condition_number
+  - frobenius_norm
+  properties:
+    singular_values:
+      type: array
+      items:
+        type: number
+    matrix_rank:
+      type: integer
+    condition_number:
+      type: number
+    frobenius_norm:
+      type: number
+dependencies:
+- numpy
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: e9ba329135be33e73cc75f3552e48e623760d8db4480d1d93b6c8216495aa2c6

@@ -1,0 +1,77 @@
+tool_id: automation.throttle.token_bucket
+name: Token-Bucket API Rate-Limiter Simulator
+version: 1.0.0
+category: automation
+subcategory: reliability_queues
+description: Simulate token-bucket admission control over timestamped request arrivals
+  to predict throttling.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Token Bucket Rate Limiting Algorithm
+implementation_path: capabilities.automation.tools_ext2:token_bucket
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - capacity
+  - refill_per_sec
+  - timestamps_sec
+  properties:
+    capacity:
+      type: number
+      minimum: 1
+    refill_per_sec:
+      type: number
+      minimum: 0.01
+    timestamps_sec:
+      type: array
+      minItems: 1
+      items:
+        type: number
+output_schema:
+  type: object
+  required:
+  - allowed_count
+  - throttled_count
+  - decisions
+  properties:
+    allowed_count:
+      type: integer
+    throttled_count:
+      type: integer
+    decisions:
+      type: array
+      items:
+        type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 7c9e5cd8acb91b6f3c9e4a7526f0ebf647dbfddc53158ea95a62d076ca10bc5b

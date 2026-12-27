@@ -1,0 +1,78 @@
+tool_id: communication.translation.glossary_enforce
+name: Translation Glossary & Numeric Literal Preservation Audit
+version: 1.0.0
+category: communication
+subcategory: translation_i18n
+description: Verify translated strings preserve required untranslatable brand tokens
+  and numeric literals from the source.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Localization QA Integrity Checks
+implementation_path: capabilities.communication.tools_ext2:glossary_enforce
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - source_text
+  - translated_text
+  - protected_terms
+  properties:
+    source_text:
+      type: string
+      minLength: 1
+    translated_text:
+      type: string
+      minLength: 1
+    protected_terms:
+      type: array
+      items:
+        type: string
+output_schema:
+  type: object
+  required:
+  - passed
+  - missing_terms
+  - missing_numbers
+  properties:
+    passed:
+      type: boolean
+    missing_terms:
+      type: array
+      items:
+        type: string
+    missing_numbers:
+      type: array
+      items:
+        type: string
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: c940df0e298314a3f8f2873839c597199045b98a5afdfc37cc6b23787dbe338a

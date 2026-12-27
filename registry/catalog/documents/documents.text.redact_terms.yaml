@@ -1,0 +1,70 @@
+tool_id: documents.text.redact_terms
+name: Deterministic Term & Pattern Document Redactor
+version: 1.0.0
+category: documents
+subcategory: markdown_html_text
+description: Mask specified sensitive terms in text with a replacement placeholder
+  and report replacement counts.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Document sanitization
+implementation_path: capabilities.documents.tools_ext:redact_terms
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - text
+  - terms
+  properties:
+    text:
+      type: string
+    terms:
+      type: array
+      items:
+        type: string
+        minLength: 1
+      minItems: 1
+    mask:
+      type: string
+output_schema:
+  type: object
+  required:
+  - redacted_text
+  - replacements
+  properties:
+    redacted_text:
+      type: string
+    replacements:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: ec7b29042362c0fb46fc250a4a33c9fa2801c97b7ec7fa29da2358f423187701

@@ -1,0 +1,64 @@
+tool_id: automation.state.diff_checkpoints
+name: Workflow Checkpoint Delta Analyzer
+version: 1.0.0
+category: automation
+subcategory: workflow_orchestration
+description: Compare two workflow step-status checkpoint maps to identify newly completed,
+  failed, or pending steps.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Durable state checkpoint diffing
+implementation_path: capabilities.automation.tools_ext:diff_checkpoints
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - before_statuses
+  - after_statuses
+  properties:
+    before_statuses:
+      type: object
+    after_statuses:
+      type: object
+output_schema:
+  type: object
+  required:
+  - changed_steps
+  - pending_or_failed
+  properties:
+    changed_steps:
+      type: array
+    pending_or_failed:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 5eafebedd6ceb233d52a4876bc314df73ea9565623d5dbf3f4f52703a8098197

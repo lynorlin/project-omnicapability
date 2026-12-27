@@ -1,0 +1,77 @@
+tool_id: business.finance.dcf_enterprise_value
+name: Discounted Cash Flow (DCF) Terminal Valuation Model
+version: 1.0.0
+category: business
+subcategory: financial_math
+description: Compute PV of explicit free cash flows plus Gordon Growth terminal value
+  discounted at WACC.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Corporate Finance DCF & Gordon Growth Terminal Value
+implementation_path: capabilities.business.tools_phase3:dcf_enterprise_value
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - fcfs
+  - wacc
+  - terminal_growth
+  properties:
+    fcfs:
+      type: array
+      minItems: 1
+      items:
+        type: number
+    wacc:
+      type: number
+      minimum: 0.01
+      maximum: 0.5
+    terminal_growth:
+      type: number
+      minimum: -0.05
+      maximum: 0.2
+output_schema:
+  type: object
+  required:
+  - pv_fcfs
+  - pv_terminal_value
+  - enterprise_value
+  properties:
+    pv_fcfs:
+      type: number
+    pv_terminal_value:
+      type: number
+    enterprise_value:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 29ce7867cd2f170d8f1e23e79a0f49ed80525da7a3814fd0103c004b101360c2

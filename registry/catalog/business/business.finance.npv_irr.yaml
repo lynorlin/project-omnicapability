@@ -1,0 +1,72 @@
+tool_id: business.finance.npv_irr
+name: NPV & Internal Rate of Return (IRR) Calculator
+version: 1.0.0
+category: business
+subcategory: financial_modeling
+description: Compute Net Present Value at a discount rate and solve Internal Rate
+  of Return (IRR) via bisection over cash flows.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Discounted Cash Flow math
+implementation_path: capabilities.business.tools:npv_irr
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - cash_flows
+  - discount_rate
+  properties:
+    cash_flows:
+      type: array
+      items:
+        type: number
+      minItems: 2
+    discount_rate:
+      type: number
+      minimum: -0.5
+      maximum: 5.0
+output_schema:
+  type: object
+  required:
+  - npv
+  - irr
+  properties:
+    npv:
+      type: number
+    irr:
+      type:
+      - number
+      - 'null'
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations:
+- Deterministic mathematical computation; not regulated financial advice.
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 0f1596109e9db2b8b9227d6309c5ebabd30b081f5b29c409ffb44c97c6114ef9

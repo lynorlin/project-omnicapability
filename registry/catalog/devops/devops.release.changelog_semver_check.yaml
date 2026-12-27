@@ -1,0 +1,70 @@
+tool_id: devops.release.changelog_semver_check
+name: Conventional Commits Release Bump Calculator
+version: 1.0.0
+category: devops
+subcategory: cicd_iac
+description: Inspect commit titles against Conventional Commits 1.0 to determine major/minor/patch
+  SemVer bump.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Conventional Commits 1.0.0 Specification
+implementation_path: capabilities.devops.tools_phase3:changelog_semver_check
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - commits
+  properties:
+    commits:
+      type: array
+      minItems: 1
+      items:
+        type: string
+output_schema:
+  type: object
+  required:
+  - recommended_bump
+  - feat_count
+  - fix_count
+  - breaking_count
+  properties:
+    recommended_bump:
+      type: string
+    feat_count:
+      type: integer
+    fix_count:
+      type: integer
+    breaking_count:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: d018ac8f3b9e96eb29d7c6806d502159ad299ac6b127850b056a82eed1c2047a

@@ -1,0 +1,71 @@
+tool_id: multimedia.audio.wav_normalize_gain
+name: PCM WAV Peak Normalizer
+version: 1.0.0
+category: multimedia
+subcategory: audio_dsp
+description: Peak-normalize a 16-bit PCM .wav file to a target dBFS ceiling and write
+  the normalized .wav output.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Digital audio peak gain normalization
+implementation_path: capabilities.multimedia.tools_ext:wav_normalize_gain
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - input_path
+  - output_path
+  properties:
+    input_path:
+      type: string
+      minLength: 1
+    output_path:
+      type: string
+      minLength: 1
+    target_peak_dbfs:
+      type: number
+      minimum: -24.0
+      maximum: -0.1
+output_schema:
+  type: object
+  required:
+  - output_path
+  - gain_applied_db
+  properties:
+    output_path:
+      type: string
+    gain_applied_db:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- filesystem:read
+- filesystem:write
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: workspace_write
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: bf283526e7626e8161439106fe3e00eb6501519609cf5329adb4c385aaa104a3

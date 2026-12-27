@@ -1,0 +1,66 @@
+tool_id: documents.files.tree_snapshot
+name: Directory Tree Snapshot Generator
+version: 1.0.0
+category: documents
+subcategory: archives_hashing
+description: Render an ASCII directory tree up to max_depth while skipping .git and
+  __pycache__ folders.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- POSIX tree directory listing
+implementation_path: capabilities.documents.tools_ext:directory_tree_snapshot
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - directory
+  properties:
+    directory:
+      type: string
+      minLength: 1
+    max_depth:
+      type: integer
+      minimum: 1
+      maximum: 6
+output_schema:
+  type: object
+  required:
+  - tree
+  - entry_count
+  properties:
+    tree:
+      type: string
+    entry_count:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- filesystem:read
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: safe_read_only
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 09442bec377efbe7fd22269f0c31ff5901405816b0a1e795dc9ed8fe061d542b

@@ -1,0 +1,72 @@
+tool_id: data_science.ml.pca_variance_ratio
+name: Standardized NumPy SVD Principal Component Analyzer
+version: 1.0.0
+category: data_science
+subcategory: ml_modeling
+description: Standardize an N x D feature matrix and compute exact SVD explained variance
+  ratios per principal component.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Jolliffe SVD Principal Component Analysis
+implementation_path: capabilities.data_science.tools_phase3:pca_variance_ratio
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - matrix
+  properties:
+    matrix:
+      type: array
+      minItems: 3
+      items:
+        type: array
+        minItems: 2
+        items:
+          type: number
+output_schema:
+  type: object
+  required:
+  - explained_variance_ratio
+  - cumulative_variance_ratio
+  properties:
+    explained_variance_ratio:
+      type: array
+      items:
+        type: number
+    cumulative_variance_ratio:
+      type: array
+      items:
+        type: number
+dependencies:
+- numpy
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: ba12146f118b2cc7bad1b42099f78340ff7c00c710a167ad0c76989af9c88621

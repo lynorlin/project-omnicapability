@@ -1,0 +1,74 @@
+tool_id: devops.ops.backup_retention_gfs
+name: GFS Backup Retention & Storage Planner
+version: 1.0.0
+category: devops
+subcategory: capacity_cost
+description: Compute retained snapshot counts and estimated backup storage under Grandfather-Father-Son
+  retention rules.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- GFS backup rotation strategy
+implementation_path: capabilities.devops.tools:backup_retention_gfs
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - snapshot_gb
+  - daily_keep
+  - weekly_keep
+  - monthly_keep
+  properties:
+    snapshot_gb:
+      type: number
+      exclusiveMinimum: 0
+    daily_keep:
+      type: integer
+      minimum: 1
+    weekly_keep:
+      type: integer
+      minimum: 0
+    monthly_keep:
+      type: integer
+      minimum: 0
+output_schema:
+  type: object
+  required:
+  - total_snapshots
+  - estimated_gb
+  properties:
+    total_snapshots:
+      type: integer
+    estimated_gb:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 37dcfbe7012b2d494b6185b26a6f744626502b3fa70c735cf44c12cc853b37a6

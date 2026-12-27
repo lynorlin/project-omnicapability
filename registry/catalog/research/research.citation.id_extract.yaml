@@ -1,0 +1,71 @@
+tool_id: research.citation.id_extract
+name: DOI, arXiv & PMID Identifier Extractor
+version: 1.0.0
+category: research
+subcategory: citations
+description: Extract and normalize canonical DOIs, arXiv IDs, and PubMed IDs from
+  academic text.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Crossref DOI & arXiv Identifier Patterns
+implementation_path: capabilities.research.tools_ext2:id_extract
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - text
+  properties:
+    text:
+      type: string
+      minLength: 1
+output_schema:
+  type: object
+  required:
+  - dois
+  - arxiv_ids
+  - pmids
+  properties:
+    dois:
+      type: array
+      items:
+        type: string
+    arxiv_ids:
+      type: array
+      items:
+        type: string
+    pmids:
+      type: array
+      items:
+        type: string
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 1e49ff3cc57e678b150770d52d16f6e6b8744b074668f8677408635f1aa79002

@@ -1,0 +1,84 @@
+tool_id: reasoning.search.astar_grid
+name: A* 2D Grid Shortest-Path Solver
+version: 1.0.0
+category: reasoning
+subcategory: search_graphs
+description: Find an optimal shortest path on a 2D occupancy grid (0=open, 1=blocked)
+  using A* with Manhattan heuristic.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Hart, Nilsson, Raphael 1968 A*
+implementation_path: capabilities.reasoning.tools:astar_grid
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - grid
+  - start
+  - goal
+  properties:
+    grid:
+      type: array
+      items:
+        type: array
+        items:
+          type: integer
+    start:
+      type: array
+      items:
+        type: integer
+      minItems: 2
+      maxItems: 2
+    goal:
+      type: array
+      items:
+        type: integer
+      minItems: 2
+      maxItems: 2
+output_schema:
+  type: object
+  required:
+  - found
+  - path
+  - cost
+  properties:
+    found:
+      type: boolean
+    path:
+      type: array
+    cost:
+      type:
+      - integer
+      - 'null'
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 7d6af0927678ca010b3d69b9a95d44d7fe68536491eb9b644b467c60322b8929

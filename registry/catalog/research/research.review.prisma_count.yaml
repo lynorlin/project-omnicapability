@@ -1,0 +1,83 @@
+tool_id: research.review.prisma_count
+name: PRISMA Systematic Review Flow Counter
+version: 1.0.0
+category: research
+subcategory: literature_review
+description: Compute PRISMA screening attrition percentages from database identification
+  through final synthesis inclusion.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- PRISMA 2020 Systematic Review Reporting
+implementation_path: capabilities.research.tools_ext2:prisma_count
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - identified
+  - duplicates_removed
+  - fulltext_excluded
+  - included
+  properties:
+    identified:
+      type: integer
+      minimum: 1
+    duplicates_removed:
+      type: integer
+      minimum: 0
+    title_abstract_excluded:
+      type: integer
+      minimum: 0
+    fulltext_excluded:
+      type: integer
+      minimum: 0
+    included:
+      type: integer
+      minimum: 0
+output_schema:
+  type: object
+  required:
+  - screened
+  - fulltext_assessed
+  - inclusion_rate_pct
+  - balanced
+  properties:
+    screened:
+      type: integer
+    fulltext_assessed:
+      type: integer
+    inclusion_rate_pct:
+      type: number
+    balanced:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: a5bfc4c55f4b9e6dbcd0b991aa84d19d9e8abac52eceb391a1a8a8581971387d

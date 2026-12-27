@@ -1,0 +1,65 @@
+tool_id: cybersecurity.supplychain.lockfile_hash_audit
+name: Supply-Chain Lockfile Cryptographic Hash Verifier
+version: 1.0.0
+category: cybersecurity
+subcategory: supply_chain
+description: Check pip hash-pinned requirements lines for --hash=sha256 entries to
+  enforce reproducible supply-chain installs.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- pip --require-hashes Supply Chain Integrity
+implementation_path: capabilities.cybersecurity.tools_phase3:lockfile_hash_audit
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - requirements_text
+  properties:
+    requirements_text:
+      type: string
+      minLength: 1
+output_schema:
+  type: object
+  required:
+  - package_count
+  - unhashed_packages
+  - hash_pinned_all
+  properties:
+    package_count:
+      type: integer
+    unhashed_packages:
+      type: array
+    hash_pinned_all:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 08bc7669c976cf8e0a060240e2cd018a5deacacb309b8f5b70191847fc8a4ca0

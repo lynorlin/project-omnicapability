@@ -1,0 +1,66 @@
+tool_id: design.image.dominant_palette
+name: Image Dominant Color Palette Extractor
+version: 1.0.0
+category: design
+subcategory: image_processing
+description: Quantize a local image with Pillow median-cut to extract its top-K dominant
+  hex colors.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Median-cut color quantization (Pillow)
+implementation_path: capabilities.design.tools:dominant_palette
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - image_path
+  properties:
+    image_path:
+      type: string
+      minLength: 1
+    num_colors:
+      type: integer
+      minimum: 1
+      maximum: 16
+output_schema:
+  type: object
+  required:
+  - colors
+  properties:
+    colors:
+      type: array
+      items:
+        type: string
+dependencies:
+- pillow
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- filesystem:read
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: safe_read_only
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: fb504c0a97c3735c2f91bab4780dab8e977585ed3c8a1a6796f67ca301d0d907

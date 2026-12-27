@@ -1,0 +1,76 @@
+tool_id: agents.observability.state_diff
+name: Agent State Snapshot Diff Analyzer
+version: 1.0.0
+category: agents
+subcategory: agent_memory_exec
+description: Compare two structured agent state dictionaries and emit added, removed,
+  and modified keys.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Deterministic State Snapshot Auditing
+implementation_path: capabilities.agents.tools_ext2:state_diff
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - before_state
+  - after_state
+  properties:
+    before_state:
+      type: object
+    after_state:
+      type: object
+output_schema:
+  type: object
+  required:
+  - changed
+  - added
+  - removed
+  - modified
+  properties:
+    changed:
+      type: boolean
+    added:
+      type: array
+      items:
+        type: string
+    removed:
+      type: array
+      items:
+        type: string
+    modified:
+      type: array
+      items:
+        type: string
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: eb5325bfc4a5760cfef7803cb59ca10314abb81eb7270591a223aa203d1b41fa

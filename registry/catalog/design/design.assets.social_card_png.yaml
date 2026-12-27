@@ -1,0 +1,83 @@
+tool_id: design.assets.social_card_png
+name: Editorial OpenGraph Social & Hero Card Renderer
+version: 1.0.0
+category: design
+subcategory: image_processing
+description: Generate a crisp 1200x630 editorial summary PNG card with headline, eyebrow
+  badge, and KPI metric tiles.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- OpenGraph 1200x630 Typography Card Composition
+implementation_path: capabilities.design.tools_ext2:social_card_png
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - output_path
+  - title
+  - subtitle
+  properties:
+    output_path:
+      type: string
+      minLength: 1
+    eyebrow:
+      type: string
+    title:
+      type: string
+      minLength: 1
+    subtitle:
+      type: string
+      minLength: 1
+    metrics:
+      type: array
+      items:
+        type: object
+output_schema:
+  type: object
+  required:
+  - output_path
+  - width
+  - height
+  - bytes_written
+  properties:
+    output_path:
+      type: string
+    width:
+      type: integer
+    height:
+      type: integer
+    bytes_written:
+      type: integer
+dependencies:
+- pillow
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- filesystem:write
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: workspace_write
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: d56fae37a32407254fb7dd895d930d9e2cea9845f9759bc20c0ce034a7848de7

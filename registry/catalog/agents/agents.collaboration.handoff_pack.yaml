@@ -1,0 +1,85 @@
+tool_id: agents.collaboration.handoff_pack
+name: Agent-to-Agent Handoff Packet Builder
+version: 1.0.0
+category: agents
+subcategory: agent_collaboration
+description: Construct a deterministic structured handoff bundle with goal, constraints,
+  verified artifacts, and open risks.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Multi-Agent Handoff Protocol
+implementation_path: capabilities.agents.tools_ext2:handoff_pack
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - from_agent
+  - to_agent
+  - goal
+  - completed_steps
+  properties:
+    from_agent:
+      type: string
+      minLength: 1
+    to_agent:
+      type: string
+      minLength: 1
+    goal:
+      type: string
+      minLength: 1
+    completed_steps:
+      type: array
+      items:
+        type: string
+    constraints:
+      type: array
+      items:
+        type: string
+output_schema:
+  type: object
+  required:
+  - packet_version
+  - from_agent
+  - to_agent
+  - summary_lines
+  properties:
+    packet_version:
+      type: string
+    from_agent:
+      type: string
+    to_agent:
+      type: string
+    summary_lines:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: bb864206bc98f24c96a8e014afee6b6ff8d05efcc0760fafff714adfd62fea84

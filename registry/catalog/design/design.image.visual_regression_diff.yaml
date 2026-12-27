@@ -1,0 +1,74 @@
+tool_id: design.image.visual_regression_diff
+name: Visual Regression PSNR & Pixel-Diff Comparator
+version: 1.0.0
+category: design
+subcategory: image_processing
+description: Compare two UI screenshot images pixel-by-pixel via Pillow + NumPy to
+  measure changed percentage and PSNR dB.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- UI Screenshot Visual Regression Testing
+implementation_path: capabilities.design.tools_ext2:visual_regression_diff
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - baseline_path
+  - candidate_path
+  properties:
+    baseline_path:
+      type: string
+      minLength: 1
+    candidate_path:
+      type: string
+      minLength: 1
+output_schema:
+  type: object
+  required:
+  - mse
+  - psnr_db
+  - changed_pixel_pct
+  - identical
+  properties:
+    mse:
+      type: number
+    psnr_db:
+      type: number
+    changed_pixel_pct:
+      type: number
+    identical:
+      type: boolean
+dependencies:
+- pillow
+- numpy
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- filesystem:read
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: safe_read_only
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 5ba5a0fc2b98d174b7e4ab06059df82360f7332011862ffaa9e53c805b7d8fcc

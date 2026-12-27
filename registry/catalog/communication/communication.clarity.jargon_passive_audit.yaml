@@ -1,0 +1,65 @@
+tool_id: communication.clarity.jargon_passive_audit
+name: Plain-Language Jargon & Sentence-Length Auditor
+version: 1.0.0
+category: communication
+subcategory: readability_clarity
+description: "Flag overly long sentences (>28 words) and corporate/AI clich\xE9 phrases\
+  \ to improve clarity."
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- PlainLanguage.gov Federal Plain Language Guidelines
+implementation_path: capabilities.communication.tools:jargon_passive_audit
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - text
+  properties:
+    text:
+      type: string
+      minLength: 5
+output_schema:
+  type: object
+  required:
+  - long_sentences
+  - cliches_found
+  - clarity_ok
+  properties:
+    long_sentences:
+      type: array
+    cliches_found:
+      type: array
+    clarity_ok:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 77248139e3da4a41ce03e5736322de50b5c6328ca886d0b5755e1ec1baf9dfc8

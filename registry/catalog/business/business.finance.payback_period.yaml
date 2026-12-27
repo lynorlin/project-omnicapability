@@ -1,0 +1,70 @@
+tool_id: business.finance.payback_period
+name: Investment Payback Period Calculator
+version: 1.0.0
+category: business
+subcategory: financial_modeling
+description: Compute exact fractional payback period in periods from an initial outlay
+  and periodic cash inflows.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Capital budgeting payback period
+implementation_path: capabilities.business.tools_ext2:payback_period
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - initial_investment
+  - cash_inflows
+  properties:
+    initial_investment:
+      type: number
+      exclusiveMinimum: 0
+    cash_inflows:
+      type: array
+      items:
+        type: number
+      minItems: 1
+output_schema:
+  type: object
+  required:
+  - recovered
+  - payback_periods
+  properties:
+    recovered:
+      type: boolean
+    payback_periods:
+      type:
+      - number
+      - 'null'
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: b7ae4a87ee403d689acd151d6339661435a53f28aa082aae025b32286541b5f6

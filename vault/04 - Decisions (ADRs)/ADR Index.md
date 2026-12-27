@@ -1,0 +1,17 @@
+---
+title: Architectural Decision Records Index
+tags: [adr, decisions]
+---
+
+# Architectural Decision Records Index
+
+Back to [[00 - Home MOC]]. Full text in `D:\cckkkkk\DECISIONS.md`.
+
+- **ADR-001:** Python 3.12 core runtime with optional Rust native acceleration (`crates/omni_native_hash`).
+- **ADR-002:** SQLite WAL + FTS5 registry with canonical structural/semantic fingerprinting (`registry/fingerprint.py`).
+- **ADR-003:** Strict verification counting gate (`verified_countable` excludes unverified/scaffolded/generated connectors).
+- **ADR-004:** Least-privilege capability security independent of LLM decisions (`security/permissions.py`).
+- **ADR-005:** Editorial utilitarian web workbench with zero AI slop (`apps/dashboard/`).
+- **ADR-006:** Batched SQLite FTS5 bulk ingestion (`2.36s` for 50k) & network-gated OpenAPI HTTP executor.
+- **ADR-007:** Deterministic 64-dim dense vector index & process-isolated `execution_mode: "subprocess"`.
+- **ADR-008:** Phase 3 intelligence orchestration, `BundleManager`, Stage A/G factory automation, and `showcase/` end-to-end synthesis.

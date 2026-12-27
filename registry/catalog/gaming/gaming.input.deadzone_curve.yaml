@@ -1,0 +1,79 @@
+tool_id: gaming.input.deadzone_curve
+name: Controller Analog Stick Radial Deadzone & Response Curve
+version: 1.0.0
+category: gaming
+subcategory: peripherals
+description: Apply inner radial deadzone, outer clamp, and response exponent to raw
+  [-1, 1] dual-axis stick coordinates.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Scaled Radial Deadzone Gamepad Math
+implementation_path: capabilities.gaming.tools_ext2:deadzone_curve
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - x
+  - y
+  properties:
+    x:
+      type: number
+      minimum: -1.0
+      maximum: 1.0
+    y:
+      type: number
+      minimum: -1.0
+      maximum: 1.0
+    inner_deadzone:
+      type: number
+      minimum: 0.0
+      maximum: 0.5
+    exponent:
+      type: number
+      minimum: 0.5
+      maximum: 4.0
+output_schema:
+  type: object
+  required:
+  - out_x
+  - out_y
+  - magnitude
+  properties:
+    out_x:
+      type: number
+    out_y:
+      type: number
+    magnitude:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 3bf06b51b07c43033c176650b058ba0c2f3cec0fc2239c45a8ad3251a438d04a

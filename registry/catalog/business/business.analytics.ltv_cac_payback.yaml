@@ -1,0 +1,79 @@
+tool_id: business.analytics.ltv_cac_payback
+name: SaaS Customer LTV, LTV:CAC & CAC Payback Calculator
+version: 1.0.0
+category: business
+subcategory: analytics_crm
+description: Calculate customer lifetime value, LTV:CAC multiple, and gross-margin-adjusted
+  CAC payback months cleanly.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- B2B SaaS Unit Economics Standard
+implementation_path: capabilities.business.tools_phase3:ltv_cac_payback
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - arpu_monthly
+  - gross_margin_pct
+  - monthly_churn_pct
+  - cac
+  properties:
+    arpu_monthly:
+      type: number
+      minimum: 0.01
+    gross_margin_pct:
+      type: number
+      minimum: 1
+      maximum: 100
+    monthly_churn_pct:
+      type: number
+      minimum: 0.01
+      maximum: 99
+    cac:
+      type: number
+      minimum: 0.01
+output_schema:
+  type: object
+  required:
+  - ltv
+  - ltv_to_cac_ratio
+  - cac_payback_months
+  properties:
+    ltv:
+      type: number
+    ltv_to_cac_ratio:
+      type: number
+    cac_payback_months:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 335c2bc9d5449002ff8d6c0ae1ee982a606c166ef3007f0f229351d7ff5951ad

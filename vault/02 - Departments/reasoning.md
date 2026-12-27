@@ -1,0 +1,53 @@
+---
+department_id: reasoning
+title: "Reasoning and Optimization"
+target_tools: 500
+registered_tools: 22
+verified_tools: 22
+tags: [department, reasoning]
+---
+
+# Reasoning and Optimization (`reasoning`)
+
+Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
+
+- **Target Allocation:** 500
+- **Currently Registered:** 22
+- **Verified Countable:** 22
+- **Module Directory:** `capabilities/reasoning`
+
+## Taxonomy Subcategories & Families
+
+### Graph Search & Combinatorial Optimization (`search_graphs` — Target: 200)
+Families: `astar_grid`, `dijkstra_shortest_path`, `topological_scheduler`, `beam_search`
+
+### Constraint Satisfaction, SAT & Linear Programming (`constraints_lp` — Target: 180)
+Families: `dpll_sat_solver`, `csp_backtracking`, `simplex_lp`, `knapsack_dp`
+
+### Bayesian Inference & Multi-Criteria Decisions (`probabilistic_decision` — Target: 120)
+Families: `bayesian_update`, `pareto_frontier`, `topsis_mcda`, `dependency_resolver`
+
+## Implemented Capabilities
+
+- **`reasoning.constraints.csp_map_color`** (VERIFIED, `local_free`) — CSP Backtracking + MRV Graph Assignment Solver: Solve a finite-domain graph coloring / inequality Constraint Satisfaction Problem using backtracking with Minimum Remaining Values.
+- **`reasoning.constraints.dpll_sat_solve`** (VERIFIED, `local_free`) — DPLL Boolean SAT Solver (CNF): Solve a Boolean Conjunctive Normal Form (CNF) formula using Davis-Putnam-Logemann-Loveland (DPLL) with unit propagation.
+- **`reasoning.constraints.job_schedule_edf`** (VERIFIED, `local_free`) — Earliest Deadline First (EDF) Task Scheduler: Schedule single-machine jobs via Earliest Deadline First (minimizing max lateness) and report completion times and tardiness.
+- **`reasoning.decision.pareto_frontier`** (VERIFIED, `local_free`) — Multi-Objective Pareto Frontier Extractor: Identify non-dominated Pareto-optimal candidates across multiple numeric minimization/maximization objectives.
+- **`reasoning.decision.topsis_rank`** (VERIFIED, `local_free`) — TOPSIS Multi-Criteria Decision Ranker: Rank decision alternatives using TOPSIS (Euclidean distance to positive and negative ideal solutions).
+- **`reasoning.game.nash_2x2_mixed`** (VERIFIED, `local_free`) — 2x2 Normal-Form Mixed Nash Equilibrium Solver: Compute exact indifference mixed-strategy probabilities and expected payoffs for a 2x2 bi-matrix game.
+- **`reasoning.graph.networkx_articulation_bridges`** (VERIFIED, `local_free`) — NetworkX Articulation Points & Bridges Analyzer: Identify critical single-point-of-failure vertices (articulation points) and edges (bridges) in an undirected graph.
+- **`reasoning.graph.networkx_bipartite_match`** (VERIFIED, `local_free`) — NetworkX Maximum Bipartite Matching Solver: Compute maximum cardinality matching between left and right node sets in a bipartite graph via Hopcroft-Karp.
+- **`reasoning.graph.networkx_community_modularity`** (VERIFIED, `local_free`) — NetworkX Greedy Modularity Community Detector: Partition an undirected graph into dense communities via Clauset-Newman-Moore greedy modularity optimization.
+- **`reasoning.graph.networkx_max_flow`** (VERIFIED, `local_free`) — NetworkX Maximum Network Flow Solver: Compute exact maximum flow value and per-edge flow allocations from source to sink in a capacitated directed network.
+- **`reasoning.graph.networkx_pagerank`** (VERIFIED, `local_free`) — NetworkX PageRank Centrality Solver: Compute PageRank centrality scores over a directed weighted graph using NetworkX.
+- **`reasoning.graph.tarjan_scc`** (VERIFIED, `local_free`) — Tarjan Strongly Connected Components Analyzer: Compute Strongly Connected Components (SCCs) of a directed graph in O(V + E) time using Tarjan's algorithm.
+- **`reasoning.logic.truth_table_verify`** (VERIFIED, `local_free`) — Propositional Formula Tautology & Satisfiability Checker: Exhaustively evaluate a propositional expression over boolean variables via SymPy logic to classify tautology/contradiction/contingent.
+- **`reasoning.optimization.knapsack_dp`** (VERIFIED, `local_free`) — 0/1 Knapsack Dynamic Programming Optimizer: Find the exact maximum-value subset of items fitting within integer weight capacity via dynamic programming.
+- **`reasoning.optimization.linear_program`** (VERIFIED, `local_free`) — SciPy HiGHS Linear Programming Solver: Minimize c^T x subject to A_ub x <= b_ub and non-negativity bounds using SciPy's HiGHS LP solver.
+- **`reasoning.probabilistic.bayesian_update`** (VERIFIED, `local_free`) — Discrete Bayesian Posterior Updater: Compute exact normalized Bayesian posterior probabilities over hypotheses given priors and likelihoods.
+- **`reasoning.schedule.critical_path_cpm`** (VERIFIED, `local_free`) — Critical Path Method (CPM) Slack & Bottleneck Solver: Compute forward/backward passes (ES, EF, LS, LF, total float) across a task DAG and return critical-path tasks.
+- **`reasoning.search.astar_grid`** (VERIFIED, `local_free`) — A* 2D Grid Shortest-Path Solver: Find an optimal shortest path on a 2D occupancy grid (0=open, 1=blocked) using A* with Manhattan heuristic.
+- **`reasoning.search.beam_search_graph`** (VERIFIED, `local_free`) — Bounded-Width Heuristic Beam Search Solver: Search a weighted state graph using fixed beam width B with per-state heuristic evaluation.
+- **`reasoning.search.dijkstra_graph`** (VERIFIED, `local_free`) — Dijkstra Weighted Directed Graph Shortest Path: Compute shortest weighted path and distance between source and target nodes in a non-negative weighted graph.
+- **`reasoning.search.minimax_alphabeta`** (VERIFIED, `local_free`) — Alpha-Beta Pruning Minimax Game-Tree Solver: Evaluate a zero-sum two-player game tree using Minimax with Alpha-Beta pruning, returning optimal root value and move.
+- **`reasoning.symbolic.horn_forward_chain`** (VERIFIED, `local_free`) — Propositional Horn-Clause Forward Chainer: Execute deterministic forward-chaining modus ponens over propositional Horn rules (if premises then conclusion) from initial facts.

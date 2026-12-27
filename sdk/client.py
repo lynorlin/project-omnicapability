@@ -1,0 +1,205 @@
+"""High-level Python SDK (OmniClient) unifying registry, discovery, runtime, workflows, memory, and factory."""
+
+from __future__ import annotations
+
+import importlib
+import pkgutil
+from pathlib import Path
+from typing import Any
+
+from core.cognition.orchestrator import CognitiveOrchestrator
+from core.runtime.engine import ExecutionResult, GLOBAL_TOOL_HANDLERS, ToolRuntime
+from factory.pipeline import ToolFactory
+from integrations.mcp.server import OmniMCPServer
+from integrations.openapi.importer import OpenAPIImporter
+from learning.feedback import OperationalLearningStore
+from memory.store import MemoryStore
+from models.gateway.gateway import ModelGateway
+from observability.telemetry import TelemetryStore
+from registry.discovery.engine import DiscoveryEngine, DiscoveryMatch
+from registry.discovery.vectors import DenseVectorIndex
+from registry.store import CapabilityRegistry
+from security.permissions import AuditLogger, PermissionPolicy
+from workflows.engine import WorkflowEngine, WorkflowRunResult, WorkflowSpec
+
+DEFAULT_CAPABILITY_MODULES = (
+    "capabilities.software.tools",
+    "capabilities.software.tools_ext",
+    "capabilities.software.tools_lang",
+    "capabilities.software.tools_phase3",
+    "capabilities.ai_ml.tools",
+    "capabilities.ai_ml.tools_ext",
+    "capabilities.ai_ml.tools_torch",
+    "capabilities.ai_ml.tools_phase3",
+    "capabilities.game_development.tools",
+    "capabilities.game_development.tools_ext",
+    "capabilities.game_development.tools_ext2",
+    "capabilities.game_development.tools_phase3",
+    "capabilities.web_development.tools",
+    "capabilities.web_development.tools_ext",
+    "capabilities.web_development.tools_ext2",
+    "capabilities.web_development.tools_phase3",
+    "capabilities.productivity.tools",
+    "capabilities.productivity.tools_ext",
+    "capabilities.productivity.tools_ext2",
+    "capabilities.productivity.tools_phase3",
+    "capabilities.agents.tools",
+    "capabilities.agents.tools_ext",
+    "capabilities.agents.tools_ext2",
+    "capabilities.automation.tools",
+    "capabilities.automation.tools_ext",
+    "capabilities.automation.tools_ext2",
+    "capabilities.data_science.tools",
+    "capabilities.data_science.tools_ext",
+    "capabilities.data_science.tools_sqlite",
+    "capabilities.data_science.tools_phase3",
+    "capabilities.research.tools",
+    "capabilities.research.tools_ext",
+    "capabilities.research.tools_ext2",
+    "capabilities.design.tools",
+    "capabilities.design.tools_ext",
+    "capabilities.design.tools_ext2",
+    "capabilities.cybersecurity.tools",
+    "capabilities.cybersecurity.tools_ext",
+    "capabilities.cybersecurity.tools_ext2",
+    "capabilities.cybersecurity.tools_phase3",
+    "capabilities.devops.tools",
+    "capabilities.devops.tools_ext",
+    "capabilities.devops.tools_ext2",
+    "capabilities.devops.tools_phase3",
+    "capabilities.gaming.tools",
+    "capabilities.gaming.tools_ext",
+    "capabilities.gaming.tools_ext2",
+    "capabilities.multimedia.tools",
+    "capabilities.multimedia.tools_ext",
+    "capabilities.multimedia.tools_ext2",
+    "capabilities.business.tools",
+    "capabilities.business.tools_ext",
+    "capabilities.business.tools_ext2",
+    "capabilities.business.tools_phase3",
+    "capabilities.computer.tools",
+    "capabilities.computer.tools_ext",
+    "capabilities.computer.tools_ext2",
+    "capabilities.documents.tools",
+    "capabilities.documents.tools_ext",
+    "capabilities.documents.tools_office",
+    "capabilities.documents.tools_phase3",
+    "capabilities.mathematics.tools",
+    "capabilities.mathematics.tools_ext",
+    "capabilities.mathematics.tools_scipy",
+    "capabilities.mathematics.tools_phase3",
+    "capabilities.communication.tools",
+    "capabilities.communication.tools_ext",
+    "capabilities.communication.tools_ext2",
+    "capabilities.reasoning.tools",
+    "capabilities.reasoning.tools_ext",
+    "capabilities.reasoning.tools_graph",
+    "capabilities.reasoning.tools_phase3",
+)
+
+
+def load_all_builtin_capabilities() -> int:
+    """Import all built-in department capability modules so their handlers & specs are registered."""
+    loaded = 0
+    for mod_path in DEFAULT_CAPABILITY_MODULES:
+        try:
+            importlib.import_module(mod_path)
+            loaded += 1
+        except ImportError:
+            continue
+    return loaded
+
+
+class OmniClient:
+    """Main entrypoint for programmatic human and AI agent usage of Project Omnicapability."""
+
+    def __init__(
+        self,
+        workspace_root: Path | None = None,
+        *,
+        policy: PermissionPolicy | None = None,
+        auto_sync: bool = True,
+    ):
+        self.root = (workspace_root or Path.cwd()).resolve()
+        self.state_dir = self.root / ".omni"
+        self.state_dir.mkdir(parents=True, exist_ok=True)
+
+        self.registry = CapabilityRegistry(self.state_dir / "omni_registry.db")
+        self.telemetry = TelemetryStore(self.state_dir / "omni_telemetry.db")
+        self.audit_logger = AuditLogger(self.state_dir / "audit.jsonl")
+        self.memory = MemoryStore(self.state_dir / "omni_memory.db")
+        self.learning = OperationalLearningStore(self.state_dir / "omni_learning.db")
+        self.vectors = DenseVectorIndex(self.state_dir / "omni_vectors.db")
+        self.policy = policy or PermissionPolicy.permissive_local(self.root)
+        self.runtime = ToolRuntime(
+            self.registry,
+            policy=self.policy,
+            telemetry=self.telemetry,
+            audit_logger=self.audit_logger,
+        )
+        self.discovery = DiscoveryEngine(
+            self.registry, telemetry=self.telemetry, learning=self.learning, vector_index=self.vectors
+        )
+        self.workflows = WorkflowEngine(self.runtime, checkpoint_dir=self.state_dir / "checkpoints")
+        self.gateway = ModelGateway()
+        self.orchestrator = CognitiveOrchestrator(
+            self.discovery, self.runtime, gateway=self.gateway, memory=self.memory
+        )
+        self.factory = ToolFactory(self.registry, self.root / "factory" / "staging")
+        self.openapi = OpenAPIImporter()
+        self.mcp = OmniMCPServer(
+            self.registry,
+            self.discovery,
+            self.runtime,
+            taxonomy_path=self.root / "registry" / "taxonomy" / "departments.yaml",
+        )
+
+        if auto_sync:
+            self.sync_builtin_tools()
+
+    def sync_builtin_tools(self) -> dict[str, Any]:
+        """Load built-in capability modules and register them into the SQLite+FTS5 registry."""
+        load_all_builtin_capabilities()
+        specs = GLOBAL_TOOL_HANDLERS.all_specs()
+        res = self.registry.bulk_register(specs, check_duplicates=True)
+        self.vectors.sync_specs(self.registry.list_tools(limit=100000))
+        return res
+
+    def search(
+        self,
+        query: str,
+        *,
+        limit: int = 10,
+        category: str | None = None,
+        verified_only: bool = False,
+    ) -> list[DiscoveryMatch]:
+        return self.discovery.search(query, limit=limit, category=category, verified_only=verified_only)
+
+    def run(
+        self,
+        tool_id: str,
+        arguments: dict[str, Any] | None = None,
+        *,
+        policy_override: PermissionPolicy | None = None,
+        idempotency_key: str | None = None,
+        force_subprocess: bool = False,
+    ) -> ExecutionResult:
+        return self.runtime.execute(
+            tool_id,
+            arguments or {},
+            policy_override=policy_override,
+            idempotency_key=idempotency_key,
+            force_subprocess=force_subprocess,
+        )
+
+    def run_workflow(
+        self,
+        spec: WorkflowSpec,
+        inputs: dict[str, Any] | None = None,
+        *,
+        approved_steps: set[str] | None = None,
+    ) -> WorkflowRunResult:
+        return self.workflows.run(spec, inputs or {}, approved_steps=approved_steps)
+
+    def stats(self) -> dict[str, Any]:
+        return self.registry.stats()

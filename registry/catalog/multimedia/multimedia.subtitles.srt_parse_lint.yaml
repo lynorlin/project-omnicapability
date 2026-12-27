@@ -1,0 +1,62 @@
+tool_id: multimedia.subtitles.srt_parse_lint
+name: SRT Subtitle Timing & Reading-Speed Linter
+version: 1.0.0
+category: multimedia
+subcategory: subtitles_captions
+description: Parse SRT captions and check for timestamp overlaps, excessive reading
+  speed (>20 cps), and long lines.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- SubRip SRT & Netflix Timed Text Style Guide
+implementation_path: capabilities.multimedia.tools:srt_parse_lint
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - srt_text
+  properties:
+    srt_text:
+      type: string
+      minLength: 5
+output_schema:
+  type: object
+  required:
+  - cue_count
+  - warnings
+  properties:
+    cue_count:
+      type: integer
+    warnings:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 154e797ab9be3eb2952829a6fe7d8c52c9eaf0be73e3c4ea3514fb3ba7306bbe

@@ -1,0 +1,65 @@
+tool_id: ai_ml.data.jsonl_chat_validate
+name: JSONL Conversational Fine-Tuning Dataset Validator
+version: 1.0.0
+category: ai_ml
+subcategory: data_engineering
+description: Validate JSONL chat fine-tuning records for valid JSON, message list
+  schema, valid roles, and non-empty turns.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- OpenAI / HuggingFace SFT Chat JSONL Schema
+implementation_path: capabilities.ai_ml.tools_phase3:jsonl_chat_validate
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - jsonl_text
+  properties:
+    jsonl_text:
+      type: string
+      minLength: 2
+output_schema:
+  type: object
+  required:
+  - valid_records
+  - invalid_lines
+  - all_valid
+  properties:
+    valid_records:
+      type: integer
+    invalid_lines:
+      type: array
+    all_valid:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 158ebb1a6aa1fec1c5d182eb074eafded9a3e83fc56d388900a751361b52ec32

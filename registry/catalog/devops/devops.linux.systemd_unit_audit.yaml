@@ -1,0 +1,62 @@
+tool_id: devops.linux.systemd_unit_audit
+name: Systemd Service Unit Hardening Auditor
+version: 1.0.0
+category: devops
+subcategory: containers_iac
+description: Audit a systemd .service unit file for missing Restart policy, root execution,
+  and sandboxing directives.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- systemd.exec Sandboxing
+implementation_path: capabilities.devops.tools_ext2:systemd_unit_audit
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - unit_text
+  properties:
+    unit_text:
+      type: string
+      minLength: 10
+output_schema:
+  type: object
+  required:
+  - findings
+  - hardened
+  properties:
+    findings:
+      type: array
+    hardened:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 5834930aa15b11a5a03d485d949aae287f184702290c58ab0241c96b00c2df2b

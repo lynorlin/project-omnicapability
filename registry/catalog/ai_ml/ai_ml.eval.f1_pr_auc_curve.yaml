@@ -1,0 +1,75 @@
+tool_id: ai_ml.eval.f1_pr_auc_curve
+name: Binary Classifier PR-AUC & Optimal F1 Threshold Finder
+version: 1.0.0
+category: ai_ml
+subcategory: evaluation
+description: Sweep decision thresholds over predicted probabilities and ground-truth
+  binary labels to compute PR-AUC and best F1.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Precision-Recall Curve Area & F1 Optimization
+implementation_path: capabilities.ai_ml.tools_phase3:f1_pr_auc_curve
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - y_true
+  - y_prob
+  properties:
+    y_true:
+      type: array
+      minItems: 2
+      items:
+        type: integer
+    y_prob:
+      type: array
+      minItems: 2
+      items:
+        type: number
+        minimum: 0.0
+        maximum: 1.0
+output_schema:
+  type: object
+  required:
+  - pr_auc
+  - best_f1
+  - best_threshold
+  properties:
+    pr_auc:
+      type: number
+    best_f1:
+      type: number
+    best_threshold:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: b53e45fe277b9f5623414b56318c97cb38fcdf1b8595adeb371f48f406c6543e

@@ -1,0 +1,75 @@
+tool_id: multimedia.image.watermark_stamp
+name: Image Corner Label Watermark Stamper
+version: 1.0.0
+category: multimedia
+subcategory: image_video_ops
+description: Overlay a subtle translucent attribution pill banner in the bottom-right
+  corner of an image.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Pillow Alpha Compositing
+implementation_path: capabilities.multimedia.tools_ext2:watermark_stamp
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - input_path
+  - output_path
+  - label
+  properties:
+    input_path:
+      type: string
+      minLength: 1
+    output_path:
+      type: string
+      minLength: 1
+    label:
+      type: string
+      minLength: 1
+output_schema:
+  type: object
+  required:
+  - output_path
+  - width
+  - height
+  properties:
+    output_path:
+      type: string
+    width:
+      type: integer
+    height:
+      type: integer
+dependencies:
+- pillow
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- filesystem:read
+- filesystem:write
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: workspace_write
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 586c6c8e256c6d9777727bff6de4280dca507e519c08e3e64958c7d7149a4372

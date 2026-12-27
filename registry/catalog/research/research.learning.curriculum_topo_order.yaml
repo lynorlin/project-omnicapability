@@ -1,0 +1,65 @@
+tool_id: research.learning.curriculum_topo_order
+name: Curriculum Prerequisite Topological Sequencer
+version: 1.0.0
+category: research
+subcategory: learning_pedagogy
+description: Sequence learning modules into valid study levels respecting prerequisite
+  dependencies and flagging cycles.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Topological curriculum mapping
+implementation_path: capabilities.research.tools_ext:curriculum_topo_order
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - prerequisites
+  properties:
+    prerequisites:
+      type: object
+      additionalProperties:
+        type: array
+        items:
+          type: string
+output_schema:
+  type: object
+  required:
+  - valid
+  - study_stages
+  properties:
+    valid:
+      type: boolean
+    study_stages:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: efc3489645981df927906e6e3a8c600293e6b6d49be5188dda228ecb8f518697

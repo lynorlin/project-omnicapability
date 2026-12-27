@@ -1,0 +1,6 @@
+[package]
+name = "omni_native_hash"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Zero-dependency native Rust FNV-1a 64-bit & Adler-32 checksum utility for Project Omnicapability"

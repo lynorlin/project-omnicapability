@@ -1,0 +1,61 @@
+tool_id: computer.system.installed_tools_probe
+name: Local Toolchain Availability Probe
+version: 1.0.0
+category: computer
+subcategory: system_inspection
+description: Probe PATH for installed developer and media binaries (git, python, cargo,
+  rustc, node, docker, ffmpeg).
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- shutil.which runtime probe
+implementation_path: capabilities.computer.tools:installed_tools_probe
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  properties:
+    tools:
+      type: array
+      items:
+        type: string
+output_schema:
+  type: object
+  required:
+  - available
+  - missing
+  properties:
+    available:
+      type: object
+    missing:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- system:inspect
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: safe_read_only
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 1178515a0c664406f8bf5455c39f15083f1f727812b50208ff8c72978e962c91

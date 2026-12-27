@@ -1,0 +1,66 @@
+tool_id: communication.a11y.heading_outline_check
+name: Document Heading Outline Hierarchy Validator
+version: 1.0.0
+category: communication
+subcategory: accessibility_structure
+description: Verify that a document's heading levels (1..6) start at H1, avoid multiple
+  H1s, and never skip levels.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- WCAG 1.3.1 / 2.4.6 Headings
+implementation_path: capabilities.communication.tools:heading_outline_check
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - levels
+  properties:
+    levels:
+      type: array
+      items:
+        type: integer
+        minimum: 1
+        maximum: 6
+      minItems: 1
+output_schema:
+  type: object
+  required:
+  - valid
+  - issues
+  properties:
+    valid:
+      type: boolean
+    issues:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: f1df61b85e639e14c603893c7b84bab1fff670ba7bf683290c1e4c9269123dde

@@ -1,0 +1,68 @@
+tool_id: software.repo.changelog_generate
+name: Structured Changelog Generator
+version: 1.0.0
+category: software
+subcategory: repository_management
+description: Group commit messages by Conventional Commit category into a release
+  Markdown changelog.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Keep a Changelog
+- Conventional Commits
+implementation_path: capabilities.software.tools:changelog_generate
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - version
+  - commits
+  properties:
+    version:
+      type: string
+      minLength: 1
+    commits:
+      type: array
+      items:
+        type: string
+output_schema:
+  type: object
+  required:
+  - markdown
+  - sections
+  properties:
+    markdown:
+      type: string
+    sections:
+      type: object
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 3414cfe77849497d804cb6d74562a54e68324da459fed25990631bef2a9d521a

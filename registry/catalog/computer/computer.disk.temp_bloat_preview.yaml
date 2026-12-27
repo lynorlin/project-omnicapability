@@ -1,0 +1,65 @@
+tool_id: computer.disk.temp_bloat_preview
+name: Non-Destructive Cache & Build Artifact Cleanup Preview
+version: 1.0.0
+category: computer
+subcategory: files_storage
+description: Estimate disk space occupied by __pycache__, .pyc, .tmp, and .log artifacts
+  in a workspace without deleting files.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Safe Read-Only Storage Bloat Audit
+implementation_path: capabilities.computer.tools_ext2:temp_bloat_preview
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - root_path
+  properties:
+    root_path:
+      type: string
+      minLength: 1
+output_schema:
+  type: object
+  required:
+  - candidate_files
+  - reclaimable_bytes
+  - by_category
+  properties:
+    candidate_files:
+      type: integer
+    reclaimable_bytes:
+      type: integer
+    by_category:
+      type: object
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- filesystem:read
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: safe_read_only
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 65822c1d0562286bbfeb7db774208fed91ac1496d551a8464071d1e94417f4bb

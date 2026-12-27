@@ -1,0 +1,68 @@
+tool_id: cybersecurity.auth.totp_generate_verify
+name: RFC 6238 TOTP Generator & Verifier
+version: 1.0.0
+category: cybersecurity
+subcategory: policy_config
+description: Generate and constant-time verify RFC 6238 6-digit TOTP codes from a
+  Base32 shared secret at a Unix timestamp.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- RFC 6238 TOTP
+- RFC 4226 HOTP
+implementation_path: capabilities.cybersecurity.tools_ext:totp_generate_verify
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - secret_base32
+  properties:
+    secret_base32:
+      type: string
+      minLength: 8
+    timestamp:
+      type: integer
+      minimum: 0
+    candidate_code:
+      type: string
+output_schema:
+  type: object
+  required:
+  - code
+  - valid
+  properties:
+    code:
+      type: string
+    valid:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: bb79f2dab4cd9b64415cbccb1de42c10ee2663cd8eda6801d36052506d69df47

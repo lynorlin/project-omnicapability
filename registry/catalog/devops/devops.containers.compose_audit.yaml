@@ -1,0 +1,62 @@
+tool_id: devops.containers.compose_audit
+name: Docker Compose Configuration Auditor
+version: 1.0.0
+category: devops
+subcategory: containers_iac
+description: Parse docker-compose YAML and flag privileged services, host networking,
+  and missing restart policies.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Compose Specification
+implementation_path: capabilities.devops.tools:compose_audit
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - compose_yaml
+  properties:
+    compose_yaml:
+      type: string
+      minLength: 5
+output_schema:
+  type: object
+  required:
+  - services
+  - findings
+  properties:
+    services:
+      type: array
+    findings:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 017f508407348ca08adb235f7c99207c567a5978893f3f3af7644d2b06dc89a3

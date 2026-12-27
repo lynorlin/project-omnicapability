@@ -1,0 +1,53 @@
+---
+department_id: gaming
+title: "Gaming Utilities"
+target_tools: 2000
+registered_tools: 22
+verified_tools: 22
+tags: [department, gaming]
+---
+
+# Gaming Utilities (`gaming`)
+
+Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
+
+- **Target Allocation:** 2,000
+- **Currently Registered:** 22
+- **Verified Countable:** 22
+- **Module Directory:** `capabilities/gaming`
+
+## Taxonomy Subcategories & Families
+
+### FPS, Frame-Time & Bottleneck Analysis (`performance_telemetry` — Target: 800)
+Families: `frametime_percentiles`, `bottleneck_estimator`, `sensitivity_edpi`, `display_refresh_math`
+
+### Save Backups, Mods & Compatibility (`library_saves` — Target: 700)
+Families: `save_snapshot_backup`, `mod_load_order`, `ini_config_diff`, `storage_footprint`
+
+### Network Jitter, Latency & Input Polling (`network_diagnostics` — Target: 500)
+Families: `ping_jitter_stats`, `packet_loss_calc`, `controller_deadzone_curve`
+
+## Implemented Capabilities
+
+- **`gaming.config.ini_diff`** (VERIFIED, `local_free`) — Game INI Configuration Differ: Compare two INI configuration files section-by-section and return added, removed, and changed keys.
+- **`gaming.display.fov_aspect_convert`** (VERIFIED, `local_free`) — Horizontal <-> Vertical Game FOV Converter: Convert Horizontal Field of View (HFOV) to Vertical FOV (VFOV) and 21:9 ultrawide equivalent using exact trigonometry.
+- **`gaming.display.fov_convert`** (VERIFIED, `local_free`) — Horizontal-Vertical Field of View Converter: Convert between horizontal and vertical camera FOV degrees for any display aspect ratio.
+- **`gaming.display.refresh_vrr_window`** (VERIFIED, `local_free`) — Monitor VRR & Frame-Cap Calculator: Compute optimal VRR (G-Sync/FreeSync) frame-rate cap, frame-time target ms, and VRR range boundaries from display Hz.
+- **`gaming.display.vrr_window`** (VERIFIED, `local_free`) — Variable Refresh Rate (FreeSync / G-Sync) Window Analyzer: Measure percentage of observed frame rates inside a monitor's VRR active window vs LFC/tearing zones.
+- **`gaming.gpu.vram_budget`** (VERIFIED, `local_free`) — VRAM Render Target & Texture Pool Estimator: Estimate total GPU framebuffer, shadow map, and streamed texture memory against available card VRAM.
+- **`gaming.hardware.bottleneck_ratio`** (VERIFIED, `local_free`) — CPU vs GPU Frame-Time Bottleneck Analyzer: Compare CPU render-thread vs GPU frame times to identify which subsystem limits frame rate and headroom.
+- **`gaming.input.controller_deadzone`** (VERIFIED, `local_free`) — Analog Stick Radial Deadzone & Response Curve: Apply scaled radial deadzone and power response curve to raw analog stick (x, y) coordinates in [-1, 1].
+- **`gaming.input.deadzone_curve`** (VERIFIED, `local_free`) — Controller Analog Stick Radial Deadzone & Response Curve: Apply inner radial deadzone, outer clamp, and response exponent to raw [-1, 1] dual-axis stick coordinates.
+- **`gaming.input.edpi_cm360`** (VERIFIED, `local_free`) — Mouse eDPI & cm/360 Sensitivity Converter: Compute effective DPI (eDPI) and physical centimeters per 360-degree turn from mouse DPI, in-game sensitivity, and yaw.
+- **`gaming.input.mouse_edpi_cm360`** (VERIFIED, `local_free`) — Mouse eDPI & cm/360° Sensitivity Converter: Compute effective DPI (eDPI) and physical centimeters per 360-degree turn from DPI, sensitivity, and yaw.
+- **`gaming.input.polling_rate_jitter`** (VERIFIED, `local_free`) — Mouse/Controller Polling Rate & Jitter Analyzer: Compute effective USB polling frequency (Hz) and interval standard deviation from microsecond inter-event deltas.
+- **`gaming.mods.load_order_resolve`** (VERIFIED, `local_free`) — Game Mod Load-Order & Conflict Resolver: Compute valid topological load order for game mods given dependencies and flag missing masters or incompatibilities.
+- **`gaming.network.ping_jitter_stats`** (VERIFIED, `local_free`) — Game Network Ping & Jitter Diagnostics: Compute mean RTT, RFC 3550 jitter, P95 latency, and packet loss percentage from ping samples (null = timeout).
+- **`gaming.network.qos_score`** (VERIFIED, `local_free`) — Multiplayer Network Latency, Jitter & Packet Loss Scorer: Compute RTT mean, jitter (std/MAD), packet loss percentage, and E-model style connection quality grade.
+- **`gaming.perf.bottleneck_balance`** (VERIFIED, `local_free`) — CPU vs GPU Frame-Time Bottleneck Analyzer: Identify whether CPU simulation or GPU rendering limits target FPS and calculate frame-time headroom.
+- **`gaming.perf.frametime_percentiles`** (VERIFIED, `local_free`) — Frame-Time P99 / 0.1% Low & Stutter Analyzer: Compute average FPS, 1% low, 0.1% low FPS, and stutter spike count (>2x median) from raw frame times in ms.
+- **`gaming.perf.frametime_stats`** (VERIFIED, `local_free`) — Frame-Time & 1% / 0.1% Low FPS Analyzer: Compute average FPS, 1% low FPS, 0.1% low FPS, frame-time P99, and stutter spikes from millisecond frame-time samples.
+- **`gaming.perf.shader_spike`** (VERIFIED, `local_free`) — Shader Compilation Micro-Stutter Detector: Detect isolated shader/PSO compilation frame-time hitch events (>3x rolling median with rapid recovery).
+- **`gaming.perf.vram_texture_budget`** (VERIFIED, `local_free`) — Game Texture VRAM Footprint Estimator: Estimate total mipmapped GPU VRAM usage in MB for texture batches across RGBA8, BC7/DXT5, and BC1 compression.
+- **`gaming.saves.snapshot_hash`** (VERIFIED, `local_free`) — Save-Slot Integrity Manifest & Backup Checksum: Compute deterministic SHA-256 checksums over save-file slots so corruption can be detected before overwrite.
+- **`gaming.storage.save_manifest_diff`** (VERIFIED, `local_free`) — Game Save Directory Backup Manifest Differ: Compare two local save directories via SHA-256 hashes to report modified, new, and deleted save files.

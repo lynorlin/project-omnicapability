@@ -1,0 +1,68 @@
+tool_id: communication.writing.tone_politeness_score
+name: Message Tone & Friction Signal Analyzer
+version: 1.0.0
+category: communication
+subcategory: writing_clarity
+description: Measure all-caps shouting words, exclamation density, hedging markers,
+  and politeness cues in draft text.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Workplace Clarity & Tone Pragmatics
+implementation_path: capabilities.communication.tools_ext2:tone_politeness_score
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - text
+  properties:
+    text:
+      type: string
+      minLength: 1
+output_schema:
+  type: object
+  required:
+  - tone_label
+  - all_caps_words
+  - exclamation_count
+  - politeness_hits
+  properties:
+    tone_label:
+      type: string
+    all_caps_words:
+      type: integer
+    exclamation_count:
+      type: integer
+    politeness_hits:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 09a2e7c53a48af33a4f227130c64d2e76164814ca1f6e81503ab76b8cf6e814e
