@@ -1,0 +1,71 @@
+tool_id: automation.workflow_orchestration.batch_partition_binpack
+name: First-Fit Decreasing Job Payload Bin-Packer
+version: 1.0.0
+category: automation
+subcategory: workflow_orchestration
+description: Pack variably weighted batch items into worker/API payload batches bounded
+  by max_weight via First-Fit Decreasing.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- First-Fit Decreasing 1D Bin Packing Algorithm
+implementation_path: capabilities.automation.tools_phase8:batch_partition_binpack
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - items
+  - bin_capacity
+  properties:
+    items:
+      type: array
+      minItems: 1
+      items:
+        type: object
+        required:
+        - id
+        - weight
+    bin_capacity:
+      type: number
+      minimum: 1
+output_schema:
+  type: object
+  required:
+  - bin_count
+  - bins
+  properties:
+    bin_count:
+      type: integer
+    bins:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: edb10bb64a66330591d8c56bf74c7a931fb489b5727867bb94645c4ca9f1abba

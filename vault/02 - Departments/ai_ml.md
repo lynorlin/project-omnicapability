@@ -2,8 +2,8 @@
 department_id: ai_ml
 title: "AI and Machine Learning Development"
 target_tools: 4500
-registered_tools: 37
-verified_tools: 37
+registered_tools: 41
+verified_tools: 41
 tags: [department, ai_ml]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, ai_ml]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 4,500
-- **Currently Registered:** 37
-- **Verified Countable:** 37
+- **Currently Registered:** 41
+- **Verified Countable:** 41
 - **Module Directory:** `capabilities/ai_ml`
 
 ## Taxonomy Subcategories & Families
@@ -35,6 +35,7 @@ Families: `experiment_tracking`, `ablation_design`, `learning_curve_analysis`, `
 
 ## Implemented Capabilities
 
+- **`ai_ml.ai_research.ablation_delta_matrix`** (VERIFIED, `local_free`) — Controlled Ablation Study Marginal Impact & Bottleneck Ranker: Measure per-component ablation metric drop relative to full baseline score and rank most impactful modules.
 - **`ai_ml.data.bpe_vocab_estimate`** (VERIFIED, `local_free`) — Byte-Pair Encoding (BPE) Merge Trainer: Learn Byte-Pair Encoding subword merge rules on a sample text corpus and measure token compression ratio.
 - **`ai_ml.data.char_vocab_entropy`** (VERIFIED, `local_free`) — Corpus Character Shannon Entropy & ASCII Ratio Profiler: Measure Shannon bits-per-character entropy, alphabet vocabulary size, and non-ASCII density of text corpora.
 - **`ai_ml.data.class_balance_audit`** (VERIFIED, `local_free`) — Dataset Class Balance & Weight Calculator: Compute class counts, imbalance ratio, normalized Shannon entropy, and inverse-frequency class weights.
@@ -46,6 +47,7 @@ Families: `experiment_tracking`, `ablation_design`, `learning_curve_analysis`, `
 - **`ai_ml.data.pii_anonymize`** (VERIFIED, `local_free`) — Corpus PII Redactor: Detect and mask emails, phone numbers, SSNs, and IPv4 addresses in text before training or logging.
 - **`ai_ml.data.stratified_kfold_indices`** (VERIFIED, `local_free`) — Stratified K-Fold Cross-Validation Splitter: Assign class-balanced fold IDs (0..k-1) across sample labels for leakage-free cross-validation.
 - **`ai_ml.data.token_length_percentiles`** (VERIFIED, `local_free`) — Prompt/Sequence Length Quantiles & Truncation Auditor: Measure P50, P90, P99 estimated token counts and truncation percentage against a target max_seq_len.
+- **`ai_ml.data_engineering.synthetic_minority_oversample`** (VERIFIED, `local_free`) — Bounded SMOTE-Style Minority Class Vector Oversampler: Upsample underrepresented classes up to majority class size via deterministic seeded linear convex interpolation.
 - **`ai_ml.eval.bleu_ngram_score`** (VERIFIED, `local_free`) — Smoothed BLEU-4 Text Generation Metric: Compute brevity-penalized, add-one smoothed BLEU-4 precision score between reference and hypothesis strings.
 - **`ai_ml.eval.calibration_ece`** (VERIFIED, `local_free`) — Confidence Calibration & ECE Calculator: Compute Expected Calibration Error (ECE) and Brier Score for probabilistic binary predictions.
 - **`ai_ml.eval.classification_metrics`** (VERIFIED, `local_free`) — Multi-Class Classification Metrics: Compute accuracy, macro precision, macro recall, macro F1, and per-class support from ground-truth and predicted labels.
@@ -55,6 +57,7 @@ Families: `experiment_tracking`, `ablation_design`, `learning_curve_analysis`, `
 - **`ai_ml.eval.retrieval_metrics`** (VERIFIED, `local_free`) — IR & RAG Retrieval Metrics (MRR, Recall@K, NDCG@K): Evaluate ranked retrieval results against relevant item sets using MRR, Recall@K, and NDCG@K.
 - **`ai_ml.eval.rouge_l_score`** (VERIFIED, `local_free`) — ROUGE-L Longest Common Subsequence Evaluator: Compute token-level ROUGE-L precision, recall, and F1 score via dynamic-programming LCS.
 - **`ai_ml.eval.top_k_accuracy_score`** (VERIFIED, `local_free`) — Multi-Class Top-1 & Top-K Accuracy Evaluator: Compute exact Top-1 and Top-K classification accuracy across score vectors and integer target class indices.
+- **`ai_ml.evaluation.bootstrap_model_winrate`** (VERIFIED, `local_free`) — Paired Bootstrap A/B Model Significance & Win-Rate Evaluator: Compare two models' paired per-item scores via seeded bootstrap resampling returning win fraction and p-value.
 - **`ai_ml.evaluation.reciprocal_rank_mrr`** (VERIFIED, `local_free`) — Mean Reciprocal Rank (MRR@K) Retrieval Scorer: Compute exact Mean Reciprocal Rank (MRR@K) across ranked retrieval prediction lists and gold relevant IDs.
 - **`ai_ml.inference.continuous_batch_vram_slots`** (VERIFIED, `local_free`) — Paged KV-Cache Concurrent Batch Capacity Calculator: Compute maximum concurrent serving sequences fitting in GPU VRAM after subtracting static model weights and runtime overhead.
 - **`ai_ml.inference.kv_cache_memory`** (VERIFIED, `local_free`) — Transformer KV-Cache VRAM Calculator: Compute exact Transformer KV-cache memory footprint in GB from layer count, KV heads, head dimension, context length, batch size, and dtype bytes.
@@ -68,6 +71,7 @@ Families: `experiment_tracking`, `ablation_design`, `learning_curve_analysis`, `
 - **`ai_ml.model.pytorch_param_counter`** (VERIFIED, `local_free`) — PyTorch MLP Layer Parameter & Memory Footprint Estimator: Construct a real PyTorch Linear+LayerNorm stack from layer widths and count exact parameters and FP16/FP32 MB.
 - **`ai_ml.model.quantization_error_sim`** (VERIFIED, `local_free`) — Uniform Symmetric Quantization SQNR Simulator: Simulate symmetric integer quantization (4-bit or 8-bit) on a float weight vector and measure MSE and SQNR (dB).
 - **`ai_ml.model.transformer_attention_flops`** (VERIFIED, `local_free`) — Decoder Transformer Per-Token Attention & MLP FLOPs Estimator: Calculate standard Chinchilla/PaLM decoder forward FLOPs per token including context-dependent attention QK^T cost.
+- **`ai_ml.model_development.cosine_lr_warmup_schedule`** (VERIFIED, `local_free`) — Linear Warmup + Cosine Annealing Learning-Rate Scheduler: Compute exact learning rate trajectory across training steps with linear warmup and cosine decay to min_lr.
 - **`ai_ml.research.seed_variance_summary`** (VERIFIED, `local_free`) — Multi-Seed Experiment Mean & 95% Confidence Interval: Compute mean, sample standard deviation, and Student-t 95% confidence interval across independent random seeds.
 - **`ai_ml.stats.scipy_rank_correlation`** (VERIFIED, `local_free`) — Spearman & Kendall Rank Correlation: Compute Spearman rho and Kendall tau rank correlations between predicted rankings and human reference scores.
 - **`ai_ml.stats.scipy_ttest_ind`** (VERIFIED, `local_free`) — SciPy Welch Two-Sample t-Test: Test statistical significance between two model evaluation score samples using Welch's unequal-variance t-test.

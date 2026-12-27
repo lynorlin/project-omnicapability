@@ -2,8 +2,8 @@
 department_id: software
 title: "Software Development"
 target_tools: 5000
-registered_tools: 37
-verified_tools: 37
+registered_tools: 41
+verified_tools: 41
 tags: [department, software]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, software]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 5,000
-- **Currently Registered:** 37
-- **Verified Countable:** 37
+- **Currently Registered:** 41
+- **Verified Countable:** 41
 - **Module Directory:** `capabilities/software`
 
 ## Taxonomy Subcategories & Families
@@ -42,6 +42,7 @@ Families: `git_operations`, `commit_analysis`, `diff_analysis`, `pr_review`, `ch
 - **`software.code.env_contract_diff`** (VERIFIED, `local_free`) — Source Env-Var Usage vs .env.example Contract Auditor: Scan Python/JS source code for os.environ/process.env lookups and compare against documented .env.example keys.
 - **`software.code.halstead_metrics`** (VERIFIED, `local_free`) — Halstead Software Complexity Calculator: Calculate Halstead vocabulary, length, volume, difficulty, and effort from Python AST operators and operands.
 - **`software.code.python_call_graph`** (VERIFIED, `local_free`) — Python Intra-Module AST Call Graph Builder: Construct a deterministic intra-module caller->callee call graph over Python functions via AST.
+- **`software.code.python_magic_number_scan`** (VERIFIED, `local_free`) — Python AST Hard-Coded Magic Number Constant Scanner: Scan Python function bodies via AST for unnamed numeric constants outside trivial {-1, 0, 1, 2} values.
 - **`software.code.python_mutable_default_lint`** (VERIFIED, `local_free`) — Python Mutable Default Argument AST Linter: Scan Python function signatures via AST for unsafe mutable defaults (list, dict, set literals).
 - **`software.code.python_nesting_depth_audit`** (VERIFIED, `local_free`) — Python AST Control-Flow Max Nesting Depth Auditor: Compute maximum control-flow nesting depth (if/for/while/try/with) per Python function via AST.
 - **`software.code.python_recursion_detect`** (VERIFIED, `local_free`) — Python Direct & Mutual Recursion AST Detector: Detect direct self-recursive functions and mutually recursive cycles across a Python module via AST.
@@ -51,6 +52,7 @@ Families: `git_operations`, `commit_analysis`, `diff_analysis`, `pr_review`, `ch
 - **`software.code.unused_imports`** (VERIFIED, `local_free`) — Unused Import Detector: Analyze Python AST import bindings against referenced identifiers to detect unused imports.
 - **`software.deps.license_allowlist_gate`** (VERIFIED, `local_free`) — SPDX Dependency License Policy Allow/Deny Gate: Audit package-to-SPDX license inventories against an explicit organizational allowlist and flag unknown or denied licenses.
 - **`software.deps.semver_conflict_check`** (VERIFIED, `local_free`) — Multi-Service SemVer Dependency Constraint Resolver: Compare package min/max major.minor.patch requirements across services to find conflicting unsatisfiable pins.
+- **`software.development_generation.openapi_stub_router_gen`** (VERIFIED, `local_free`) — AST-Validated FastAPI APIRouter Stub Code Generator: Generate clean syntactically AST-verified FastAPI APIRouter endpoint stubs from route specs.
 - **`software.git.commit_conventional_lint`** (VERIFIED, `local_free`) — Conventional Commits 1.0 Subject Line Linter: Validate Git commit header subjects against Conventional Commits 1.0 types and 72-char length guideline.
 - **`software.multilang.bash_ps_lint`** (VERIFIED, `local_free`) — Bash & PowerShell Safety Linter: Audit Bash or PowerShell scripts for dangerous patterns (rm -rf /, Invoke-Expression, missing strict mode, curl|sh).
 - **`software.multilang.go_symbols`** (VERIFIED, `local_free`) — Go Source Symbol Extractor: Extract package name, imports, structs, interfaces, and functions/methods from Go (.go) source code.
@@ -64,8 +66,10 @@ Families: `git_operations`, `commit_analysis`, `diff_analysis`, `pr_review`, `ch
 - **`software.repo.license_spdx_identify`** (VERIFIED, `local_free`) — SPDX License Text Identifier: Identify common open-source licenses (Apache-2.0, MIT, BSD-3-Clause, GPL-3.0, ISC) from LICENSE file text.
 - **`software.repo.semver_bump`** (VERIFIED, `local_free`) — Conventional Commit SemVer Calculator: Determine the next Semantic Version bump (major, minor, patch) from Conventional Commit messages.
 - **`software.repo.semver_sort_tags`** (VERIFIED, `local_free`) — SemVer 2.0 Release Tag Sorter & Latest Stable Finder: Parse SemVer release tags (with optional 'v' prefix and prerelease labels) and sort in ascending precedence order.
+- **`software.repository_management.branch_stale_age_audit`** (VERIFIED, `local_free`) — Git Repository Stale & Merged Branch Cleanup Auditor: Audit repository branches by last commit epoch and merge state to surface safe prune or stale-warning candidates.
 - **`software.test.coverage_xml_threshold`** (VERIFIED, `local_free`) — Cobertura XML Line & Branch Coverage Gatekeeper: Parse Cobertura coverage XML root line-rate & branch-rate attributes and verify minimum threshold compliance.
 - **`software.test.json_schema_infer`** (VERIFIED, `local_free`) — JSON Schema Sample Inference: Infer a JSON Schema object with property types and required fields from a list of sample JSON objects.
 - **`software.test.junit_xml_parse`** (VERIFIED, `local_free`) — JUnit XML CI Test Report Summarizer: Parse standard JUnit XML suite results into pass/fail/error/skip counts, total time, and failing testcase IDs.
 - **`software.test.pytest_junit_flaky_rate`** (VERIFIED, `local_free`) — Multi-Run CI Test Flakiness & Reliability Scorer: Aggregate historical pass/fail test outcome runs to flag flaky tests (both pass and fail seen) and compute pass rate.
 - **`software.test.unified_diff`** (VERIFIED, `local_free`) — Unified Diff & Churn Analyzer: Compute unified diff patch and exact line addition/deletion churn metrics between two text versions.
+- **`software.testing_debugging.stacktrace_frame_extract`** (VERIFIED, `local_free`) — Python Traceback Stack Frame & Culprit Extractor: Parse Python stack trace strings into ordered (file, line, function) frames and root exception type/message.

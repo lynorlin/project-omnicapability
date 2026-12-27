@@ -1,0 +1,66 @@
+tool_id: devops.cicd_observability.prometheus_alert_expr_lint
+name: Prometheus Alerting Rule Runbook & Severity Contract Linter
+version: 1.0.0
+category: devops
+subcategory: cicd_observability
+description: Audit Prometheus alert rule definitions for expr presence, non-zero 'for'
+  soak duration, severity label, and summary annotation.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Awesome Prometheus Alerts Rule Hygiene
+implementation_path: capabilities.devops.tools_phase8:prometheus_alert_expr_lint
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - rules
+  properties:
+    rules:
+      type: array
+      minItems: 1
+      items:
+        type: object
+        required:
+        - alert
+output_schema:
+  type: object
+  required:
+  - violations
+  - clean
+  properties:
+    violations:
+      type: array
+    clean:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: ad5e9ec5ba5050bca1a7aaf360a45e8b3e5dfdcf95edc4b914c0e118469919b1

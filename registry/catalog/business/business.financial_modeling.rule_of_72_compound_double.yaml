@@ -1,0 +1,66 @@
+tool_id: business.financial_modeling.rule_of_72_compound_double
+name: Exact vs Rule-of-72 Compounding Doubling-Time Calculator
+version: 1.0.0
+category: business
+subcategory: financial_modeling
+description: Compare Rule-of-72 heuristic against exact ln(2)/ln(1+r) doubling periods
+  for annual return rate r%.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Pacioli Rule of 72 vs Continuous Compounding
+implementation_path: capabilities.business.tools_phase8:rule_of_72_compound_double
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - annual_rate_pct
+  properties:
+    annual_rate_pct:
+      type: number
+      minimum: 0.1
+      maximum: 100.0
+output_schema:
+  type: object
+  required:
+  - exact_years
+  - rule_72_years
+  - approximation_error_years
+  properties:
+    exact_years:
+      type: number
+    rule_72_years:
+      type: number
+    approximation_error_years:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: d3a6330627d19977de55989214473cbd2817cdddfa540a2dd117ff8afcfbf2b0

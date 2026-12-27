@@ -71,3 +71,9 @@
 - **Context:** Scaling genuine verified tooling past 700 toward 1,000+ across all 20 taxonomy departments while mapping directly onto `departments.yaml` subcategory IDs.
 - **Decision:** Add 80 genuinely distinct, unit+negative-tested native capabilities (`capabilities/*/tools_phase7.py`), validated against `registry/fingerprint.py`, `core/verification/verifier.py`, and `tests/test_phase7_ecosystem.py`, maintaining strict unverified separation (`722` verified countable out of `723` registered).
 - **Consequences:** Raises the uniform verified floor to `>=36` tools across every department (`1.444%` of 50,000) with zero semantic duplicates and 100% negative test synthesis coverage.
+
+## ADR-013 — Phase 8 Expansion (`802` Verified / `>=40` per Dept), All-Tool Negative Sweep & Security Hardening
+- **Status:** Accepted
+- **Context:** End-to-end negative boundary sweeping across all verified tools revealed Windows whitespace path normalization into CWD inside `resolve_confined_path` and directory scanners, plus blank-string edge acceptance in hex/JSONL validators and missing `boolean`/`object`/`minItems` synthesis in `ToolFactory`.
+- **Decision:** Expand verified tooling to `802` (`>=40` per department across all 20 departments via `tools_phase8.py`), harden `PermissionPolicy.resolve_confined_path` and boundary validators against whitespace/empty inputs, extend `ToolFactory.synthesize_negative_cases` across `3,770` negative cases, and add `examples/omni_universal_audit_studio.py` for repeatable 20-department capstone comparisons.
+- **Consequences:** All `802` verified tools block `3,770 / 3,770` negative boundary checks (`0` leaks), hybrid discovery saves `99.52%` prompt tokens vs static 802-tool schema injection, and uniform coverage reaches `>=40` per department (`1.604%` of 50,000).

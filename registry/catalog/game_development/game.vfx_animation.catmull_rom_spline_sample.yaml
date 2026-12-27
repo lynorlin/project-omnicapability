@@ -1,0 +1,80 @@
+tool_id: game.vfx_animation.catmull_rom_spline_sample
+name: Centripetal C1 Catmull-Rom Camera Path Spline Sampler
+version: 1.0.0
+category: game_development
+subcategory: vfx_animation
+description: Sample smooth C1 Catmull-Rom interpolated 2D positions between p1 and
+  p2 given tangent anchors p0 and p3.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Catmull & Rom (1974) Interpolating Spline Formulation
+implementation_path: capabilities.game_development.tools_phase8:catmull_rom_spline_sample
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - p0
+  - p1
+  - p2
+  - p3
+  - samples
+  properties:
+    p0:
+      type: array
+      minItems: 2
+      maxItems: 2
+    p1:
+      type: array
+      minItems: 2
+      maxItems: 2
+    p2:
+      type: array
+      minItems: 2
+      maxItems: 2
+    p3:
+      type: array
+      minItems: 2
+      maxItems: 2
+    samples:
+      type: integer
+      minimum: 2
+      maximum: 100
+output_schema:
+  type: object
+  required:
+  - points
+  properties:
+    points:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 463d3047a25ddcc3624bef4feab5e60e4eb3d146c7ed30b53c796d4e10ad61d8

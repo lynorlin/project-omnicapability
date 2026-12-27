@@ -19,3 +19,4 @@ Back to [[00 - Home MOC]]. Full text in `D:\cckkkkk\DECISIONS.md`.
 - **ADR-010:** Workbench Planner/Factory UI tabs, orchestrator/maintenance benchmarks, and >=28 verified floor (`562` total).
 - **ADR-011:** Phase 6 native algorithmic expansion raising all 20 departments to >=32 verified tools (`642` total verified countable).
 - **ADR-012:** Phase 7 native algorithmic expansion raising all 20 departments to >=36 verified tools (`722` total verified countable).
+- **ADR-013:** Phase 8 expansion (`802` verified / `>=40` per dept), 3,770-case all-tool negative sweep, whitespace/path hardening, and 20-department comparative studio.

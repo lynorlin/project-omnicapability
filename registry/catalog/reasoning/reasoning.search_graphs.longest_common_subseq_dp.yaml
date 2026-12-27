@@ -1,0 +1,66 @@
+tool_id: reasoning.search_graphs.longest_common_subseq_dp
+name: Dynamic Programming Longest Common Subsequence (LCS) Solver
+version: 1.0.0
+category: reasoning
+subcategory: search_graphs
+description: Compute exact Longest Common Subsequence length and reconstructed sequence
+  between two token/item lists.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- CLRS Dynamic Programming Longest Common Subsequence
+implementation_path: capabilities.reasoning.tools_phase8:longest_common_subseq_dp
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - seq_a
+  - seq_b
+  properties:
+    seq_a:
+      type: array
+      minItems: 1
+    seq_b:
+      type: array
+      minItems: 1
+output_schema:
+  type: object
+  required:
+  - lcs_length
+  - lcs_sequence
+  properties:
+    lcs_length:
+      type: integer
+    lcs_sequence:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 412cdb39ad1827b321cd052d534efd2d9caf87bcb291f367c463e8b3bc3d12b9

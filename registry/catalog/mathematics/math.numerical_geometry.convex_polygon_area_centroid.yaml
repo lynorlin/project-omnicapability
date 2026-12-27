@@ -1,0 +1,65 @@
+tool_id: math.numerical_geometry.convex_polygon_area_centroid
+name: Simple 2D Polygon Signed Shoelace Area & Geometric Centroid
+version: 1.0.0
+category: mathematics
+subcategory: numerical_geometry
+description: Compute signed Shoelace area, vertex winding direction (CCW/CW), and
+  centroid (Cx, Cy) for a 2D simple polygon.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Gauss Shoelace Formula & Planar Polygon Centroid
+implementation_path: capabilities.mathematics.tools_phase8:convex_polygon_area_centroid
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - vertices
+  properties:
+    vertices:
+      type: array
+      minItems: 3
+output_schema:
+  type: object
+  required:
+  - area
+  - orientation
+  - centroid
+  properties:
+    area:
+      type: number
+    orientation:
+      type: string
+    centroid:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 9870d3d0264e4b9e6f85e14499dc7ebfe436a232b416fd76ee3d6ce69e69558e

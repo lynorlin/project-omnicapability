@@ -2,8 +2,8 @@
 department_id: documents
 title: "Documents and Files"
 target_tools: 1500
-registered_tools: 36
-verified_tools: 36
+registered_tools: 40
+verified_tools: 40
 tags: [department, documents]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, documents]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 1,500
-- **Currently Registered:** 36
-- **Verified Countable:** 36
+- **Currently Registered:** 40
+- **Verified Countable:** 40
 - **Module Directory:** `capabilities/documents`
 
 ## Taxonomy Subcategories & Families
@@ -27,6 +27,8 @@ Families: `zip_inspect_pack`, `file_multi_hash`, `duplicate_file_hash`, `batch_r
 ## Implemented Capabilities
 
 - **`documents.archives.zip_slip_safety_audit`** (VERIFIED, `local_free`) — ZIP Archive Path-Traversal (Zip Slip) Inspector: Inspect a base64/raw-bytes ZIP archive directory listing without extraction to flag '..' or rooted Zip-Slip paths.
+- **`documents.archives_hashing.jsonl_line_schema_filter`** (VERIFIED, `local_free`) — NDJSON / JSONL Streaming Line Validator & Clean Row Filter: Validate every non-empty line in JSON Lines text reporting malformed line numbers and clean parsed dict records.
+- **`documents.archives_hashing.sha256_tree_manifest_build`** (VERIFIED, `local_free`) — Sorted Relative-Path SHA-256 Tree Release Manifest Builder: Hash all regular files under root_path read-only into a reproducible sorted SHA256SUMS manifest dictionary.
 - **`documents.data.csv_column_reorder`** (VERIFIED, `local_free`) — CSV Column Projection & Rename Transformer: Project, reorder, or rename columns in an RFC 4180 CSV document cleanly via stdlib csv.
 - **`documents.data.csv_to_markdown_table`** (VERIFIED, `local_free`) — CSV to GitHub-Flavored Markdown Table: Convert CSV rows into a clean, pipe-escaped GitHub-Flavored Markdown table.
 - **`documents.data.jsonl_to_csv_convert`** (VERIFIED, `local_free`) — JSONL Records to Strict RFC-4180 CSV Converter: Convert newline-delimited JSON objects into deterministic column-ordered RFC 4180 CSV text.
@@ -49,6 +51,8 @@ Families: `zip_inspect_pack`, `file_multi_hash`, `duplicate_file_hash`, `batch_r
 - **`documents.markdown.link_audit`** (VERIFIED, `local_free`) — Markdown & Obsidian Wikilink Extractor: Extract standard Markdown links [text](url) and Obsidian [[wikilinks]] from Markdown content.
 - **`documents.markdown.table_column_align_check`** (VERIFIED, `local_free`) — Markdown Pipe Table Column Count Consistency Auditor: Audit GFM Markdown pipe tables to ensure header, delimiter, and every data row have equal column counts.
 - **`documents.markdown.to_clean_html`** (VERIFIED, `local_free`) — Markdown to Semantic HTML Converter: Convert Markdown headings, paragraphs, unordered lists, and inline code into escaped semantic HTML.
+- **`documents.markdown_html_text.codeblock_language_audit`** (VERIFIED, `local_free`) — Markdown Fenced Code Block Syntax-Tag Auditor: Verify opening fenced code blocks (```) in Markdown declare an explicit syntax highlighting language tag.
+- **`documents.markdown_html_text.glossary_term_bold_lint`** (VERIFIED, `local_free`) — Technical Document Terminology Spelling & Casing Consistency Check: Verify canonical technical product/term spellings appear with consistent case across Markdown prose.
 - **`documents.pdf.print_html_build`** (VERIFIED, `local_free`) — Print-Ready @page CSS HTML Document Generator: Render structured sections into print-ready semantic HTML with A4/Letter @page margins and clean typography.
 - **`documents.presentations.pptx_build`** (VERIFIED, `local_free`) — PowerPoint (.pptx) Presentation Builder: Generate a real .pptx PowerPoint presentation file from structured slide titles and bullet points via python-pptx.
 - **`documents.presentations.pptx_inspect`** (VERIFIED, `local_free`) — PowerPoint (.pptx) Slide Text Extractor: Extract slide titles, text paragraphs, and slide count from a local .pptx presentation via python-pptx.

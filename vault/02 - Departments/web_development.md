@@ -2,8 +2,8 @@
 department_id: web_development
 title: "Website Development"
 target_tools: 3500
-registered_tools: 36
-verified_tools: 36
+registered_tools: 40
+verified_tools: 40
 tags: [department, web_development]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, web_development]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 3,500
-- **Currently Registered:** 36
-- **Verified Countable:** 36
+- **Currently Registered:** 40
+- **Verified Countable:** 40
 - **Module Directory:** `capabilities/web_development`
 
 ## Taxonomy Subcategories & Families
@@ -51,6 +51,7 @@ Families: `sitemap_gen`, `json_ld_gen`, `robots_txt_check`, `bundle_budget`, `me
 - **`web.frontend.html_landmarks_check`** (VERIFIED, `local_free`) — HTML5 Semantic Landmarks Auditor: Check HTML documents for core semantic landmarks (<header>, <nav>, <main>, <footer>) for screen-reader navigation.
 - **`web.frontend.responsive_srcset_build`** (VERIFIED, `local_free`) — Responsive HTML Image srcset & sizes Markup Builder: Generate responsive <img srcset='...' sizes='...'> HTML markup cleanly from width breakpoints.
 - **`web.frontend.svg_icon_sprite_build`** (VERIFIED, `local_free`) — Inline SVG <symbol> Icon Sprite Sheet Bundler: Compile named SVG path icons into a single accessible hidden <svg><symbol> sprite sheet for <use href='#id'> reuse.
+- **`web.frontend_markup.srcset_sizes_breakpoint_lint`** (VERIFIED, `local_free`) — HTML Responsive <img srcset sizes> Width Descriptor Linter: Validate srcset candidate width descriptors ('400w, 800w') are strictly ascending positive widths with matching sizes attribute.
 - **`web.perf.asset_bundle_budget`** (VERIFIED, `local_free`) — Frontend JS/CSS/Media Asset Budget Checker: Audit frontend asset sizes in KB by type (js, css, image, font) against strict web performance budgets.
 - **`web.perf.lcp_ttfb_budget_audit`** (VERIFIED, `local_free`) — Core Web Vitals LCP Phase Breakdown & Budget Auditor: Sum TTFB, resource load delay, resource load duration, and render delay into LCP ms against the 2500ms Core Web Vitals bar.
 - **`web.security.cors_preflight_eval`** (VERIFIED, `local_free`) — CORS Preflight Origin & Credentials Simulator: Evaluate whether a CORS policy permits an incoming Origin + HTTP method safely without wildcard+credentials bugs.
@@ -65,3 +66,6 @@ Families: `sitemap_gen`, `json_ld_gen`, `robots_txt_check`, `bundle_budget`, `me
 - **`web.seo.robots_txt_audit`** (VERIFIED, `local_free`) — robots.txt Directive Parser & Path Tester: Parse robots.txt User-agent, Allow, Disallow, and Sitemap rules and evaluate whether a URL path is crawlable.
 - **`web.seo.sitemap_xml_generate`** (VERIFIED, `local_free`) — XML Sitemap Generator: Generate an XML sitemap conforming to sitemaps.org protocol from a list of URL entries.
 - **`web.seo.url_canonicalize`** (VERIFIED, `local_free`) — SEO URL Query Canonicalizer: Normalize URLs by lowercasing scheme/host, stripping tracking params (utm_*, fbclid, gclid), and sorting query params.
+- **`web.seo_performance.meta_viewport_a11y_check`** (VERIFIED, `local_free`) — HTML Meta Viewport Pinch-to-Zoom WCAG 1.4.4 Auditor: Verify viewport meta directives do not disable user pinch-to-zoom (user-scalable=no or maximum-scale<=1.0).
+- **`web.web_backend_apis.bearer_scope_authorize`** (VERIFIED, `local_free`) — OAuth2 Bearer Token Least-Privilege Scope Gatekeeper: Enforce RFC 6749 space-delimited OAuth2 token scopes against route required_scopes rejecting insufficient privileges.
+- **`web.web_backend_apis.idempotency_key_conflict_eval`** (VERIFIED, `local_free`) — REST API Idempotency-Key Replay vs Payload Mismatch Evaluator: Evaluate incoming Idempotency-Key and canonical request body against stored keys returning 'execute_new', 'replay_cached', or 'conflict_422'.

@@ -1,0 +1,62 @@
+tool_id: cybersecurity.policy_config.ssh_config_hardening_lint
+name: OpenSSH sshd_config Security Directive Hardening Linter
+version: 1.0.0
+category: cybersecurity
+subcategory: policy_config
+description: Audit OpenSSH sshd_config directives against CIS hardening rules (PermitRootLogin
+  no, PasswordAuthentication no, X11Forwarding no).
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- CIS OpenSSH Server Hardening Benchmark
+implementation_path: capabilities.cybersecurity.tools_phase8:ssh_config_hardening_lint
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - sshd_config
+  properties:
+    sshd_config:
+      type: string
+      minLength: 10
+output_schema:
+  type: object
+  required:
+  - findings
+  - hardened
+  properties:
+    findings:
+      type: array
+    hardened:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: ad31ac127691b490831e7f010d1533309d63b7462aaf00927a50147a8096c9c6

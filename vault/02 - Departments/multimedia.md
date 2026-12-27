@@ -2,8 +2,8 @@
 department_id: multimedia
 title: "Video and Audio"
 target_tools: 2000
-registered_tools: 36
-verified_tools: 36
+registered_tools: 40
+verified_tools: 40
 tags: [department, multimedia]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, multimedia]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 2,000
-- **Currently Registered:** 36
-- **Verified Countable:** 36
+- **Currently Registered:** 40
+- **Verified Countable:** 40
 - **Module Directory:** `capabilities/multimedia`
 
 ## Taxonomy Subcategories & Families
@@ -43,6 +43,8 @@ Families: `bitrate_calculator`, `aspect_ratio_fit`, `ffmpeg_cmd_builder`, `story
 - **`multimedia.audio.wav_silence_detect`** (VERIFIED, `local_free`) — WAV Silence Window Detector: Detect contiguous silence regions in a 16-bit PCM .wav file below an RMS dBFS threshold.
 - **`multimedia.audio.wav_trim_slice`** (VERIFIED, `local_free`) — PCM WAV Lossless Time Slicer: Trim a 16-bit PCM .wav file cleanly between start_sec and end_sec into a new .wav file.
 - **`multimedia.audio.zero_crossing_rate`** (VERIFIED, `local_free`) — Audio Zero-Crossing Rate (ZCR) Speech/Percussive Feature: Compute signal Zero-Crossing Rate (crossings/sample and Hz equivalent) across a WAV recording via soundfile + NumPy.
+- **`multimedia.audio_dsp.bpm_onset_peak_estimate`** (VERIFIED, `local_free`) — Acoustic Envelope Autocorrelation Beat Tempo (BPM) Estimator: Estimate dominant periodic beat tempo in [60, 180] BPM from RMS amplitude envelope autocorrelation over a WAV file.
+- **`multimedia.audio_dsp.dynamic_range_crest_factor`** (VERIFIED, `local_free`) — Audio Peak-to-RMS Crest Factor (dB) Dynamic Range Meter: Measure peak-to-RMS Crest Factor in dB across a WAV audio file via soundfile + NumPy cleanly.
 - **`multimedia.image.contact_sheet`** (VERIFIED, `local_free`) — Thumbnail Grid Contact Sheet Generator: Compose multiple image files into a uniform labeled contact sheet PNG via Pillow.
 - **`multimedia.image.crop_aspect_center`** (VERIFIED, `local_free`) — Aspect-Ratio Center-Crop Image Formatter: Center-crop an image cleanly to exact 16:9, 4:3, or 1:1 proportions using Pillow without distortion.
 - **`multimedia.image.dhash_compare`** (VERIFIED, `local_free`) — Perceptual dHash Image Similarity Comparator: Compute 64-bit difference hashes (dHash) for two image files and return Hamming distance and similarity.
@@ -57,6 +59,7 @@ Families: `bitrate_calculator`, `aspect_ratio_fit`, `ffmpeg_cmd_builder`, `story
 - **`multimedia.subtitles.srt_to_vtt`** (VERIFIED, `local_free`) — SRT to WebVTT Converter & Time-Shifter: Convert SubRip (.srt) captions into WebVTT (.vtt) format with optional millisecond offset shift.
 - **`multimedia.subtitles.vtt_merge_cues`** (VERIFIED, `local_free`) — WebVTT Cue Transcript Paragraph Merger: Extract clean plain-text transcript paragraphs from a WebVTT (.vtt) subtitle file by stripping timestamps and tags.
 - **`multimedia.subtitles.vtt_to_srt_convert`** (VERIFIED, `local_free`) — WebVTT to SubRip (.srt) Subtitle Converter: Parse WebVTT subtitle cues and emit sequentially numbered SubRip (.srt) formatted subtitles.
+- **`multimedia.subtitles_captions.srt_line_length_cps_lint`** (VERIFIED, `local_free`) — Netflix-Style SRT Subtitle Line Count & 42-Char Width Linter: Audit SRT caption cue text blocks for >2 lines per cue or >42 characters per line cleanly.
 - **`multimedia.video.aspect_letterbox`** (VERIFIED, `local_free`) — Video Aspect-Ratio Fit & Padding Calculator: Calculate even-aligned scaled dimensions and letterbox/pillarbox margins to fit source video into target frame.
 - **`multimedia.video.aspect_pad_geometry`** (VERIFIED, `local_free`) — Even-Aligned Video Transcode Scale & Pad Box Calculator: Calculate macroblock-even YUV420p scale width/height and pad offsets to fit inside a target video canvas.
 - **`multimedia.video.bitrate_budget`** (VERIFIED, `local_free`) — Video Bitrate & File-Size Planner: Compute video bitrate kbps from target file size MB, duration seconds, and audio bitrate kbps.
@@ -65,3 +68,4 @@ Families: `bitrate_calculator`, `aspect_ratio_fit`, `ffmpeg_cmd_builder`, `story
 - **`multimedia.video.frame_timecode_convert`** (VERIFIED, `local_free`) — SMPTE Frame <-> Timecode Converter: Convert integer frame numbers to SMPTE non-drop-frame HH:MM:SS:FF timecodes and seconds at exact FPS.
 - **`multimedia.video.gop_keyframe_plan`** (VERIFIED, `local_free`) — Video GOP Keyframe & VBV Buffer Planner: Compute optimal H.264/HEVC keyframe interval, GOP frame count, and VBV buffer sizing for streaming targets.
 - **`multimedia.video.storage_size_estimate`** (VERIFIED, `local_free`) — Muxed Video+Audio Export File Size Estimator: Estimate encoded MP4/MKV container storage size in MiB and GiB from video kbps, audio kbps, and clip seconds.
+- **`multimedia.video_planning.color_lut_cube_parse_lint`** (VERIFIED, `local_free`) — Adobe .cube 3D LUT Header & Sample Table Integrity Validator: Parse .cube 3D color LUT text validating LUT_3D_SIZE and exact N^3 RGB triplet entry count.

@@ -2,8 +2,8 @@
 department_id: computer
 title: "Computer and Operating Systems"
 target_tools: 1500
-registered_tools: 37
-verified_tools: 36
+registered_tools: 41
+verified_tools: 40
 tags: [department, computer]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, computer]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 1,500
-- **Currently Registered:** 37
-- **Verified Countable:** 36
+- **Currently Registered:** 41
+- **Verified Countable:** 40
 - **Module Directory:** `capabilities/computer`
 
 ## Taxonomy Subcategories & Families
@@ -40,6 +40,8 @@ Families: `directory_index`, `incremental_backup_plan`, `symlink_audit`, `file_a
 - **`computer.filesystem.largest_files_top_n`** (VERIFIED, `local_free`) — Directory Top-N Largest Disk Consumers Profiler: Report the N largest files inside a directory tree with exact byte and MiB sizes cleanly read-only.
 - **`computer.filesystem.stale_lockfile_scan`** (VERIFIED, `local_free`) — Read-Only Stale .lock / .pid Lockfile Age Auditor: Scan a directory tree read-only for leftover .lock or .pid files older than max_age_hours without deleting them.
 - **`computer.filesystem.symlink_audit`** (VERIFIED, `local_free`) — Directory Symlink & Escape Auditor: Scan a local directory for symbolic links and flag broken targets or links pointing outside the root directory.
+- **`computer.filesystem_utilities.path_depth_limit_audit`** (VERIFIED, `local_free`) — Read-Only Deeply Nested Directory Depth Auditor: Measure directory tree nesting depth and report paths exceeding max_depth read-only.
+- **`computer.filesystem_utilities.temp_artifact_size_summary`** (VERIFIED, `local_free`) — Read-Only Cache & Temporary Artifact Footprint Summary: Sum byte footprints across __pycache__, .tmp, .log, and .bak files inside a workspace read-only without deletion.
 - **`computer.fs.extension_histogram`** (VERIFIED, `local_free`) — Directory File Extension & Byte Distribution Analyzer: Aggregate workspace file counts and cumulative byte sizes grouped by lowercase extension cleanly.
 - **`computer.fs.hidden_dotfiles_audit`** (VERIFIED, `local_free`) — Workspace Hidden Dotfiles & Config Inventory: Read-only scan of top-level hidden dotfiles and directories inside a target workspace directory.
 - **`computer.fs.path_length_windows_audit`** (VERIFIED, `local_free`) — Cross-Platform Path Length & Reserved Filename Auditor: Scan a list of file paths for Windows MAX_PATH (>240 chars) limits and reserved DOS names (CON, PRN, NUL).
@@ -63,3 +65,5 @@ Families: `directory_index`, `incremental_backup_plan`, `symlink_audit`, `file_a
 - **`computer.system.hardware_profile`** (VERIFIED, `local_free`) — Host Hardware & Runtime Profiler: Inspect local OS, CPU architecture, logical core count, Python version, CUDA GPU availability, and disk free space.
 - **`computer.system.installed_tools_probe`** (VERIFIED, `local_free`) — Local Toolchain Availability Probe: Probe PATH for installed developer and media binaries (git, python, cargo, rustc, node, docker, ffmpeg).
 - **`computer.system.subprocess_sandbox_probe`** (VERIFIED, `local_free`) — Isolated Subprocess Sandbox Probe: Execute a real Python worker inside sandbox/runner.py process isolation to verify scrubbed environment and IPC.
+- **`computer.system_inspection.env_var_duplicate_path_check`** (VERIFIED, `local_free`) — OS PATH String Duplicate & Empty-Segment Cleaner: Parse a PATH environment string using separator and report duplicates/empty slots alongside deduplicated PATH.
+- **`computer.system_inspection.python_venv_site_check`** (VERIFIED, `local_free`) — Python Interpreter & Virtualenv Isolation Inspector: Report active Python version, prefix vs base_prefix virtualenv state, and default stdout/filesystem encoding cleanly.

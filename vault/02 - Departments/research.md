@@ -2,8 +2,8 @@
 department_id: research
 title: "Research and Education"
 target_tools: 2500
-registered_tools: 36
-verified_tools: 36
+registered_tools: 40
+verified_tools: 40
 tags: [department, research]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, research]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 2,500
-- **Currently Registered:** 36
-- **Verified Countable:** 36
+- **Currently Registered:** 40
+- **Verified Countable:** 40
 - **Module Directory:** `capabilities/research`
 
 ## Taxonomy Subcategories & Families
@@ -39,6 +39,8 @@ Families: `entity_cooccurrence`, `extractive_summary`, `glossary_builder`
 - **`research.citations.claim_verify_map`** (VERIFIED, `local_free`) — Claim-to-Evidence Provenance Matcher: Score candidate evidence passages against a factual claim using token overlap and identify top supporting citations.
 - **`research.citations.doi_validate`** (VERIFIED, `local_free`) — DOI Syntax Validator & Parser: Validate Digital Object Identifier (DOI) syntax and extract registrant prefix and suffix.
 - **`research.citations.ris_to_bibtex_convert`** (VERIFIED, `local_free`) — RIS Reference File to BibTeX Entry Transcoder: Parse RIS bibliography text (TY/TI/AU/PY/DO tags) cleanly into standard BibTeX @article entries.
+- **`research.citations_literature.orcid_checksum_validate`** (VERIFIED, `local_free`) — ORCID ISO 7064 Mod 11-2 Researcher Identifier Validator: Validate 16-character ORCID academic author IDs using the official ISO/IEC 7064 Mod 11-2 checksum digit algorithm.
+- **`research.citations_literature.preprint_version_timeline`** (VERIFIED, `local_free`) — Preprint-to-Peer-Reviewed Version Provenance Timeline Sorter: Order paper version snapshots chronologically and flag whether peer-reviewed journal publication succeeded preprint.
 - **`research.education.bloom_classify`** (VERIFIED, `local_free`) — Bloom's Taxonomy Learning Objective Classifier: Classify educational prompts or rubric objectives across the 6 cognitive levels of Bloom's Taxonomy.
 - **`research.education.rubric_weighted_score`** (VERIFIED, `local_free`) — Academic Grading Rubric Weighted Percentage Calculator: Compute normalized weighted percentage grade and letter tier across multi-criterion assessment rubrics.
 - **`research.evidence.claim_overlap`** (VERIFIED, `local_free`) — Cross-Source Claim Polarity & Contradiction Scorer: Measure lexical concept overlap vs negation polarity divergence between two research claim statements.
@@ -47,12 +49,14 @@ Families: `entity_cooccurrence`, `extractive_summary`, `glossary_builder`
 - **`research.knowledge.entity_cooccurrence`** (VERIFIED, `local_free`) — Sentence-Level Concept Co-occurrence Graph: Build an undirected weighted co-occurrence graph across sentences for a target list of concepts.
 - **`research.knowledge.glossary_extract`** (VERIFIED, `local_free`) — Acronym & Definition Glossary Extractor: Extract parenthetical acronyms 'Full Phrase (ACR)' from technical documents into a sorted glossary.
 - **`research.knowledge.tf_idf_cosine_pairs`** (VERIFIED, `local_free`) — Pairwise Abstract TF-IDF Document Similarity Matrix: Vectorize research abstracts with smooth IDF weights and return pairwise cosine similarity matrix & top matching pair.
+- **`research.knowledge_synthesis.jaccard_keyword_cluster`** (VERIFIED, `local_free`) — Single-Linkage Jaccard Keyword Topic Paper Clusterer: Group research records into connected topic clusters whenever keyword Jaccard similarity >= min_similarity.
 - **`research.learning.curriculum_topo_order`** (VERIFIED, `local_free`) — Curriculum Prerequisite Topological Sequencer: Sequence learning modules into valid study levels respecting prerequisite dependencies and flagging cycles.
 - **`research.learning.distractor_discrimination`** (VERIFIED, `local_free`) — Assessment Question Item Difficulty & Distractor Auditor: Compute psychometric p-value difficulty index and flag non-functioning zero-selection quiz distractors.
 - **`research.learning.f1_rubric_precision_recall`** (VERIFIED, `local_free`) — Exact Label-Set Micro/Macro Precision, Recall & F1 Grader: Compute exact set-based micro Precision, Recall, F1, and Jaccard overlap between predicted tags and gold answers.
 - **`research.learning.leitner_box_advance`** (VERIFIED, `local_free`) — Leitner Spaced-Repetition Box Promotion Simulator: Compute updated Leitner card box level (1-5) and day interval from a recall outcome sequence.
 - **`research.learning.quiz_from_facts`** (VERIFIED, `local_free`) — Deterministic Concept Flashcard & Quiz Builder: Generate multiple-choice review questions with plausible distractors from concept-definition pairs.
 - **`research.learning.sm2_schedule`** (VERIFIED, `local_free`) — SuperMemo SM-2 Spaced Repetition Scheduler: Compute next review interval, repetition count, and updated easiness factor using the SM-2 algorithm.
+- **`research.learning_pedagogy.cloze_flashcard_blank_gen`** (VERIFIED, `local_free`) — Highlighted ==Answer== Markdown Cloze Flashcard Generator: Convert study notes containing ==term== highlights into active-recall cloze prompt/answer flashcard pairs.
 - **`research.literature.contradiction_numeric`** (VERIFIED, `local_free`) — Numeric Fact Contradiction Detector: Detect conflicting numeric claims for the same subject/metric across sourced findings beyond a relative tolerance.
 - **`research.review.prisma_count`** (VERIFIED, `local_free`) — PRISMA Systematic Review Flow Counter: Compute PRISMA screening attrition percentages from database identification through final synthesis inclusion.
 - **`research.review.synthesis_matrix`** (VERIFIED, `local_free`) — Literature Comparison Matrix Builder: Pivot structured paper summaries across study attributes and compute method prevalence statistics.

@@ -1,0 +1,78 @@
+tool_id: game.world_generation.bresenham_line_of_sight
+name: 2D Grid Bresenham Raycast Line-of-Sight Solver
+version: 1.0.0
+category: game_development
+subcategory: world_generation
+description: Trace discrete integer cells along a 2D Bresenham ray from (x0,y0) to
+  (x1,y1) checking obstacle blockage.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Bresenham (1965) Grid Raycasting Line-of-Sight
+implementation_path: capabilities.game_development.tools_phase8:bresenham_line_of_sight
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - x0
+  - y0
+  - x1
+  - y1
+  - blocked_cells
+  properties:
+    x0:
+      type: integer
+    y0:
+      type: integer
+    x1:
+      type: integer
+    y1:
+      type: integer
+    blocked_cells:
+      type: array
+output_schema:
+  type: object
+  required:
+  - line_of_sight
+  - ray_cells
+  - first_hit
+  properties:
+    line_of_sight:
+      type: boolean
+    ray_cells:
+      type: array
+    first_hit:
+      type:
+      - array
+      - 'null'
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 211d0f1c812970adc51eb82def9074a09558ed039a3daa258e9fdb4ce28f76b2

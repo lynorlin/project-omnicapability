@@ -1,0 +1,62 @@
+tool_id: computer.filesystem_utilities.temp_artifact_size_summary
+name: Read-Only Cache & Temporary Artifact Footprint Summary
+version: 1.0.0
+category: computer
+subcategory: filesystem_utilities
+description: Sum byte footprints across __pycache__, .tmp, .log, and .bak files inside
+  a workspace read-only without deletion.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Dry-Run Workspace Cache & Temp File Accounting
+implementation_path: capabilities.computer.tools_phase8:temp_artifact_size_summary
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - root_path
+  properties:
+    root_path:
+      type: string
+      minLength: 1
+output_schema:
+  type: object
+  required:
+  - temp_file_count
+  - total_bytes
+  properties:
+    temp_file_count:
+      type: integer
+    total_bytes:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- filesystem:read
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: safe_read_only
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 6f82123792127569c7fdce2ded25c960f26a7824f90c350aa4a8eef55d7b5d7b

@@ -1,0 +1,76 @@
+tool_id: productivity.personal_finance_home.debt_snowball_vs_avalanche
+name: Debt Snowball vs Avalanche Payoff Interest & Months Comparator
+version: 1.0.0
+category: productivity
+subcategory: personal_finance_home
+description: Simulate month-by-month debt payoff comparing smallest-balance Snowball
+  vs highest-APR Avalanche total interest.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Consumer Debt Snowball vs Avalanche Amortization Simulation
+implementation_path: capabilities.productivity.tools_phase8:debt_snowball_vs_avalanche
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - debts
+  - monthly_budget
+  properties:
+    debts:
+      type: array
+      minItems: 2
+      items:
+        type: object
+        required:
+        - name
+        - balance
+        - apr_pct
+        - min_payment
+    monthly_budget:
+      type: number
+      minimum: 1
+output_schema:
+  type: object
+  required:
+  - avalanche_interest
+  - snowball_interest
+  - avalanche_savings
+  properties:
+    avalanche_interest:
+      type: number
+    snowball_interest:
+      type: number
+    avalanche_savings:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 1ebaeea0ce7809e854eaf0ee636019724b5e156213681dc1ac1cb9f81d9af65e

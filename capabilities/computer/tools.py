@@ -88,6 +88,8 @@ def hardware_profile(path: str = ".") -> dict[str, Any]:
     },
 })
 def disk_usage_tree(directory: str) -> dict[str, Any]:
+    if not directory.strip():
+        raise ValueError("Directory path must not be blank.")
     root = Path(directory).resolve()
     if not root.is_dir():
         raise FileNotFoundError(f"Directory not found: {directory}")
@@ -174,6 +176,8 @@ def env_path_audit() -> dict[str, Any]:
     },
 })
 def directory_index(directory: str, extension: str = "", limit: int = 200) -> dict[str, Any]:
+    if not directory.strip():
+        raise ValueError("Directory path must not be blank.")
     root = Path(directory).resolve()
     if not root.is_dir():
         raise FileNotFoundError(f"Directory not found: {directory}")

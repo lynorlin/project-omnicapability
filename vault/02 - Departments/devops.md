@@ -2,8 +2,8 @@
 department_id: devops
 title: "Cloud and DevOps"
 target_tools: 2000
-registered_tools: 36
-verified_tools: 36
+registered_tools: 40
+verified_tools: 40
 tags: [department, devops]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, devops]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 2,000
-- **Currently Registered:** 36
-- **Verified Countable:** 36
+- **Currently Registered:** 40
+- **Verified Countable:** 40
 - **Module Directory:** `capabilities/devops`
 
 ## Taxonomy Subcategories & Families
@@ -30,16 +30,20 @@ Families: `resource_sizing`, `port_conflict_check`, `backup_retention_plan`
 ## Implemented Capabilities
 
 - **`devops.backup.rpo_rto_verify`** (VERIFIED, `local_free`) — Disaster Recovery RPO & RTO SLA Compliance Checker: Verify backup frequency and archive restore time (size / throughput + startup) satisfy declared RPO/RTO SLAs.
+- **`devops.capacity_cost.cloud_rightsizing_cpu_mem`** (VERIFIED, `local_free`) — Workload P95 CPU & Memory Right-Sizing Slack Calculator: Compare requested CPU cores & GiB RAM against P95 observed consumption plus 25% headroom recommending right-sized requests.
 - **`devops.ci.matrix_job_count`** (VERIFIED, `local_free`) — CI Build Matrix Expansion & Runner Wave Estimator: Expand axis combinations across OS/language/arch CI matrices minus exclusions and estimate total runner minutes.
 - **`devops.cicd.artifact_retention_bytes_est`** (VERIFIED, `local_free`) — CI/CD Build Artifact Retention Storage Footprint Estimator: Compute steady-state CI artifact storage consumption in GiB from daily run rate, payload MB, and retention days.
 - **`devops.cicd.gha_workflow_audit`** (VERIFIED, `local_free`) — GitHub Actions Workflow Security Linter: Audit GitHub Actions YAML for unpinned third-party actions, missing top-level permissions, and pull_request_target risk.
 - **`devops.cicd.stage_critical_duration`** (VERIFIED, `local_free`) — CI/CD Stage Graph Duration & Bottleneck Calculator: Compute total CI pipeline wall-clock duration and critical stage sequence across parallel stage dependencies.
 - **`devops.cicd.yaml_policy_check`** (VERIFIED, `local_free`) — Declarative YAML Prohibited-Key Policy Checker: Recursively scan any YAML configuration document against a list of forbidden keys (e.g. hostPID, privileged).
+- **`devops.cicd_observability.dora_metrics_tier_classify`** (VERIFIED, `local_free`) — DORA Four-Key Engineering Delivery Performance Classifier: Classify deployment frequency/day, lead time hours, change-failure-rate %, and MTTR hours into DORA maturity tiers.
+- **`devops.cicd_observability.prometheus_alert_expr_lint`** (VERIFIED, `local_free`) — Prometheus Alerting Rule Runbook & Severity Contract Linter: Audit Prometheus alert rule definitions for expr presence, non-zero 'for' soak duration, severity label, and summary annotation.
 - **`devops.containers.compose_audit`** (VERIFIED, `local_free`) — Docker Compose Configuration Auditor: Parse docker-compose YAML and flag privileged services, host networking, and missing restart policies.
 - **`devops.containers.dockerfile_lint`** (VERIFIED, `local_free`) — Dockerfile Best-Practice & Security Linter: Lint a Dockerfile for unpinned :latest tags, root execution, ADD misuse, and missing HEALTHCHECK.
 - **`devops.containers.helm_values_required_lint`** (VERIFIED, `local_free`) — Helm values.yaml Default Placeholder & Missing-Key Auditor: Parse Helm values.yaml text, check required dotted key paths, and flag unsafe default credentials ('changeme'/'password').
 - **`devops.containers.k8s_pdb_availability_check`** (VERIFIED, `local_free`) — Kubernetes PodDisruptionBudget vs Deployment Replicas Auditor: Verify Kubernetes PodDisruptionBudget allows voluntary node drains without blocking (e.g. minAvailable < replicas).
 - **`devops.containers.registry_tag_parse`** (VERIFIED, `local_free`) — OCI Container Image Reference & Digest Pin Auditor: Parse OCI image references (registry/repo:tag@sha256:...) and verify immutable digest pinning.
+- **`devops.containers_iac.k8s_network_policy_egress_lint`** (VERIFIED, `local_free`) — Kubernetes NetworkPolicy Ingress/Egress CIDR Policy Linter: Audit Kubernetes NetworkPolicy YAML manifests for policyTypes completeness and unrestricted 0.0.0.0/0 egress rules.
 - **`devops.deploy.canary_rollout_steps`** (VERIFIED, `local_free`) — Progressive Canary Deployment Schedule Builder: Generate deterministic canary traffic weights (e.g. 5%, 25%, 50%, 100%) and cumulative soak minutes.
 - **`devops.docker.image_layer_audit`** (VERIFIED, `local_free`) — Dockerfile Multi-Stage & Layer Cache Auditor: Analyze Dockerfile instructions for multi-stage AS builds, non-root USER declaration, and copy-order hygiene.
 - **`devops.iac.env_secret_separation`** (VERIFIED, `local_free`) — Deployment Manifest Plaintext Secret-Ref Auditor: Inspect container env dictionary entries to flag plaintext credential values that lack secretKeyRef or ${VAR} references.

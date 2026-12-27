@@ -1,0 +1,62 @@
+tool_id: software.code.python_magic_number_scan
+name: Python AST Hard-Coded Magic Number Constant Scanner
+version: 1.0.0
+category: software
+subcategory: code_intelligence
+description: Scan Python function bodies via AST for unnamed numeric constants outside
+  trivial {-1, 0, 1, 2} values.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Martin Clean Code / PLR2004 Magic Value Lint
+implementation_path: capabilities.software.tools_phase8:python_magic_number_scan
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - source
+  properties:
+    source:
+      type: string
+      minLength: 5
+output_schema:
+  type: object
+  required:
+  - findings
+  - clean
+  properties:
+    findings:
+      type: array
+    clean:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: cd8fc22658b4dfc2ee9176d2bdebf6c01b9024f10d5e97528ca676813c7e9df3

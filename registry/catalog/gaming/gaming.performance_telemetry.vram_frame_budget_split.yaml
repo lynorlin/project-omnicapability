@@ -1,0 +1,79 @@
+tool_id: gaming.performance_telemetry.vram_frame_budget_split
+name: GPU VRAM Framebuffer, OS Reserve & Texture Pool Partitioner
+version: 1.0.0
+category: gaming
+subcategory: performance_telemetry
+description: Compute available VRAM texture budget after OS reserve, swapchain buffers,
+  and RT/geometry overhead.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Real-Time Rendering VRAM Budget Partitioning
+implementation_path: capabilities.gaming.tools_phase8:vram_frame_budget_split
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - total_vram_gb
+  - width_px
+  - height_px
+  properties:
+    total_vram_gb:
+      type: number
+      minimum: 2.0
+    width_px:
+      type: integer
+      minimum: 640
+    height_px:
+      type: integer
+      minimum: 480
+    os_reserve_gb:
+      type: number
+      minimum: 0.2
+    geom_bvh_gb:
+      type: number
+      minimum: 0.1
+output_schema:
+  type: object
+  required:
+  - framebuffer_mb
+  - texture_pool_gb
+  - fits_ultra_textures
+  properties:
+    framebuffer_mb:
+      type: number
+    texture_pool_gb:
+      type: number
+    fits_ultra_textures:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: e9b4bfd59704d11648c9570013fe2a0f21f0e322b897856b0d985e2097f9f336

@@ -1,0 +1,69 @@
+tool_id: productivity.personal_finance_home.tip_tax_bill_split_exact
+name: Cent-Exact Tax+Tip Proportional Itemized Bill Splitter
+version: 1.0.0
+category: productivity
+subcategory: personal_finance_home
+description: Split tax and tip proportionally across participant subtotals using largest-remainder
+  cent reconciliation so shares sum exactly.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Hamilton Largest-Remainder Cent-Exact Bill Splitting
+implementation_path: capabilities.productivity.tools_phase8:tip_tax_bill_split_exact
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - subtotals
+  - tax_amount
+  - tip_amount
+  properties:
+    subtotals:
+      type: object
+    tax_amount:
+      type: number
+      minimum: 0
+    tip_amount:
+      type: number
+      minimum: 0
+output_schema:
+  type: object
+  required:
+  - shares
+  - grand_total
+  properties:
+    shares:
+      type: object
+    grand_total:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 067e1246bb9da3d99f4527030845edcd3d446709769577f280886ec650d1c10a

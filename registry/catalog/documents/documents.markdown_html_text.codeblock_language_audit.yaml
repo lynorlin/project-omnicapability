@@ -1,0 +1,65 @@
+tool_id: documents.markdown_html_text.codeblock_language_audit
+name: Markdown Fenced Code Block Syntax-Tag Auditor
+version: 1.0.0
+category: documents
+subcategory: markdown_html_text
+description: Verify opening fenced code blocks (```) in Markdown declare an explicit
+  syntax highlighting language tag.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- markdownlint MD040 Fenced Code Language Check
+implementation_path: capabilities.documents.tools_phase8:codeblock_language_audit
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - markdown
+  properties:
+    markdown:
+      type: string
+      minLength: 6
+output_schema:
+  type: object
+  required:
+  - block_count
+  - untagged_lines
+  - clean
+  properties:
+    block_count:
+      type: integer
+    untagged_lines:
+      type: array
+    clean:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 396ee3bc4d0ee473f489e9deb7394739ae4ee1be8c701b0d8554a2b9c77a90b9

@@ -2,8 +2,8 @@
 department_id: agents
 title: "AI Agent Development"
 target_tools: 3000
-registered_tools: 36
-verified_tools: 36
+registered_tools: 40
+verified_tools: 40
 tags: [department, agents]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, agents]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 3,000
-- **Currently Registered:** 36
-- **Verified Countable:** 36
+- **Currently Registered:** 40
+- **Verified Countable:** 40
 - **Module Directory:** `capabilities/agents`
 
 ## Taxonomy Subcategories & Families
@@ -32,6 +32,10 @@ Families: `working_memory_compact`, `episodic_search`, `tool_ranking`, `executio
 
 ## Implemented Capabilities
 
+- **`agents.agent_collaboration.voting_borda_quorum`** (VERIFIED, `local_free`) — Quorum-Enforced Multi-Agent Ranked Consensus Selector: Enforce minimum panel voter turnout fraction before aggregating ranked multi-agent candidate preferences.
+- **`agents.agent_construction.tool_permission_subset_check`** (VERIFIED, `local_free`) — Agent Role Capability Ceiling & Least-Privilege Subset Validator: Verify that tools/permissions requested by a worker agent stay strictly inside its authorized sandbox ceiling.
+- **`agents.agent_memory_exec.episodic_decay_half_life`** (VERIFIED, `local_free`) — Exponential Temporal Decay Episodic Memory Re-Ranker: Re-weight episodic memory base relevance scores using exponential half-life temporal decay exp(-ln2 * age / half_life).
+- **`agents.agent_reasoning.plan_critique_diff_audit`** (VERIFIED, `local_free`) — Iterative Plan Revision Step-Churn & Stability Scorer: Compare initial and revised agent step IDs reporting added steps, dropped steps, and Jaccard plan stability.
 - **`agents.collaboration.consensus_vote`** (VERIFIED, `local_free`) — Multi-Agent Weighted Consensus Aggregator: Aggregate candidate answers from multiple agents using weighted voting and compute agreement entropy.
 - **`agents.collaboration.contract_net_bid`** (VERIFIED, `local_free`) — Contract-Net Multi-Agent Bid Ranker: Score and award task contracts among bidding specialist agents by capability match, inverse cost, and ETA.
 - **`agents.collaboration.handoff_pack`** (VERIFIED, `local_free`) — Agent-to-Agent Handoff Packet Builder: Construct a deterministic structured handoff bundle with goal, constraints, verified artifacts, and open risks.

@@ -1,0 +1,77 @@
+tool_id: data_science.statistics_outliers.weighted_quantile_calc
+name: Exact Sample-Weighted Quantile & Median Estimator
+version: 1.0.0
+category: data_science
+subcategory: statistics_outliers
+description: Compute linear-interpolated weighted quantiles (e.g. 0.25, 0.5, 0.75)
+  from paired observation values and positive weights.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- NumPy Cumulative-Weight Interpolated Quantiles
+implementation_path: capabilities.data_science.tools_phase8:weighted_quantile_calc
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - values
+  - weights
+  - quantiles
+  properties:
+    values:
+      type: array
+      minItems: 2
+      items:
+        type: number
+    weights:
+      type: array
+      minItems: 2
+      items:
+        type: number
+        minimum: 0
+    quantiles:
+      type: array
+      minItems: 1
+      items:
+        type: number
+        minimum: 0
+        maximum: 1
+output_schema:
+  type: object
+  required:
+  - results
+  properties:
+    results:
+      type: object
+dependencies:
+- numpy
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 330f1e262fc0eb4ee36d564c6db5df59b708038a6e1f025b8cdecc395d12b08f

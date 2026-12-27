@@ -1,0 +1,74 @@
+tool_id: gaming.network_diagnostics.jitter_mos_voip_quality
+name: Squad Voice/Relay E-Model R-Factor & MOS Quality Scorer
+version: 1.0.0
+category: gaming
+subcategory: network_diagnostics
+description: Compute ITU-T G.107 simplified E-Model R-factor and Mean Opinion Score
+  (MOS 1.0-4.5) from ping, jitter, and packet loss %.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- ITU-T G.107 Simplified E-Model Voice R-Factor & MOS
+implementation_path: capabilities.gaming.tools_phase8:jitter_mos_voip_quality
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - one_way_latency_ms
+  - jitter_ms
+  - packet_loss_pct
+  properties:
+    one_way_latency_ms:
+      type: number
+      minimum: 0
+    jitter_ms:
+      type: number
+      minimum: 0
+    packet_loss_pct:
+      type: number
+      minimum: 0
+      maximum: 100
+output_schema:
+  type: object
+  required:
+  - r_factor
+  - mos_score
+  - voice_quality
+  properties:
+    r_factor:
+      type: number
+    mos_score:
+      type: number
+    voice_quality:
+      type: string
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: eb0bf4d2d89bdfc74a5e539fe5eb0b10a00e266422d2e34e87e3d0f08fe24d2e

@@ -217,6 +217,12 @@ class ToolFactory:
                     cases.append({field_name: fdef["minimum"] - 1})
             elif ftype == "array":
                 cases.append({field_name: "not_an_array"})
+                if "minItems" in fdef and fdef["minItems"] > 0:
+                    cases.append({field_name: []})
+            elif ftype == "boolean":
+                cases.append({field_name: "not_a_boolean"})
+            elif ftype == "object":
+                cases.append({field_name: "not_an_object"})
         if not cases:
             cases.append({"__unexpected_field__": "__invalid__"})
         return cases

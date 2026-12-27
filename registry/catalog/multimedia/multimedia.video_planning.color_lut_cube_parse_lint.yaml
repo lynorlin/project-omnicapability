@@ -1,0 +1,68 @@
+tool_id: multimedia.video_planning.color_lut_cube_parse_lint
+name: Adobe .cube 3D LUT Header & Sample Table Integrity Validator
+version: 1.0.0
+category: multimedia
+subcategory: video_planning
+description: Parse .cube 3D color LUT text validating LUT_3D_SIZE and exact N^3 RGB
+  triplet entry count.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Adobe Cube LUT Specification v1.0
+implementation_path: capabilities.multimedia.tools_phase8:color_lut_cube_parse_lint
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - cube_text
+  properties:
+    cube_text:
+      type: string
+      minLength: 15
+output_schema:
+  type: object
+  required:
+  - lut_size
+  - expected_rows
+  - actual_rows
+  - valid
+  properties:
+    lut_size:
+      type: integer
+    expected_rows:
+      type: integer
+    actual_rows:
+      type: integer
+    valid:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 4ed9ef7f597e89a96fb10abb88ca7fa92ef048392648d566dc80a00842ac1915

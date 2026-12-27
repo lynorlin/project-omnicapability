@@ -1,0 +1,67 @@
+tool_id: multimedia.audio_dsp.dynamic_range_crest_factor
+name: Audio Peak-to-RMS Crest Factor (dB) Dynamic Range Meter
+version: 1.0.0
+category: multimedia
+subcategory: audio_dsp
+description: Measure peak-to-RMS Crest Factor in dB across a WAV audio file via soundfile
+  + NumPy cleanly.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- AES Audio Crest Factor Peak-to-RMS Dynamic Range
+implementation_path: capabilities.multimedia.tools_phase8:dynamic_range_crest_factor
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - wav_path
+  properties:
+    wav_path:
+      type: string
+      minLength: 1
+output_schema:
+  type: object
+  required:
+  - crest_factor_db
+  - peak_linear
+  - rms_linear
+  properties:
+    crest_factor_db:
+      type: number
+    peak_linear:
+      type: number
+    rms_linear:
+      type: number
+dependencies:
+- numpy
+- soundfile
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- filesystem:read
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: safe_read_only
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 22c398a92aa26557ac7b4d62cd40bd7309b77f3ed35209685907c8fa571a9495

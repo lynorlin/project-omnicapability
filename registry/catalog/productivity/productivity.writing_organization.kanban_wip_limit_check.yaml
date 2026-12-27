@@ -1,0 +1,68 @@
+tool_id: productivity.writing_organization.kanban_wip_limit_check
+name: Kanban Column WIP Limit & Aging Stalled-Card Auditor
+version: 1.0.0
+category: productivity
+subcategory: writing_organization
+description: Audit Kanban board columns against WIP limits and flag in-progress cards
+  aging past stale_days cleanly.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Kanban Work-In-Progress Limits & Little's Law Flow
+implementation_path: capabilities.productivity.tools_phase8:kanban_wip_limit_check
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - columns
+  - stale_days
+  properties:
+    columns:
+      type: object
+    stale_days:
+      type: integer
+      minimum: 1
+output_schema:
+  type: object
+  required:
+  - wip_breaches
+  - stalled_cards
+  - healthy_flow
+  properties:
+    wip_breaches:
+      type: array
+    stalled_cards:
+      type: array
+    healthy_flow:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 16085eabb7811bed3485f6f4d94f328a51268359d34829b08a3b015dcbcfb820

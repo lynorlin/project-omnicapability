@@ -1,0 +1,70 @@
+tool_id: computer.filesystem_utilities.path_depth_limit_audit
+name: Read-Only Deeply Nested Directory Depth Auditor
+version: 1.0.0
+category: computer
+subcategory: filesystem_utilities
+description: Measure directory tree nesting depth and report paths exceeding max_depth
+  read-only.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Filesystem Tree Hierarchy Depth Audit
+implementation_path: capabilities.computer.tools_phase8:path_depth_limit_audit
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - root_path
+  - max_depth
+  properties:
+    root_path:
+      type: string
+      minLength: 1
+    max_depth:
+      type: integer
+      minimum: 1
+      maximum: 50
+output_schema:
+  type: object
+  required:
+  - observed_max_depth
+  - over_depth_paths
+  - within_limit
+  properties:
+    observed_max_depth:
+      type: integer
+    over_depth_paths:
+      type: array
+    within_limit:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- filesystem:read
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: safe_read_only
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 3121ec9f2d04b2cc5d1f91cc1ab02044377897c2825dde3db06031953b2b2df1

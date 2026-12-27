@@ -1,0 +1,74 @@
+tool_id: productivity.time_tasks.timeblock_utilization_audit
+name: Calendar Deep-Work Focus vs Meeting Fragmentation Audit
+version: 1.0.0
+category: productivity
+subcategory: time_tasks
+description: Summarize daily calendar blocks into deep_work vs meeting minutes and
+  flag maker-schedule focus share %.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Maker Schedule Deep-Work Time Allocation Audit
+implementation_path: capabilities.productivity.tools_phase8:timeblock_utilization_audit
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - blocks
+  - workday_minutes
+  properties:
+    blocks:
+      type: array
+      minItems: 1
+      items:
+        type: object
+        required:
+        - kind
+        - minutes
+    workday_minutes:
+      type: integer
+      minimum: 60
+output_schema:
+  type: object
+  required:
+  - deep_work_pct
+  - meeting_pct
+  - unscheduled_minutes
+  properties:
+    deep_work_pct:
+      type: number
+    meeting_pct:
+      type: number
+    unscheduled_minutes:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 87e30a10c64c445ca68a7485102b083d9c1d12ce8078490289be11ea95cb2e30

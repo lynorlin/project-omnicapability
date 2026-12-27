@@ -2,8 +2,8 @@
 department_id: game_development
 title: "Game Development"
 target_tools: 4000
-registered_tools: 36
-verified_tools: 36
+registered_tools: 40
+verified_tools: 40
 tags: [department, game_development]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, game_development]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 4,000
-- **Currently Registered:** 36
-- **Verified Countable:** 36
+- **Currently Registered:** 40
+- **Verified Countable:** 40
 - **Module Directory:** `capabilities/game_development`
 
 ## Taxonomy Subcategories & Families
@@ -46,6 +46,7 @@ Families: `luau_static_check`, `rojo_project_scaffold`, `remote_event_security`,
 - **`game.economy.crafting_margin_rank`** (VERIFIED, `local_free`) — MMO/RPG Crafting Item Profit-Per-Second Ranker: Compute net margin and gold-per-second crafting profitability across recipes cleanly.
 - **`game.economy.gacha_pity_expectation`** (VERIFIED, `local_free`) — Soft/Hard Pity Drop-Rate Expected Pull Calculator: Compute exact expected pulls, effective drop rate %, and 90th-percentile pull cost for a pity-capped banner.
 - **`game.economy.sink_source_sim`** (VERIFIED, `local_free`) — Game Economy Faucet-Sink Simulator: Simulate currency supply over days given daily faucets, proportional sinks, and active player count.
+- **`game.economy_balancing.gacha_soft_pity_sim`** (VERIFIED, `local_free`) — Piecewise Soft-Pity & Hard-Pity Drop Distribution Analyzer: Compute exact expected pulls and cumulative drop probability by hard_pity given base_rate and linear soft_pity ramp.
 - **`game.gameplay.cooldown_dps_calc`** (VERIFIED, `local_free`) — Ability Rotation Burst & Sustained DPS Simulator: Compute sustained DPS, mana-per-second drain, and sustainable rotation window from skill damage, cast time, cooldown, and resource regen.
 - **`game.gameplay.crafting_tree_flatten`** (VERIFIED, `local_free`) — Recursive RPG Crafting Recipe Raw-Material Expander: Expand nested crafting recipe DAGs recursively to compute total base leaf resource counts with cycle checks.
 - **`game.gameplay.damage_mitigation_calc`** (VERIFIED, `local_free`) — Combat Armor Mitigation & Effective HP Calculator: Compute hyperbolic armor damage multiplier, effective health pool (EHP), and net damage after shields.
@@ -68,7 +69,9 @@ Families: `luau_static_check`, `rojo_project_scaffold`, `remote_event_security`,
 - **`game.roblox.rojo_project_spec`** (VERIFIED, `local_free`) — Roblox Rojo default.project.json Generator: Generate a standard Rojo 7.x default.project.json mapping ServerScriptService, ReplicatedStorage, and StarterPlayerScripts.
 - **`game.roblox.streaming_memory_estimate`** (VERIFIED, `local_free`) — Roblox Client StreamingEnabled Memory Budget Estimator: Estimate active streamed client instance count and mobile memory MB inside StreamingTargetRadius.
 - **`game.roblox.ui_scale_check`** (VERIFIED, `local_free`) — Roblox UI Scale vs Offset Auditor: Audit Roblox UI element definitions for pixel-offset layouts that break across mobile/console/desktop aspect ratios.
+- **`game.roblox_tools.instance_attribute_schema_check`** (VERIFIED, `local_free`) — Roblox Instance Attribute Type & Bound Validator: Validate serialized Roblox Instance:SetAttribute dictionaries against declared typed min/max constraints.
 - **`game.vfx.easing_sample`** (VERIFIED, `local_free`) — Animation Easing Curve Sampler: Sample standard game animation easing curves (linear, ease_out_cubic, ease_in_out_quad, ease_out_back) across N frames.
+- **`game.vfx_animation.catmull_rom_spline_sample`** (VERIFIED, `local_free`) — Centripetal C1 Catmull-Rom Camera Path Spline Sampler: Sample smooth C1 Catmull-Rom interpolated 2D positions between p1 and p2 given tangent anchors p0 and p3.
 - **`game.world.astar_navgrid`** (VERIFIED, `local_free`) — 8-Directional Octile Tilemap Pathfinder: Find shortest 8-directional path on a game tilemap using octile heuristic without corner-cutting through walls.
 - **`game.world.cellular_cave`** (VERIFIED, `local_free`) — Cellular Automata Procedural Cave Generator: Generate organic 2D caverns using 4-5 cellular automata smoothing and report open tile ratio and connected region count.
 - **`game.world.chunk_coord_ring_spiral`** (VERIFIED, `local_free`) — Spiral Chunk Streaming Coordinate Generator: Emit world streaming chunk (cx, cz) coordinates ordered nearest-first radially around center chunk inside radius R.
@@ -77,3 +80,4 @@ Families: `luau_static_check`, `rojo_project_scaffold`, `remote_event_security`,
 - **`game.world.poisson_disc_sample`** (VERIFIED, `local_free`) — 2D Blue-Noise Prop & Foliage Scatter Generator: Generate non-overlapping deterministic 2D Poisson-disc scatter coordinates for trees, rocks, and props.
 - **`game.world.quadtree_bounds_pack`** (VERIFIED, `local_free`) — 2D Spatial Entity Quadtree Quadrant Partitioner: Bucket 2D world entities into NW/NE/SW/SE quadrants around a spatial midpoint for broadphase culling.
 - **`game.world.terrain_heightmap`** (VERIFIED, `local_free`) — Multi-Octave Terrain Heightmap Generator: Generate a deterministic 2D multi-octave smoothed value-noise terrain heightmap normalized to [0, 1].
+- **`game.world_generation.bresenham_line_of_sight`** (VERIFIED, `local_free`) — 2D Grid Bresenham Raycast Line-of-Sight Solver: Trace discrete integer cells along a 2D Bresenham ray from (x0,y0) to (x1,y1) checking obstacle blockage.

@@ -2,8 +2,8 @@
 department_id: gaming
 title: "Gaming Utilities"
 target_tools: 2000
-registered_tools: 36
-verified_tools: 36
+registered_tools: 40
+verified_tools: 40
 tags: [department, gaming]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, gaming]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 2,000
-- **Currently Registered:** 36
-- **Verified Countable:** 36
+- **Currently Registered:** 40
+- **Verified Countable:** 40
 - **Module Directory:** `capabilities/gaming`
 
 ## Taxonomy Subcategories & Families
@@ -46,12 +46,14 @@ Families: `ping_jitter_stats`, `packet_loss_calc`, `controller_deadzone_curve`
 - **`gaming.input.mouse_edpi_cm360`** (VERIFIED, `local_free`) — Mouse eDPI & cm/360° Sensitivity Converter: Compute effective DPI (eDPI) and physical centimeters per 360-degree turn from DPI, sensitivity, and yaw.
 - **`gaming.input.polling_rate_jitter`** (VERIFIED, `local_free`) — Mouse/Controller Polling Rate & Jitter Analyzer: Compute effective USB polling frequency (Hz) and interval standard deviation from microsecond inter-event deltas.
 - **`gaming.library.save_backup_rotate_plan`** (VERIFIED, `local_free`) — Dry-Run Save-Game Snapshot Retention Rotation Planner: Compute a non-destructive keep/prune save-file rotation plan retaining the newest keep_count backups.
+- **`gaming.library_saves.proton_prefix_manifest_scan`** (VERIFIED, `local_free`) — Cold Game Library Storage Reclamation Advisor: Identify unplayed installed game entries older than stale_days and compute reclaimable disk GB without modifying files.
 - **`gaming.mod.load_order_conflicts`** (VERIFIED, `local_free`) — Game Mod Load-Order Override & Dependency Checker: Detect missing parent mod dependencies and asset path override collisions across ordered mod manifests.
 - **`gaming.mods.load_order_resolve`** (VERIFIED, `local_free`) — Game Mod Load-Order & Conflict Resolver: Compute valid topological load order for game mods given dependencies and flag missing masters or incompatibilities.
 - **`gaming.network.bufferbloat_latency_delta`** (VERIFIED, `local_free`) — Idle vs Under-Load Ping Bufferbloat Severity Grader: Compare idle vs download/upload loaded ping latency distributions and assign a bufferbloat latency penalty grade.
 - **`gaming.network.ping_jitter_stats`** (VERIFIED, `local_free`) — Game Network Ping & Jitter Diagnostics: Compute mean RTT, RFC 3550 jitter, P95 latency, and packet loss percentage from ping samples (null = timeout).
 - **`gaming.network.qos_score`** (VERIFIED, `local_free`) — Multiplayer Network Latency, Jitter & Packet Loss Scorer: Compute RTT mean, jitter (std/MAD), packet loss percentage, and E-model style connection quality grade.
 - **`gaming.network.tick_interpolation_window`** (VERIFIED, `local_free`) — Netcode Snapshot Interpolation Buffer Sizer: Compute safe client snapshot interpolation delay ms (cl_interp style) from server tickrate Hz and observed jitter.
+- **`gaming.network_diagnostics.jitter_mos_voip_quality`** (VERIFIED, `local_free`) — Squad Voice/Relay E-Model R-Factor & MOS Quality Scorer: Compute ITU-T G.107 simplified E-Model R-factor and Mean Opinion Score (MOS 1.0-4.5) from ping, jitter, and packet loss %.
 - **`gaming.perf.bottleneck_balance`** (VERIFIED, `local_free`) — CPU vs GPU Frame-Time Bottleneck Analyzer: Identify whether CPU simulation or GPU rendering limits target FPS and calculate frame-time headroom.
 - **`gaming.perf.dlss_upscale_ratio`** (VERIFIED, `local_free`) — Spatial/Temporal Upscaler Render Resolution Calculator: Calculate internal render width/height and shading pixel savings across Quality/Balanced/Performance upscale presets.
 - **`gaming.perf.frame_pacing_variance`** (VERIFIED, `local_free`) — Frame-Time Delta RMSSD Smoothness Scorer: Compute Root-Mean-Square of Successive Differences (RMSSD) across frame times to score pacing consistency.
@@ -62,6 +64,8 @@ Families: `ping_jitter_stats`, `packet_loss_calc`, `controller_deadzone_curve`
 - **`gaming.perf.vram_texture_budget`** (VERIFIED, `local_free`) — Game Texture VRAM Footprint Estimator: Estimate total mipmapped GPU VRAM usage in MB for texture batches across RGBA8, BC7/DXT5, and BC1 compression.
 - **`gaming.performance.one_pct_low_fps_calc`** (VERIFIED, `local_free`) — Average, 1% Low & 0.1% Low FPS Frame-Time Telemetry Scorer: Compute true frame-time-weighted average FPS, 1% low FPS, and 0.1% low FPS cleanly from frame durations in ms.
 - **`gaming.performance.upscale_render_res`** (VERIFIED, `local_free`) — DLSS / FSR Preset Internal Render Resolution Calculator: Compute exact internal base render resolution (width x height) and pixel fill reduction from output display dimensions and upscale preset.
+- **`gaming.performance_telemetry.latency_reflex_pct_gain`** (VERIFIED, `local_free`) — System Click-to-Photon Latency Delta & Percent Improvement Calculator: Compute exact ms delta and percentage responsiveness improvement from baseline vs low-latency frame-queue settings.
+- **`gaming.performance_telemetry.vram_frame_budget_split`** (VERIFIED, `local_free`) — GPU VRAM Framebuffer, OS Reserve & Texture Pool Partitioner: Compute available VRAM texture budget after OS reserve, swapchain buffers, and RT/geometry overhead.
 - **`gaming.saves.snapshot_hash`** (VERIFIED, `local_free`) — Save-Slot Integrity Manifest & Backup Checksum: Compute deterministic SHA-256 checksums over save-file slots so corruption can be detected before overwrite.
 - **`gaming.storage.save_manifest_diff`** (VERIFIED, `local_free`) — Game Save Directory Backup Manifest Differ: Compare two local save directories via SHA-256 hashes to report modified, new, and deleted save files.
 - **`gaming.storage.shader_cache_size_audit`** (VERIFIED, `local_free`) — Game Shader-Cache Asset Directory Size Breakdown: Analyze shader-cache and pipeline-cache files inside a directory non-destructively reporting MB total and largest files.

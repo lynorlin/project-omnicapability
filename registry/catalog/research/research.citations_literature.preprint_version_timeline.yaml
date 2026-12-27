@@ -1,0 +1,71 @@
+tool_id: research.citations_literature.preprint_version_timeline
+name: Preprint-to-Peer-Reviewed Version Provenance Timeline Sorter
+version: 1.0.0
+category: research
+subcategory: citations_literature
+description: Order paper version snapshots chronologically and flag whether peer-reviewed
+  journal publication succeeded preprint.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Academic Preprint Versioning & Publication Provenance
+implementation_path: capabilities.research.tools_phase8:preprint_version_timeline
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - versions
+  properties:
+    versions:
+      type: array
+      minItems: 1
+      items:
+        type: object
+        required:
+        - label
+        - date_iso
+        - stage
+output_schema:
+  type: object
+  required:
+  - ordered_labels
+  - latest_stage
+  - has_peer_reviewed
+  properties:
+    ordered_labels:
+      type: array
+    latest_stage:
+      type: string
+    has_peer_reviewed:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: e1915ff7a2a7974d34e4f5498d6f5c2d38269518100328d9d4c040f18094ace7

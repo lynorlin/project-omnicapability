@@ -1,0 +1,75 @@
+tool_id: software.development_generation.openapi_stub_router_gen
+name: AST-Validated FastAPI APIRouter Stub Code Generator
+version: 1.0.0
+category: software
+subcategory: development_generation
+description: Generate clean syntactically AST-verified FastAPI APIRouter endpoint
+  stubs from route specs.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- FastAPI APIRouter Scaffold Pattern
+implementation_path: capabilities.software.tools_phase8:openapi_stub_router_gen
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - prefix
+  - routes
+  properties:
+    prefix:
+      type: string
+      minLength: 1
+    routes:
+      type: array
+      minItems: 1
+      items:
+        type: object
+        required:
+        - method
+        - path
+        - name
+output_schema:
+  type: object
+  required:
+  - python_code
+  - ast_valid
+  - route_count
+  properties:
+    python_code:
+      type: string
+    ast_valid:
+      type: boolean
+    route_count:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: e15d2410ec791ce3481035805ec0c3ca38706dd8be73a0aee71546b4bc127804

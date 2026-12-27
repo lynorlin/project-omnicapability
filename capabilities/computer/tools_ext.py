@@ -75,6 +75,8 @@ def checksum_fnv1a_adler(payload: str) -> dict[str, Any]:
     },
 })
 def symlink_audit(directory: str) -> dict[str, Any]:
+    if not directory.strip():
+        raise ValueError("Directory path must not be blank.")
     root = Path(directory).resolve()
     if not root.is_dir():
         raise FileNotFoundError(f"Directory not found: {directory}")
@@ -126,6 +128,8 @@ def symlink_audit(directory: str) -> dict[str, Any]:
     },
 })
 def file_age_buckets(directory: str) -> dict[str, Any]:
+    if not directory.strip():
+        raise ValueError("Directory path must not be blank.")
     root = Path(directory).resolve()
     if not root.is_dir():
         raise FileNotFoundError(f"Directory not found: {directory}")

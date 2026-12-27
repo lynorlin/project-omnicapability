@@ -1,0 +1,62 @@
+tool_id: design.vector_layout.svg_path_bbox_estimate
+name: SVG Path M/L Coordinate Tight Bounding-Box Estimator
+version: 1.0.0
+category: design
+subcategory: vector_layout
+description: Parse absolute SVG path M/L coordinate pairs to compute [min_x, min_y,
+  max_x, max_y] viewBox bounds.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- W3C SVG 2 Path Data Bounding Geometry
+implementation_path: capabilities.design.tools_phase8:svg_path_bbox_estimate
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - path_d
+  properties:
+    path_d:
+      type: string
+      minLength: 4
+output_schema:
+  type: object
+  required:
+  - bbox
+  - suggested_viewbox
+  properties:
+    bbox:
+      type: array
+    suggested_viewbox:
+      type: string
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: ddc4d0bd6ef2ed6bc6038ff4b07a387d81e3c6ad0cbecdb51ef22070e4523193

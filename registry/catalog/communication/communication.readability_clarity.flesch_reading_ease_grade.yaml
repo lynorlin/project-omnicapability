@@ -1,0 +1,62 @@
+tool_id: communication.readability_clarity.flesch_reading_ease_grade
+name: Flesch Reading Ease Score & Comprehension Band Classifier
+version: 1.0.0
+category: communication
+subcategory: readability_clarity
+description: Calculate Flesch Reading Ease (0-100 scale) and plain-language audience
+  readability band for English prose.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Flesch (1948) Reading Ease Formula
+implementation_path: capabilities.communication.tools_phase8:flesch_reading_ease_grade
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - text
+  properties:
+    text:
+      type: string
+      minLength: 10
+output_schema:
+  type: object
+  required:
+  - reading_ease
+  - band
+  properties:
+    reading_ease:
+      type: number
+    band:
+      type: string
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 48d749951fb66b59d928b49fd929e4c7da9c423415e613abdefc36748f191268

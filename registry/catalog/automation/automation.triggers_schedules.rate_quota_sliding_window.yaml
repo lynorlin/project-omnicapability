@@ -1,0 +1,79 @@
+tool_id: automation.triggers_schedules.rate_quota_sliding_window
+name: Sliding-Window Webhook / Trigger Rate Quota Evaluator
+version: 1.0.0
+category: automation
+subcategory: triggers_schedules
+description: Count events inside [now_epoch - window_seconds, now_epoch] and enforce
+  max_events quota returning allow/deny.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Sliding-Log Rate Limiter Window Counter
+implementation_path: capabilities.automation.tools_phase8:rate_quota_sliding_window
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - event_epochs
+  - now_epoch
+  - window_seconds
+  - max_events
+  properties:
+    event_epochs:
+      type: array
+      items:
+        type: number
+        minimum: 0
+    now_epoch:
+      type: number
+      minimum: 0
+    window_seconds:
+      type: number
+      minimum: 1
+    max_events:
+      type: integer
+      minimum: 1
+output_schema:
+  type: object
+  required:
+  - active_in_window
+  - allowed
+  - remaining_quota
+  properties:
+    active_in_window:
+      type: integer
+    allowed:
+      type: boolean
+    remaining_quota:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 62f64f97f3fecd9b776b5c02736ce709d9ff3c2ecfc4795c26eca4b41bf36665

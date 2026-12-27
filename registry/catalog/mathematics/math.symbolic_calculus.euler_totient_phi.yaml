@@ -1,0 +1,66 @@
+tool_id: math.symbolic_calculus.euler_totient_phi
+name: Euler's Totient Function phi(n) & Prime Factorization
+version: 1.0.0
+category: mathematics
+subcategory: symbolic_calculus
+description: Compute exact prime factor decomposition and Euler's totient phi(n) cleanly
+  for positive integers.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Euler Product Formula Number Theory
+implementation_path: capabilities.mathematics.tools_phase8:euler_totient_phi
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - n
+  properties:
+    n:
+      type: integer
+      minimum: 1
+      maximum: 100000000
+output_schema:
+  type: object
+  required:
+  - n
+  - phi
+  - prime_factors
+  properties:
+    n:
+      type: integer
+    phi:
+      type: integer
+    prime_factors:
+      type: object
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: ef373235e71f51a5e6e0d1effb2f067b3345a40eee619e328cc880c6fcebadf6

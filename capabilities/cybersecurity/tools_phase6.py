@@ -39,6 +39,8 @@ from core.runtime.engine import capability_tool
 def key_material_bias_audit(key_hex: str) -> dict[str, Any]:
     """Validate candidate key hex entropy & bit distribution without storing keys."""
     raw = bytes.fromhex(key_hex.strip())
+    if not raw:
+        raise ValueError("key_hex must decode to at least 1 byte.")
     bits = len(raw) * 8
     ones = sum(b.bit_count() for b in raw)
     ratio = ones / max(1, bits)

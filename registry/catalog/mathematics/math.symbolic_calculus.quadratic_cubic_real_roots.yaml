@@ -1,0 +1,70 @@
+tool_id: math.symbolic_calculus.quadratic_cubic_real_roots
+name: Closed-Form Quadratic Discriminant & Real Roots Solver
+version: 1.0.0
+category: mathematics
+subcategory: symbolic_calculus
+description: Solve exact quadratic ax^2 + bx + c = 0 real roots and discriminant state
+  without approximation.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Numerically Stable Citardauq Quadratic Formula
+implementation_path: capabilities.mathematics.tools_phase8:quadratic_cubic_real_roots
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - a
+  - b
+  - c
+  properties:
+    a:
+      type: number
+    b:
+      type: number
+    c:
+      type: number
+output_schema:
+  type: object
+  required:
+  - discriminant
+  - root_count
+  - real_roots
+  properties:
+    discriminant:
+      type: number
+    root_count:
+      type: integer
+    real_roots:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 8aa5a6589dc2cdcee4d72a48cb23a35482b9489b049d25852a2d6e63b8ce52ee

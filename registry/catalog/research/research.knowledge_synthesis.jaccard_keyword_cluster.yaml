@@ -1,0 +1,72 @@
+tool_id: research.knowledge_synthesis.jaccard_keyword_cluster
+name: Single-Linkage Jaccard Keyword Topic Paper Clusterer
+version: 1.0.0
+category: research
+subcategory: knowledge_synthesis
+description: Group research records into connected topic clusters whenever keyword
+  Jaccard similarity >= min_similarity.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Single-Linkage Connected Component Bibliometric Clustering
+implementation_path: capabilities.research.tools_phase8:jaccard_keyword_cluster
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - papers
+  - min_similarity
+  properties:
+    papers:
+      type: array
+      minItems: 2
+      items:
+        type: object
+        required:
+        - id
+        - keywords
+    min_similarity:
+      type: number
+      minimum: 0.05
+      maximum: 1.0
+output_schema:
+  type: object
+  required:
+  - clusters
+  - cluster_count
+  properties:
+    clusters:
+      type: array
+    cluster_count:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 110e9334d4c80cffc33880c235c4eb1e661c7288f5f461b105785eee4280a590

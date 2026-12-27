@@ -128,6 +128,8 @@ class PermissionPolicy:
         """Resolve a path and ensure it resides within one of the allowed workspace roots."""
         if not self.allowed_roots:
             raise PermissionDeniedError("No allowed workspace roots configured.")
+        if isinstance(raw_path, str) and not raw_path.strip():
+            raise PermissionDeniedError("Empty or whitespace-only path is rejected.")
         candidate = Path(raw_path)
         if not candidate.is_absolute():
             candidate = self.allowed_roots[0] / candidate

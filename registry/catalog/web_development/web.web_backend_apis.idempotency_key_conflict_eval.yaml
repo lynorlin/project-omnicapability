@@ -1,0 +1,71 @@
+tool_id: web.web_backend_apis.idempotency_key_conflict_eval
+name: REST API Idempotency-Key Replay vs Payload Mismatch Evaluator
+version: 1.0.0
+category: web_development
+subcategory: web_backend_apis
+description: Evaluate incoming Idempotency-Key and canonical request body against
+  stored keys returning 'execute_new', 'replay_cached', or 'conflict_422'.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- IETF Draft-IETF-HTTPAPI-Idempotency-Key-Header Semantics
+implementation_path: capabilities.web_development.tools_phase8:idempotency_key_conflict_eval
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - idempotency_key
+  - request_body
+  - stored_keys
+  properties:
+    idempotency_key:
+      type: string
+      minLength: 4
+    request_body:
+      type: string
+    stored_keys:
+      type: object
+output_schema:
+  type: object
+  required:
+  - decision
+  - http_status
+  - payload_sha256
+  properties:
+    decision:
+      type: string
+    http_status:
+      type: integer
+    payload_sha256:
+      type: string
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 77b75bde5434f2b9eb261fa762f14a070b777d8f57978129fa4ba8b78b306fb6

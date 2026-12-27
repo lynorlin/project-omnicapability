@@ -1,0 +1,363 @@
+{
+  "comparison": {
+    "verified_countable_tools": 802,
+    "total_registered": 804,
+    "completion_vs_50k_pct": 1.604,
+    "departments_exercised": 20,
+    "negative_cases_blocked": 3770,
+    "negative_unexpected_successes": 0,
+    "negative_sweep_ms": 7262.37,
+    "static_prompt_tokens_est": 73818,
+    "dynamic_top5_tokens_est": 356,
+    "token_savings_pct": 99.52,
+    "discovery_latency_ms": 43.5,
+    "bundles_verified_counts": {
+      "core": 80,
+      "software_engineering": 201,
+      "ai_and_data": 241,
+      "creative_and_games": 280,
+      "productivity_and_knowledge": 320
+    },
+    "milestone_progression": [
+      {
+        "version": "v0.1.0",
+        "verified": 148,
+        "dept_floor": 5
+      },
+      {
+        "version": "v0.4.0",
+        "verified": 300,
+        "dept_floor": 14
+      },
+      {
+        "version": "v0.5.0",
+        "verified": 437,
+        "dept_floor": 21
+      },
+      {
+        "version": "v0.6.0",
+        "verified": 502,
+        "dept_floor": 25
+      },
+      {
+        "version": "v0.7.0",
+        "verified": 562,
+        "dept_floor": 28
+      },
+      {
+        "version": "v0.8.0",
+        "verified": 642,
+        "dept_floor": 32
+      },
+      {
+        "version": "v0.9.0",
+        "verified": 722,
+        "dept_floor": 36
+      },
+      {
+        "version": "v0.10.0",
+        "verified": 802,
+        "dept_floor": 40
+      }
+    ]
+  },
+  "department_executions": {
+    "software": {
+      "tool_id": "software.code.python_nesting_depth_audit",
+      "duration_ms": 5.721,
+      "output": {
+        "depths_by_function": {
+          "capability_tool": 0,
+          "load_handler_from_path": 1,
+          "__init__": 0,
+          "register": 1,
+          "get_handler": 1,
+          "all_specs": 0,
+          "decorator": 1,
+          "_cache_key": 0,
+          "execute": 3
+        },
+        "violations": [],
+        "clean": true
+      }
+    },
+    "ai_ml": {
+      "tool_id": "ai_ml.data.char_vocab_entropy",
+      "duration_ms": 0.805,
+      "output": {
+        "bits_per_char": 4.7772,
+        "vocab_size": 67,
+        "non_ascii_pct": 0.0
+      }
+    },
+    "agents": {
+      "tool_id": "agents.planning.dag_ready_frontier",
+      "duration_ms": 0.395,
+      "output": {
+        "ready_ids": [
+          "verify"
+        ],
+        "remaining_count": 2,
+        "all_done": false
+      }
+    },
+    "automation": {
+      "tool_id": "automation.workflow.topo_wave_duration",
+      "duration_ms": 0.441,
+      "output": {
+        "sequential_seconds": 16.5,
+        "parallel_seconds": 15.6,
+        "speedup": 1.058
+      }
+    },
+    "business": {
+      "tool_id": "business.finance.saas_quick_ratio",
+      "duration_ms": 0.419,
+      "output": {
+        "quick_ratio": 6.0,
+        "net_mrr_change": 22500,
+        "health_tier": "hyper_efficient"
+      }
+    },
+    "communication": {
+      "tool_id": "communication.readability_clarity.flesch_reading_ease_grade",
+      "duration_ms": 0.633,
+      "output": {
+        "reading_ease": 24.53,
+        "band": "academic"
+      }
+    },
+    "computer": {
+      "tool_id": "computer.system.cpu_core_topology_probe",
+      "duration_ms": 0.421,
+      "output": {
+        "logical_cpus": 12,
+        "pointer_bits": 64,
+        "os_name": "Windows",
+        "machine_isa": "AMD64"
+      }
+    },
+    "cybersecurity": {
+      "tool_id": "cybersecurity.static_secrets.weak_hash_call_ast_scan",
+      "duration_ms": 3.344,
+      "output": {
+        "findings": [],
+        "clean": true
+      }
+    },
+    "data_science": {
+      "tool_id": "data_science.statistics.iqr_fence_outlier_filter",
+      "duration_ms": 0.685,
+      "output": {
+        "lower_fence": 40.0,
+        "upper_fence": 40.0,
+        "outlier_indices": [
+          1,
+          18
+        ]
+      }
+    },
+    "design": {
+      "tool_id": "design.image_processing.image_histogram_entropy_pil",
+      "duration_ms": 1.632,
+      "output": {
+        "luminance_entropy_bits": 1.4852,
+        "unique_levels": 3
+      }
+    },
+    "devops": {
+      "tool_id": "devops.cicd_observability.dora_metrics_tier_classify",
+      "duration_ms": 0.507,
+      "output": {
+        "overall_tier": "elite",
+        "dimension_tiers": {
+          "deploy_freq": "elite",
+          "lead_time": "elite",
+          "change_failure": "elite",
+          "mttr": "elite"
+        }
+      }
+    },
+    "documents": {
+      "tool_id": "documents.text.reading_level_word_stats",
+      "duration_ms": 0.669,
+      "output": {
+        "heading_count": 10,
+        "code_fence_count": 1,
+        "link_count": 11,
+        "paragraph_count": 15
+      }
+    },
+    "game_development": {
+      "tool_id": "game.world_generation.bresenham_line_of_sight",
+      "duration_ms": 0.533,
+      "output": {
+        "line_of_sight": true,
+        "ray_cells": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            6,
+            3
+          ]
+        ],
+        "first_hit": null
+      }
+    },
+    "gaming": {
+      "tool_id": "gaming.performance_telemetry.vram_frame_budget_split",
+      "duration_ms": 0.539,
+      "output": {
+        "framebuffer_mb": 94.92,
+        "texture_pool_gb": 4.107,
+        "fits_ultra_textures": true
+      }
+    },
+    "mathematics": {
+      "tool_id": "math.linear_algebra.power_iteration_eigen",
+      "duration_ms": 3.467,
+      "output": {
+        "dominant_eigenvalue": 4.618034,
+        "eigenvector": [
+          0.850651,
+          0.525731
+        ]
+      }
+    },
+    "multimedia": {
+      "tool_id": "multimedia.audio_dsp.dynamic_range_crest_factor",
+      "duration_ms": 19.411,
+      "output": {
+        "crest_factor_db": 6.114,
+        "peak_linear": 0.89896,
+        "rms_linear": 0.44467
+      }
+    },
+    "productivity": {
+      "tool_id": "productivity.writing.markdown_heading_slugs",
+      "duration_ms": 0.729,
+      "output": {
+        "headings": [
+          {
+            "level": 1,
+            "title": "Project Omnicapability",
+            "slug": "#project-omnicapability"
+          },
+          {
+            "level": 2,
+            "title": "Core Principles",
+            "slug": "#core-principles"
+          },
+          {
+            "level": 2,
+            "title": "Quick Start",
+            "slug": "#quick-start"
+          },
+          {
+            "level": 1,
+            "title": "1. Install locally in editable mode",
+            "slug": "#1-install-locally-in-editable-mode"
+          },
+          {
+            "level": 1,
+            "title": "2. Initialize local registry & verify environment",
+            "slug": "#2-initialize-local-registry-verify-environment"
+          },
+          {
+            "level": 1,
+            "title": "3. Search across all 20 departments",
+            "slug": "#3-search-across-all-20-departments"
+          },
+          {
+            "level": 1,
+            "title": "4. Execute a verified tool",
+            "slug": "#4-execute-a-verified-tool"
+          },
+          {
+            "level": 1,
+            "title": "5. Start the MCP stdio server or local Web Workbench",
+            "slug": "#5-start-the-mcp-stdio-server-or-local-web-workbench"
+          },
+          {
+            "level": 2,
+            "title": "Documentation & Knowledge Map",
+            "slug": "#documentation-knowledge-map"
+          },
+          {
+            "level": 2,
+            "title": "License",
+            "slug": "#license"
+          }
+        ],
+        "count": 10
+      }
+    },
+    "reasoning": {
+      "tool_id": "reasoning.search_graphs.kahns_cycle_witness_extract",
+      "duration_ms": 0.431,
+      "output": {
+        "is_dag": true,
+        "cycle_witness": []
+      }
+    },
+    "research": {
+      "tool_id": "research.knowledge.tf_idf_cosine_pairs",
+      "duration_ms": 0.584,
+      "output": {
+        "similarity_matrix": [
+          [
+            1.0,
+            0.1263,
+            0.0
+          ],
+          [
+            0.1263,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "most_similar_pair": [
+          0,
+          1
+        ],
+        "max_similarity": 0.1263
+      }
+    },
+    "web_development": {
+      "tool_id": "web.perf.lcp_ttfb_budget_audit",
+      "duration_ms": 0.399,
+      "output": {
+        "lcp_ms": 800,
+        "rating": "good",
+        "bottleneck_phase": "load_duration"
+      }
+    }
+  }
+}

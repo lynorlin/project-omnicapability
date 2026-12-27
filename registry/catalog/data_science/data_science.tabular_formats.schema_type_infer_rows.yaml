@@ -1,0 +1,62 @@
+tool_id: data_science.tabular_formats.schema_type_infer_rows
+name: Tabular Row Array Column Type & Nullable Profiler
+version: 1.0.0
+category: data_science
+subcategory: tabular_formats
+description: Infer strict primitive types (integer/number/boolean/string) and nullability
+  flags for every column across JSON rows.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Tabular Structural Schema Inference
+implementation_path: capabilities.data_science.tools_phase8:schema_type_infer_rows
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - rows
+  properties:
+    rows:
+      type: array
+      minItems: 1
+output_schema:
+  type: object
+  required:
+  - columns
+  - column_count
+  properties:
+    columns:
+      type: object
+    column_count:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: d6509108f28409f0a7f295bf0c91a44b5c1b6802dd7d21cd2be2ca079b87c2c3

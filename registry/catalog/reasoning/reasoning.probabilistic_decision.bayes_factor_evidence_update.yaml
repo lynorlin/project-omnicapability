@@ -1,0 +1,73 @@
+tool_id: reasoning.probabilistic_decision.bayes_factor_evidence_update
+name: Sequential Bayes-Factor Hypothesis Odds Updater
+version: 1.0.0
+category: reasoning
+subcategory: probabilistic_decision
+description: Update prior hypothesis probability across sequential independent likelihood-ratio
+  Bayes factors cleanly.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Jeffreys Log-Odds Bayesian Hypothesis Evidence Accumulation
+implementation_path: capabilities.reasoning.tools_phase8:bayes_factor_evidence_update
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - prior_prob
+  - bayes_factors
+  properties:
+    prior_prob:
+      type: number
+      minimum: 1.0e-06
+      maximum: 0.999999
+    bayes_factors:
+      type: array
+      minItems: 1
+      items:
+        type: number
+        minimum: 1.0e-06
+output_schema:
+  type: object
+  required:
+  - posterior_prob
+  - combined_bf
+  - log10_bf
+  properties:
+    posterior_prob:
+      type: number
+    combined_bf:
+      type: number
+    log10_bf:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 8e90c5d360f4343ed48e1230caee281a6c8a81c805c5cb1955a4a5ea1937a365

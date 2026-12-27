@@ -131,6 +131,8 @@ def f1_pr_auc_curve(y_true: list[int], y_prob: list[float]) -> dict[str, Any]:
 })
 def jsonl_chat_validate(jsonl_text: str) -> dict[str, Any]:
     """Validate conversational JSONL training corpus formatting."""
+    if not jsonl_text.strip():
+        raise ValueError("jsonl_text must contain at least one JSONL record.")
     valid = 0
     invalid: list[dict[str, Any]] = []
     allowed_roles = {"system", "user", "assistant", "tool"}

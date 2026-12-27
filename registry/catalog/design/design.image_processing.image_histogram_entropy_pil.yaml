@@ -1,0 +1,63 @@
+tool_id: design.image_processing.image_histogram_entropy_pil
+name: Pillow Luminance Shannon Entropy & Dynamic Contrast Meter
+version: 1.0.0
+category: design
+subcategory: image_processing
+description: Compute 8-bit grayscale Shannon entropy (0-8 bits/pixel) via Pillow to
+  assess tonal richness vs flat compression.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Pillow Histogram Information Content Metric
+implementation_path: capabilities.design.tools_phase8:image_histogram_entropy_pil
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - image_path
+  properties:
+    image_path:
+      type: string
+      minLength: 1
+output_schema:
+  type: object
+  required:
+  - luminance_entropy_bits
+  - unique_levels
+  properties:
+    luminance_entropy_bits:
+      type: number
+    unique_levels:
+      type: integer
+dependencies:
+- pillow
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- filesystem:read
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: safe_read_only
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: eea461068c5d75b01e51a6667daa03085eaa1b988ab9da7b407543f63437c9b4
