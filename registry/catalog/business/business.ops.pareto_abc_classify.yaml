@@ -1,0 +1,67 @@
+tool_id: business.ops.pareto_abc_classify
+name: Inventory / Revenue ABC Pareto SKU Classifier
+version: 1.0.0
+category: business
+subcategory: planning_ops
+description: Sort SKU items by annual value and label Class A (<=80% cumulative),
+  B (80-95%), or C (tail 5%).
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- ABC Pareto Inventory Stratification
+implementation_path: capabilities.business.tools_phase5:pareto_abc_classify
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - items
+  properties:
+    items:
+      type: array
+      minItems: 2
+      items:
+        type: object
+        required:
+        - sku
+        - value
+output_schema:
+  type: object
+  required:
+  - classified
+  - class_counts
+  properties:
+    classified:
+      type: array
+    class_counts:
+      type: object
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 28794c6f2ff210b3c60aa8954dbecb3cf8f23ed1c9b7abba51447f53120a2235

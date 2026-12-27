@@ -1,0 +1,73 @@
+tool_id: game.roblox.streaming_memory_estimate
+name: Roblox Client StreamingEnabled Memory Budget Estimator
+version: 1.0.0
+category: game_development
+subcategory: roblox_tools
+description: Estimate active streamed client instance count and mobile memory MB inside
+  StreamingTargetRadius.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Roblox StreamingEnabled Mobile Memory Budgeting
+implementation_path: capabilities.game_development.tools_phase5:streaming_memory_estimate
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - density_parts_per_100m2
+  - target_radius_studs
+  - avg_kb_per_instance
+  properties:
+    density_parts_per_100m2:
+      type: number
+      minimum: 1
+    target_radius_studs:
+      type: number
+      minimum: 64
+    avg_kb_per_instance:
+      type: number
+      minimum: 0.2
+output_schema:
+  type: object
+  required:
+  - active_instances
+  - estimated_mb
+  - low_ram_mobile_safe
+  properties:
+    active_instances:
+      type: integer
+    estimated_mb:
+      type: number
+    low_ram_mobile_safe:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 1b34cec337059340df8b42df443380ddb8330c915cedf2d2b82d1fddf9020914

@@ -1,0 +1,64 @@
+tool_id: reasoning.graph.floyd_warshall_all_pairs
+name: Floyd-Warshall All-Pairs Shortest Path Matrix Solver
+version: 1.0.0
+category: reasoning
+subcategory: search_planning
+description: Compute exact shortest-path distances between every pair of vertices
+  in a weighted directed graph cleanly.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Floyd-Warshall Dynamic Programming All-Pairs Shortest Paths
+implementation_path: capabilities.reasoning.tools_phase5:floyd_warshall_all_pairs
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - nodes
+  - edges
+  properties:
+    nodes:
+      type: array
+      minItems: 2
+      items:
+        type: string
+    edges:
+      type: array
+output_schema:
+  type: object
+  required:
+  - distances
+  properties:
+    distances:
+      type: object
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: ec64bd7a13ddcac5ff5d29663709c2aaaa6bc333ab263d37185ac6ada0562757

@@ -1,0 +1,65 @@
+tool_id: communication.readability.gunning_fog_index
+name: Gunning Fog Readability Grade Level Estimator
+version: 1.0.0
+category: communication
+subcategory: writing_clarity
+description: Compute Gunning Fog Index (0.4 * (ASL + PHW)) estimating years of formal
+  education required to read prose.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Gunning (1952) The Technique of Clear Writing
+implementation_path: capabilities.communication.tools_phase5:gunning_fog_index
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - text
+  properties:
+    text:
+      type: string
+      minLength: 10
+output_schema:
+  type: object
+  required:
+  - fog_index
+  - complex_words
+  - avg_sentence_len
+  properties:
+    fog_index:
+      type: number
+    complex_words:
+      type: integer
+    avg_sentence_len:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: cd27cf7e516c1fadaacf08e5581577e52fa0772af23127ba9857765bd801089c

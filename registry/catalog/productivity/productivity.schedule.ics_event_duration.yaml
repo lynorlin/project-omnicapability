@@ -1,0 +1,65 @@
+tool_id: productivity.schedule.ics_event_duration
+name: iCalendar (.ics) Meeting Hours Time Auditor
+version: 1.0.0
+category: productivity
+subcategory: scheduling
+description: Parse VEVENT DTSTART and DTEND timestamps from .ics iCalendar text to
+  sum scheduled meeting hours.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- RFC 5545 iCalendar VEVENT Timing
+implementation_path: capabilities.productivity.tools_phase5:ics_event_duration
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - ics_text
+  properties:
+    ics_text:
+      type: string
+      minLength: 15
+output_schema:
+  type: object
+  required:
+  - event_count
+  - total_minutes
+  - total_hours
+  properties:
+    event_count:
+      type: integer
+    total_minutes:
+      type: number
+    total_hours:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 474a1afcc567d51a066ea00bb883707c78852519fa61952c3d3b64d78c4739f8

@@ -1,0 +1,68 @@
+tool_id: automation.data.record_key_dedup
+name: Composite-Key Structured Record Stream Deduplicator
+version: 1.0.0
+category: automation
+subcategory: batch_execution
+description: Deduplicate a list of dictionary records by compound primary keys preserving
+  first-seen order cleanly.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Deterministic Stream Primary-Key Deduplication
+implementation_path: capabilities.automation.tools_phase5:record_key_dedup
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - records
+  - key_fields
+  properties:
+    records:
+      type: array
+      minItems: 1
+    key_fields:
+      type: array
+      minItems: 1
+      items:
+        type: string
+output_schema:
+  type: object
+  required:
+  - deduped_records
+  - removed_count
+  properties:
+    deduped_records:
+      type: array
+    removed_count:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 023fd4b4927dc8830f6bbb8d979bdf25f4c4f33d21089cf2927d1d6b7483717a

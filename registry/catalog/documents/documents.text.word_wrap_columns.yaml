@@ -1,0 +1,67 @@
+tool_id: documents.text.word_wrap_columns
+name: Paragraph Column Word-Wrapper
+version: 1.0.0
+category: documents
+subcategory: markdown_html_text
+description: Hard-wrap prose paragraphs cleanly to a target column width while preserving
+  blank-line paragraph breaks.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Python textwrap Deterministic Line Wrapping
+implementation_path: capabilities.documents.tools_phase5:word_wrap_columns
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - text
+  - width
+  properties:
+    text:
+      type: string
+      minLength: 1
+    width:
+      type: integer
+      minimum: 20
+      maximum: 200
+output_schema:
+  type: object
+  required:
+  - wrapped_text
+  - line_count
+  properties:
+    wrapped_text:
+      type: string
+    line_count:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 77064a2eae53d07f2ad72e230009e09641deaead60eb80387f2fa071b3ce9b18

@@ -1,0 +1,68 @@
+tool_id: software.deps.semver_conflict_check
+name: Multi-Service SemVer Dependency Constraint Resolver
+version: 1.0.0
+category: software
+subcategory: testing_debugging
+description: Compare package min/max major.minor.patch requirements across services
+  to find conflicting unsatisfiable pins.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Dependency Constraint Intersection Resolution
+implementation_path: capabilities.software.tools_phase5:semver_conflict_check
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - constraints
+  properties:
+    constraints:
+      type: array
+      minItems: 2
+      items:
+        type: object
+        required:
+        - package
+        - min_version
+        - max_version
+output_schema:
+  type: object
+  required:
+  - conflicts
+  - resolvable
+  properties:
+    conflicts:
+      type: array
+    resolvable:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: a73b2fbe2b726dcb861a573a20270b24264c817d4d1551376753aaa5feaef476

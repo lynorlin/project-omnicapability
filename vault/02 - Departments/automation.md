@@ -2,8 +2,8 @@
 department_id: automation
 title: "Automation and Workflows"
 target_tools: 3000
-registered_tools: 25
-verified_tools: 25
+registered_tools: 28
+verified_tools: 28
 tags: [department, automation]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, automation]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 3,000
-- **Currently Registered:** 25
-- **Verified Countable:** 25
+- **Currently Registered:** 28
+- **Verified Countable:** 28
 - **Module Directory:** `capabilities/automation`
 
 ## Taxonomy Subcategories & Families
@@ -33,8 +33,10 @@ Families: `batch_chunker`, `state_checkpoint`, `webhook_payload_validate`, `noti
 - **`automation.batch.chunk_split`** (VERIFIED, `local_free`) — Workload Batch Partition & ETA Planner: Split a list of items into fixed-size batches respecting concurrency and estimate wave completion count.
 - **`automation.data.json_path_extract`** (VERIFIED, `local_free`) — Safe Dotted Path JSON Field Extractor: Extract values from nested JSON objects/arrays using safe dot + index expressions like 'user.roles.0.name'.
 - **`automation.data.json_transform_map`** (VERIFIED, `local_free`) — Declarative Batch Record Mapper: Transform a list of JSON records using declarative output->input field mappings with fallback defaults.
+- **`automation.data.record_key_dedup`** (VERIFIED, `local_free`) — Composite-Key Structured Record Stream Deduplicator: Deduplicate a list of dictionary records by compound primary keys preserving first-seen order cleanly.
 - **`automation.notifications.template_render`** (VERIFIED, `local_free`) — Strict Escaped Notification Template Renderer: Render {{variable}} placeholders in a notification template with strict missing-key checking and optional HTML escaping.
 - **`automation.queue.dlq_triage`** (VERIFIED, `local_free`) — Dead-Letter Queue Failure Classifier: Categorize failed queue messages into transient_retryable, auth_expired, schema_poison, or unknown.
+- **`automation.queue.priority_aging_score`** (VERIFIED, `local_free`) — Starvation-Free Job Queue Priority Aging Scheduler: Rank pending queue jobs by base priority plus wait-duration aging weight so low-priority tasks never starve.
 - **`automation.queue.priority_order`** (VERIFIED, `local_free`) — Age-Fair Priority Job Scheduler: Order queued automation jobs using priority plus age-based starvation prevention.
 - **`automation.reliability.idempotency_check`** (VERIFIED, `local_free`) — Idempotency Deduplication Key Evaluators: Classify incoming event keys against a seen ledger to identify first-seen vs duplicate-replay dispatches.
 - **`automation.retry.backoff_plan`** (VERIFIED, `local_free`) — Deterministic Exponential Backoff Schedule Builder: Compute capped exponential backoff delays with deterministic decorrelated jitter offsets per attempt.
@@ -49,6 +51,7 @@ Families: `batch_chunker`, `state_checkpoint`, `webhook_payload_validate`, `noti
 - **`automation.triggers.file_glob_match`** (VERIFIED, `local_free`) — File-Watcher Include/Exclude Glob Filter: Filter relative file paths using include and exclude fnmatch glob patterns for event-driven automation.
 - **`automation.triggers.webhook_hmac_verify`** (VERIFIED, `local_free`) — Webhook HMAC-SHA256 Signer & Verifier: Compute or constant-time verify an HMAC-SHA256 webhook signature over a raw payload.
 - **`automation.webhook.hmac_verify`** (VERIFIED, `local_free`) — Webhook HMAC-SHA256 Signer & Verifier: Compute and constant-time verify an HMAC-SHA256 webhook signature over a raw payload body.
+- **`automation.workflow.cron_overlap_detect`** (VERIFIED, `local_free`) — Multi-Cron 24h Schedule Collision Detector: Compare job (hour, minute) trigger times over a 24h day to find simultaneous cron stampedes.
 - **`automation.workflow.dag_toposort`** (VERIFIED, `local_free`) — Workflow DAG Topological Wave Planner: Validate workflow task dependencies for cycles and group tasks into parallel execution waves.
 - **`automation.workflow.fsm_validate`** (VERIFIED, `local_free`) — Finite State Machine Transition Auditor: Verify workflow finite state machine reachability, terminal states, and trace transitions.
 - **`automation.workflow.idempotency_digest`** (VERIFIED, `local_free`) — Canonical Idempotency Key Generator: Generate a deterministic SHA-256 idempotency key from an action name and canonicalized JSON payload.

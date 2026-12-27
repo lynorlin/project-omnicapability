@@ -1,0 +1,65 @@
+tool_id: web.seo.canonical_link_audit
+name: HTML <link rel='canonical'> Uniqueness & HTTPS Auditor
+version: 1.0.0
+category: web_development
+subcategory: performance_seo
+description: Verify HTML <head> defines exactly one absolute HTTPS rel='canonical'
+  URL via lxml.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- RFC 6596 Canonical Link Relation
+implementation_path: capabilities.web_development.tools_phase5:canonical_link_audit
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - html
+  properties:
+    html:
+      type: string
+      minLength: 10
+output_schema:
+  type: object
+  required:
+  - canonical_urls
+  - valid
+  properties:
+    canonical_urls:
+      type: array
+      items:
+        type: string
+    valid:
+      type: boolean
+dependencies:
+- lxml
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: adb6a19d131a6648f13328130bd47865a4d668cb5d434dfb8cd2792dd64c2162

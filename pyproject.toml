@@ -37,6 +37,7 @@ omni = "apps.cli.main:cli"
 where = ["."]
 include = [
   "apps*",
+  "benchmarks*",
   "core*",
   "registry*",
   "capabilities*",

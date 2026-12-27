@@ -1,0 +1,65 @@
+tool_id: research.citation.bibtex_dedup_merge
+name: BibTeX Citation Record Deduplicator & Merger
+version: 1.0.0
+category: research
+subcategory: citations
+description: Deduplicate multiple BibTeX entries sharing identical normalized titles
+  or DOIs cleanly.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Systematic Review Bibliography Deduplication
+implementation_path: capabilities.research.tools_phase5:bibtex_dedup_merge
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - bibtex
+  properties:
+    bibtex:
+      type: string
+      minLength: 10
+output_schema:
+  type: object
+  required:
+  - unique_count
+  - duplicates_removed
+  - unique_keys
+  properties:
+    unique_count:
+      type: integer
+    duplicates_removed:
+      type: integer
+    unique_keys:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: dfa095b0eab9c80ecf9bcbcbb55055013a8c75d21e5031332eaca8d4cea21a81

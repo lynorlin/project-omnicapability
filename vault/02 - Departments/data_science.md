@@ -2,8 +2,8 @@
 department_id: data_science
 title: "Data Science and Analytics"
 target_tools: 2500
-registered_tools: 25
-verified_tools: 25
+registered_tools: 28
+verified_tools: 28
 tags: [department, data_science]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, data_science]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 2,500
-- **Currently Registered:** 25
-- **Verified Countable:** 25
+- **Currently Registered:** 28
+- **Verified Countable:** 28
 - **Module Directory:** `capabilities/data_science`
 
 ## Taxonomy Subcategories & Families
@@ -38,12 +38,14 @@ Families: `moving_average_forecast`, `linear_regression`, `kmeans_cluster`, `sql
 - **`data_science.sql.query_safety_lint`** (VERIFIED, `local_free`) — SQL Query Safety & Quality Linter: Audit SQL statements for DELETE/UPDATE missing WHERE clauses, SELECT *, and unparameterized interpolation.
 - **`data_science.sql.sqlite_memory_query`** (VERIFIED, `local_free`) — In-Memory SQLite Analytical Query Runner: Load JSON records into an ephemeral SQLite table 'records' and execute a validated read-only SELECT SQL query.
 - **`data_science.stats.ab_test_ztest`** (VERIFIED, `local_free`) — A/B Test Two-Proportion Z-Test: Compute conversion rates, relative lift, pooled Z-statistic, and two-tailed p-value for A/B experiments.
+- **`data_science.stats.anova_oneway_f`** (VERIFIED, `local_free`) — One-Way ANOVA F-Test Across Multiple Experiment Arms: Compute SciPy one-way ANOVA F-statistic and p-value across 3 or more experimental groups.
 - **`data_science.stats.chi_square_gof`** (VERIFIED, `local_free`) — Chi-Square Goodness-of-Fit Calculator: Compute Pearson's Chi-Square statistic and degrees of freedom comparing observed vs expected counts.
 - **`data_science.stats.correlation_matrix`** (VERIFIED, `local_free`) — Pearson Correlation Matrix Calculator: Compute pairwise Pearson correlation coefficients across equal-length numeric series.
 - **`data_science.stats.ks_two_sample`** (VERIFIED, `local_free`) — Kolmogorov-Smirnov Two-Sample Distribution Drift Test: Compare baseline vs current numeric samples via SciPy ks_2samp to detect distribution drift.
 - **`data_science.stats.outlier_detect`** (VERIFIED, `local_free`) — IQR & Z-Score Outlier Detector: Identify statistical outliers in a numeric list using Tukey IQR fences and Z-score threshold.
 - **`data_science.stats.psi_population_stability`** (VERIFIED, `local_free`) — Population Stability Index (PSI) Feature Drift Calculator: Compute Population Stability Index (PSI) across aligned baseline vs current bin counts to classify drift severity.
 - **`data_science.stats.scipy_mann_whitney`** (VERIFIED, `local_free`) — SciPy Mann-Whitney U Non-Parametric Test: Compare two independent non-normal samples using the Mann-Whitney U rank test via SciPy.
+- **`data_science.stats.shapiro_normality`** (VERIFIED, `local_free`) — Shapiro-Wilk Sample Gaussian Normality Test: Run SciPy Shapiro-Wilk normality hypothesis test returning W-statistic, p-value, and normality check.
 - **`data_science.stats.summary_stats`** (VERIFIED, `local_free`) — Descriptive Statistics & Quartile Analyzer: Calculate count, mean, median, sample stdev, min, max, Q1, Q3, and IQR for a numeric series.
 - **`data_science.tabular.csv_profile`** (VERIFIED, `local_free`) — CSV Dataset Profiler: Parse CSV content and compute row count, column types, null counts, unique counts, and numeric ranges.
 - **`data_science.tabular.json_flatten`** (VERIFIED, `local_free`) — Nested JSON Flattener: Flatten nested dictionaries and lists into a single-level dot-separated key-value dictionary.
@@ -54,3 +56,4 @@ Families: `moving_average_forecast`, `linear_regression`, `kmeans_cluster`, `sql
 - **`data_science.timeseries.moving_average`** (VERIFIED, `local_free`) — Time-Series SMA & EMA Smoother: Compute Simple Moving Average (SMA) and Exponential Moving Average (EMA) over a numeric time series.
 - **`data_science.transforms.minmax_zscore_scale`** (VERIFIED, `local_free`) — Numeric Feature Scaler (Min-Max / Z-Score): Scale numeric feature arrays using Min-Max [0, 1] normalization or Z-score standardization with fitted parameters.
 - **`data_science.transforms.one_hot_encode`** (VERIFIED, `local_free`) — Deterministic Categorical Vocabulary One-Hot Encoder: Fit a sorted unique category vocabulary and transform input labels into sparse binary one-hot feature vectors.
+- **`data_science.transforms.quantile_bin_discretize`** (VERIFIED, `local_free`) — Quantile Binning Continuous Feature Discretizer: Partition continuous observations into K quantile buckets using NumPy percentile edges.

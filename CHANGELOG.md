@@ -1,5 +1,15 @@
 # Changelog (`CHANGELOG.md`)
 
+## [0.7.0] - 2026-12-27
+
+### Added
+- **562 Verified Countable Capabilities Across All 20 Departments (`>=28` Verified per Department):** Added 60 genuinely distinct, unit+negative-tested tools (`capabilities/*/tools_phase5.py`) covering agent conflict/calibration/episodic slicing, BLEU-4/stratified K-fold/KV-cache concurrency, cron overlap/key dedup/priority aging, WACC/NRR-GRR/Pareto ABC, Gunning Fog/skip-link/Markdown outline, CPU endianness/dotfiles/sandbox env expansion, PBKDF2/open-ports/SBOM copyleft, one-way ANOVA/Shapiro-Wilk/quantile discretization, WCAG palette matrix/raw CSS lint/SVG donut charts, K8s probes/tail latency/env secret refs, word wrapping/CSV reorder/ignore filter, projectile ballistics/pity expectation/StreamingEnabled MB, MPRT blur/DLSS ratios/tick interp, Markov steady-state/Newton-Raphson/winding-number polygon, dBFS RMS peak/aspect crop/VTT-to-SRT, weighted GPA/iCalendar duration/mortgage extra payments, Floyd-Warshall/N-Queens/Hungarian assignment, Chi-Square+Cramer's V/BibTeX dedup/rubric grade, unused params/SemVer conflicts/commit lint, and ARIA live/canonical URL/rate-limit RFC headers.
+- **Workbench UI Phase 3 Tabs (`apps/dashboard/static/index.html`):** Added **Planner & Bundles** (cognitive beam planner + 5 bundle cards) and **Factory & QA** (Stage G integrity sweep + Stage A prioritized backlog) panels backed by live API routes; fixed `.tab-btn` feedback button scoping bug.
+- **Orchestrator & Maintenance Benchmark (`benchmarks/run_benchmarks.py`):** Added live 500+ tool hybrid beam planning & full factory maintenance latency metrics.
+
+### Fixed
+- **Stratified K-Fold Balancing (`capabilities/ai_ml/tools_phase5.py`):** Fixed per-class modulo offset alignment so odd-sized class counts distribute evenly across folds without fold skew.
+
 ## [0.6.0] - 2026-12-27
 
 ### Added

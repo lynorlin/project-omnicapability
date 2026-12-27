@@ -94,6 +94,31 @@ def benchmark_runtime_and_workflow(workspace_root: Path) -> dict[str, Any]:
     }
 
 
+def benchmark_orchestrator_and_vectors(workspace_root: Path) -> dict[str, Any]:
+    """Measure live 500+ tool hybrid discovery + beam planning latency against DenseVectorIndex."""
+    client = OmniClient(workspace_root=workspace_root, auto_sync=True)
+    queries = [
+        "python ast security sinks",
+        "networkx critical path schedule",
+        "black scholes option pricing",
+        "wcag apca contrast audit",
+        "bellman ford negative cycle",
+    ]
+    t0 = time.perf_counter()
+    for q in queries:
+        plan = client.orchestrator.plan(q, top_k=5)
+        assert plan.selected_tool_id is not None
+    beam_ms = (time.perf_counter() - t0) * 1000.0
+    m0 = time.perf_counter()
+    sweep = client.factory.run_maintenance_sweep()
+    maint_ms = (time.perf_counter() - m0) * 1000.0
+    return {
+        "live_registered_tools": sweep["total_audited"],
+        "avg_beam_plan_ms": round(beam_ms / len(queries), 2),
+        "full_maintenance_sweep_ms": round(maint_ms, 2),
+    }
+
+
 def run_all_benchmarks(workspace_root: Path) -> dict[str, Any]:
     return {
         "environment": {
@@ -103,6 +128,7 @@ def run_all_benchmarks(workspace_root: Path) -> dict[str, Any]:
         },
         "discovery_50k_scaling": benchmark_50k_discovery(),
         "runtime_and_workflow": benchmark_runtime_and_workflow(workspace_root),
+        "orchestrator_and_maintenance": benchmark_orchestrator_and_vectors(workspace_root),
     }
 
 

@@ -1,0 +1,77 @@
+tool_id: business.analytics.nrr_net_retention
+name: SaaS Net & Gross Revenue Retention (NRR / GRR) Analyzer
+version: 1.0.0
+category: business
+subcategory: analytics_crm
+description: Compute Net Revenue Retention (NRR%) and Gross Revenue Retention (GRR%)
+  from cohort ARR movements.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- B2B SaaS Net Dollar Retention Reporting
+implementation_path: capabilities.business.tools_phase5:nrr_net_retention
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - starting_arr
+  - expansion_arr
+  - contraction_arr
+  - churned_arr
+  properties:
+    starting_arr:
+      type: number
+      minimum: 1
+    expansion_arr:
+      type: number
+      minimum: 0
+    contraction_arr:
+      type: number
+      minimum: 0
+    churned_arr:
+      type: number
+      minimum: 0
+output_schema:
+  type: object
+  required:
+  - ending_arr
+  - nrr_pct
+  - grr_pct
+  properties:
+    ending_arr:
+      type: number
+    nrr_pct:
+      type: number
+    grr_pct:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 65d723dba6f1f372c068ef637142de50e6a468e3f40a20e24e8335bf6c02510c

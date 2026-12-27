@@ -1,0 +1,79 @@
+tool_id: math.calculus.newton_raphson_root
+name: Symbolic Derivative Newton-Raphson Scalar Root Finder
+version: 1.0.0
+category: mathematics
+subcategory: numerical_methods
+description: Differentiate scalar expression f(x) via SymPy and run Newton-Raphson
+  iterations from initial_x cleanly.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- SymPy Exact Derivative Newton-Raphson
+implementation_path: capabilities.mathematics.tools_phase5:newton_raphson_root
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - expression
+  - initial_x
+  properties:
+    expression:
+      type: string
+      minLength: 1
+    initial_x:
+      type: number
+    tol:
+      type: number
+      minimum: 1.0e-12
+    max_iter:
+      type: integer
+      minimum: 1
+      maximum: 100
+output_schema:
+  type: object
+  required:
+  - root
+  - residual
+  - iterations
+  - converged
+  properties:
+    root:
+      type: number
+    residual:
+      type: number
+    iterations:
+      type: integer
+    converged:
+      type: boolean
+dependencies:
+- sympy
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 50c46b6c1b0d62a6fa6e36666b423c8b84baaa54f5b1ce7534efb10dc93628b3

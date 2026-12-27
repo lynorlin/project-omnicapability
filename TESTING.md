@@ -25,4 +25,8 @@ omni benchmark
 ## Test Coverage Areas
 
 - `tests/test_core_infrastructure.py`: Schema validation, duplicate rejection, permission confinement, secret redaction, hash-chain tamper detection, sandbox env scrubbing & timeout, DAG cycle detection, parallel workflows & approval gates, memory isolation, Tool Factory gates, OpenAPI importer, MCP JSON-RPC 2.0 server, FastAPI ASGI endpoints, and Click CLI.
-- `tests/test_all_20_departments.py`: End-to-end execution and assertions for verified tools spanning all 20 departments (`software` through `reasoning`).
+- `tests/test_all_20_departments.py`: Initial baseline functional and error tests across all 20 departments (`software` through `reasoning`).
+- `tests/test_phase2_expansion.py` & `tests/test_phase2_batch2.py`: Phase 2 hybrid ranking learning priors, live OpenAPI HTTP connector gating, subprocess worker isolation, Workbench workflow/feedback APIs, and 98 additional multi-department tools.
+- `tests/test_phase2_complete.py`: TaskPlanner, ExecutionScheduler, ReviewCoordinator, 64-dim dense vectors, multi-language AST parsers, NetworkX graphs, PyTorch/SciPy/SymPy/Office/XML tools (300 verified milestone).
+- `tests/test_phase3_ecosystem.py`: Phase 3 ModelGateway streaming/structured schemas/server probes, CognitiveOrchestrator beam planning & compound workflows, BundleManager, end-to-end `examples/create_release_showcase.py`, and 139 verified tools with negative-input tests.
+- `tests/test_phase4_ecosystem.py`: GraphQL SDL connector compiler, Dashboard `/api/bundles`, `/api/plan`, `/api/factory/*` routes, OpenTelemetry instrumentation, and `>=25` verified tools per department across all 20 departments.

@@ -2,8 +2,8 @@
 department_id: design
 title: "Graphics and UI/UX"
 target_tools: 2500
-registered_tools: 25
-verified_tools: 25
+registered_tools: 28
+verified_tools: 28
 tags: [department, design]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, design]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 2,500
-- **Currently Registered:** 25
-- **Verified Countable:** 25
+- **Currently Registered:** 28
+- **Verified Countable:** 28
 - **Module Directory:** `capabilities/design`
 
 ## Taxonomy Subcategories & Families
@@ -32,11 +32,13 @@ Families: `image_resize`, `image_histogram`, `thumbnail_gen`, `dominant_colors`,
 - **`design.a11y.cvd_contrast_audit`** (VERIFIED, `local_free`) — Color-Vision Deficiency Pairwise Contrast Verifier: Transform foreground/background colors under protanopia/deuteranopia matrices and verify AA readability.
 - **`design.assets.social_card_png`** (VERIFIED, `local_free`) — Editorial OpenGraph Social & Hero Card Renderer: Generate a crisp 1200x630 editorial summary PNG card with headline, eyebrow badge, and KPI metric tiles.
 - **`design.charts.matplotlib_render`** (VERIFIED, `local_free`) — Editorial Matplotlib PNG/SVG Chart Renderer: Render clean editorial bar or line charts to PNG or SVG via Matplotlib using warm minimal styling.
+- **`design.charts.svg_donut_chart`** (VERIFIED, `local_free`) — Vector Inline SVG Proportional Donut Chart Renderer: Render an inline vector <svg> donut chart from labeled category counts using stroke-dasharray segments.
 - **`design.color.colorblind_simulate`** (VERIFIED, `local_free`) — Color Vision Deficiency Simulator: Transform a hex color through linear-RGB CVD simulation matrices (protanopia, deuteranopia, tritanopia).
 - **`design.color.hex_oklch_convert`** (VERIFIED, `local_free`) — sRGB Hex to Perceptual OKLCH Converter: Convert an sRGB hex color to perceptual OKLab and OKLCH (Lightness, Chroma, Hue degrees) coordinates.
 - **`design.color.palette_harmony`** (VERIFIED, `local_free`) — HSL Harmonic Color Palette Generator: Generate complementary, analogous, triadic, and tint/shade swatches from a base hex color.
 - **`design.color.tint_shade_ramp`** (VERIFIED, `local_free`) — 50-900 Brand Color Tonal Scale Generator: Synthesize a 10-step (50..900) HEX tint and shade ramp anchored around a brand primary HEX color.
 - **`design.color.wcag_contrast`** (VERIFIED, `local_free`) — WCAG 2.2 Color Contrast Checker: Compute exact WCAG 2.2 contrast ratio between foreground and background hex colors and evaluate AA/AAA compliance.
+- **`design.color.wcag_large_text_matrix`** (VERIFIED, `local_free`) — UI Palette Foreground-Background WCAG Matrix Evaluator: Compute pairwise WCAG contrast ratios across foreground & background HEX palettes returning AAA/AA/Fail grades.
 - **`design.components.elevation_tokens`** (VERIFIED, `local_free`) — Surface Elevation & Layered Shadow Token Generator: Generate physical Y-offset, blur, spread, and 1px hairline border CSS elevation tokens across surface levels.
 - **`design.image.dominant_palette`** (VERIFIED, `local_free`) — Image Dominant Color Palette Extractor: Quantize a local image with Pillow median-cut to extract its top-K dominant hex colors.
 - **`design.image.histogram_luma`** (VERIFIED, `local_free`) — Image Luminance Histogram & Exposure Analyzer: Compute mean luminance, shadow clipping (<10), and highlight clipping (>245) percentages via Pillow and NumPy.
@@ -46,6 +48,7 @@ Families: `image_resize`, `image_histogram`, `thumbnail_gen`, `dominant_colors`,
 - **`design.layout.aspect_ratio_snap`** (VERIFIED, `local_free`) — UI Frame Dimension & Aspect Ratio Snapper: Snap candidate width/height dimensions onto standard editorial aspect ratios with grid alignment.
 - **`design.layout.grid_columns_calc`** (VERIFIED, `local_free`) — Responsive Editorial Grid Geometry Calculator: Calculate exact column width, content width, and multi-span widths for an N-column responsive layout grid.
 - **`design.svg.sparkline_path`** (VERIFIED, `local_free`) — Inline SVG Sparkline Vector Generator: Normalize a numeric time-series into a crisp inline <svg> polyline sparkline scaled cleanly inside viewBox.
+- **`design.tokens.css_raw_color_lint`** (VERIFIED, `local_free`) — CSS Raw Hardcoded Color vs Design Token Auditor: Detect hardcoded hex/rgb literals used outside ':root' CSS custom property definitions.
 - **`design.tokens.spacing_scale_audit`** (VERIFIED, `local_free`) — 8pt/4pt Design Spacing Grid Adherence Auditor: Audit pixel spacing measurements extracted from CSS against a base spacing unit (4px or 8px).
 - **`design.tokens.w3c_to_tailwind`** (VERIFIED, `local_free`) — W3C Design Tokens to Tailwind v4 @theme Compiler: Compile W3C Design Token JSON ($value/$type) into a Tailwind CSS v4 @theme block.
 - **`design.typography.fluid_clamp_css`** (VERIFIED, `local_free`) — Responsive CSS clamp() Fluid Typography Generator: Calculate linear viewport interpolation parameters to emit exact CSS font-size: clamp(min, preferred, max).

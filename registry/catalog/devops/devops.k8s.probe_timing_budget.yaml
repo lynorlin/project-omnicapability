@@ -1,0 +1,77 @@
+tool_id: devops.k8s.probe_timing_budget
+name: Kubernetes Liveness/Startup Probe Timing Auditor
+version: 1.0.0
+category: devops
+subcategory: containers_k8s
+description: Verify Kubernetes probe failure tolerances exceed worst-case application
+  boot time without premature restarts.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Kubernetes Configure Liveness & Startup Probes
+implementation_path: capabilities.devops.tools_phase5:probe_timing_budget
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - app_boot_seconds
+  - initial_delay_s
+  - period_s
+  - failure_threshold
+  properties:
+    app_boot_seconds:
+      type: number
+      minimum: 0.1
+    initial_delay_s:
+      type: number
+      minimum: 0
+    period_s:
+      type: number
+      minimum: 1
+    failure_threshold:
+      type: integer
+      minimum: 1
+output_schema:
+  type: object
+  required:
+  - max_grace_seconds
+  - safe_margin_seconds
+  - boot_safe
+  properties:
+    max_grace_seconds:
+      type: number
+    safe_margin_seconds:
+      type: number
+    boot_safe:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 6510349023ccd76775201dc3db5a8855cb72007929ab7ce5309d7ebb560dc5c7

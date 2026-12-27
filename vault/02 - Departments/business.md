@@ -2,8 +2,8 @@
 department_id: business
 title: "Business and Finance"
 target_tools: 2000
-registered_tools: 25
-verified_tools: 25
+registered_tools: 28
+verified_tools: 28
 tags: [department, business]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, business]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 2,000
-- **Currently Registered:** 25
-- **Verified Countable:** 25
+- **Currently Registered:** 28
+- **Verified Countable:** 28
 - **Module Directory:** `capabilities/business`
 
 ## Taxonomy Subcategories & Families
@@ -31,6 +31,7 @@ Families: `cohort_retention`, `rfm_segmentation`, `okr_progress`
 
 - **`business.analytics.cohort_retention`** (VERIFIED, `local_free`) — Cohort Retention Percentage Matrix: Compute normalized percentage retention curves and period averages across user cohorts.
 - **`business.analytics.ltv_cac_payback`** (VERIFIED, `local_free`) — SaaS Customer LTV, LTV:CAC & CAC Payback Calculator: Calculate customer lifetime value, LTV:CAC multiple, and gross-margin-adjusted CAC payback months cleanly.
+- **`business.analytics.nrr_net_retention`** (VERIFIED, `local_free`) — SaaS Net & Gross Revenue Retention (NRR / GRR) Analyzer: Compute Net Revenue Retention (NRR%) and Gross Revenue Retention (GRR%) from cohort ARR movements.
 - **`business.analytics.rfm_segment`** (VERIFIED, `local_free`) — Customer RFM Segmentation Scorer: Score customers by Recency (lower days = better), Frequency, and Monetary spend into actionable segments.
 - **`business.analytics.saas_unit_economics`** (VERIFIED, `local_free`) — SaaS Unit Economics (LTV, CAC, Payback) Calculator: Compute customer Lifetime Value (LTV), LTV:CAC ratio, and CAC payback months from ARPU, gross margin, and churn.
 - **`business.finance.black_scholes_option`** (VERIFIED, `local_free`) — Black-Scholes European Option Pricer & Delta: Compute exact Black-Scholes European Call and Put option prices and Delta Greeks using SciPy normal CDF.
@@ -43,10 +44,12 @@ Families: `cohort_retention`, `rfm_segmentation`, `okr_progress`
 - **`business.finance.npv_irr`** (VERIFIED, `local_free`) — NPV & Internal Rate of Return (IRR) Calculator: Compute Net Present Value at a discount rate and solve Internal Rate of Return (IRR) via bisection over cash flows.
 - **`business.finance.payback_period`** (VERIFIED, `local_free`) — Investment Payback Period Calculator: Compute exact fractional payback period in periods from an initial outlay and periodic cash inflows.
 - **`business.finance.runway_burn`** (VERIFIED, `local_free`) — Cash Runway & Net Burn Modeler: Simulate monthly cash balance and runway duration given starting cash, operating burn, revenue, and monthly revenue growth.
+- **`business.finance.wacc_cost_capital`** (VERIFIED, `local_free`) — Corporate WACC & Tax-Shield Cost of Capital Calculator: Compute market-weighted WACC from equity value, debt value, cost of equity, pre-tax cost of debt, and tax rate.
 - **`business.metrics.rule_of_40_score`** (VERIFIED, `local_free`) — SaaS Rule of 40 Growth + Profitability Evaluator: Compute combined YoY revenue growth percentage plus operating margin percentage against the 40% SaaS benchmark.
 - **`business.ops.eoq_inventory`** (VERIFIED, `local_free`) — Economic Order Quantity (EOQ) Optimizer: Compute optimal Economic Order Quantity (EOQ), annual order count, and total inventory holding+ordering cost.
 - **`business.ops.invoice_calculate`** (VERIFIED, `local_free`) — Invoice Line-Item & Tax Calculator: Compute line-item totals, discount amount, sales tax/VAT, and invoice total from structured items.
 - **`business.ops.monte_carlo_runway`** (VERIFIED, `local_free`) — Monte Carlo Cash Runway & Survival Quantile Simulator: Simulate stochastic monthly cashflow trajectories over N trials to report P10, P50, P90 ending cash and survival rate.
+- **`business.ops.pareto_abc_classify`** (VERIFIED, `local_free`) — Inventory / Revenue ABC Pareto SKU Classifier: Sort SKU items by annual value and label Class A (<=80% cumulative), B (80-95%), or C (tail 5%).
 - **`business.ops.safety_stock_rop`** (VERIFIED, `local_free`) — Stochastic Inventory Safety Stock & Reorder Point: Calculate inventory Safety Stock and Reorder Point from daily demand std, lead time, and service level Z-score.
 - **`business.ops.tiered_volume_pricing`** (VERIFIED, `local_free`) — Graduated Volume Tier Pricing Calculator: Compute total order cost and effective unit price across graduated quantity pricing tiers.
 - **`business.ops.unit_price_compare`** (VERIFIED, `local_free`) — Procurement Vendor Unit-Cost Comparator: Normalize vendor quotes across different pack quantities and shipping fees to rank lowest effective unit cost.

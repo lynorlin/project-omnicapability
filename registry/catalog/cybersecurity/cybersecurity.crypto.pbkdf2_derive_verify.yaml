@@ -1,0 +1,74 @@
+tool_id: cybersecurity.crypto.pbkdf2_derive_verify
+name: PBKDF2-HMAC-SHA256 Key Derivation & Constant-Time Verifier
+version: 1.0.0
+category: cybersecurity
+subcategory: privacy_audit
+description: Derive or verify a PBKDF2-HMAC-SHA256 digest cleanly using configurable
+  iteration count and salt.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- NIST SP 800-132 PBKDF2 Key Derivation
+implementation_path: capabilities.cybersecurity.tools_phase5:pbkdf2_derive_verify
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - password
+  - salt_hex
+  properties:
+    password:
+      type: string
+      minLength: 1
+    salt_hex:
+      type: string
+      minLength: 8
+    iterations:
+      type: integer
+      minimum: 10000
+    expected_hex:
+      type: string
+output_schema:
+  type: object
+  required:
+  - derived_hex
+  - verified
+  - iterations
+  properties:
+    derived_hex:
+      type: string
+    verified:
+      type: boolean
+    iterations:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 954a0d8474924314be4f0a6b0704708238d531cc0a9cac7ba22ad825008ff830

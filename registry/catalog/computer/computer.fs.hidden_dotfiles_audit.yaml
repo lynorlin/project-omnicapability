@@ -1,0 +1,66 @@
+tool_id: computer.fs.hidden_dotfiles_audit
+name: Workspace Hidden Dotfiles & Config Inventory
+version: 1.0.0
+category: computer
+subcategory: files_storage
+description: Read-only scan of top-level hidden dotfiles and directories inside a
+  target workspace directory.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Workspace Config & Dotfile Auditing
+implementation_path: capabilities.computer.tools_phase5:hidden_dotfiles_audit
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - root_path
+  properties:
+    root_path:
+      type: string
+      minLength: 1
+output_schema:
+  type: object
+  required:
+  - dotfiles
+  - dotdirs
+  properties:
+    dotfiles:
+      type: array
+      items:
+        type: string
+    dotdirs:
+      type: array
+      items:
+        type: string
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- filesystem:read
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: safe_read_only
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 85a4fba03c91c94c2ec9178cc4c93c9e4cef8f69f452d0c05765775f70e57bc1

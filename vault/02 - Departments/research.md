@@ -2,8 +2,8 @@
 department_id: research
 title: "Research and Education"
 target_tools: 2500
-registered_tools: 25
-verified_tools: 25
+registered_tools: 28
+verified_tools: 28
 tags: [department, research]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, research]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 2,500
-- **Currently Registered:** 25
-- **Verified Countable:** 25
+- **Currently Registered:** 28
+- **Verified Countable:** 28
 - **Module Directory:** `capabilities/research`
 
 ## Taxonomy Subcategories & Families
@@ -30,6 +30,7 @@ Families: `entity_cooccurrence`, `extractive_summary`, `glossary_builder`
 ## Implemented Capabilities
 
 - **`research.citation.apa_reference_format`** (VERIFIED, `local_free`) — APA 7th Edition Bibliographic Citation Formatter: Format structured paper metadata (authors, year, title, venue, doi) into canonical APA 7th citation strings.
+- **`research.citation.bibtex_dedup_merge`** (VERIFIED, `local_free`) — BibTeX Citation Record Deduplicator & Merger: Deduplicate multiple BibTeX entries sharing identical normalized titles or DOIs cleanly.
 - **`research.citation.bibtex_parse`** (VERIFIED, `local_free`) — BibTeX Citation Parser & Completeness Auditor: Parse BibTeX entries into structured citation dictionaries and report missing standard bibliographic fields.
 - **`research.citation.id_extract`** (VERIFIED, `local_free`) — DOI, arXiv & PMID Identifier Extractor: Extract and normalize canonical DOIs, arXiv IDs, and PubMed IDs from academic text.
 - **`research.citations.apa_mla_format`** (VERIFIED, `local_free`) — APA 7th / MLA 9th Academic Citation Formatter: Format structured bibliographic metadata (authors, year, title, venue, doi) into APA 7th or MLA 9th citations.
@@ -37,6 +38,7 @@ Families: `entity_cooccurrence`, `extractive_summary`, `glossary_builder`
 - **`research.citations.claim_verify_map`** (VERIFIED, `local_free`) — Claim-to-Evidence Provenance Matcher: Score candidate evidence passages against a factual claim using token overlap and identify top supporting citations.
 - **`research.citations.doi_validate`** (VERIFIED, `local_free`) — DOI Syntax Validator & Parser: Validate Digital Object Identifier (DOI) syntax and extract registrant prefix and suffix.
 - **`research.education.bloom_classify`** (VERIFIED, `local_free`) — Bloom's Taxonomy Learning Objective Classifier: Classify educational prompts or rubric objectives across the 6 cognitive levels of Bloom's Taxonomy.
+- **`research.education.rubric_weighted_score`** (VERIFIED, `local_free`) — Academic Grading Rubric Weighted Percentage Calculator: Compute normalized weighted percentage grade and letter tier across multi-criterion assessment rubrics.
 - **`research.evidence.claim_overlap`** (VERIFIED, `local_free`) — Cross-Source Claim Polarity & Contradiction Scorer: Measure lexical concept overlap vs negation polarity divergence between two research claim statements.
 - **`research.knowledge.concept_cooccurrence_graph`** (VERIFIED, `local_free`) — Abstract Sentence Concept Co-Occurrence Graph Builder: Construct weighted concept co-occurrence edges across sentences from academic abstracts.
 - **`research.knowledge.entity_cooccurrence`** (VERIFIED, `local_free`) — Sentence-Level Concept Co-occurrence Graph: Build an undirected weighted co-occurrence graph across sentences for a target list of concepts.
@@ -49,6 +51,7 @@ Families: `entity_cooccurrence`, `extractive_summary`, `glossary_builder`
 - **`research.review.prisma_count`** (VERIFIED, `local_free`) — PRISMA Systematic Review Flow Counter: Compute PRISMA screening attrition percentages from database identification through final synthesis inclusion.
 - **`research.review.synthesis_matrix`** (VERIFIED, `local_free`) — Literature Comparison Matrix Builder: Pivot structured paper summaries across study attributes and compute method prevalence statistics.
 - **`research.stats.bonferroni_adjust`** (VERIFIED, `local_free`) — Bonferroni & Holm Multiple-Testing P-Value Adjuster: Control family-wise error rate across multiple hypothesis tests using Bonferroni and Holm-Bonferroni corrections.
+- **`research.stats.chi2_contingency_table`** (VERIFIED, `local_free`) — Pearson Chi-Square Contingency & Cramer's V Effect Size: Compute Chi-Square independence statistic, p-value, degrees of freedom, and Cramer's V via SciPy.
 - **`research.stats.cohens_d_effect`** (VERIFIED, `local_free`) — Cohen's d Effect Size Calculator: Compute Cohen's d standardized mean difference, pooled standard deviation, and magnitude tier for two experimental groups.
 - **`research.stats.cohens_kappa`** (VERIFIED, `local_free`) — Cohen's Kappa Inter-Rater Agreement Calculator: Compute observed agreement and Cohen's kappa statistic between two independent annotators.
 - **`research.stats.effect_size_hedges_g`** (VERIFIED, `local_free`) — Cohen's d & Small-Sample Hedges' g Effect Size Calculator: Compute pooled standard deviation, Cohen's d, and bias-corrected Hedges' g effect sizes between control and treatment groups.

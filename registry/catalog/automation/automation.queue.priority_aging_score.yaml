@@ -1,0 +1,74 @@
+tool_id: automation.queue.priority_aging_score
+name: Starvation-Free Job Queue Priority Aging Scheduler
+version: 1.0.0
+category: automation
+subcategory: reliability_queues
+description: Rank pending queue jobs by base priority plus wait-duration aging weight
+  so low-priority tasks never starve.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- OS / Batch Queue Fair Priority Aging
+implementation_path: capabilities.automation.tools_phase5:priority_aging_score
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - jobs
+  - aging_per_minute
+  properties:
+    jobs:
+      type: array
+      minItems: 1
+      items:
+        type: object
+        required:
+        - id
+        - base_priority
+        - wait_minutes
+    aging_per_minute:
+      type: number
+      minimum: 0.01
+output_schema:
+  type: object
+  required:
+  - dispatch_order
+  - top_effective_score
+  properties:
+    dispatch_order:
+      type: array
+      items:
+        type: string
+    top_effective_score:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: db6c51d024af84c7f9b73d0c62f7210bcdd49b4709ddfdf6a475e7f2d9e752df

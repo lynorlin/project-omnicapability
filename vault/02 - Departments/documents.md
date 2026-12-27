@@ -2,8 +2,8 @@
 department_id: documents
 title: "Documents and Files"
 target_tools: 1500
-registered_tools: 25
-verified_tools: 25
+registered_tools: 28
+verified_tools: 28
 tags: [department, documents]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, documents]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 1,500
-- **Currently Registered:** 25
-- **Verified Countable:** 25
+- **Currently Registered:** 28
+- **Verified Countable:** 28
 - **Module Directory:** `capabilities/documents`
 
 ## Taxonomy Subcategories & Families
@@ -26,12 +26,14 @@ Families: `zip_inspect_pack`, `file_multi_hash`, `duplicate_file_hash`, `batch_r
 
 ## Implemented Capabilities
 
+- **`documents.data.csv_column_reorder`** (VERIFIED, `local_free`) — CSV Column Projection & Rename Transformer: Project, reorder, or rename columns in an RFC 4180 CSV document cleanly via stdlib csv.
 - **`documents.data.csv_to_markdown_table`** (VERIFIED, `local_free`) — CSV to GitHub-Flavored Markdown Table: Convert CSV rows into a clean, pipe-escaped GitHub-Flavored Markdown table.
 - **`documents.data.jsonl_to_csv_convert`** (VERIFIED, `local_free`) — JSONL Records to Strict RFC-4180 CSV Converter: Convert newline-delimited JSON objects into deterministic column-ordered RFC 4180 CSV text.
 - **`documents.data.yaml_json_convert`** (VERIFIED, `local_free`) — Lossless YAML <-> Formatted JSON Configuration Converter: Parse YAML and emit canonical formatted JSON, or parse JSON and emit clean YAML cleanly.
 - **`documents.files.batch_rename_plan`** (VERIFIED, `local_free`) — Collision-Safe Batch File Rename Planner: Compute a deterministic regex-based batch rename plan for filenames and check for target collisions before touching disk.
 - **`documents.files.checksum_manifest_verify`** (VERIFIED, `local_free`) — Directory SHA-256 Checksum Manifest Verifier: Verify expected relative-path SHA-256 digests against actual files inside a directory.
 - **`documents.files.find_duplicates`** (VERIFIED, `local_free`) — Exact Content Duplicate File Finder: Scan a directory and group byte-identical duplicate files using file-size pre-bucketing and SHA-256 verification.
+- **`documents.files.ignore_pattern_filter`** (VERIFIED, `local_free`) — Gitignore-Style Path Filter & Partitioner: Partition candidate file paths into kept vs ignored sets given .gitignore-style exclusion patterns.
 - **`documents.files.multi_hash`** (VERIFIED, `local_free`) — Cryptographic Multi-Hash Calculator: Compute SHA-256, SHA-512, and BLAKE2b cryptographic digests for a UTF-8 string or local file.
 - **`documents.files.tree_snapshot`** (VERIFIED, `local_free`) — Directory Tree Snapshot Generator: Render an ASCII directory tree up to max_depth while skipping .git and __pycache__ folders.
 - **`documents.files.zip_pack_inspect`** (VERIFIED, `local_free`) — ZIP Archive Creator & Inspector: Create a ZIP archive from local source files or inspect the entry manifest and compression ratio of an existing ZIP.
@@ -49,5 +51,6 @@ Families: `zip_inspect_pack`, `file_multi_hash`, `duplicate_file_hash`, `batch_r
 - **`documents.text.diff_patch_stats`** (VERIFIED, `local_free`) — Unified Diff Patch Insertion/Deletion Counter: Parse unified diff patch text to report touched file paths, added lines, deleted lines, and hunk counts.
 - **`documents.text.line_patch_apply`** (VERIFIED, `local_free`) — Exact Multi-Hunk Text Patcher: Apply exact target->replacement text hunks deterministically, aborting atomically if any target is missing.
 - **`documents.text.redact_terms`** (VERIFIED, `local_free`) — Deterministic Term & Pattern Document Redactor: Mask specified sensitive terms in text with a replacement placeholder and report replacement counts.
+- **`documents.text.word_wrap_columns`** (VERIFIED, `local_free`) — Paragraph Column Word-Wrapper: Hard-wrap prose paragraphs cleanly to a target column width while preserving blank-line paragraph breaks.
 - **`documents.xml.html_extract_tables`** (VERIFIED, `local_free`) — HTML Table Structured Extractor: Parse HTML <table> elements cleanly into JSON row matrices via lxml.html.
 - **`documents.xml.xpath_query`** (VERIFIED, `local_free`) — Safe lxml XPath XML Query Engine: Evaluate XPath 1.0 expressions over XML documents with entity resolution disabled (XXE-safe) via lxml.

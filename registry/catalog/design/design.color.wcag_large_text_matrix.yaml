@@ -1,0 +1,70 @@
+tool_id: design.color.wcag_large_text_matrix
+name: UI Palette Foreground-Background WCAG Matrix Evaluator
+version: 1.0.0
+category: design
+subcategory: color_palette
+description: Compute pairwise WCAG contrast ratios across foreground & background
+  HEX palettes returning AAA/AA/Fail grades.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- WCAG 2.2 Contrast Matrix
+implementation_path: capabilities.design.tools_phase5:wcag_large_text_matrix
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - foregrounds
+  - backgrounds
+  properties:
+    foregrounds:
+      type: array
+      minItems: 1
+      items:
+        type: string
+    backgrounds:
+      type: array
+      minItems: 1
+      items:
+        type: string
+output_schema:
+  type: object
+  required:
+  - pairs
+  - passing_aa_count
+  properties:
+    pairs:
+      type: array
+    passing_aa_count:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 7daba54b780bb6f5c40fd0e85adb23b8cf81873ba6899b7a516ea8375a9d7cfb

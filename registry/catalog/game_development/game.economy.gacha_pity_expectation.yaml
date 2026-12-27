@@ -1,0 +1,74 @@
+tool_id: game.economy.gacha_pity_expectation
+name: Soft/Hard Pity Drop-Rate Expected Pull Calculator
+version: 1.0.0
+category: game_development
+subcategory: economy_balancing
+description: Compute exact expected pulls, effective drop rate %, and 90th-percentile
+  pull cost for a pity-capped banner.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Finite-Horizon Markov Pity Expectation
+implementation_path: capabilities.game_development.tools_phase5:gacha_pity_expectation
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - base_prob
+  - soft_pity_start
+  - hard_pity
+  properties:
+    base_prob:
+      type: number
+      minimum: 0.0001
+      maximum: 0.5
+    soft_pity_start:
+      type: integer
+      minimum: 1
+    hard_pity:
+      type: integer
+      minimum: 2
+output_schema:
+  type: object
+  required:
+  - expected_pulls
+  - effective_rate_pct
+  - p90_pulls
+  properties:
+    expected_pulls:
+      type: number
+    effective_rate_pct:
+      type: number
+    p90_pulls:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 34a95abcd1ece3a24302fe26aca0c54a24a02fa6109629f334bc6f5f1f110fea

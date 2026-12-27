@@ -1,0 +1,69 @@
+tool_id: cybersecurity.net.open_ports_risk_score
+name: Network Listening Port Exposure Risk Scorer
+version: 1.0.0
+category: cybersecurity
+subcategory: network_diag
+description: Assess defensive exposure risk of declared listening TCP ports against
+  plaintext/admin port baselines.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- CIS Benchmarks Defensive Network Surface Audit
+implementation_path: capabilities.cybersecurity.tools_phase5:open_ports_risk_score
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - ports
+  properties:
+    ports:
+      type: array
+      minItems: 1
+      items:
+        type: integer
+        minimum: 1
+        maximum: 65535
+output_schema:
+  type: object
+  required:
+  - high_risk_ports
+  - moderate_ports
+  - risk_grade
+  properties:
+    high_risk_ports:
+      type: array
+    moderate_ports:
+      type: array
+    risk_grade:
+      type: string
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: e0003652c43b02902755460d7fa72dba99e09a34d340cbcc80b7333cbbafefef

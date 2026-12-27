@@ -309,6 +309,8 @@
         <button class="tab-btn" role="tab" aria-selected="true" data-tab="marketplace">Tool Marketplace</button>
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="workflows">Workflow Runner</button>
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="departments">20 Departments</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="planner">Planner &amp; Bundles</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="factory">Factory &amp; QA</button>
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="telemetry">Traces &amp; Audit</button>
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="doctor">System &amp; Providers</button>
       </nav>
@@ -450,6 +452,47 @@
               <table>
                 <thead><tr><th>Event</th><th>Tool</th><th>Status</th><th>Hash Prefix</th></tr></thead>
                 <tbody id="audit-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="panel-planner" class="hidden">
+        <div class="split-layout">
+          <div class="card">
+            <h2 style="font-family: var(--font-serif); font-weight: 500; margin-top: 0;">Cognitive Beam Objective Planner</h2>
+            <p style="color: var(--ink-muted); margin-top: 0;">Test hybrid lexical + 64-dim vector + verification-bonus beam ranking.</p>
+            <div class="controls">
+              <label for="plan-input" class="hidden">Objective</label>
+              <input id="plan-input" type="text" value="compute critical path schedule and check security headers" />
+              <button class="btn-primary" id="plan-btn" type="button">Plan Objective</button>
+            </div>
+            <pre id="plan-output" class="output-box"></pre>
+          </div>
+          <div class="card">
+            <h2 style="font-family: var(--font-serif); font-weight: 500; margin-top: 0;">Modular Capability Bundles</h2>
+            <p style="color: var(--ink-muted); margin-top: 0;">Install and export targeted department subsets without downloading all 50,000 tools.</p>
+            <table>
+              <thead><tr><th>Bundle ID</th><th>Departments</th><th>Verified</th><th>Missing Deps</th></tr></thead>
+              <tbody id="bundles-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="panel-factory" class="hidden">
+        <div class="split-layout">
+          <div class="card">
+            <h2 style="font-family: var(--font-serif); font-weight: 500; margin-top: 0;">Stage G Continuous Maintenance Sweep</h2>
+            <pre id="maintenance-output" class="output-box"></pre>
+          </div>
+          <div class="card">
+            <h2 style="font-family: var(--font-serif); font-weight: 500; margin-top: 0;">Stage A Taxonomy Backlog Priority</h2>
+            <div style="overflow-x:auto; max-height: 460px;">
+              <table>
+                <thead><tr><th>Department</th><th>Verified</th><th>Target</th><th>Remaining Gap</th></tr></thead>
+                <tbody id="gaps-body"></tbody>
               </table>
             </div>
           </div>
@@ -619,18 +662,45 @@
       document.getElementById('doctor-json').textContent = JSON.stringify(data, null, 2);
     }
 
-    document.querySelectorAll('.tab-btn').forEach(btn => {
+    async function loadPlannerBundles() {
+      const q = document.getElementById('plan-input').value.trim() || 'compute npv';
+      const [pRes, bRes] = await Promise.all([
+        fetch(`/api/plan?objective=${encodeURIComponent(q)}`),
+        fetch('/api/bundles'),
+      ]);
+      const pData = await pRes.json();
+      const bData = await bRes.json();
+      document.getElementById('plan-output').textContent = JSON.stringify(pData, null, 2);
+      document.getElementById('bundles-body').innerHTML = bData.bundles.map(b =>
+        `<tr><td class="mono">${b.bundle_id}</td><td>${b.departments.join(', ')}</td><td class="mono">${b.verified_tools}</td><td>${b.missing_dependencies.length ? b.missing_dependencies.join(', ') : 'None'}</td></tr>`
+      ).join('');
+    }
+
+    async function loadFactoryQA() {
+      const [mRes, gRes] = await Promise.all([fetch('/api/factory/maintenance'), fetch('/api/factory/gaps')]);
+      const mData = await mRes.json();
+      const gData = await gRes.json();
+      document.getElementById('maintenance-output').textContent = JSON.stringify(mData, null, 2);
+      document.getElementById('gaps-body').innerHTML = gData.gaps.map(g =>
+        `<tr><td class="mono">${g.department_id}</td><td class="mono">${g.verified}</td><td class="mono">${g.target}</td><td class="mono">${g.remaining_gap}</td></tr>`
+      ).join('');
+    }
+
+    document.querySelectorAll('nav.tabs .tab-btn').forEach(btn => {
       btn.onclick = () => {
-        document.querySelectorAll('.tab-btn').forEach(b => b.setAttribute('aria-selected', 'false'));
+        document.querySelectorAll('nav.tabs .tab-btn').forEach(b => b.setAttribute('aria-selected', 'false'));
         btn.setAttribute('aria-selected', 'true');
         const tab = btn.dataset.tab;
-        ['marketplace', 'workflows', 'departments', 'telemetry', 'doctor'].forEach(p => {
+        ['marketplace', 'workflows', 'departments', 'planner', 'factory', 'telemetry', 'doctor'].forEach(p => {
           document.getElementById('panel-' + p).classList.toggle('hidden', p !== tab);
         });
         if (tab === 'telemetry') loadTelemetry();
         if (tab === 'doctor') loadDoctor();
+        if (tab === 'planner') loadPlannerBundles();
+        if (tab === 'factory') loadFactoryQA();
       };
     });
+    document.getElementById('plan-btn').onclick = loadPlannerBundles;
 
     async function sendFeedback(rating) {
       if (!selectedTool) return;

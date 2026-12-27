@@ -1,0 +1,65 @@
+tool_id: design.tokens.css_raw_color_lint
+name: CSS Raw Hardcoded Color vs Design Token Auditor
+version: 1.0.0
+category: design
+subcategory: design_systems
+description: Detect hardcoded hex/rgb literals used outside ':root' CSS custom property
+  definitions.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Design Token Adoption Linting
+implementation_path: capabilities.design.tools_phase5:css_raw_color_lint
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - css_text
+  properties:
+    css_text:
+      type: string
+      minLength: 5
+output_schema:
+  type: object
+  required:
+  - raw_color_count
+  - raw_literals
+  - clean
+  properties:
+    raw_color_count:
+      type: integer
+    raw_literals:
+      type: array
+    clean:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: a487328a03452dccef04cbe3d4ff689b4dafe6c5f64a84955f510db7053985ec

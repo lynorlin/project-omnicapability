@@ -2,8 +2,8 @@
 department_id: game_development
 title: "Game Development"
 target_tools: 4000
-registered_tools: 25
-verified_tools: 25
+registered_tools: 28
+verified_tools: 28
 tags: [department, game_development]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, game_development]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 4,000
-- **Currently Registered:** 25
-- **Verified Countable:** 25
+- **Currently Registered:** 28
+- **Verified Countable:** 28
 - **Module Directory:** `capabilities/game_development`
 
 ## Taxonomy Subcategories & Families
@@ -43,6 +43,7 @@ Families: `luau_static_check`, `rojo_project_scaffold`, `remote_event_security`,
 
 - **`game.assets.lod_triangle_budget`** (VERIFIED, `local_free`) — 3D Mesh LOD0-LOD3 Triangle Reduction Planner: Compute geometric LOD triangle decimation targets and camera switch thresholds for real-time 3D engines.
 - **`game.assets.obj_mesh_analyze`** (VERIFIED, `local_free`) — Wavefront OBJ Mesh Geometry Analyzer: Parse Wavefront .obj content to count vertices, faces, triangles, UVs, normals, and compute the axis-aligned bounding box.
+- **`game.economy.gacha_pity_expectation`** (VERIFIED, `local_free`) — Soft/Hard Pity Drop-Rate Expected Pull Calculator: Compute exact expected pulls, effective drop rate %, and 90th-percentile pull cost for a pity-capped banner.
 - **`game.economy.sink_source_sim`** (VERIFIED, `local_free`) — Game Economy Faucet-Sink Simulator: Simulate currency supply over days given daily faucets, proportional sinks, and active player count.
 - **`game.gameplay.cooldown_dps_calc`** (VERIFIED, `local_free`) — Ability Rotation Burst & Sustained DPS Simulator: Compute sustained DPS, mana-per-second drain, and sustainable rotation window from skill damage, cast time, cooldown, and resource regen.
 - **`game.gameplay.damage_mitigation_calc`** (VERIFIED, `local_free`) — Combat Armor Mitigation & Effective HP Calculator: Compute hyperbolic armor damage multiplier, effective health pool (EHP), and net damage after shields.
@@ -52,12 +53,14 @@ Families: `luau_static_check`, `rojo_project_scaffold`, `remote_event_security`,
 - **`game.math.bezier_cubic_sample`** (VERIFIED, `local_free`) — Cubic Bezier Spline & Tangent Trajectory Sampler: Evaluate cubic Bezier 2D control points across N uniform parametric samples and estimate arc length.
 - **`game.math.quaternion_slerp`** (VERIFIED, `local_free`) — 3D Rotation Quaternion SLERP Interpolator: Compute shortest-path Spherical Linear Interpolation (SLERP) between two unit [x, y, z, w] quaternions.
 - **`game.physics.aabb_overlap_3d`** (VERIFIED, `local_free`) — 3D AABB Collision & Penetration Analyzer: Test overlap between two 3D Axis-Aligned Bounding Boxes (min/max XYZ) and compute intersection volume.
+- **`game.physics.projectile_parabola_arc`** (VERIFIED, `local_free`) — Ballistic Projectile Range, Apex & Flight Time Solver: Compute horizontal range, max apex height, and air time for a projectile launched at speed v0 and elevation angle.
 - **`game.physics.ray_sphere_intersect`** (VERIFIED, `local_free`) — 3D Ray-Sphere Hit & Distance Calculator: Compute exact ray-sphere intersection distance and hit point for game raycasting and hitboxes.
 - **`game.roblox.datastore_budget`** (VERIFIED, `local_free`) — Roblox DataStore Request & Key-Size Budgeter: Compute Roblox DataStoreService per-minute request budgets (60 + 10*players) vs autosave demand and 4MB key utilization.
 - **`game.roblox.instance_streaming_budget`** (VERIFIED, `local_free`) — Roblox StreamingEnabled & Instance Budget Estimator: Estimate client memory and StreamingEnabled radius coverage from active BasePart counts and average chunk density.
 - **`game.roblox.luau_audit`** (VERIFIED, `local_free`) — Roblox Luau Static Security & Best-Practice Auditor: Audit Roblox Luau source code for deprecated wait()/spawn(), unsafe loadstring(), unvalidated OnServerEvent, and missing --!strict.
 - **`game.roblox.remote_payload_validate`** (VERIFIED, `local_free`) — Roblox RemoteEvent Bandwidth & Rate Auditor: Measure JSON/Luau RemoteEvent payload size and projected KB/s throughput across active player broadcasts.
 - **`game.roblox.rojo_project_spec`** (VERIFIED, `local_free`) — Roblox Rojo default.project.json Generator: Generate a standard Rojo 7.x default.project.json mapping ServerScriptService, ReplicatedStorage, and StarterPlayerScripts.
+- **`game.roblox.streaming_memory_estimate`** (VERIFIED, `local_free`) — Roblox Client StreamingEnabled Memory Budget Estimator: Estimate active streamed client instance count and mobile memory MB inside StreamingTargetRadius.
 - **`game.roblox.ui_scale_check`** (VERIFIED, `local_free`) — Roblox UI Scale vs Offset Auditor: Audit Roblox UI element definitions for pixel-offset layouts that break across mobile/console/desktop aspect ratios.
 - **`game.vfx.easing_sample`** (VERIFIED, `local_free`) — Animation Easing Curve Sampler: Sample standard game animation easing curves (linear, ease_out_cubic, ease_in_out_quad, ease_out_back) across N frames.
 - **`game.world.astar_navgrid`** (VERIFIED, `local_free`) — 8-Directional Octile Tilemap Pathfinder: Find shortest 8-directional path on a game tilemap using octile heuristic without corner-cutting through walls.

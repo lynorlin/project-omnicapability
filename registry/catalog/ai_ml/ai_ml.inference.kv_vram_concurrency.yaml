@@ -1,0 +1,76 @@
+tool_id: ai_ml.inference.kv_vram_concurrency
+name: GPU Serving Max Concurrent Batch & KV-Cache Sizer
+version: 1.0.0
+category: ai_ml
+subcategory: inference_deployment
+description: Compute maximum concurrent LLM serving requests fitting inside GPU VRAM
+  after model weights reservation.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- vLLM PagedAttention KV-Cache Concurrency Sizing
+implementation_path: capabilities.ai_ml.tools_phase5:kv_vram_concurrency
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - gpu_vram_gb
+  - model_weights_gb
+  - kv_mb_per_request
+  properties:
+    gpu_vram_gb:
+      type: number
+      minimum: 1
+    model_weights_gb:
+      type: number
+      minimum: 0.2
+    kv_mb_per_request:
+      type: number
+      minimum: 1
+    reserve_gb:
+      type: number
+      minimum: 0
+output_schema:
+  type: object
+  required:
+  - available_kv_gb
+  - max_concurrent_requests
+  - fits_model
+  properties:
+    available_kv_gb:
+      type: number
+    max_concurrent_requests:
+      type: integer
+    fits_model:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: e98836792e42bdbe49b7f5d73b98ff83ae58ddcdd0f8b1e550dd5513864d93a2

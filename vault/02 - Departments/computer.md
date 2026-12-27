@@ -2,8 +2,8 @@
 department_id: computer
 title: "Computer and Operating Systems"
 target_tools: 1500
-registered_tools: 26
-verified_tools: 25
+registered_tools: 29
+verified_tools: 28
 tags: [department, computer]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, computer]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 1,500
-- **Currently Registered:** 26
-- **Verified Countable:** 25
+- **Currently Registered:** 29
+- **Verified Countable:** 28
 - **Module Directory:** `capabilities/computer`
 
 ## Taxonomy Subcategories & Families
@@ -26,6 +26,7 @@ Families: `directory_index`, `incremental_backup_plan`, `symlink_audit`, `file_a
 
 ## Implemented Capabilities
 
+- **`computer.diagnostics.env_var_resolve_expand`** (VERIFIED, `local_free`) — Sandboxed Configuration ${VAR} Template Expander: Expand ${VAR} placeholders inside a config string against an explicit isolated variable dictionary.
 - **`computer.diagnostics.log_tail_errors`** (VERIFIED, `local_free`) — Structured System Log Severity & Error Triage: Classify log stream lines into ERROR, WARNING, and INFO buckets and rank repeated failure signatures.
 - **`computer.diagnostics.port_format_parse`** (VERIFIED, `local_free`) — Netstat / SS Socket Output Parser: Parse netstat or ss listening socket output text into structured protocol, local address, port, and state records.
 - **`computer.disk.temp_bloat_preview`** (VERIFIED, `local_free`) — Non-Destructive Cache & Build Artifact Cleanup Preview: Estimate disk space occupied by __pycache__, .pyc, .tmp, and .log artifacts in a workspace without deleting files.
@@ -37,6 +38,7 @@ Families: `directory_index`, `incremental_backup_plan`, `symlink_audit`, `file_a
 - **`computer.filesystem.incremental_backup_plan`** (VERIFIED, `local_free`) — Incremental Directory Sync & Backup Planner: Compare source and backup directories without modifying files, listing new, modified, and unchanged items.
 - **`computer.filesystem.symlink_audit`** (VERIFIED, `local_free`) — Directory Symlink & Escape Auditor: Scan a local directory for symbolic links and flag broken targets or links pointing outside the root directory.
 - **`computer.fs.extension_histogram`** (VERIFIED, `local_free`) — Directory File Extension & Byte Distribution Analyzer: Aggregate workspace file counts and cumulative byte sizes grouped by lowercase extension cleanly.
+- **`computer.fs.hidden_dotfiles_audit`** (VERIFIED, `local_free`) — Workspace Hidden Dotfiles & Config Inventory: Read-only scan of top-level hidden dotfiles and directories inside a target workspace directory.
 - **`computer.fs.path_length_windows_audit`** (VERIFIED, `local_free`) — Cross-Platform Path Length & Reserved Filename Auditor: Scan a list of file paths for Windows MAX_PATH (>240 chars) limits and reserved DOS names (CON, PRN, NUL).
 - **`computer.native.rust_fnv_checksum`** (IMPLEMENTED/UNVERIFIED, `local_free`) — Rust Native FNV-1a & Adler-32 Checksum: Execute the compiled zero-dependency Rust binary (omni_native_hash) in a scrubbed sandbox to compute FNV-1a 64-bit and Adler-32 checksums.
 - **`computer.net.dns_resolve_check`** (VERIFIED, `local_free`) — Local DNS Resolution & Latency Inspector: Resolve a hostname to IPv4/IPv6 addresses via OS resolver and measure lookup duration.
@@ -44,6 +46,7 @@ Families: `directory_index`, `incremental_backup_plan`, `symlink_audit`, `file_a
 - **`computer.net.tcp_port_probe`** (VERIFIED, `local_free`) — Localhost & Authorized TCP Socket Readiness Probe: Probe whether a TCP service port is open on loopback/target host cleanly with sub-second timeout.
 - **`computer.pkg.python_inventory`** (VERIFIED, `local_free`) — Python Environment Package Inventory & Presence Audit: List installed Python packages with versions and audit required package presence in the active interpreter.
 - **`computer.process.runtime_snapshot`** (VERIFIED, `local_free`) — Current Interpreter Process & Thread Inspector: Report live Python process PID, executable path, active thread count, and recursion/GC diagnostics.
+- **`computer.sys.endianness_wordsize_info`** (VERIFIED, `local_free`) — CPU Byte-Order, Pointer Word-Size & ABI Inspector: Report native CPU byteorder ('little'/'big'), pointer bit width, and platform ABI triple.
 - **`computer.sys.locale_encoding_check`** (VERIFIED, `local_free`) — OS Locale, Encoding & Path Separator Diagnostics: Report filesystem encoding, preferred locale encoding, stdout encoding, and OS path separators for portability checks.
 - **`computer.sys.monotonic_clock_probe`** (VERIFIED, `local_free`) — High-Resolution Monotonic & Perf-Counter Timer Diagnostics: Inspect OS monotonic_ns and perf_counter_ns clock resolution and precision characteristics cleanly.
 - **`computer.system.checksum_fnv1a_adler`** (VERIFIED, `local_free`) — FNV-1a 64-bit & Adler-32 Pure-Python Checksum: Compute exact 64-bit FNV-1a and Adler-32 checksums in pure Python matching crates/omni_native_hash.

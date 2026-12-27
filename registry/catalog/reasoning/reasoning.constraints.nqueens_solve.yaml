@@ -1,0 +1,68 @@
+tool_id: reasoning.constraints.nqueens_solve
+name: N-Queens Constraint Satisfaction Placement Solver
+version: 1.0.0
+category: reasoning
+subcategory: constraints_sat
+description: Solve conflict-free N-Queens chess board placement for N in [4..14] using
+  diagonal bitmask backtracking.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- CSP Backtracking with Column & Diagonal Pruning
+implementation_path: capabilities.reasoning.tools_phase5:nqueens_solve
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - n
+  properties:
+    n:
+      type: integer
+      minimum: 4
+      maximum: 14
+output_schema:
+  type: object
+  required:
+  - n
+  - cols_by_row
+  - solved
+  properties:
+    n:
+      type: integer
+    cols_by_row:
+      type: array
+      items:
+        type: integer
+    solved:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 2dbeed670c3f297a31ce386288d7c7de75bf157bee98fe451f682d879c87ef57

@@ -1,0 +1,73 @@
+tool_id: documents.files.ignore_pattern_filter
+name: Gitignore-Style Path Filter & Partitioner
+version: 1.0.0
+category: documents
+subcategory: file_hashing_dedup
+description: Partition candidate file paths into kept vs ignored sets given .gitignore-style
+  exclusion patterns.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- POSIX Glob & .gitignore Path Exclusion
+implementation_path: capabilities.documents.tools_phase5:ignore_pattern_filter
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - paths
+  - ignore_patterns
+  properties:
+    paths:
+      type: array
+      minItems: 1
+      items:
+        type: string
+    ignore_patterns:
+      type: array
+      items:
+        type: string
+output_schema:
+  type: object
+  required:
+  - kept
+  - ignored
+  properties:
+    kept:
+      type: array
+      items:
+        type: string
+    ignored:
+      type: array
+      items:
+        type: string
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 9ded63540cfada083d76882c9c8a71a6f002a13f0e73587d0c21457acf98b7b5

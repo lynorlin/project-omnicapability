@@ -2,8 +2,8 @@
 department_id: communication
 title: "Communication and Accessibility"
 target_tools: 1000
-registered_tools: 25
-verified_tools: 25
+registered_tools: 28
+verified_tools: 28
 tags: [department, communication]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, communication]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 1,000
-- **Currently Registered:** 25
-- **Verified Countable:** 25
+- **Currently Registered:** 28
+- **Verified Countable:** 28
 - **Module Directory:** `capabilities/communication`
 
 ## Taxonomy Subcategories & Families
@@ -33,6 +33,7 @@ Families: `html_a11y_landmarks`, `caption_readability`, `keyboard_tabindex_audit
 - **`communication.a11y.heading_outline_check`** (VERIFIED, `local_free`) — Document Heading Outline Hierarchy Validator: Verify that a document's heading levels (1..6) start at H1, avoid multiple H1s, and never skip levels.
 - **`communication.a11y.keyboard_tabindex_audit`** (VERIFIED, `local_free`) — Keyboard Focus & Tabindex Accessibility Auditor: Detect positive tabindex (>0) anti-patterns and clickable non-semantic div/span elements in HTML.
 - **`communication.a11y.link_purpose_audit`** (VERIFIED, `local_free`) — HTML Descriptive Link Text (WCAG 2.4.4) Auditor: Audit HTML <a> anchor links for ambiguous generic text ('click here', 'read more', 'here') lacking aria-label.
+- **`communication.a11y.skip_link_verify`** (VERIFIED, `local_free`) — HTML Keyboard Skip-to-Main-Content Link Verifier: Verify HTML contains an early skip navigation link targeting an existing landmark element ID.
 - **`communication.a11y.table_headers_audit`** (VERIFIED, `local_free`) — Accessible HTML Data Table Structure Auditor: Verify HTML data tables include <thead>, header <th> cells, scope attributes, and descriptive <caption>.
 - **`communication.captions.vtt_timing_lint`** (VERIFIED, `local_free`) — WebVTT Caption Cue Overlap & Order Validator: Validate WebVTT cues for monotonic ordering, positive cue durations, and zero overlapping ranges.
 - **`communication.clarity.jargon_passive_audit`** (VERIFIED, `local_free`) — Plain-Language Jargon & Sentence-Length Auditor: Flag overly long sentences (>28 words) and corporate/AI cliché phrases to improve clarity.
@@ -40,11 +41,13 @@ Families: `html_a11y_landmarks`, `caption_readability`, `keyboard_tabindex_audit
 - **`communication.language.script_detect`** (VERIFIED, `local_free`) — Unicode Writing Script & Character Detector: Classify text character distributions across Unicode scripts (Latin, Cyrillic, Arabic, Devanagari, CJK, Hangul).
 - **`communication.localization.icu_placeholder_check`** (VERIFIED, `local_free`) — i18n Translation Placeholder Parity Checker: Verify that translated UI/localization strings preserve the exact set of {variable} placeholders from the source string.
 - **`communication.readability.flesch_kincaid`** (VERIFIED, `local_free`) — Flesch-Kincaid Readability Analyzer: Compute Flesch Reading Ease, Flesch-Kincaid Grade Level, average sentence length, and syllable density.
+- **`communication.readability.gunning_fog_index`** (VERIFIED, `local_free`) — Gunning Fog Readability Grade Level Estimator: Compute Gunning Fog Index (0.4 * (ASL + PHW)) estimating years of formal education required to read prose.
 - **`communication.readability.passive_ratio_score`** (VERIFIED, `local_free`) — English Passive-Voice Sentence Ratio Analyzer: Estimate percentage of sentences containing auxiliary-be + past-participle passive constructions.
 - **`communication.readability.smog_coleman_liau`** (VERIFIED, `local_free`) — SMOG & Coleman-Liau Readability Grade Calculator: Compute Coleman-Liau Index and SMOG readability grade levels from character, word, and sentence counts.
 - **`communication.summary.meeting_action_extract`** (VERIFIED, `local_free`) — Meeting Notes Action-Item Extractor: Extract explicit action items, owners (@mentions), and checklists from raw meeting notes.
 - **`communication.text.acronym_expand_check`** (VERIFIED, `local_free`) — Undefined Acronym Reader-Friendliness Checker: Detect uppercase acronyms used in documentation that lack an inline '(ACRONYM)' expansion.
 - **`communication.text.key_takeaway_rank`** (VERIFIED, `local_free`) — Extractive Key-Sentence Summarizer (TF Scoring): Score and extract the top K most representative sentences from multi-sentence prose using content-word frequencies.
+- **`communication.text.markdown_outline_tree`** (VERIFIED, `local_free`) — Markdown Document Heading Depth & Skip Linter: Extract H1-H6 headings from Markdown and flag skipped hierarchy levels (e.g. H1 -> H3).
 - **`communication.text.plain_language_metrics`** (VERIFIED, `local_free`) — Lexical Diversity & Reading-Time Estimator: Compute word count, unique words, type-token ratio, and estimated silent reading / speaking durations.
 - **`communication.text.sentence_split_stats`** (VERIFIED, `local_free`) — Abbreviation-Aware Sentence Segmenter: Segment prose into sentences while respecting common abbreviations (Dr., Mr., e.g., i.e.) and compute length stats.
 - **`communication.translation.date_locale_format`** (VERIFIED, `local_free`) — Multi-Locale ISO Date Localization Formatter: Format a calendar ISO date (YYYY-MM-DD) into ISO-8601, US (MM/DD/YYYY), EU (DD.MM.YYYY), and JP display strings.

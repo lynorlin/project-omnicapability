@@ -30,6 +30,15 @@ Executed on an isolated temporary database populated with 50,000 synthetic `Tool
 
 | Metric | Measured Value |
 |---|---|
-| 50 sequential validated runtime executions (`math.geometry.polygon_metrics`) | 5,921.8 ms |
-| Average per-execution runtime overhead (incl. schema validation, SQLite telemetry & SHA-256 audit log) | **118.436 ms** |
-| Parallel 3-step DAG workflow | **327.77 ms** |
+| 50 sequential validated runtime executions (`math.geometry.polygon_metrics`) | 6,111.05 ms |
+| Average per-execution runtime overhead (incl. schema validation, SQLite telemetry & SHA-256 audit log) | **122.221 ms** |
+| Parallel 3-step DAG workflow | **744.33 ms** |
+
+### 3. Live Orchestrator Beam Planning & Maintenance Sweep (`benchmark_orchestrator_and_vectors`)
+
+| Metric | Measured Value |
+|---|---|
+| Live registered tools audited | **563** |
+| 50k fixture bulk ingest (latest run) | **2,157.78 ms** (avg query **20.66 ms**, max **22.82 ms**) |
+| Average CognitiveOrchestrator beam plan latency (5 cross-domain queries) | **91.95 ms** |
+| Full Stage G registry maintenance sweep (all 563 specs) | **68.42 ms** |

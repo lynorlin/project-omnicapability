@@ -1,0 +1,69 @@
+tool_id: research.education.rubric_weighted_score
+name: Academic Grading Rubric Weighted Percentage Calculator
+version: 1.0.0
+category: research
+subcategory: learning_pedagogy
+description: Compute normalized weighted percentage grade and letter tier across multi-criterion
+  assessment rubrics.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Outcome-Based Weighted Rubric Assessment
+implementation_path: capabilities.research.tools_phase5:rubric_weighted_score
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - criteria
+  properties:
+    criteria:
+      type: array
+      minItems: 1
+      items:
+        type: object
+        required:
+        - name
+        - earned
+        - max_points
+        - weight
+output_schema:
+  type: object
+  required:
+  - weighted_pct
+  - letter_grade
+  properties:
+    weighted_pct:
+      type: number
+    letter_grade:
+      type: string
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 35d66f478ea4835fac7f4c4c5a4372ba2aa689bdab1b0cf9c31a81098e79b08e

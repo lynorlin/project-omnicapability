@@ -1,0 +1,75 @@
+tool_id: agents.memory.episodic_timeline_slice
+name: Episodic Memory Time-Window & Tag Filter
+version: 1.0.0
+category: agents
+subcategory: agent_memory_exec
+description: Filter timestamped agent episodic memory records by inclusive ISO start/end
+  window and required tags.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Episodic Memory Temporal Retrieval
+implementation_path: capabilities.agents.tools_phase5:episodic_timeline_slice
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - records
+  properties:
+    records:
+      type: array
+      minItems: 1
+      items:
+        type: object
+        required:
+        - id
+        - timestamp_iso
+    start_iso:
+      type: string
+    end_iso:
+      type: string
+    required_tags:
+      type: array
+      items:
+        type: string
+output_schema:
+  type: object
+  required:
+  - matched_ids
+  - match_count
+  properties:
+    matched_ids:
+      type: array
+    match_count:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: abc9259ef1c175f4ebbe5ae7370d8956e249e4e11a01dab22349685b8dbbb8a8

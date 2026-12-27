@@ -2,8 +2,8 @@
 department_id: devops
 title: "Cloud and DevOps"
 target_tools: 2000
-registered_tools: 25
-verified_tools: 25
+registered_tools: 28
+verified_tools: 28
 tags: [department, devops]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, devops]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 2,000
-- **Currently Registered:** 25
-- **Verified Countable:** 25
+- **Currently Registered:** 28
+- **Verified Countable:** 28
 - **Module Directory:** `capabilities/devops`
 
 ## Taxonomy Subcategories & Families
@@ -37,11 +37,14 @@ Families: `resource_sizing`, `port_conflict_check`, `backup_retention_plan`
 - **`devops.containers.dockerfile_lint`** (VERIFIED, `local_free`) — Dockerfile Best-Practice & Security Linter: Lint a Dockerfile for unpinned :latest tags, root execution, ADD misuse, and missing HEALTHCHECK.
 - **`devops.deploy.canary_rollout_steps`** (VERIFIED, `local_free`) — Progressive Canary Deployment Schedule Builder: Generate deterministic canary traffic weights (e.g. 5%, 25%, 50%, 100%) and cumulative soak minutes.
 - **`devops.docker.image_layer_audit`** (VERIFIED, `local_free`) — Dockerfile Multi-Stage & Layer Cache Auditor: Analyze Dockerfile instructions for multi-stage AS builds, non-root USER declaration, and copy-order hygiene.
+- **`devops.iac.env_secret_separation`** (VERIFIED, `local_free`) — Deployment Manifest Plaintext Secret-Ref Auditor: Inspect container env dictionary entries to flag plaintext credential values that lack secretKeyRef or ${VAR} references.
 - **`devops.iac.terraform_vars_audit`** (VERIFIED, `local_free`) — Terraform Variable & Secret Hygiene Auditor: Scan Terraform HCL variable blocks for missing descriptions, unflagged sensitive secrets, and hardcoded defaults.
 - **`devops.k8s.hpa_autoscale_sim`** (VERIFIED, `local_free`) — Kubernetes HPA Desired Replicas Autoscale Calculator: Simulate Kubernetes HorizontalPodAutoscaler target replica scaling with 10% deadband tolerance.
+- **`devops.k8s.probe_timing_budget`** (VERIFIED, `local_free`) — Kubernetes Liveness/Startup Probe Timing Auditor: Verify Kubernetes probe failure tolerances exceed worst-case application boot time without premature restarts.
 - **`devops.k8s.resource_quota_fit`** (VERIFIED, `local_free`) — Kubernetes Pod CPU/Memory Request & Overcommit Calculator: Sum Kubernetes Pod container requests/limits and verify node CPU millicores & memory MiB fit cleanly.
 - **`devops.kubernetes.manifest_audit`** (VERIFIED, `local_free`) — Kubernetes Workload Hardening Auditor: Audit Kubernetes Deployment/Pod YAML for missing CPU/memory limits, latest image tags, and runAsNonRoot.
 - **`devops.linux.systemd_unit_audit`** (VERIFIED, `local_free`) — Systemd Service Unit Hardening Auditor: Audit a systemd .service unit file for missing Restart policy, root execution, and sandboxing directives.
+- **`devops.logs.latency_p50_p95_p99`** (VERIFIED, `local_free`) — Service Request Tail-Latency & SLA Percentile Aggregator: Compute P50, P95, P99 latencies and SLA breach percentage over raw HTTP/RPC duration samples in milliseconds.
 - **`devops.logs.structured_json_aggregate`** (VERIFIED, `local_free`) — JSONL Service Log Level & Error Aggregator: Parse JSON-lines application logs, aggregate counts by log level and service, and compute error rate percentage.
 - **`devops.networking.nginx_audit`** (VERIFIED, `local_free`) — Nginx TLS & Security Header Auditor: Audit nginx.conf text for deprecated TLSv1/TLSv1.1 protocols, exposed server_tokens, and missing security headers.
 - **`devops.observability.prometheus_metric_lint`** (VERIFIED, `local_free`) — Prometheus Metric Name & Exposition Linter: Validate Prometheus metric names against naming conventions (snake_case, _total on counters, base units).

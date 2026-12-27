@@ -2,8 +2,8 @@
 department_id: software
 title: "Software Development"
 target_tools: 5000
-registered_tools: 26
-verified_tools: 26
+registered_tools: 29
+verified_tools: 29
 tags: [department, software]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, software]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 5,000
-- **Currently Registered:** 26
-- **Verified Countable:** 26
+- **Currently Registered:** 29
+- **Verified Countable:** 29
 - **Module Directory:** `capabilities/software`
 
 ## Taxonomy Subcategories & Families
@@ -44,7 +44,10 @@ Families: `git_operations`, `commit_analysis`, `diff_analysis`, `pr_review`, `ch
 - **`software.code.python_call_graph`** (VERIFIED, `local_free`) — Python Intra-Module AST Call Graph Builder: Construct a deterministic intra-module caller->callee call graph over Python functions via AST.
 - **`software.code.python_security_sinks`** (VERIFIED, `local_free`) — Python AST Unsafe Execution & Deserialization Scanner: Inspect Python AST calls for dangerous sinks (eval, exec, pickle.loads, unsafe yaml.load, shell=True).
 - **`software.code.python_type_coverage`** (VERIFIED, `local_free`) — Python Static Type-Annotation Coverage Auditor: Compute function parameter & return annotation coverage percentages across Python source via AST.
+- **`software.code.python_unused_args`** (VERIFIED, `local_free`) — Python AST Unused Function Parameter Detector: Detect declared parameters in Python functions that are never referenced in the function body cleanly via AST.
 - **`software.code.unused_imports`** (VERIFIED, `local_free`) — Unused Import Detector: Analyze Python AST import bindings against referenced identifiers to detect unused imports.
+- **`software.deps.semver_conflict_check`** (VERIFIED, `local_free`) — Multi-Service SemVer Dependency Constraint Resolver: Compare package min/max major.minor.patch requirements across services to find conflicting unsatisfiable pins.
+- **`software.git.commit_conventional_lint`** (VERIFIED, `local_free`) — Conventional Commits 1.0 Subject Line Linter: Validate Git commit header subjects against Conventional Commits 1.0 types and 72-char length guideline.
 - **`software.multilang.bash_ps_lint`** (VERIFIED, `local_free`) — Bash & PowerShell Safety Linter: Audit Bash or PowerShell scripts for dangerous patterns (rm -rf /, Invoke-Expression, missing strict mode, curl|sh).
 - **`software.multilang.go_symbols`** (VERIFIED, `local_free`) — Go Source Symbol Extractor: Extract package name, imports, structs, interfaces, and functions/methods from Go (.go) source code.
 - **`software.multilang.js_ts_symbols`** (VERIFIED, `local_free`) — JavaScript / TypeScript Symbol Extractor: Extract imports, classes, interfaces, types, and exported/named functions from JavaScript and TypeScript source code.

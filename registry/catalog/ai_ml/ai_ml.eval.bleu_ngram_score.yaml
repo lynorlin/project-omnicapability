@@ -1,0 +1,69 @@
+tool_id: ai_ml.eval.bleu_ngram_score
+name: Smoothed BLEU-4 Text Generation Metric
+version: 1.0.0
+category: ai_ml
+subcategory: evaluation
+description: Compute brevity-penalized, add-one smoothed BLEU-4 precision score between
+  reference and hypothesis strings.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Papineni et al. (2002) & Lin/Och Smoothed BLEU
+implementation_path: capabilities.ai_ml.tools_phase5:bleu_ngram_score
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - reference
+  - hypothesis
+  properties:
+    reference:
+      type: string
+      minLength: 1
+    hypothesis:
+      type: string
+      minLength: 1
+output_schema:
+  type: object
+  required:
+  - bleu_4
+  - brevity_penalty
+  - precisions
+  properties:
+    bleu_4:
+      type: number
+    brevity_penalty:
+      type: number
+    precisions:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: f9104c440f27e05791922e80e2b27410354dea6ac74b317b381f50d7a50990ee

@@ -53,3 +53,9 @@
 - **Context:** Phase 4–7 completeness required GraphQL schema compilation alongside OpenAPI, distributed tracing spans via OpenTelemetry, Workbench API exposure for bundles/planning/factory sweeps, and raising every department to a uniform verified capability floor (>=25 per department).
 - **Decision:** Implement `integrations/graphql/importer.py`, integrate `opentelemetry-api` span recording into `TelemetryStore`, expose `/api/bundles`, `/api/plan`, `/api/factory/*` routes, achieve 100% `synthesizable_negative_coverage` in `ToolFactory`, and expand all 20 departments to >=25 verified capabilities (`502` total).
 - **Consequences:** Full architectural parity across all protocol layers and >=25 tested tools in every department without relaxing verification or security standards.
+
+## ADR-010 — Workbench Planner/Factory UI Parity & 28-Tool Departmental Baseline (`562` Verified)
+- **Status:** Accepted
+- **Context:** Backend `/api/bundles`, `/api/plan`, and `/api/factory/*` routes lacked interactive frontend tabs in `apps/dashboard/static/index.html`, and ongoing Phase 2D/3 capability expansion targeted deeper algorithmic coverage across every department.
+- **Decision:** Add live **Planner & Bundles** and **Factory & QA** Workbench tabs (scoping tab state strictly to `nav.tabs .tab-btn`), extend `benchmarks/run_benchmarks.py` with live orchestrator & maintenance timing measurements, and expand every department cleanly to >=28 verified tools (`562` total).
+- **Consequences:** Full-stack human UI, CLI, and programmatic SDK parity is maintained at 1.124% (`562 / 50,000`) with zero regressions or unverified stubs.

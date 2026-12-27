@@ -1,0 +1,74 @@
+tool_id: data_science.transforms.quantile_bin_discretize
+name: Quantile Binning Continuous Feature Discretizer
+version: 1.0.0
+category: data_science
+subcategory: tabular_etl
+description: Partition continuous observations into K quantile buckets using NumPy
+  percentile edges.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Equal-Frequency Quantile Feature Discretization
+implementation_path: capabilities.data_science.tools_phase5:quantile_bin_discretize
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - values
+  - n_bins
+  properties:
+    values:
+      type: array
+      minItems: 2
+      items:
+        type: number
+    n_bins:
+      type: integer
+      minimum: 2
+      maximum: 20
+output_schema:
+  type: object
+  required:
+  - bin_edges
+  - bin_indices
+  properties:
+    bin_edges:
+      type: array
+      items:
+        type: number
+    bin_indices:
+      type: array
+      items:
+        type: integer
+dependencies:
+- numpy
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 75ff0cca79aef719a36791874fd959dc974ac440259719616f807d10a03ee303

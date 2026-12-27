@@ -2,8 +2,8 @@
 department_id: productivity
 title: "Everyday Productivity"
 target_tools: 3500
-registered_tools: 25
-verified_tools: 25
+registered_tools: 28
+verified_tools: 28
 tags: [department, productivity]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, productivity]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 3,500
-- **Currently Registered:** 25
-- **Verified Countable:** 25
+- **Currently Registered:** 28
+- **Verified Countable:** 28
 - **Module Directory:** `capabilities/productivity`
 
 ## Taxonomy Subcategories & Families
@@ -34,6 +34,7 @@ Families: `grammar_style_check`, `text_diff_summary`, `resume_ats_check`, `conta
 - **`productivity.finance.debt_avalanche_plan`** (VERIFIED, `local_free`) — Debt Avalanche vs Snowball Interest Comparison: Compare total months and total interest paid under Avalanche (highest APR first) vs Snowball (lowest balance first).
 - **`productivity.finance.emergency_fund_target`** (VERIFIED, `local_free`) — Household Emergency Reserve Coverage Estimator: Compute liquid savings runway in months against essential living costs and remaining target shortfall.
 - **`productivity.finance.expense_split_settle`** (VERIFIED, `local_free`) — Group Expense Equal-Split Settlement Solver: Compute fair per-person share and minimal debtor->creditor transfer instructions for shared group expenses.
+- **`productivity.finance.mortgage_extra_payment`** (VERIFIED, `local_free`) — Mortgage Prepayment Months & Interest Savings Simulator: Simulate base amortization vs extra monthly principal payments to calculate interest saved and months shortened.
 - **`productivity.finance.subscription_audit`** (VERIFIED, `local_free`) — Recurring Subscription Cost Auditor: Normalize recurring subscriptions across weekly, monthly, and annual billing cycles into annualized cost.
 - **`productivity.health.ergonomic_break_plan`** (VERIFIED, `local_free`) — Workday Eye & Movement Break Scheduler: Generate 20-20-20 eye micro-breaks and hourly stretch intervals across a deep-work session.
 - **`productivity.kitchen.nutrition_macro_calc`** (VERIFIED, `local_free`) — Meal Macronutrient & Caloric Split Calculator: Sum meal protein/carb/fat grams using Atwater factors (4/4/9 kcal/g) and return calorie percentage splits.
@@ -43,8 +44,10 @@ Families: `grammar_style_check`, `text_diff_summary`, `resume_ats_check`, `conta
 - **`productivity.notes.wikilink_graph_audit`** (VERIFIED, `local_free`) — Obsidian Markdown Wikilink Broken-Link Auditor: Scan a mapping of Obsidian note names -> Markdown bodies to find unresolved [[wikilinks]] and orphan notes.
 - **`productivity.schedule.free_slot_intersect`** (VERIFIED, `local_free`) — Dual-Calendar Open Meeting Slot Finder: Compute available [start, end] minute windows across a workday given two busy interval lists and min duration.
 - **`productivity.schedule.ical_generate`** (VERIFIED, `local_free`) — RFC 5545 iCalendar (.ics) Event Generator: Generate a standard RFC 5545 .ics calendar VEVENT block from event title, start ISO time, and duration.
+- **`productivity.schedule.ics_event_duration`** (VERIFIED, `local_free`) — iCalendar (.ics) Meeting Hours Time Auditor: Parse VEVENT DTSTART and DTEND timestamps from .ics iCalendar text to sum scheduled meeting hours.
 - **`productivity.schedule.timetable_pack`** (VERIFIED, `local_free`) — Priority Daily Timetable Scheduler: Pack prioritized tasks with durations into available daily time windows without overlaps.
 - **`productivity.schedule.timezone_offset_convert`** (VERIFIED, `local_free`) — UTC Offset Timestamp Converter: Convert an ISO timestamp from source UTC hour offset to target UTC hour offset without external tzdata dependencies.
+- **`productivity.study.gpa_weighted_calc`** (VERIFIED, `local_free`) — Credit-Weighted Term & Cumulative GPA Calculator: Compute 4.0-scale weighted GPA across course credit hours and letter grades (A through F).
 - **`productivity.study.pomodoro_plan`** (VERIFIED, `local_free`) — Pomodoro Focus & Break Session Planner: Generate a structured Pomodoro study/focus timeline with short breaks and periodic long breaks.
 - **`productivity.study.reading_pace_plan`** (VERIFIED, `local_free`) — Book / Course Reading Pace Planner: Calculate daily pages/chapters required and estimated daily minutes to finish reading material by a target day count.
 - **`productivity.tasks.eisenhower_prioritize`** (VERIFIED, `local_free`) — Eisenhower Matrix Task Quadrant Classifier: Classify backlog tasks into Do First, Schedule, Delegate, or Eliminate buckets by urgency and importance.

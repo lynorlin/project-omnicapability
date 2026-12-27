@@ -1,0 +1,63 @@
+tool_id: computer.sys.endianness_wordsize_info
+name: CPU Byte-Order, Pointer Word-Size & ABI Inspector
+version: 1.0.0
+category: computer
+subcategory: sys_diagnostics
+description: Report native CPU byteorder ('little'/'big'), pointer bit width, and
+  platform ABI triple.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- POSIX / Python sys ABI Introspection
+implementation_path: capabilities.computer.tools_phase5:endianness_wordsize_info
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  properties: {}
+output_schema:
+  type: object
+  required:
+  - byteorder
+  - pointer_bits
+  - machine
+  - maxsize
+  properties:
+    byteorder:
+      type: string
+    pointer_bits:
+      type: integer
+    machine:
+      type: string
+    maxsize:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: fd915a82dcf6f8d9639366a1e7a787363b021ecc4721a0890aea207e083d786d

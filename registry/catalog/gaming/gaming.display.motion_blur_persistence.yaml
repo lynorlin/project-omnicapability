@@ -1,0 +1,70 @@
+tool_id: gaming.display.motion_blur_persistence
+name: Sample-and-Hold Display MPRT Motion Blur Estimator
+version: 1.0.0
+category: gaming
+subcategory: telemetry_perf
+description: Calculate perceived motion-blur pixel smear at a given horizontal pan
+  speed (px/sec) and display persistence ms.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Blur Busters MPRT Sample-and-Hold Motion Blur Formula
+implementation_path: capabilities.gaming.tools_phase5:motion_blur_persistence
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - refresh_hz
+  - pan_pixels_per_sec
+  properties:
+    refresh_hz:
+      type: number
+      minimum: 30
+    pan_pixels_per_sec:
+      type: number
+      minimum: 1
+    strobe_duty_cycle:
+      type: number
+      minimum: 0.05
+      maximum: 1.0
+output_schema:
+  type: object
+  required:
+  - persistence_ms
+  - blur_smear_pixels
+  properties:
+    persistence_ms:
+      type: number
+    blur_smear_pixels:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: a2e2e264b8a979b10633faa421e16262b802fa99ece1827d4700b948d34de7bb

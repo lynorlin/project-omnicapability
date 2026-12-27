@@ -1,0 +1,76 @@
+tool_id: game.physics.projectile_parabola_arc
+name: Ballistic Projectile Range, Apex & Flight Time Solver
+version: 1.0.0
+category: game_development
+subcategory: vfx_animation
+description: Compute horizontal range, max apex height, and air time for a projectile
+  launched at speed v0 and elevation angle.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Classical Kinematic Ballistics
+implementation_path: capabilities.game_development.tools_phase5:projectile_parabola_arc
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - speed_m_s
+  - angle_deg
+  properties:
+    speed_m_s:
+      type: number
+      minimum: 0.1
+    angle_deg:
+      type: number
+      minimum: 1.0
+      maximum: 89.0
+    gravity:
+      type: number
+      minimum: 0.1
+    start_height_m:
+      type: number
+      minimum: 0.0
+output_schema:
+  type: object
+  required:
+  - flight_time_s
+  - max_height_m
+  - range_m
+  properties:
+    flight_time_s:
+      type: number
+    max_height_m:
+      type: number
+    range_m:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: b741115207b80a972b060c9acd67069da20bfde9d1db7eced4a226924f3e974d

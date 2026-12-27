@@ -1,0 +1,74 @@
+tool_id: devops.logs.latency_p50_p95_p99
+name: Service Request Tail-Latency & SLA Percentile Aggregator
+version: 1.0.0
+category: devops
+subcategory: observability_ops
+description: Compute P50, P95, P99 latencies and SLA breach percentage over raw HTTP/RPC
+  duration samples in milliseconds.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- SRE Tail-Latency Percentile Summarization
+implementation_path: capabilities.devops.tools_phase5:latency_p50_p95_p99
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - latencies_ms
+  properties:
+    latencies_ms:
+      type: array
+      minItems: 2
+      items:
+        type: number
+        minimum: 0
+    sla_ms:
+      type: number
+      minimum: 1
+output_schema:
+  type: object
+  required:
+  - p50_ms
+  - p95_ms
+  - p99_ms
+  - sla_breach_pct
+  properties:
+    p50_ms:
+      type: number
+    p95_ms:
+      type: number
+    p99_ms:
+      type: number
+    sla_breach_pct:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: e97cbfa67bd2d165600b8829e0c15af3bc2a1b6cd3ca59aff804f1109213ec07

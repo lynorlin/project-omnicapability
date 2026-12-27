@@ -2,8 +2,8 @@
 department_id: reasoning
 title: "Reasoning and Optimization"
 target_tools: 500
-registered_tools: 25
-verified_tools: 25
+registered_tools: 28
+verified_tools: 28
 tags: [department, reasoning]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, reasoning]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 500
-- **Currently Registered:** 25
-- **Verified Countable:** 25
+- **Currently Registered:** 28
+- **Verified Countable:** 28
 - **Module Directory:** `capabilities/reasoning`
 
 ## Taxonomy Subcategories & Families
@@ -32,11 +32,13 @@ Families: `bayesian_update`, `pareto_frontier`, `topsis_mcda`, `dependency_resol
 - **`reasoning.constraints.csp_map_color`** (VERIFIED, `local_free`) — CSP Backtracking + MRV Graph Assignment Solver: Solve a finite-domain graph coloring / inequality Constraint Satisfaction Problem using backtracking with Minimum Remaining Values.
 - **`reasoning.constraints.dpll_sat_solve`** (VERIFIED, `local_free`) — DPLL Boolean SAT Solver (CNF): Solve a Boolean Conjunctive Normal Form (CNF) formula using Davis-Putnam-Logemann-Loveland (DPLL) with unit propagation.
 - **`reasoning.constraints.job_schedule_edf`** (VERIFIED, `local_free`) — Earliest Deadline First (EDF) Task Scheduler: Schedule single-machine jobs via Earliest Deadline First (minimizing max lateness) and report completion times and tardiness.
+- **`reasoning.constraints.nqueens_solve`** (VERIFIED, `local_free`) — N-Queens Constraint Satisfaction Placement Solver: Solve conflict-free N-Queens chess board placement for N in [4..14] using diagonal bitmask backtracking.
 - **`reasoning.decision.pareto_frontier`** (VERIFIED, `local_free`) — Multi-Objective Pareto Frontier Extractor: Identify non-dominated Pareto-optimal candidates across multiple numeric minimization/maximization objectives.
 - **`reasoning.decision.regret_minimax`** (VERIFIED, `local_free`) — Savage Minimax Regret Decision Criterion Solver: Compute column-wise opportunity loss regret table and select the alternative minimizing worst-case regret.
 - **`reasoning.decision.topsis_rank`** (VERIFIED, `local_free`) — TOPSIS Multi-Criteria Decision Ranker: Rank decision alternatives using TOPSIS (Euclidean distance to positive and negative ideal solutions).
 - **`reasoning.game.nash_2x2_mixed`** (VERIFIED, `local_free`) — 2x2 Normal-Form Mixed Nash Equilibrium Solver: Compute exact indifference mixed-strategy probabilities and expected payoffs for a 2x2 bi-matrix game.
 - **`reasoning.graph.bellman_ford_neg_cycle`** (VERIFIED, `local_free`) — Bellman-Ford Shortest Paths & Negative Cycle Detector: Compute single-source shortest paths over signed edge weights and detect reachable negative-weight cycles.
+- **`reasoning.graph.floyd_warshall_all_pairs`** (VERIFIED, `local_free`) — Floyd-Warshall All-Pairs Shortest Path Matrix Solver: Compute exact shortest-path distances between every pair of vertices in a weighted directed graph cleanly.
 - **`reasoning.graph.networkx_articulation_bridges`** (VERIFIED, `local_free`) — NetworkX Articulation Points & Bridges Analyzer: Identify critical single-point-of-failure vertices (articulation points) and edges (bridges) in an undirected graph.
 - **`reasoning.graph.networkx_bipartite_match`** (VERIFIED, `local_free`) — NetworkX Maximum Bipartite Matching Solver: Compute maximum cardinality matching between left and right node sets in a bipartite graph via Hopcroft-Karp.
 - **`reasoning.graph.networkx_community_modularity`** (VERIFIED, `local_free`) — NetworkX Greedy Modularity Community Detector: Partition an undirected graph into dense communities via Clauset-Newman-Moore greedy modularity optimization.
@@ -44,6 +46,7 @@ Families: `bayesian_update`, `pareto_frontier`, `topsis_mcda`, `dependency_resol
 - **`reasoning.graph.networkx_pagerank`** (VERIFIED, `local_free`) — NetworkX PageRank Centrality Solver: Compute PageRank centrality scores over a directed weighted graph using NetworkX.
 - **`reasoning.graph.tarjan_scc`** (VERIFIED, `local_free`) — Tarjan Strongly Connected Components Analyzer: Compute Strongly Connected Components (SCCs) of a directed graph in O(V + E) time using Tarjan's algorithm.
 - **`reasoning.logic.truth_table_verify`** (VERIFIED, `local_free`) — Propositional Formula Tautology & Satisfiability Checker: Exhaustively evaluate a propositional expression over boolean variables via SymPy logic to classify tautology/contradiction/contingent.
+- **`reasoning.optimization.hungarian_assignment`** (VERIFIED, `local_free`) — Hungarian Bipartite Minimum-Cost Assignment Solver: Solve exact optimal worker-to-task one-to-one assignment minimizing total cost matrix via SciPy.
 - **`reasoning.optimization.knapsack_dp`** (VERIFIED, `local_free`) — 0/1 Knapsack Dynamic Programming Optimizer: Find the exact maximum-value subset of items fitting within integer weight capacity via dynamic programming.
 - **`reasoning.optimization.linear_program`** (VERIFIED, `local_free`) — SciPy HiGHS Linear Programming Solver: Minimize c^T x subject to A_ub x <= b_ub and non-negativity bounds using SciPy's HiGHS LP solver.
 - **`reasoning.probabilistic.bayesian_update`** (VERIFIED, `local_free`) — Discrete Bayesian Posterior Updater: Compute exact normalized Bayesian posterior probabilities over hypotheses given priors and likelihoods.
