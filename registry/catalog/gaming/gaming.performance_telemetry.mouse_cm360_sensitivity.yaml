@@ -1,0 +1,72 @@
+tool_id: gaming.performance_telemetry.mouse_cm360_sensitivity
+name: Cross-Engine FPS Mouse cm/360 Sensitivity Matcher
+version: 1.0.0
+category: gaming
+subcategory: performance_telemetry
+description: Convert DPI, game sensitivity, and engine yaw degree increment into exact
+  physical cm/360 and inches/360 turn distance.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Quake/Source Engine 0.022 Yaw Mouse Turn Geometry
+implementation_path: capabilities.gaming.tools_phase9:mouse_cm360_sensitivity
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - dpi
+  - in_game_sens
+  properties:
+    dpi:
+      type: number
+      minimum: 100
+    in_game_sens:
+      type: number
+      minimum: 0.01
+    yaw_deg:
+      type: number
+      minimum: 0.001
+output_schema:
+  type: object
+  required:
+  - cm_per_360
+  - inches_per_360
+  - edpi
+  properties:
+    cm_per_360:
+      type: number
+    inches_per_360:
+      type: number
+    edpi:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: d4c0583f6c5a81056b786c184b5ba925df3535eb0065a4be41bfb5e286bca9ec

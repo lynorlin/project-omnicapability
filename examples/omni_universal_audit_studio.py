@@ -178,9 +178,9 @@ def run_universal_audit_and_compare(
                 "design.charts.matplotlib_render",
                 {
                     "chart_type": "bar",
-                    "title": "Omnicapability Verified Capabilities Evolution (v0.1 -> v0.10)",
-                    "labels": ["v0.1", "v0.3", "v0.4", "v0.5", "v0.6", "v0.7", "v0.8", "v0.9", "v0.10"],
-                    "values": [148, 246, 300, 437, 502, 562, 642, 722, verify_rep["verified_countable"]],
+                    "title": "Omnicapability Verified Capabilities Evolution (v0.1 -> v0.11)",
+                    "labels": ["v0.1", "v0.3", "v0.4", "v0.5", "v0.6", "v0.7", "v0.8", "v0.9", "v0.10", "v0.11"],
+                    "values": [148, 246, 300, 437, 502, 562, 642, 722, 802, verify_rep["verified_countable"]],
                     "accent_hex": "#346538",
                     "output_path": str(chart_path),
                 },
@@ -214,7 +214,8 @@ def run_universal_audit_and_compare(
             {"version": "v0.7.0", "verified": 562, "dept_floor": 28},
             {"version": "v0.8.0", "verified": 642, "dept_floor": 32},
             {"version": "v0.9.0", "verified": 722, "dept_floor": 36},
-            {"version": "v0.10.0", "verified": verify_rep["verified_countable"], "dept_floor": min(reg_stats["by_department_verified"].values())},
+            {"version": "v0.10.0", "verified": 802, "dept_floor": 40},
+            {"version": "v0.11.0", "verified": verify_rep["verified_countable"], "dept_floor": min(reg_stats["by_department_verified"].values())},
         ],
     }
 

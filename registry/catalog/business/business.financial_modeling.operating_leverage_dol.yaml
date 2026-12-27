@@ -1,0 +1,73 @@
+tool_id: business.financial_modeling.operating_leverage_dol
+name: Degree of Operating Leverage (DOL) Profit Elasticity Analyzer
+version: 1.0.0
+category: business
+subcategory: financial_modeling
+description: Compute Degree of Operating Leverage = contribution_margin / operating_income
+  and projected profit % change for revenue growth.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Corporate Finance Operating Leverage Elasticity
+implementation_path: capabilities.business.tools_phase9:operating_leverage_dol
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - revenue
+  - variable_costs
+  - fixed_costs
+  - revenue_change_pct
+  properties:
+    revenue:
+      type: number
+      minimum: 1
+    variable_costs:
+      type: number
+      minimum: 0
+    fixed_costs:
+      type: number
+      minimum: 0
+    revenue_change_pct:
+      type: number
+output_schema:
+  type: object
+  required:
+  - degree_operating_leverage
+  - projected_ebit_change_pct
+  properties:
+    degree_operating_leverage:
+      type: number
+    projected_ebit_change_pct:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 90af80771d53ded17c4ce6785c09f5c47b0b3e2e7e157847fee6e94818475750

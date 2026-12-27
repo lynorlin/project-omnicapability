@@ -1,0 +1,70 @@
+tool_id: research.learning_pedagogy.sm2_interval_step_batch
+name: SuperMemo SM-2 Batch Spaced-Repetition Scheduler
+version: 1.0.0
+category: research
+subcategory: learning_pedagogy
+description: Compute next review intervals (days) and updated ease factors across
+  multiple flashcard quality scores (0-5).
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Wozniak (1990) SuperMemo SM-2 Spaced Repetition Algorithm
+implementation_path: capabilities.research.tools_phase9:sm2_interval_step_batch
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - cards
+  properties:
+    cards:
+      type: array
+      minItems: 1
+      items:
+        type: object
+        required:
+        - id
+        - reps
+        - interval_days
+        - ef
+        - quality
+output_schema:
+  type: object
+  required:
+  - updated_cards
+  - lapsed_ids
+  properties:
+    updated_cards:
+      type: array
+    lapsed_ids:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: cd4b7b9acec648355f6f5b52210105805bf51d131085055e4aef58d1d7dbf887

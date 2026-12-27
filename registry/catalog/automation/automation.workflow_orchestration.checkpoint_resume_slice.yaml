@@ -1,0 +1,65 @@
+tool_id: automation.workflow_orchestration.checkpoint_resume_slice
+name: Durable Workflow Crash-Recovery Remaining-Steps Slicer
+version: 1.0.0
+category: automation
+subcategory: workflow_orchestration
+description: Compute exact remaining uncompleted step IDs to resume after a durable
+  checkpointed execution.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Durable Checkpointed DAG Resume Semantics
+implementation_path: capabilities.automation.tools_phase9:checkpoint_resume_slice
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - ordered_steps
+  - completed_steps
+  properties:
+    ordered_steps:
+      type: array
+      minItems: 1
+    completed_steps:
+      type: array
+output_schema:
+  type: object
+  required:
+  - remaining_steps
+  - resume_complete
+  properties:
+    remaining_steps:
+      type: array
+    resume_complete:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 0df611dbaa93ef04dce1a6be4bc31aa3e21aa8e3a6560423ca4747efbb8eacf2

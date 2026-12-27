@@ -1,0 +1,63 @@
+tool_id: data_science.statistics_outliers.cosine_distance_matrix
+name: NumPy Pairwise Vector Cosine Distance & Nearest-Neighbor Matrix
+version: 1.0.0
+category: data_science
+subcategory: statistics_outliers
+description: Compute exact pairwise cosine distance (1 - cos) matrix across embedding
+  or numeric rows via NumPy.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Vector Space Pairwise Cosine Dissimilarity
+implementation_path: capabilities.data_science.tools_phase9:cosine_distance_matrix
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - vectors
+  properties:
+    vectors:
+      type: array
+      minItems: 2
+output_schema:
+  type: object
+  required:
+  - distance_matrix
+  - row_count
+  properties:
+    distance_matrix:
+      type: array
+    row_count:
+      type: integer
+dependencies:
+- numpy
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 653f4557cf7438d395ded076ae49327dd1e361708999bafe63d1bffddff3b772

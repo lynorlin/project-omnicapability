@@ -1,0 +1,68 @@
+tool_id: research.citations_literature.bibtex_required_fields_lint
+name: BibTeX @article/@inproceedings/@book Required-Field Auditor
+version: 1.0.0
+category: research
+subcategory: citations_literature
+description: Audit parsed BibTeX entry metadata verifying standard required fields
+  (title/author/year + journal|booktitle|publisher).
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- BibTeX Standard Entry Type Required Field Rules
+implementation_path: capabilities.research.tools_phase9:bibtex_required_fields_lint
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - entry_type
+  - fields
+  properties:
+    entry_type:
+      type: string
+      enum:
+      - article
+      - inproceedings
+      - book
+    fields:
+      type: object
+output_schema:
+  type: object
+  required:
+  - missing_fields
+  - complete
+  properties:
+    missing_fields:
+      type: array
+    complete:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 0e2f3da1230376781a54d5aee65fa094ac4f95c8bba5d0152514a4ae5296bac1

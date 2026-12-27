@@ -2,8 +2,8 @@
 department_id: productivity
 title: "Everyday Productivity"
 target_tools: 3500
-registered_tools: 40
-verified_tools: 40
+registered_tools: 45
+verified_tools: 45
 tags: [department, productivity]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, productivity]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 3,500
-- **Currently Registered:** 40
-- **Verified Countable:** 40
+- **Currently Registered:** 45
+- **Verified Countable:** 45
 - **Module Directory:** `capabilities/productivity`
 
 ## Taxonomy Subcategories & Families
@@ -45,8 +45,10 @@ Families: `grammar_style_check`, `text_diff_summary`, `resume_ats_check`, `conta
 - **`productivity.notes.action_item_extract`** (VERIFIED, `local_free`) — Markdown Open Task & Owner Action Extractor: Extract unchecked Markdown '- [ ]' items along with inline @owner tags into structured action records.
 - **`productivity.notes.obsidian_frontmatter_lint`** (VERIFIED, `local_free`) — Obsidian Note Frontmatter & Tag Linter: Validate Obsidian Markdown YAML frontmatter for valid YAML, non-empty tags, and valid tag naming rules.
 - **`productivity.notes.wikilink_graph_audit`** (VERIFIED, `local_free`) — Obsidian Markdown Wikilink Broken-Link Auditor: Scan a mapping of Obsidian note names -> Markdown bodies to find unresolved [[wikilinks]] and orphan notes.
+- **`productivity.personal_finance_home.compound_fire_years`** (VERIFIED, `local_free`) — Target Nest-Egg Compound Savings Horizon (Years to Goal): Compute months and years required for current balance + monthly contributions at annual return % to reach target goal.
 - **`productivity.personal_finance_home.debt_snowball_vs_avalanche`** (VERIFIED, `local_free`) — Debt Snowball vs Avalanche Payoff Interest & Months Comparator: Simulate month-by-month debt payoff comparing smallest-balance Snowball vs highest-APR Avalanche total interest.
 - **`productivity.personal_finance_home.tip_tax_bill_split_exact`** (VERIFIED, `local_free`) — Cent-Exact Tax+Tip Proportional Itemized Bill Splitter: Split tax and tip proportionally across participant subtotals using largest-remainder cent reconciliation so shares sum exactly.
+- **`productivity.personal_finance_home.unit_price_best_buy`** (VERIFIED, `local_free`) — Grocery & Household Normalized Unit-Price Best-Buy Comparator: Normalize heterogeneous weight/volume options (g, kg, oz, lb, ml, l) into cost per 100g/100ml ranking best value.
 - **`productivity.schedule.free_slot_intersect`** (VERIFIED, `local_free`) — Dual-Calendar Open Meeting Slot Finder: Compute available [start, end] minute windows across a workday given two busy interval lists and min duration.
 - **`productivity.schedule.ical_generate`** (VERIFIED, `local_free`) — RFC 5545 iCalendar (.ics) Event Generator: Generate a standard RFC 5545 .ics calendar VEVENT block from event title, start ISO time, and duration.
 - **`productivity.schedule.ics_event_duration`** (VERIFIED, `local_free`) — iCalendar (.ics) Meeting Hours Time Auditor: Parse VEVENT DTSTART and DTEND timestamps from .ics iCalendar text to sum scheduled meeting hours.
@@ -62,10 +64,13 @@ Families: `grammar_style_check`, `text_diff_summary`, `resume_ats_check`, `conta
 - **`productivity.text.word_frequency_clean`** (VERIFIED, `local_free`) — Stopword-Filtered Word Frequency Analyzer: Extract top-K content keywords from text after removing common English stopwords.
 - **`productivity.time.habit_streak_longest`** (VERIFIED, `local_free`) — Habit Log Consecutive Streak & Longest Run Analyzer: Analyze completed ISO dates to compute longest consecutive-day habit streak, current trailing streak, and total days.
 - **`productivity.time.workdays_between_dates`** (VERIFIED, `local_free`) — Business Workdays Counter with Holiday Exclusions: Count business weekdays cleanly between two ISO YYYY-MM-DD dates inclusive while excluding specified holidays.
+- **`productivity.time_tasks.eisenhower_matrix_bucket`** (VERIFIED, `local_free`) — Eisenhower Importance vs Urgency 4-Quadrant Task Sorter: Classify personal/team tasks (importance >=3, urgency >=3) cleanly into do_now, schedule, delegate, or eliminate.
 - **`productivity.time_tasks.timeblock_utilization_audit`** (VERIFIED, `local_free`) — Calendar Deep-Work Focus vs Meeting Fragmentation Audit: Summarize daily calendar blocks into deep_work vs meeting minutes and flag maker-schedule focus share %.
+- **`productivity.time_tasks.timezone_ics_event_summary`** (VERIFIED, `local_free`) — Calendar Category Time-Allocation Rollup Analyzer: Summarize calendar events by category reporting hours per category and total scheduled hours.
 - **`productivity.travel.packing_checklist`** (VERIFIED, `local_free`) — Trip Packing Checklist Generator: Generate a deterministic packing checklist scaled by trip length, climate, and trip purpose.
 - **`productivity.travel.timezone_meeting_overlap`** (VERIFIED, `local_free`) — Multi-Timezone Working-Hours Meeting Overlap Finder: Find overlapping UTC hours during which all global participants fall inside [work_start..work_end] local hours.
 - **`productivity.writing.markdown_heading_slugs`** (VERIFIED, `local_free`) — GitHub-Style Unique Markdown Anchor Slug Generator: Extract Markdown headings and compute collision-deduplicated #anchor-1 GitHub-compatible TOC links cleanly.
 - **`productivity.writing.reading_time_stats`** (VERIFIED, `local_free`) — Document Reading & Speaking Duration Estimator: Compute exact word count, silent reading minutes (238 WPM), spoken talk minutes (135 WPM), and paragraph count.
 - **`productivity.writing.resume_ats_match`** (VERIFIED, `local_free`) — Resume-to-Job ATS Keyword Matcher: Compare resume text against a job description to compute keyword match percentage and missing target terms.
 - **`productivity.writing_organization.kanban_wip_limit_check`** (VERIFIED, `local_free`) — Kanban Column WIP Limit & Aging Stalled-Card Auditor: Audit Kanban board columns against WIP limits and flag in-progress cards aging past stale_days cleanly.
+- **`productivity.writing_organization.obsidian_daily_note_scaffold`** (VERIFIED, `local_free`) — Obsidian Daily Note Frontmatter & Wikilink Markdown Generator: Generate clean Obsidian daily note Markdown with YAML frontmatter, focus goals, and wikilink backlinks.

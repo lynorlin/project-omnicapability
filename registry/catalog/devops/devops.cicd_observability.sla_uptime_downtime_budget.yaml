@@ -1,0 +1,63 @@
+tool_id: devops.cicd_observability.sla_uptime_downtime_budget
+name: SLA Nines Percentage to Monthly/Annual Downtime Allowance
+version: 1.0.0
+category: devops
+subcategory: cicd_observability
+description: Convert availability SLA % (e.g. 99.95%) cleanly into exact allowed downtime
+  minutes per month and per year.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- SRE Availability Nines & Downtime Time Budgets
+implementation_path: capabilities.devops.tools_phase9:sla_uptime_downtime_budget
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - availability_pct
+  properties:
+    availability_pct:
+      type: number
+      minimum: 50.0
+      maximum: 99.9999
+output_schema:
+  type: object
+  required:
+  - monthly_downtime_minutes
+  - annual_downtime_minutes
+  properties:
+    monthly_downtime_minutes:
+      type: number
+    annual_downtime_minutes:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: e343d4f132dbe0568119ba5d9d27050b4d6da5f21bc84d8bd93821bc9595debf

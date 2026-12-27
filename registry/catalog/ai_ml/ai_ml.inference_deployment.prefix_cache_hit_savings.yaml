@@ -1,0 +1,72 @@
+tool_id: ai_ml.inference_deployment.prefix_cache_hit_savings
+name: KV Prompt Prefix-Cache Token Hit & Latency Reduction Model
+version: 1.0.0
+category: ai_ml
+subcategory: inference_deployment
+description: Compute uncached vs prefix-cached prefill token fraction across requests
+  sharing a common system/tool prompt prefix.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- SGLang / vLLM Automatic Prefix Caching Savings Analysis
+implementation_path: capabilities.ai_ml.tools_phase9:prefix_cache_hit_savings
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - shared_prefix_tokens
+  - request_total_tokens
+  properties:
+    shared_prefix_tokens:
+      type: integer
+      minimum: 1
+    request_total_tokens:
+      type: array
+      minItems: 2
+      items:
+        type: integer
+        minimum: 1
+output_schema:
+  type: object
+  required:
+  - total_tokens
+  - saved_prefill_tokens
+  - prefill_savings_pct
+  properties:
+    total_tokens:
+      type: integer
+    saved_prefill_tokens:
+      type: integer
+    prefill_savings_pct:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: e85f771ae9b2961114c5fd06113488c4f11b8ec317385a1c74f78ff65fc00905

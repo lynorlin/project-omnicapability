@@ -2,8 +2,8 @@
 department_id: business
 title: "Business and Finance"
 target_tools: 2000
-registered_tools: 40
-verified_tools: 40
+registered_tools: 45
+verified_tools: 45
 tags: [department, business]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, business]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 2,000
-- **Currently Registered:** 40
-- **Verified Countable:** 40
+- **Currently Registered:** 45
+- **Verified Countable:** 45
 - **Module Directory:** `capabilities/business`
 
 ## Taxonomy Subcategories & Families
@@ -51,8 +51,11 @@ Families: `cohort_retention`, `rfm_segmentation`, `okr_progress`
 - **`business.finance.wacc_cost_capital`** (VERIFIED, `local_free`) — Corporate WACC & Tax-Shield Cost of Capital Calculator: Compute market-weighted WACC from equity value, debt value, cost of equity, pre-tax cost of debt, and tax rate.
 - **`business.finance.working_capital_ccc`** (VERIFIED, `local_free`) — Working Capital Cash Conversion Cycle (DIO/DSO/DPO) Analyzer: Compute DIO, DSO, DPO, and net Cash Conversion Cycle (CCC = DIO + DSO - DPO) in days cleanly.
 - **`business.financial_modeling.break_even_multiproduct_mix`** (VERIFIED, `local_free`) — Multi-SKU Sales-Mix Weighted Break-Even Revenue Solver: Compute portfolio weighted contribution margin ratio and aggregate dollar break-even point across fixed costs and SKUs.
+- **`business.financial_modeling.inventory_turnover_dio`** (VERIFIED, `local_free`) — COGS Inventory Turnover & Days Inventory Outstanding Analyzer: Calculate annual inventory turnover ratio and Days Sales in Inventory (365 / turnover) from COGS and begin/end inventory.
+- **`business.financial_modeling.operating_leverage_dol`** (VERIFIED, `local_free`) — Degree of Operating Leverage (DOL) Profit Elasticity Analyzer: Compute Degree of Operating Leverage = contribution_margin / operating_income and projected profit % change for revenue growth.
 - **`business.financial_modeling.rule_of_72_compound_double`** (VERIFIED, `local_free`) — Exact vs Rule-of-72 Compounding Doubling-Time Calculator: Compare Rule-of-72 heuristic against exact ln(2)/ln(1+r) doubling periods for annual return rate r%.
 - **`business.invoicing.early_payment_apr_equivalent`** (VERIFIED, `local_free`) — B2B Trade Credit Early-Payment Discount APR Analyzer: Calculate effective annualized APR of foregoing trade credit early-payment terms (e.g. 2/10 net 30).
+- **`business.invoicing_ops.late_fee_interest_calc`** (VERIFIED, `local_free`) — Overdue Invoice Daily Pro-Rata Interest & Late Fee Calculator: Compute exact simple daily interest on overdue B2B invoices subject to grace days and fee caps.
 - **`business.invoicing_ops.prorated_subscription_delta`** (VERIFIED, `local_free`) — Mid-Cycle SaaS Plan Upgrade/Downgrade Daily Proration Engine: Compute exact unused credit from current plan and prorated charge for new plan over remaining days in billing cycle.
 - **`business.metrics.rule_of_40_score`** (VERIFIED, `local_free`) — SaaS Rule of 40 Growth + Profitability Evaluator: Compute combined YoY revenue growth percentage plus operating margin percentage against the 40% SaaS benchmark.
 - **`business.ops.eoq_inventory`** (VERIFIED, `local_free`) — Economic Order Quantity (EOQ) Optimizer: Compute optimal Economic Order Quantity (EOQ), annual order count, and total inventory holding+ordering cost.
@@ -66,6 +69,8 @@ Families: `cohort_retention`, `rfm_segmentation`, `okr_progress`
 - **`business.planning.capacity_hiring_ramp`** (VERIFIED, `local_free`) — Quarterly New-Hire Onboarding Ramp Effective FTE Projector: Project effective ramped sales/engineering FTE across future quarters factoring multi-quarter ramp productivity.
 - **`business.planning.okr_progress`** (VERIFIED, `local_free`) — OKR Objective & Key-Result Rollup Scorer: Compute normalized [0.0..1.0] progress for each Key Result, weighted Objective score, and at-risk KRs.
 - **`business.planning_analytics.cohort_ltv_cac_sensitivity`** (VERIFIED, `local_free`) — SaaS LTV:CAC Ratio Churn vs CAC Sensitivity Matrix: Generate 2D LTV:CAC ratio grid across candidate monthly churn percentages and customer acquisition costs.
+- **`business.planning_analytics.gross_margin_mix_bridge`** (VERIFIED, `local_free`) — SKU Gross Margin Price-Volume-Mix Variance Bridge: Compute prior vs current period aggregate gross profit and blended gross margin % bps change cleanly.
+- **`business.planning_analytics.tam_sam_som_funnel`** (VERIFIED, `local_free`) — TAM > SAM > SOM Market Sizing Consistency & Share Checker: Verify Total/Serviceable/Obtainable market estimates satisfy TAM >= SAM >= SOM and compute implied share ratios.
 - **`business.pricing.van_westendorp_psm`** (VERIFIED, `local_free`) — Van Westendorp Price Sensitivity Meter Analyzer: Compute median acceptable price band (PMC to PME) and Optimal Price Point (OPP) from Van Westendorp survey responses.
 - **`business.sales.magic_number_saas`** (VERIFIED, `local_free`) — SaaS Go-to-Market Magic Number Efficiency Calculator: Evaluate quarterly net new ARR growth divided by prior-quarter S&M spend to score GTM scalability.
 - **`business.sales.weighted_pipeline_forecast`** (VERIFIED, `local_free`) — Weighted Sales Pipeline Revenue Forecaster: Calculate stage-probability-weighted expected revenue and unweighted pipeline total across deals.

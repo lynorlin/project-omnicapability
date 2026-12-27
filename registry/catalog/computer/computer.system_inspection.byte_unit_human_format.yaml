@@ -1,0 +1,62 @@
+tool_id: computer.system_inspection.byte_unit_human_format
+name: Dual IEC Binary (GiB) & SI Decimal (GB) Storage Formatter
+version: 1.0.0
+category: computer
+subcategory: system_inspection
+description: Convert raw byte count into exact human-readable IEC (1024) and SI (1000)
+  storage strings cleanly.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- IEC 80000-13 Binary vs SI Decimal Prefixes
+implementation_path: capabilities.computer.tools_phase9:byte_unit_human_format
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - byte_count
+  properties:
+    byte_count:
+      type: integer
+      minimum: 0
+output_schema:
+  type: object
+  required:
+  - iec
+  - si
+  properties:
+    iec:
+      type: string
+    si:
+      type: string
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 3035ca18c9e3512f5224d8a7150a732e3a12bde40577c4f14339f35505cfe642

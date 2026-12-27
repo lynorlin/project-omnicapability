@@ -1,0 +1,65 @@
+tool_id: automation.triggers_schedules.cron_expression_field_parse
+name: 5-Field Vixie Cron Expression Field Range Expander
+version: 1.0.0
+category: automation
+subcategory: triggers_schedules
+description: Parse standard 5-field cron schedules ('*/15 9-17 * * 1-5') into sorted
+  expanded integer value lists.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- POSIX / Vixie Cron 5-Field Schedule Grammar
+implementation_path: capabilities.automation.tools_phase9:cron_expression_field_parse
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - cron_expr
+  properties:
+    cron_expr:
+      type: string
+      minLength: 9
+output_schema:
+  type: object
+  required:
+  - minutes
+  - hours
+  - weekdays
+  properties:
+    minutes:
+      type: array
+    hours:
+      type: array
+    weekdays:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 4738d8bb493dc65eb2e5b098216f5c0dc4c28af3421596d4d6339c3951a2f3a2

@@ -1,0 +1,63 @@
+tool_id: gaming.performance_telemetry.display_refresh_frame_cap
+name: G-Sync / FreeSync Optimal Reflex VRR FPS Cap Calculator
+version: 1.0.0
+category: gaming
+subcategory: performance_telemetry
+description: Compute recommended low-latency VRR FPS limit below monitor max refresh
+  rate to avoid V-Sync input lag ceiling.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Blur Busters Optimal VRR -3 FPS / Reflex Formula
+implementation_path: capabilities.gaming.tools_phase9:display_refresh_frame_cap
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - refresh_hz
+  properties:
+    refresh_hz:
+      type: number
+      minimum: 48
+      maximum: 600
+output_schema:
+  type: object
+  required:
+  - recommended_fps_cap
+  - target_frametime_ms
+  properties:
+    recommended_fps_cap:
+      type: integer
+    target_frametime_ms:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 46e2ab0cf944ba9f430248e934612cea9ba25ab8d3be6b0928a4664a726b59c5

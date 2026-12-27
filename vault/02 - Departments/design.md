@@ -2,8 +2,8 @@
 department_id: design
 title: "Graphics and UI/UX"
 target_tools: 2500
-registered_tools: 40
-verified_tools: 40
+registered_tools: 45
+verified_tools: 45
 tags: [department, design]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, design]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 2,500
-- **Currently Registered:** 40
-- **Verified Countable:** 40
+- **Currently Registered:** 45
+- **Verified Countable:** 45
 - **Module Directory:** `capabilities/design`
 
 ## Taxonomy Subcategories & Families
@@ -41,8 +41,10 @@ Families: `image_resize`, `image_histogram`, `thumbnail_gen`, `dominant_colors`,
 - **`design.color.tint_shade_ramp`** (VERIFIED, `local_free`) — 50-900 Brand Color Tonal Scale Generator: Synthesize a 10-step (50..900) HEX tint and shade ramp anchored around a brand primary HEX color.
 - **`design.color.wcag_contrast`** (VERIFIED, `local_free`) — WCAG 2.2 Color Contrast Checker: Compute exact WCAG 2.2 contrast ratio between foreground and background hex colors and evaluate AA/AAA compliance.
 - **`design.color.wcag_large_text_matrix`** (VERIFIED, `local_free`) — UI Palette Foreground-Background WCAG Matrix Evaluator: Compute pairwise WCAG contrast ratios across foreground & background HEX palettes returning AAA/AA/Fail grades.
+- **`design.color_accessibility.color_hex_rgb_hsl_batch`** (VERIFIED, `local_free`) — Design System Token Map CSS Custom-Property Exporter: Convert named HEX color design tokens cleanly into CSS :root custom properties (--name) with RGB channels.
 - **`design.color_accessibility.hsv_hsl_color_convert`** (VERIFIED, `local_free`) — sRGB HEX to HSL & HSV Exact Design Token Converter: Convert #RRGGBB colors into CSS HSL (deg, %, %) and HSV/HSB (deg, %, %) values cleanly.
 - **`design.color_accessibility.wcag_focus_indicator_area`** (VERIFIED, `local_free`) — WCAG 2.2 Focus Appearance 2px Perimeter Area Verifier: Verify UI focus outline stroke thickness and area satisfy WCAG 2.2 SC 2.4.13 minimum >= 2px perimeter pixel area.
+- **`design.color_accessibility.wcag_ui_component_3to1`** (VERIFIED, `local_free`) — WCAG 2.2 SC 1.4.11 Non-Text UI Control Contrast Auditor: Compute exact WCAG relative-luminance contrast ratio between UI border/icon fill hex and background against 3.0:1.
 - **`design.components.elevation_tokens`** (VERIFIED, `local_free`) — Surface Elevation & Layered Shadow Token Generator: Generate physical Y-offset, blur, spread, and 1px hairline border CSS elevation tokens across surface levels.
 - **`design.image.aspect_pad_crop_box`** (VERIFIED, `local_free`) — Center-Anchored Exact Aspect Ratio Image Crop Box Calculator: Calculate pixel-exact centered crop box [x1, y1, x2, y2] inside a source canvas to match a target aspect ratio.
 - **`design.image.channel_stats_pillow`** (VERIFIED, `local_free`) — Image RGB Per-Channel Brightness & Spread Analyzer: Compute RGB channel means, standard deviations, and dynamic extrema via Pillow ImageStat.
@@ -51,6 +53,7 @@ Families: `image_resize`, `image_histogram`, `thumbnail_gen`, `dominant_colors`,
 - **`design.image.opencv_edge_stats`** (VERIFIED, `local_free`) — OpenCV Image Sharpness & Edge Density Analyzer: Measure image focus sharpness (Laplacian variance) and Canny edge pixel density using OpenCV.
 - **`design.image.pillow_resize_stats`** (VERIFIED, `local_free`) — Local Image Resize & Metadata Tool: Inspect a local raster image via Pillow and optionally write a Lanczos-resized copy preserving aspect ratio.
 - **`design.image.visual_regression_diff`** (VERIFIED, `local_free`) — Visual Regression PSNR & Pixel-Diff Comparator: Compare two UI screenshot images pixel-by-pixel via Pillow + NumPy to measure changed percentage and PSNR dB.
+- **`design.image_processing.image_aspect_bucket_classify`** (VERIFIED, `local_free`) — Canvas Orientation & Nearest Canonical Ratio Classifier: Classify width x height dimensions into landscape/portrait/square orientation and nearest canonical aspect ratio.
 - **`design.image_processing.image_histogram_entropy_pil`** (VERIFIED, `local_free`) — Pillow Luminance Shannon Entropy & Dynamic Contrast Meter: Compute 8-bit grayscale Shannon entropy (0-8 bits/pixel) via Pillow to assess tonal richness vs flat compression.
 - **`design.layout.aspect_ratio_snap`** (VERIFIED, `local_free`) — UI Frame Dimension & Aspect Ratio Snapper: Snap candidate width/height dimensions onto standard editorial aspect ratios with grid alignment.
 - **`design.layout.grid_columns_calc`** (VERIFIED, `local_free`) — Responsive Editorial Grid Geometry Calculator: Calculate exact column width, content width, and multi-span widths for an N-column responsive layout grid.
@@ -68,4 +71,6 @@ Families: `image_resize`, `image_histogram`, `thumbnail_gen`, `dominant_colors`,
 - **`design.vector.svg_clean_inline_style`** (VERIFIED, `local_free`) — SVG Security Sanitizer & Explicit Dimension Normalizer: Strip embedded <script> tags and on* event handler attributes cleanly from SVG markup via lxml.
 - **`design.vector.svg_optimize`** (VERIFIED, `local_free`) — SVG Markup Cleaner & Size Optimizer: Strip XML comments, editor metadata tags, and redundant whitespace from SVG markup and compute byte savings.
 - **`design.vector.svg_viewbox_normalize`** (VERIFIED, `local_free`) — SVG ViewBox & Coordinate Geometry Inspector: Parse SVG root viewBox, width/height, path primitive count, and intrinsic aspect ratio cleanly.
+- **`design.vector_layout.spacing_8pt_grid_snap`** (VERIFIED, `local_free`) — 4pt/8pt Design System Spatial Grid Drift & Snapper: Snap pixel spacing tokens cleanly onto base grid multiples (e.g. 4px or 8px) and report off-grid anomalies.
 - **`design.vector_layout.svg_path_bbox_estimate`** (VERIFIED, `local_free`) — SVG Path M/L Coordinate Tight Bounding-Box Estimator: Parse absolute SVG path M/L coordinate pairs to compute [min_x, min_y, max_x, max_y] viewBox bounds.
+- **`design.vector_layout.svg_path_count_complexity`** (VERIFIED, `local_free`) — SVG DOM Element & Path Primitive Weight Auditor: Inspect SVG markup via lxml counting total XML elements, <path> shapes, and flagging inline bloat.

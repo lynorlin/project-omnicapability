@@ -1,0 +1,63 @@
+tool_id: research.learning_pedagogy.cronbach_alpha_reliability
+name: Psychometric Survey Cronbach's Alpha Internal Consistency
+version: 1.0.0
+category: research
+subcategory: learning_pedagogy
+description: Compute Cronbach's alpha reliability across respondents x assessment
+  items matrix cleanly via NumPy.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Cronbach (1951) Coefficient Alpha Internal Consistency
+implementation_path: capabilities.research.tools_phase9:cronbach_alpha_reliability
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - item_matrix
+  properties:
+    item_matrix:
+      type: array
+      minItems: 3
+output_schema:
+  type: object
+  required:
+  - cronbach_alpha
+  - item_count
+  properties:
+    cronbach_alpha:
+      type: number
+    item_count:
+      type: integer
+dependencies:
+- numpy
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: a807961caa4782bc1e30374684f141a5ccf18c1b1e7b08dbf874cf2c45eb99b1

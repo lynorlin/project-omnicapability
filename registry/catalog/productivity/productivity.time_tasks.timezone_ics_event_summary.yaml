@@ -1,0 +1,67 @@
+tool_id: productivity.time_tasks.timezone_ics_event_summary
+name: Calendar Category Time-Allocation Rollup Analyzer
+version: 1.0.0
+category: productivity
+subcategory: time_tasks
+description: Summarize calendar events by category reporting hours per category and
+  total scheduled hours.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Personal Calendar Time-Audit Aggregation
+implementation_path: capabilities.productivity.tools_phase9:timezone_ics_event_summary
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - events
+  properties:
+    events:
+      type: array
+      minItems: 1
+      items:
+        type: object
+        required:
+        - category
+        - minutes
+output_schema:
+  type: object
+  required:
+  - hours_by_category
+  - total_hours
+  properties:
+    hours_by_category:
+      type: object
+    total_hours:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: cac0b64a05ed3e9c68d0070626012a2b3fa69322745a21651dcc606224c11113

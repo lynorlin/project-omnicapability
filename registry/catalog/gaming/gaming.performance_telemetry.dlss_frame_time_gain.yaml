@@ -1,0 +1,69 @@
+tool_id: gaming.performance_telemetry.dlss_frame_time_gain
+name: Render Scale FPS Uplift & Frame-Time Savings Calculator
+version: 1.0.0
+category: gaming
+subcategory: performance_telemetry
+description: Quantify frame-time delta (ms saved) and percentage FPS speedup between
+  native rendering and upscaled execution.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- GPU Render Frame-Time Speedup Accounting
+implementation_path: capabilities.gaming.tools_phase9:dlss_frame_time_gain
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - native_frametime_ms
+  - upscaled_frametime_ms
+  properties:
+    native_frametime_ms:
+      type: number
+      minimum: 0.5
+    upscaled_frametime_ms:
+      type: number
+      minimum: 0.5
+output_schema:
+  type: object
+  required:
+  - native_fps
+  - upscaled_fps
+  - fps_gain_pct
+  properties:
+    native_fps:
+      type: number
+    upscaled_fps:
+      type: number
+    fps_gain_pct:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 26c9eaabf5bc7eb8871fcb492419c5fc7412f0b218ecdfeff1ca3b6c657f7e27

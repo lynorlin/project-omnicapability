@@ -1,0 +1,68 @@
+tool_id: ai_ml.ai_research.hyperparam_grid_cartesian
+name: Bounded Reproducible Hyperparameter Sweep Grid Expander
+version: 1.0.0
+category: ai_ml
+subcategory: ai_research
+description: Generate indexed Cartesian product experiment configurations from parameter
+  sweep lists safely bounded at max_trials.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Deterministic Hyperparameter Grid Search Expansion
+implementation_path: capabilities.ai_ml.tools_phase9:hyperparam_grid_cartesian
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - param_grid
+  properties:
+    param_grid:
+      type: object
+    max_trials:
+      type: integer
+      minimum: 1
+      maximum: 500
+output_schema:
+  type: object
+  required:
+  - trial_count
+  - trials
+  - truncated
+  properties:
+    trial_count:
+      type: integer
+    trials:
+      type: array
+    truncated:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: b8f997a7d38e439d37f987f958a7eb50e67287559d5f8ee89d10a86b5ec0c63b

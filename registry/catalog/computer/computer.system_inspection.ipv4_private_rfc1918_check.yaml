@@ -1,0 +1,65 @@
+tool_id: computer.system_inspection.ipv4_private_rfc1918_check
+name: IPv4 RFC1918 / CGNAT / Loopback Address Scope Classifier
+version: 1.0.0
+category: computer
+subcategory: system_inspection
+description: Classify an IPv4 address string into loopback, rfc1918_private, link_local,
+  cgnat_rfc6598, or public_routable.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- RFC 1918, RFC 6598 CGNAT & RFC 6890 IPv4 Scope Registry
+implementation_path: capabilities.computer.tools_phase9:ipv4_private_rfc1918_check
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - ip_str
+  properties:
+    ip_str:
+      type: string
+      minLength: 7
+output_schema:
+  type: object
+  required:
+  - ip
+  - scope
+  - is_globally_routable
+  properties:
+    ip:
+      type: string
+    scope:
+      type: string
+    is_globally_routable:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 0e187f6338936167c9de31566554fab276eb767a8e8187b26ae8a8d2ce0e8d3a

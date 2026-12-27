@@ -1,0 +1,78 @@
+tool_id: productivity.personal_finance_home.compound_fire_years
+name: Target Nest-Egg Compound Savings Horizon (Years to Goal)
+version: 1.0.0
+category: productivity
+subcategory: personal_finance_home
+description: Compute months and years required for current balance + monthly contributions
+  at annual return % to reach target goal.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Monthly Compound Accumulation Horizon Simulation
+implementation_path: capabilities.productivity.tools_phase9:compound_fire_years
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - current_balance
+  - monthly_contribution
+  - annual_return_pct
+  - target_amount
+  properties:
+    current_balance:
+      type: number
+      minimum: 0
+    monthly_contribution:
+      type: number
+      minimum: 1
+    annual_return_pct:
+      type: number
+      minimum: 0
+      maximum: 30
+    target_amount:
+      type: number
+      minimum: 1
+output_schema:
+  type: object
+  required:
+  - months
+  - years
+  - ending_balance
+  properties:
+    months:
+      type: integer
+    years:
+      type: number
+    ending_balance:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: d9a51f9afcc681631f07152e0b76695c656370b161658aa4aa305749a141e7d7

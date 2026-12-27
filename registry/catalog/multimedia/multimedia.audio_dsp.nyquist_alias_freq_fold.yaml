@@ -1,0 +1,69 @@
+tool_id: multimedia.audio_dsp.nyquist_alias_freq_fold
+name: Audio ADC Sampling Nyquist & Aliased Fold-Back Frequency Solver
+version: 1.0.0
+category: multimedia
+subcategory: audio_dsp
+description: Compute Nyquist frequency fs/2, whether input signal f_in aliases, and
+  apparent folded frequency cleanly.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Nyquist-Shannon Sampling Theorem & Frequency Folding
+implementation_path: capabilities.multimedia.tools_phase9:nyquist_alias_freq_fold
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - sample_rate_hz
+  - signal_hz
+  properties:
+    sample_rate_hz:
+      type: number
+      minimum: 100
+    signal_hz:
+      type: number
+      minimum: 0
+output_schema:
+  type: object
+  required:
+  - nyquist_hz
+  - is_aliased
+  - apparent_hz
+  properties:
+    nyquist_hz:
+      type: number
+    is_aliased:
+      type: boolean
+    apparent_hz:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: a1273158ca7cb860589a30624d592bdedbfffe924c0ef46e1e664c8ae4e0234f

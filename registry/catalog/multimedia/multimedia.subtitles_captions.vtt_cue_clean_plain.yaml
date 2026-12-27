@@ -1,0 +1,62 @@
+tool_id: multimedia.subtitles_captions.vtt_cue_clean_plain
+name: WebVTT / SRT Caption Timestamp & Markup Stripper
+version: 1.0.0
+category: multimedia
+subcategory: subtitles_captions
+description: Strip WEBVTT headers, numeric cue IDs, timecode ranges, and inline <b>/<i>/<u>
+  tags into plain reading prose.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- W3C WebVTT Transcript Plain-Text Extraction
+implementation_path: capabilities.multimedia.tools_phase9:vtt_cue_clean_plain
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - caption_text
+  properties:
+    caption_text:
+      type: string
+      minLength: 10
+output_schema:
+  type: object
+  required:
+  - transcript
+  - line_count
+  properties:
+    transcript:
+      type: string
+    line_count:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 8200c7715e7a89f464caf0be4f8d792a440ede3d3ae49377371ac61a25c80960

@@ -1,0 +1,62 @@
+tool_id: documents.archives_hashing.csv_duplicate_row_prune
+name: RFC-4180 CSV Exact Duplicate Row Detector & Deduplicator
+version: 1.0.0
+category: documents
+subcategory: archives_hashing
+description: Detect exact repeated data rows in CSV text while preserving header and
+  first-seen order cleanly.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Deterministic CSV Row Deduplication
+implementation_path: capabilities.documents.tools_phase9:csv_duplicate_row_prune
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - csv_text
+  properties:
+    csv_text:
+      type: string
+      minLength: 3
+output_schema:
+  type: object
+  required:
+  - deduplicated_csv
+  - duplicates_removed
+  properties:
+    deduplicated_csv:
+      type: string
+    duplicates_removed:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 3edd1804f9dafa36f28fc009d6077036b952dbed0016949b924de798aa0975a9

@@ -2,8 +2,8 @@
 department_id: communication
 title: "Communication and Accessibility"
 target_tools: 1000
-registered_tools: 40
-verified_tools: 40
+registered_tools: 45
+verified_tools: 45
 tags: [department, communication]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, communication]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 1,000
-- **Currently Registered:** 40
-- **Verified Countable:** 40
+- **Currently Registered:** 45
+- **Verified Countable:** 45
 - **Module Directory:** `capabilities/communication`
 
 ## Taxonomy Subcategories & Families
@@ -38,7 +38,9 @@ Families: `html_a11y_landmarks`, `caption_readability`, `keyboard_tabindex_audit
 - **`communication.a11y.skip_link_verify`** (VERIFIED, `local_free`) — HTML Keyboard Skip-to-Main-Content Link Verifier: Verify HTML contains an early skip navigation link targeting an existing landmark element ID.
 - **`communication.a11y.table_headers_audit`** (VERIFIED, `local_free`) — Accessible HTML Data Table Structure Auditor: Verify HTML data tables include <thead>, header <th> cells, scope attributes, and descriptive <caption>.
 - **`communication.accessibility.link_new_tab_rel_audit`** (VERIFIED, `local_free`) — HTML target=_blank Tabnabbing & Screen-Reader Warning Auditor: Inspect <a target='_blank'> links for security rel='noopener' AND accessible new-window cue per WCAG G201.
+- **`communication.accessibility_structure.aria_hidden_focus_check`** (VERIFIED, `local_free`) — HTML aria-hidden='true' Focusable Child Violation Auditor: Detect WCAG 4.1.2 violations where aria-hidden='true' hides elements containing focusable links, buttons, or inputs.
 - **`communication.accessibility_structure.img_decorative_alt_audit`** (VERIFIED, `local_free`) — HTML <img> Missing-Alt vs Explicit Decorative Alt='' Classifier: Classify all HTML <img> tags into informative_ok, decorative_ok (alt=''), or missing_alt_violation per WCAG 1.1.1.
+- **`communication.accessibility_structure.table_caption_scope_check`** (VERIFIED, `local_free`) — HTML Accessible Data Table <caption> & Scope Auditor: Inspect HTML data <table> tags verifying non-empty <caption> elements and explicit <th scope> attributes.
 - **`communication.accessibility_structure.video_caption_track_check`** (VERIFIED, `local_free`) — HTML5 <video> Captions Track Accessibility Auditor: Verify HTML5 <video> elements include child <track kind='captions'> tracks per WCAG 1.2.2.
 - **`communication.captions.vtt_timing_lint`** (VERIFIED, `local_free`) — WebVTT Caption Cue Overlap & Order Validator: Validate WebVTT cues for monotonic ordering, positive cue durations, and zero overlapping ranges.
 - **`communication.clarity.jargon_passive_audit`** (VERIFIED, `local_free`) — Plain-Language Jargon & Sentence-Length Auditor: Flag overly long sentences (>28 words) and corporate/AI cliché phrases to improve clarity.
@@ -54,7 +56,10 @@ Families: `html_a11y_landmarks`, `caption_readability`, `keyboard_tabindex_audit
 - **`communication.readability.smog_coleman_liau`** (VERIFIED, `local_free`) — SMOG & Coleman-Liau Readability Grade Calculator: Compute Coleman-Liau Index and SMOG readability grade levels from character, word, and sentence counts.
 - **`communication.readability.type_token_lexical_richness`** (VERIFIED, `local_free`) — Text Type-Token Ratio (TTR) & Root TTR Lexical Diversity: Compute unique vocabulary count, raw Type-Token Ratio, and Guiraud's Root TTR length-invariant richness.
 - **`communication.readability_clarity.flesch_reading_ease_grade`** (VERIFIED, `local_free`) — Flesch Reading Ease Score & Comprehension Band Classifier: Calculate Flesch Reading Ease (0-100 scale) and plain-language audience readability band for English prose.
+- **`communication.readability_clarity.hedging_weasel_word_audit`** (VERIFIED, `local_free`) — Vague Hedging & Weasel Qualifier Term Detector: Flag ambiguous qualifier phrases ('very', 'maybe', 'perhaps', 'kind of', 'pretty much', 'simply') in specifications.
 - **`communication.readability_clarity.jargon_acronym_first_use`** (VERIFIED, `local_free`) — Undefined Technical Acronym First-Use Style Auditor: Scan documents for uppercase acronyms (e.g. RBAC, MTTR) appearing without a parenthetical '(ACR)' definition.
+- **`communication.readability_clarity.passive_voice_clause_scan`** (VERIFIED, `local_free`) — English Passive Voice Auxiliary+Participle Clause Locator: Scan prose lines for common passive voice constructs (is/was/were/been/are + past participle) returning matches.
+- **`communication.readability_clarity.word_syllable_breakdown`** (VERIFIED, `local_free`) — English Prose Polysyllable Density & Word Syllable Profiler: Count heuristic syllables per word and share of complex >=3 syllable vocabulary cleanly.
 - **`communication.summary.meeting_action_extract`** (VERIFIED, `local_free`) — Meeting Notes Action-Item Extractor: Extract explicit action items, owners (@mentions), and checklists from raw meeting notes.
 - **`communication.text.acronym_expand_check`** (VERIFIED, `local_free`) — Undefined Acronym Reader-Friendliness Checker: Detect uppercase acronyms used in documentation that lack an inline '(ACRONYM)' expansion.
 - **`communication.text.key_takeaway_rank`** (VERIFIED, `local_free`) — Extractive Key-Sentence Summarizer (TF Scoring): Score and extract the top K most representative sentences from multi-sentence prose using content-word frequencies.

@@ -1,0 +1,69 @@
+tool_id: game.roblox_tools.remoteevent_rate_throttle_sim
+name: Roblox RemoteEvent Server Sliding-Window Anti-Spam Auditor
+version: 1.0.0
+category: game_development
+subcategory: roblox_tools
+description: Simulate server RemoteEvent OnServerEvent rate limiting rejecting player
+  invocation bursts exceeding max_per_sec.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Roblox Defensive Server RemoteEvent Rate Limiting
+implementation_path: capabilities.game_development.tools_phase9:remoteevent_rate_throttle_sim
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - event_timestamps
+  - max_per_sec
+  properties:
+    event_timestamps:
+      type: array
+      minItems: 1
+      items:
+        type: number
+        minimum: 0
+    max_per_sec:
+      type: integer
+      minimum: 1
+output_schema:
+  type: object
+  required:
+  - accepted_count
+  - throttled_count
+  properties:
+    accepted_count:
+      type: integer
+    throttled_count:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 0dec23d608f1d325ab90e06556f91a41d137a739dd7e1cd569f3cad22135e331

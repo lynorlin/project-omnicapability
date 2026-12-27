@@ -1,0 +1,63 @@
+tool_id: communication.accessibility_structure.aria_hidden_focus_check
+name: HTML aria-hidden='true' Focusable Child Violation Auditor
+version: 1.0.0
+category: communication
+subcategory: accessibility_structure
+description: Detect WCAG 4.1.2 violations where aria-hidden='true' hides elements
+  containing focusable links, buttons, or inputs.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- 'WAI-ARIA Rule: aria-hidden-focus Conformance'
+implementation_path: capabilities.communication.tools_phase9:aria_hidden_focus_check
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - html
+  properties:
+    html:
+      type: string
+      minLength: 8
+output_schema:
+  type: object
+  required:
+  - violation_count
+  - compliant
+  properties:
+    violation_count:
+      type: integer
+    compliant:
+      type: boolean
+dependencies:
+- lxml
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: d348b99a1c136f54a29f6a793a0c912d30ddd4ddce8e2885fa9ab8ffe0bba66b

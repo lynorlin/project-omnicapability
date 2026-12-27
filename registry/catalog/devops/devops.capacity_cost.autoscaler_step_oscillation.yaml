@@ -1,0 +1,65 @@
+tool_id: devops.capacity_cost.autoscaler_step_oscillation
+name: HPA Replica Scaling Thrash & Direction-Flip Detector
+version: 1.0.0
+category: devops
+subcategory: capacity_cost
+description: Count consecutive up/down scaling direction reversals in autoscaler replica
+  history to diagnose cooldown thrashing.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Kubernetes HPA Stabilization Window Thrash Audit
+implementation_path: capabilities.devops.tools_phase9:autoscaler_step_oscillation
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - replica_counts
+  properties:
+    replica_counts:
+      type: array
+      minItems: 3
+      items:
+        type: integer
+        minimum: 0
+output_schema:
+  type: object
+  required:
+  - direction_reversals
+  - thrashing_detected
+  properties:
+    direction_reversals:
+      type: integer
+    thrashing_detected:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 748fcd8ac77d13286ad2bf0d0a360b128a6e7ac2e521299354b17874451f0da5

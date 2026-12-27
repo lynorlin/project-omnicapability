@@ -1,0 +1,70 @@
+tool_id: business.financial_modeling.inventory_turnover_dio
+name: COGS Inventory Turnover & Days Inventory Outstanding Analyzer
+version: 1.0.0
+category: business
+subcategory: financial_modeling
+description: Calculate annual inventory turnover ratio and Days Sales in Inventory
+  (365 / turnover) from COGS and begin/end inventory.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Working Capital Inventory Velocity Metrics
+implementation_path: capabilities.business.tools_phase9:inventory_turnover_dio
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - cogs
+  - begin_inventory
+  - end_inventory
+  properties:
+    cogs:
+      type: number
+      minimum: 1
+    begin_inventory:
+      type: number
+      minimum: 0
+    end_inventory:
+      type: number
+      minimum: 0
+output_schema:
+  type: object
+  required:
+  - inventory_turnover
+  - days_sales_inventory
+  properties:
+    inventory_turnover:
+      type: number
+    days_sales_inventory:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 4049d5f095305e3951fd12a113d3b7d6b1876dd5447d3e7d509d719650201341

@@ -2,8 +2,8 @@
 department_id: mathematics
 title: "Mathematics and Engineering"
 target_tools: 1500
-registered_tools: 40
-verified_tools: 40
+registered_tools: 45
+verified_tools: 45
 tags: [department, mathematics]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, mathematics]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 1,500
-- **Currently Registered:** 40
-- **Verified Countable:** 40
+- **Currently Registered:** 45
+- **Verified Countable:** 45
 - **Module Directory:** `capabilities/mathematics`
 
 ## Taxonomy Subcategories & Families
@@ -35,6 +35,7 @@ Families: `ohms_rlc_calc`, `beam_deflection`, `dimensional_units`, `tolerance_st
 - **`math.engineering.heat_conduction_fourier`** (VERIFIED, `local_free`) — Multi-Layer 1D Fourier Steady-State Heat Transfer: Compute composite slab thermal resistance R_total and steady-state Fourier heat transfer watts across material layers.
 - **`math.engineering.ohms_rlc_resonance`** (VERIFIED, `local_free`) — Series RLC Resonance & Impedance Calculator: Compute resonant frequency f0, quality factor Q, bandwidth, and impedance magnitude for a series RLC circuit.
 - **`math.engineering.parallel_resistors_thermal`** (VERIFIED, `local_free`) — Parallel Resistor Network Equivalent Resistance & Power: Calculate equivalent parallel resistance R_eq, total supply current, and thermal power dissipation V^2 / R_eq.
+- **`math.engineering_units.decibel_power_voltage_gain`** (VERIFIED, `local_free`) — RF / Signal Linear Ratio to Power & Amplitude Decibels (dB): Convert linear output/input power or voltage ratio cleanly into 10*log10 (power) and 20*log10 (amplitude) decibels.
 - **`math.engineering_units.reynolds_flow_regime_calc`** (VERIFIED, `local_free`) — Fluid Pipe Reynolds Number & Flow Regime Classifier: Compute dimensionless Reynolds number Re = rho * v * D / mu and classify laminar (<2300), transitional, or turbulent (>4000).
 - **`math.geometry.circle_line_intersect`** (VERIFIED, `local_free`) — Analytical 2D Circle-Line Intersection Solver: Compute exact 0, 1, or 2 intersection coordinates between an infinite 2D line (P1->P2) and circle (C, R).
 - **`math.geometry.convex_hull_2d`** (VERIFIED, `local_free`) — 2D Convex Hull (Andrew's Monotone Chain): Compute the counter-clockwise 2D convex hull vertices and enclosed area for a set of 2D points.
@@ -53,6 +54,8 @@ Families: `ohms_rlc_calc`, `beam_deflection`, `dimensional_units`, `tolerance_st
 - **`math.numerical.simpson_tabular_integrate`** (VERIFIED, `local_free`) — Tabular Data Simpson & Trapezoidal Integrator: Integrate experimental (x, y) sample arrays using SciPy Simpson and Trapezoidal quadrature rules.
 - **`math.numerical.trapezoidal_cumul_integral`** (VERIFIED, `local_free`) — Composite Trapezoidal Cumulative Definite Integrator: Compute running cumulative definite integral sequence and total integral area over (x, y) samples via SciPy.
 - **`math.numerical_geometry.convex_polygon_area_centroid`** (VERIFIED, `local_free`) — Simple 2D Polygon Signed Shoelace Area & Geometric Centroid: Compute signed Shoelace area, vertex winding direction (CCW/CW), and centroid (Cx, Cy) for a 2D simple polygon.
+- **`math.numerical_geometry.haversine_great_circle_km`** (VERIFIED, `local_free`) — WGS84 Spherical Haversine Great-Circle Distance & Bearing: Calculate great-circle distance (km, miles, nmi) and initial azimuth bearing between two lat/lon decimal degree points.
+- **`math.numerical_geometry.point_segment_distance_2d`** (VERIFIED, `local_free`) — 2D Point-to-Finite-Segment Distance & Orthogonal Projection: Compute closest point on segment [A, B] to query point P and exact Euclidean distance cleanly.
 - **`math.optimization.scipy_curve_fit`** (VERIFIED, `local_free`) — SciPy Nonlinear Least-Squares Exponential Curve Fit: Fit y = a * exp(b * x) + c to observed (x, y) coordinates via SciPy Levenberg-Marquardt nonlinear least squares.
 - **`math.probability.binomial_normal`** (VERIFIED, `local_free`) — Binomial & Normal Distribution Evaluator: Compute exact Binomial PMF/CDF (for k successes in n trials) and Normal PDF/CDF via math.erf.
 - **`math.probability.markov_steady_state`** (VERIFIED, `local_free`) — Finite Markov Chain Stationary Distribution Solver: Compute stationary distribution pi satisfying pi @ P = pi for a row-stochastic Markov transition matrix via NumPy.
@@ -66,6 +69,8 @@ Families: `ohms_rlc_calc`, `beam_deflection`, `dimensional_units`, `tolerance_st
 - **`math.symbolic.solve_equation`** (VERIFIED, `local_free`) — SymPy Symbolic Equation Solver: Solve a symbolic algebraic equation (expr = 0) for a given variable using SymPy.
 - **`math.symbolic.sympy_matrix_rref`** (VERIFIED, `local_free`) — SymPy Exact Matrix RREF & Rank Solver: Compute exact Reduced Row Echelon Form (RREF), pivot columns, and matrix rank using SymPy rational arithmetic.
 - **`math.symbolic.sympy_taylor_series`** (VERIFIED, `local_free`) — SymPy Symbolic Taylor Series Expander: Compute exact symbolic Taylor polynomial expansion of an expression around x0 up to degree N via SymPy.
+- **`math.symbolic_calculus.combinatorics_ncr_npr`** (VERIFIED, `local_free`) — Exact Integer Combinatorial nCr Binomial & nPr Permutations: Compute exact integer C(n, k) combinations and P(n, k) permutations via Python math.comb/perm without overflow.
 - **`math.symbolic_calculus.euler_totient_phi`** (VERIFIED, `local_free`) — Euler's Totient Function phi(n) & Prime Factorization: Compute exact prime factor decomposition and Euler's totient phi(n) cleanly for positive integers.
+- **`math.symbolic_calculus.fibonacci_lucas_matrix_exp`** (VERIFIED, `local_free`) — Fast O(log n) Matrix Exponentiation Fibonacci & Lucas Solver: Compute exact arbitrary-precision n-th Fibonacci F(n) and Lucas L(n) numbers via fast doubling recursion.
 - **`math.symbolic_calculus.quadratic_cubic_real_roots`** (VERIFIED, `local_free`) — Closed-Form Quadratic Discriminant & Real Roots Solver: Solve exact quadratic ax^2 + bx + c = 0 real roots and discriminant state without approximation.
 - **`math.units.dimensional_convert`** (VERIFIED, `local_free`) — Engineering & SI Unit Converter: Convert values across SI and Imperial units for length, mass, temperature, energy, and pressure.

@@ -16,8 +16,8 @@
     "uvicorn"
   ],
   "missing_dependencies": [],
-  "tool_count": 81,
-  "verified_tool_count": 80,
+  "tool_count": 91,
+  "verified_tool_count": 90,
   "tools": [
     {
       "tool_id": "computer.diagnostics.env_var_resolve_expand",
@@ -1198,6 +1198,170 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "471ad4dc27222a00937cfe54530123f538fd481d3855c32a405e6d0433669e8b"
+    },
+    {
+      "tool_id": "computer.filesystem_utilities.empty_zero_tree_prune_dry",
+      "name": "Dry-Run Workspace Cleanup (Empty Dirs + Temp Files) Previewer",
+      "version": "1.0.0",
+      "category": "computer",
+      "subcategory": "filesystem_utilities",
+      "description": "Report empty directories and .tmp/.bak files under root_path read-only without mutating disk.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Non-Destructive Dry-Run Filesystem Cleanup Preview"
+      ],
+      "implementation_path": "capabilities.computer.tools_phase9:empty_zero_tree_prune_dry",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "root_path"
+        ],
+        "properties": {
+          "root_path": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "candidate_count",
+          "reclaimable_bytes"
+        ],
+        "properties": {
+          "candidate_count": {
+            "type": "integer"
+          },
+          "reclaimable_bytes": {
+            "type": "integer"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "filesystem:read"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "safe_read_only",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "1c493678290704c6563ff54d967dbfcd41f04741edbccb4bc2449614a319b461"
+    },
+    {
+      "tool_id": "computer.filesystem_utilities.extension_mismatch_magic",
+      "name": "File Magic-Bytes Signature vs Filename Extension Verifier",
+      "version": "1.0.0",
+      "category": "computer",
+      "subcategory": "filesystem_utilities",
+      "description": "Read first 16 magic header bytes of a local file read-only to detect PNG/JPEG/PDF/ZIP/WAV extension spoofing.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "File Magic Number Signature Verification"
+      ],
+      "implementation_path": "capabilities.computer.tools_phase9:extension_mismatch_magic",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "file_path"
+        ],
+        "properties": {
+          "file_path": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "detected_format",
+          "declared_ext",
+          "matches_extension"
+        ],
+        "properties": {
+          "detected_format": {
+            "type": "string"
+          },
+          "declared_ext": {
+            "type": "string"
+          },
+          "matches_extension": {
+            "type": "boolean"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "filesystem:read"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "safe_read_only",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "5c11d3b64984996888dceb28cd8f524998e03571ff71cba53ca59169eef4b36f"
     },
     {
       "tool_id": "computer.filesystem_utilities.path_depth_limit_audit",
@@ -3313,6 +3477,86 @@
       "capability_fingerprint": "ecd23ad8d6930bd465c46de7d24c69ddf2f7be3f87f91905a81d73e7b2a11bed"
     },
     {
+      "tool_id": "computer.system_inspection.byte_unit_human_format",
+      "name": "Dual IEC Binary (GiB) & SI Decimal (GB) Storage Formatter",
+      "version": "1.0.0",
+      "category": "computer",
+      "subcategory": "system_inspection",
+      "description": "Convert raw byte count into exact human-readable IEC (1024) and SI (1000) storage strings cleanly.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "IEC 80000-13 Binary vs SI Decimal Prefixes"
+      ],
+      "implementation_path": "capabilities.computer.tools_phase9:byte_unit_human_format",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "byte_count"
+        ],
+        "properties": {
+          "byte_count": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "iec",
+          "si"
+        ],
+        "properties": {
+          "iec": {
+            "type": "string"
+          },
+          "si": {
+            "type": "string"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "3035ca18c9e3512f5224d8a7150a732e3a12bde40577c4f14339f35505cfe642"
+    },
+    {
       "tool_id": "computer.system_inspection.env_var_duplicate_path_check",
       "name": "OS PATH String Duplicate & Empty-Segment Cleaner",
       "version": "1.0.0",
@@ -3402,6 +3646,90 @@
       "capability_fingerprint": "38cb0acf45dcf1dc5c1d8b25639d996821cc3b1560ac8909595b6a418e709397"
     },
     {
+      "tool_id": "computer.system_inspection.ipv4_private_rfc1918_check",
+      "name": "IPv4 RFC1918 / CGNAT / Loopback Address Scope Classifier",
+      "version": "1.0.0",
+      "category": "computer",
+      "subcategory": "system_inspection",
+      "description": "Classify an IPv4 address string into loopback, rfc1918_private, link_local, cgnat_rfc6598, or public_routable.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "RFC 1918, RFC 6598 CGNAT & RFC 6890 IPv4 Scope Registry"
+      ],
+      "implementation_path": "capabilities.computer.tools_phase9:ipv4_private_rfc1918_check",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "ip_str"
+        ],
+        "properties": {
+          "ip_str": {
+            "type": "string",
+            "minLength": 7
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "ip",
+          "scope",
+          "is_globally_routable"
+        ],
+        "properties": {
+          "ip": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "is_globally_routable": {
+            "type": "boolean"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "0e187f6338936167c9de31566554fab276eb767a8e8187b26ae8a8d2ce0e8d3a"
+    },
+    {
       "tool_id": "computer.system_inspection.python_venv_site_check",
       "name": "Python Interpreter & Virtualenv Isolation Inspector",
       "version": "1.0.0",
@@ -3480,6 +3808,94 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "68eaa282ad31ae69ab04693ba85cbc1e1519999524d332719866cef738f2d829"
+    },
+    {
+      "tool_id": "computer.system_inspection.semver_toolchain_constraint",
+      "name": "Local Binary / Interpreter Version Range Satisfaction Checker",
+      "version": "1.0.0",
+      "category": "computer",
+      "subcategory": "system_inspection",
+      "description": "Check whether an installed version string (e.g. '3.12.4') satisfies min_version and exclusive max_version bounds.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Toolchain Version Bounds Validation"
+      ],
+      "implementation_path": "capabilities.computer.tools_phase9:semver_toolchain_constraint",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "version",
+          "min_version"
+        ],
+        "properties": {
+          "version": {
+            "type": "string",
+            "minLength": 3
+          },
+          "min_version": {
+            "type": "string",
+            "minLength": 3
+          },
+          "max_exclusive": {
+            "type": "string"
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "satisfied",
+          "parsed_tuple"
+        ],
+        "properties": {
+          "satisfied": {
+            "type": "boolean"
+          },
+          "parsed_tuple": {
+            "type": "array"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "c33a54d1cf838e8cec62bc5487af14edc5d163b21c13e8d9614d0b8ed800cccc"
     },
     {
       "tool_id": "documents.archives.zip_slip_safety_audit",
@@ -3564,6 +3980,166 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "9f55a244488085b41960b112fcb00638249a1c06401cfacee9fe96e04dcb7038"
+    },
+    {
+      "tool_id": "documents.archives_hashing.crc32_adler32_file_hash",
+      "name": "Dual IEEE CRC32 & RFC 1950 Adler32 Payload Checksum Utility",
+      "version": "1.0.0",
+      "category": "documents",
+      "subcategory": "archives_hashing",
+      "description": "Compute unsigned 32-bit hex CRC32 (ISO 3309) and Adler32 checksums cleanly for UTF-8 strings.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Python zlib.crc32 & zlib.adler32 Checksums"
+      ],
+      "implementation_path": "capabilities.documents.tools_phase9:crc32_adler32_file_hash",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "payload"
+        ],
+        "properties": {
+          "payload": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "crc32_hex",
+          "adler32_hex"
+        ],
+        "properties": {
+          "crc32_hex": {
+            "type": "string"
+          },
+          "adler32_hex": {
+            "type": "string"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "a88a14562b845bd6752b2a836975e57f3b2bb5dc826959bc5047d8008f34caa7"
+    },
+    {
+      "tool_id": "documents.archives_hashing.csv_duplicate_row_prune",
+      "name": "RFC-4180 CSV Exact Duplicate Row Detector & Deduplicator",
+      "version": "1.0.0",
+      "category": "documents",
+      "subcategory": "archives_hashing",
+      "description": "Detect exact repeated data rows in CSV text while preserving header and first-seen order cleanly.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Deterministic CSV Row Deduplication"
+      ],
+      "implementation_path": "capabilities.documents.tools_phase9:csv_duplicate_row_prune",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "csv_text"
+        ],
+        "properties": {
+          "csv_text": {
+            "type": "string",
+            "minLength": 3
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "deduplicated_csv",
+          "duplicates_removed"
+        ],
+        "properties": {
+          "deduplicated_csv": {
+            "type": "string"
+          },
+          "duplicates_removed": {
+            "type": "integer"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "3edd1804f9dafa36f28fc009d6077036b952dbed0016949b924de798aa0975a9"
     },
     {
       "tool_id": "documents.archives_hashing.jsonl_line_schema_filter",
@@ -5626,6 +6202,86 @@
       "capability_fingerprint": "2cd54f0b3657dc559998c4944ad5ebcdbfcfcfbbd8046b3c5a78158f1ebc67c6"
     },
     {
+      "tool_id": "documents.markdown_html_text.blockquote_callout_extract",
+      "name": "Obsidian / GFM Admonition Callout Block Extractor",
+      "version": "1.0.0",
+      "category": "documents",
+      "subcategory": "markdown_html_text",
+      "description": "Extract > [!NOTE] / [!WARNING] / [!TIP] / [!IMPORTANT] admonition callout blocks into typed records.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "GFM Alerts & Obsidian Callouts Markdown Syntax"
+      ],
+      "implementation_path": "capabilities.documents.tools_phase9:blockquote_callout_extract",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "markdown"
+        ],
+        "properties": {
+          "markdown": {
+            "type": "string",
+            "minLength": 8
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "callouts",
+          "callout_count"
+        ],
+        "properties": {
+          "callouts": {
+            "type": "array"
+          },
+          "callout_count": {
+            "type": "integer"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "4c3d664d52e07a9bf58625e7a02d404029493389f72dd6026e3f58f386208d2f"
+    },
+    {
       "tool_id": "documents.markdown_html_text.codeblock_language_audit",
       "name": "Markdown Fenced Code Block Syntax-Tag Auditor",
       "version": "1.0.0",
@@ -5796,6 +6452,175 @@
       "maintainer": "omnicapability-core",
       "documentation_path": "",
       "capability_fingerprint": "2798d2ebf43c06aa482711c6e95b3f02e4479bff88fd55c028fdb076695085eb"
+    },
+    {
+      "tool_id": "documents.markdown_html_text.heading_hierarchy_skip_lint",
+      "name": "Markdown Heading Level Hierarchy Skip Auditor",
+      "version": "1.0.0",
+      "category": "documents",
+      "subcategory": "markdown_html_text",
+      "description": "Scan Markdown ATX headers (#..######) ensuring levels never skip upward (e.g. H1 -> H3) cleanly.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "markdownlint MD001 Heading Increment Validation"
+      ],
+      "implementation_path": "capabilities.documents.tools_phase9:heading_hierarchy_skip_lint",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "markdown"
+        ],
+        "properties": {
+          "markdown": {
+            "type": "string",
+            "minLength": 3
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "skipped_lines",
+          "valid"
+        ],
+        "properties": {
+          "skipped_lines": {
+            "type": "array"
+          },
+          "valid": {
+            "type": "boolean"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "none"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "local_compute",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "367e758f3c110da2789e84efa79677c89ca750c3c9d2ebbfcf6886ca722019e8"
+    },
+    {
+      "tool_id": "documents.markdown_html_text.relative_link_target_lint",
+      "name": "Read-Only Workspace Relative Markdown Link Existence Checker",
+      "version": "1.0.0",
+      "category": "documents",
+      "subcategory": "markdown_html_text",
+      "description": "Extract local relative Markdown links [text](rel/path) and verify target existence under base_dir read-only.",
+      "capability_type": "native",
+      "implementation_status": "verified",
+      "verification_status": "verified",
+      "source_references": [
+        "Static Documentation Broken Relative Link Audit"
+      ],
+      "implementation_path": "capabilities.documents.tools_phase9:relative_link_target_lint",
+      "supported_platforms": [
+        "cross_platform"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "markdown",
+          "base_dir"
+        ],
+        "properties": {
+          "markdown": {
+            "type": "string",
+            "minLength": 5
+          },
+          "base_dir": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "broken_links",
+          "checked_count",
+          "all_valid"
+        ],
+        "properties": {
+          "broken_links": {
+            "type": "array"
+          },
+          "checked_count": {
+            "type": "integer"
+          },
+          "all_valid": {
+            "type": "boolean"
+          }
+        }
+      },
+      "dependencies": [],
+      "hardware_requirements": {},
+      "network_requirements": {
+        "requires_network": false
+      },
+      "authentication_requirements": {
+        "required": false
+      },
+      "permissions": [
+        "filesystem:read"
+      ],
+      "side_effects": [],
+      "cost_classification": "local_free",
+      "license": "Apache-2.0",
+      "security_classification": "safe_read_only",
+      "execution_mode": "in_process",
+      "timeout_seconds": 30,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_seconds": 0.5
+      },
+      "cache_policy": {
+        "cacheable": false,
+        "ttl_seconds": 0
+      },
+      "concurrency_policy": {
+        "max_concurrent": 8,
+        "thread_safe": true
+      },
+      "test_cases": [],
+      "benchmark_results": {},
+      "known_limitations": [],
+      "maintainer": "omnicapability-core",
+      "documentation_path": "",
+      "capability_fingerprint": "cf7c8fef3911f83e2c754521ae76941418e1cafed86c374de689928ca296cf59"
     },
     {
       "tool_id": "documents.pdf.print_html_build",

@@ -1,0 +1,81 @@
+tool_id: math.numerical_geometry.haversine_great_circle_km
+name: WGS84 Spherical Haversine Great-Circle Distance & Bearing
+version: 1.0.0
+category: mathematics
+subcategory: numerical_geometry
+description: Calculate great-circle distance (km, miles, nmi) and initial azimuth
+  bearing between two lat/lon decimal degree points.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Haversine Great-Circle Geodesic Distance
+implementation_path: capabilities.mathematics.tools_phase9:haversine_great_circle_km
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - lat1
+  - lon1
+  - lat2
+  - lon2
+  properties:
+    lat1:
+      type: number
+      minimum: -90
+      maximum: 90
+    lon1:
+      type: number
+      minimum: -180
+      maximum: 180
+    lat2:
+      type: number
+      minimum: -90
+      maximum: 90
+    lon2:
+      type: number
+      minimum: -180
+      maximum: 180
+output_schema:
+  type: object
+  required:
+  - distance_km
+  - distance_miles
+  - initial_bearing_deg
+  properties:
+    distance_km:
+      type: number
+    distance_miles:
+      type: number
+    initial_bearing_deg:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: ea18d251fc47099b6240129d2d3dd315aadd94799f75a57e225555d1e8f48a81

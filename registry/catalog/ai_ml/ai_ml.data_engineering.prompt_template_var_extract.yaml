@@ -1,0 +1,68 @@
+tool_id: ai_ml.data_engineering.prompt_template_var_extract
+name: Prompt Template {Variable} Schema Extractor & Binding Verifier
+version: 1.0.0
+category: ai_ml
+subcategory: data_engineering
+description: Extract brace placeholders cleanly from prompt templates and verify caller-provided
+  binding dictionaries.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- LLM Prompt Template Placeholder Safety Validation
+implementation_path: capabilities.ai_ml.tools_phase9:prompt_template_var_extract
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - template
+  - variables
+  properties:
+    template:
+      type: string
+      minLength: 4
+    variables:
+      type: object
+output_schema:
+  type: object
+  required:
+  - placeholders
+  - missing_vars
+  - ready_to_render
+  properties:
+    placeholders:
+      type: array
+    missing_vars:
+      type: array
+    ready_to_render:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 874434aaf117dae8e751a56070f4fa26ab3c8084bde879b7bcd32a2a4cb4b743

@@ -1,0 +1,68 @@
+tool_id: computer.system_inspection.semver_toolchain_constraint
+name: Local Binary / Interpreter Version Range Satisfaction Checker
+version: 1.0.0
+category: computer
+subcategory: system_inspection
+description: Check whether an installed version string (e.g. '3.12.4') satisfies min_version
+  and exclusive max_version bounds.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Toolchain Version Bounds Validation
+implementation_path: capabilities.computer.tools_phase9:semver_toolchain_constraint
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - version
+  - min_version
+  properties:
+    version:
+      type: string
+      minLength: 3
+    min_version:
+      type: string
+      minLength: 3
+    max_exclusive:
+      type: string
+output_schema:
+  type: object
+  required:
+  - satisfied
+  - parsed_tuple
+  properties:
+    satisfied:
+      type: boolean
+    parsed_tuple:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: c33a54d1cf838e8cec62bc5487af14edc5d163b21c13e8d9614d0b8ed800cccc

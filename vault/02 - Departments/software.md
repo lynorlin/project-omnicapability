@@ -2,8 +2,8 @@
 department_id: software
 title: "Software Development"
 target_tools: 5000
-registered_tools: 41
-verified_tools: 41
+registered_tools: 46
+verified_tools: 46
 tags: [department, software]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, software]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 5,000
-- **Currently Registered:** 41
-- **Verified Countable:** 41
+- **Currently Registered:** 46
+- **Verified Countable:** 46
 - **Module Directory:** `capabilities/software`
 
 ## Taxonomy Subcategories & Families
@@ -50,9 +50,12 @@ Families: `git_operations`, `commit_analysis`, `diff_analysis`, `pr_review`, `ch
 - **`software.code.python_type_coverage`** (VERIFIED, `local_free`) — Python Static Type-Annotation Coverage Auditor: Compute function parameter & return annotation coverage percentages across Python source via AST.
 - **`software.code.python_unused_args`** (VERIFIED, `local_free`) — Python AST Unused Function Parameter Detector: Detect declared parameters in Python functions that are never referenced in the function body cleanly via AST.
 - **`software.code.unused_imports`** (VERIFIED, `local_free`) — Unused Import Detector: Analyze Python AST import bindings against referenced identifiers to detect unused imports.
+- **`software.code_intelligence.python_circular_import_lint`** (VERIFIED, `local_free`) — Intra-Package Python AST Circular Import Cycle Detector: Parse Python module sources keyed by dotted name via AST and detect circular import cycles.
+- **`software.code_intelligence.python_global_mutation_scan`** (VERIFIED, `local_free`) — Python AST Function-Level Global Mutation Scanner: Detect Python functions declaring module-level `global` state mutations via AST traversal.
 - **`software.deps.license_allowlist_gate`** (VERIFIED, `local_free`) — SPDX Dependency License Policy Allow/Deny Gate: Audit package-to-SPDX license inventories against an explicit organizational allowlist and flag unknown or denied licenses.
 - **`software.deps.semver_conflict_check`** (VERIFIED, `local_free`) — Multi-Service SemVer Dependency Constraint Resolver: Compare package min/max major.minor.patch requirements across services to find conflicting unsatisfiable pins.
 - **`software.development_generation.openapi_stub_router_gen`** (VERIFIED, `local_free`) — AST-Validated FastAPI APIRouter Stub Code Generator: Generate clean syntactically AST-verified FastAPI APIRouter endpoint stubs from route specs.
+- **`software.development_generation.pydantic_model_from_sample`** (VERIFIED, `local_free`) — AST-Validated Pydantic v2 Model Source Generator: Generate an AST-verified Pydantic v2 BaseModel Python class from a sample JSON object dictionary.
 - **`software.git.commit_conventional_lint`** (VERIFIED, `local_free`) — Conventional Commits 1.0 Subject Line Linter: Validate Git commit header subjects against Conventional Commits 1.0 types and 72-char length guideline.
 - **`software.multilang.bash_ps_lint`** (VERIFIED, `local_free`) — Bash & PowerShell Safety Linter: Audit Bash or PowerShell scripts for dangerous patterns (rm -rf /, Invoke-Expression, missing strict mode, curl|sh).
 - **`software.multilang.go_symbols`** (VERIFIED, `local_free`) — Go Source Symbol Extractor: Extract package name, imports, structs, interfaces, and functions/methods from Go (.go) source code.
@@ -67,9 +70,11 @@ Families: `git_operations`, `commit_analysis`, `diff_analysis`, `pr_review`, `ch
 - **`software.repo.semver_bump`** (VERIFIED, `local_free`) — Conventional Commit SemVer Calculator: Determine the next Semantic Version bump (major, minor, patch) from Conventional Commit messages.
 - **`software.repo.semver_sort_tags`** (VERIFIED, `local_free`) — SemVer 2.0 Release Tag Sorter & Latest Stable Finder: Parse SemVer release tags (with optional 'v' prefix and prerelease labels) and sort in ascending precedence order.
 - **`software.repository_management.branch_stale_age_audit`** (VERIFIED, `local_free`) — Git Repository Stale & Merged Branch Cleanup Auditor: Audit repository branches by last commit epoch and merge state to surface safe prune or stale-warning candidates.
+- **`software.repository_management.release_tag_gap_audit`** (VERIFIED, `local_free`) — SemVer Release Bump vs Conventional Commit Parity Auditor: Verify proposed SemVer bump (major/minor/patch) satisfies Conventional Commits requirements in included commit headers.
 - **`software.test.coverage_xml_threshold`** (VERIFIED, `local_free`) — Cobertura XML Line & Branch Coverage Gatekeeper: Parse Cobertura coverage XML root line-rate & branch-rate attributes and verify minimum threshold compliance.
 - **`software.test.json_schema_infer`** (VERIFIED, `local_free`) — JSON Schema Sample Inference: Infer a JSON Schema object with property types and required fields from a list of sample JSON objects.
 - **`software.test.junit_xml_parse`** (VERIFIED, `local_free`) — JUnit XML CI Test Report Summarizer: Parse standard JUnit XML suite results into pass/fail/error/skip counts, total time, and failing testcase IDs.
 - **`software.test.pytest_junit_flaky_rate`** (VERIFIED, `local_free`) — Multi-Run CI Test Flakiness & Reliability Scorer: Aggregate historical pass/fail test outcome runs to flag flaky tests (both pass and fail seen) and compute pass rate.
 - **`software.test.unified_diff`** (VERIFIED, `local_free`) — Unified Diff & Churn Analyzer: Compute unified diff patch and exact line addition/deletion churn metrics between two text versions.
+- **`software.testing_debugging.mutation_operator_preview`** (VERIFIED, `local_free`) — Python AST Boundary Mutation-Testing Mutant Previewer: Enumerate AST comparison/boolean operator mutants (Eq->NotEq, Lt->LtE, And->Or) in Python code for test suite strength prep.
 - **`software.testing_debugging.stacktrace_frame_extract`** (VERIFIED, `local_free`) — Python Traceback Stack Frame & Culprit Extractor: Parse Python stack trace strings into ordered (file, line, function) frames and root exception type/message.

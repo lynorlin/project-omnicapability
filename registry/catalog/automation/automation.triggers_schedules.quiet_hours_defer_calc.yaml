@@ -1,0 +1,73 @@
+tool_id: automation.triggers_schedules.quiet_hours_defer_calc
+name: Notification Quiet-Hours Deferral Delay Calculator
+version: 1.0.0
+category: automation
+subcategory: triggers_schedules
+description: Compute deferral hours (0 if active, else wait hours until wake_hour)
+  under wrapping quiet windows (e.g. 22:00..07:00).
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Notification Do-Not-Disturb Quiet Hours Scheduler
+implementation_path: capabilities.automation.tools_phase9:quiet_hours_defer_calc
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - current_hour
+  - quiet_start_hour
+  - quiet_end_hour
+  properties:
+    current_hour:
+      type: integer
+      minimum: 0
+      maximum: 23
+    quiet_start_hour:
+      type: integer
+      minimum: 0
+      maximum: 23
+    quiet_end_hour:
+      type: integer
+      minimum: 0
+      maximum: 23
+output_schema:
+  type: object
+  required:
+  - in_quiet_hours
+  - defer_hours
+  properties:
+    in_quiet_hours:
+      type: boolean
+    defer_hours:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: aafb204b05f6ccf65c0e59434dc59a70c5dc47dfe36f18e219a636f77d7b9ec7

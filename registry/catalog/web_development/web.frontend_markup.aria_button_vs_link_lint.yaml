@@ -1,0 +1,63 @@
+tool_id: web.frontend_markup.aria_button_vs_link_lint
+name: HTML Interactive Button vs Link & Clickable Div Accessibility Linter
+version: 1.0.0
+category: web_development
+subcategory: frontend_markup
+description: Flag clickable <div> elements lacking role/tabindex and <a> anchors missing
+  href for keyboard navigation.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- WCAG 2.2 SC 2.1.1 Keyboard Navigation HTML Semantics
+implementation_path: capabilities.web_development.tools_phase9:aria_button_vs_link_lint
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - html
+  properties:
+    html:
+      type: string
+      minLength: 8
+output_schema:
+  type: object
+  required:
+  - violations
+  - accessible
+  properties:
+    violations:
+      type: array
+    accessible:
+      type: boolean
+dependencies:
+- lxml
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 5e0c5b73db06d8f260d4f86d559012956f9ddec7bd3ee5c1a1a281fff546e071

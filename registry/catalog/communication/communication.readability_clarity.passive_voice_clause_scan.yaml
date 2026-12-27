@@ -1,0 +1,62 @@
+tool_id: communication.readability_clarity.passive_voice_clause_scan
+name: English Passive Voice Auxiliary+Participle Clause Locator
+version: 1.0.0
+category: communication
+subcategory: readability_clarity
+description: Scan prose lines for common passive voice constructs (is/was/were/been/are
+  + past participle) returning matches.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Plain-Language Active Voice Editorial Checker
+implementation_path: capabilities.communication.tools_phase9:passive_voice_clause_scan
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - text
+  properties:
+    text:
+      type: string
+      minLength: 8
+output_schema:
+  type: object
+  required:
+  - matches
+  - passive_count
+  properties:
+    matches:
+      type: array
+    passive_count:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 38f8a2e1496616460d0ff3228dacee2fd1e1c495f546b7d8e873fdcae1539899

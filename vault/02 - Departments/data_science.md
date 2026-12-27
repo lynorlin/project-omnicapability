@@ -2,8 +2,8 @@
 department_id: data_science
 title: "Data Science and Analytics"
 target_tools: 2500
-registered_tools: 40
-verified_tools: 40
+registered_tools: 45
+verified_tools: 45
 tags: [department, data_science]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, data_science]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 2,500
-- **Currently Registered:** 40
-- **Verified Countable:** 40
+- **Currently Registered:** 45
+- **Verified Countable:** 45
 - **Module Directory:** `capabilities/data_science`
 
 ## Taxonomy Subcategories & Families
@@ -32,6 +32,7 @@ Families: `moving_average_forecast`, `linear_regression`, `kmeans_cluster`, `sql
 - **`data_science.eval.confusion_matrix_stats`** (VERIFIED, `local_free`) — Multi-Class Confusion Matrix & Macro-F1 Evaluator: Compute exact per-label counts, accuracy, per-class precision/recall, and unweighted macro-F1.
 - **`data_science.forecasting.mape_smape_wmape`** (VERIFIED, `local_free`) — Time-Series Forecast Error Suite (MAE, RMSE, sMAPE, WMAPE): Compute MAE, RMSE, Symmetric MAPE (%), and Weighted MAPE (%) comparing forecast values against actuals.
 - **`data_science.forecasting_ml.holt_double_exp_smooth`** (VERIFIED, `local_free`) — Holt Linear-Trend Double Exponential Smoothing Forecaster: Fit additive Holt linear trend filter (level + slope) over time series y and project h future steps.
+- **`data_science.forecasting_ml.seasonal_naive_lag_eval`** (VERIFIED, `local_free`) — Seasonal Naive Baseline & Mean Absolute Scaled Error (MASE): Evaluate forecast accuracy relative to in-sample naive seasonal lag-m step error using Hyndman MASE.
 - **`data_science.ml.kmeans_cluster`** (VERIFIED, `local_free`) — NumPy K-Means Clustering: Partition multi-dimensional numeric points into K clusters using Lloyd's K-Means algorithm.
 - **`data_science.ml.linear_regression_fit`** (VERIFIED, `local_free`) — Ordinary Least Squares Linear Regression: Fit exact 1D OLS linear regression y = slope * x + intercept and return R-squared and RMSE.
 - **`data_science.ml.pca_variance_ratio`** (VERIFIED, `local_free`) — Standardized NumPy SVD Principal Component Analyzer: Standardize an N x D feature matrix and compute exact SVD explained variance ratios per principal component.
@@ -42,6 +43,8 @@ Families: `moving_average_forecast`, `linear_regression`, `kmeans_cluster`, `sql
 - **`data_science.sql.sqlite_memory_query`** (VERIFIED, `local_free`) — In-Memory SQLite Analytical Query Runner: Load JSON records into an ephemeral SQLite table 'records' and execute a validated read-only SELECT SQL query.
 - **`data_science.statistics.iqr_fence_outlier_filter`** (VERIFIED, `local_free`) — Tukey 1.5x IQR Fence Outlier Bound & Index Filter: Calculate Q1, Q3, IQR, lower/upper Tukey fences, and outlier index list via NumPy quantiles.
 - **`data_science.statistics.pearson_spearman_compare`** (VERIFIED, `local_free`) — Pearson Linear vs Spearman Rank Non-Linearity Comparator: Compute Pearson r and Spearman rho side by side via SciPy to detect non-linear monotonic distortion.
+- **`data_science.statistics_outliers.cosine_distance_matrix`** (VERIFIED, `local_free`) — NumPy Pairwise Vector Cosine Distance & Nearest-Neighbor Matrix: Compute exact pairwise cosine distance (1 - cos) matrix across embedding or numeric rows via NumPy.
+- **`data_science.statistics_outliers.gini_lorenz_inequality`** (VERIFIED, `local_free`) — Distribution Concentration Gini Coefficient Calculator: Compute exact sample Gini inequality coefficient [0, 1] over non-negative numeric values via NumPy.
 - **`data_science.statistics_outliers.weighted_quantile_calc`** (VERIFIED, `local_free`) — Exact Sample-Weighted Quantile & Median Estimator: Compute linear-interpolated weighted quantiles (e.g. 0.25, 0.5, 0.75) from paired observation values and positive weights.
 - **`data_science.statistics_outliers.zscore_winsorize_clip`** (VERIFIED, `local_free`) — Percentile Tail Winsorization & Clamping Preprocessor: Winsorize extreme sample tails to [p_low, p_high] empirical percentiles via NumPy without dropping rows.
 - **`data_science.stats.ab_test_ztest`** (VERIFIED, `local_free`) — A/B Test Two-Proportion Z-Test: Compute conversion rates, relative lift, pooled Z-statistic, and two-tailed p-value for A/B experiments.
@@ -62,6 +65,8 @@ Families: `moving_average_forecast`, `linear_regression`, `kmeans_cluster`, `sql
 - **`data_science.tabular.missingness_matrix_audit`** (VERIFIED, `local_free`) — Tabular Dataset Null & Empty-String Missingness Profiler: Measure per-column missing count and completeness % across JSON record arrays cleanly.
 - **`data_science.tabular.pivot_aggregate`** (VERIFIED, `local_free`) — Tabular Group-By Aggregator: Group JSON records by a categorical key and compute sum, mean, min, max, and count on a numeric field.
 - **`data_science.tabular.xml_to_json`** (VERIFIED, `local_free`) — XML to Structured JSON Converter: Parse XML string into nested JSON-compatible dictionaries preserving attributes and text nodes.
+- **`data_science.tabular_formats.csv_delimiter_dialect_sniffer`** (VERIFIED, `local_free`) — Delimited Text (CSV/TSV/Semicolon/Pipe) Dialect Sniffer: Infer likely field separator character (comma, tab, semicolon, pipe) and parsed column count cleanly.
+- **`data_science.tabular_formats.date_column_iso_normalize`** (VERIFIED, `local_free`) — Mixed Format Date Array to ISO-8601 Normalizer: Parse heterogeneous date strings (YYYY-MM-DD, MM/DD/YYYY, YYYY/MM/DD) cleanly into canonical YYYY-MM-DD.
 - **`data_science.tabular_formats.schema_type_infer_rows`** (VERIFIED, `local_free`) — Tabular Row Array Column Type & Nullable Profiler: Infer strict primitive types (integer/number/boolean/string) and nullability flags for every column across JSON rows.
 - **`data_science.timeseries.autocorrelation`** (VERIFIED, `local_free`) — Time-Series Lag Autocorrelation (ACF): Compute sample autocorrelation coefficients for lags 1..max_lag on a numeric series.
 - **`data_science.timeseries.exponential_smoothing`** (VERIFIED, `local_free`) — Single Exponential Smoothing Time-Series Forecaster: Fit Simple Exponential Smoothing over a scalar time series and report in-sample RMSE plus next-step forecast.

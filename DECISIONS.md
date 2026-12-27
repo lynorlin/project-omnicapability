@@ -77,3 +77,9 @@
 - **Context:** End-to-end negative boundary sweeping across all verified tools revealed Windows whitespace path normalization into CWD inside `resolve_confined_path` and directory scanners, plus blank-string edge acceptance in hex/JSONL validators and missing `boolean`/`object`/`minItems` synthesis in `ToolFactory`.
 - **Decision:** Expand verified tooling to `802` (`>=40` per department across all 20 departments via `tools_phase8.py`), harden `PermissionPolicy.resolve_confined_path` and boundary validators against whitespace/empty inputs, extend `ToolFactory.synthesize_negative_cases` across `3,770` negative cases, and add `examples/omni_universal_audit_studio.py` for repeatable 20-department capstone comparisons.
 - **Consequences:** All `802` verified tools block `3,770 / 3,770` negative boundary checks (`0` leaks), hybrid discovery saves `99.52%` prompt tokens vs static 802-tool schema injection, and uniform coverage reaches `>=40` per department (`1.604%` of 50,000).
+
+## ADR-014 — Phase 9 Hundred-Tool Departmental Expansion (`902` Verified / `>=45` per Dept)
+- **Status:** Accepted
+- **Context:** Accelerating verified native expansion smoothly toward the `1,000+` verified capability milestone across all 20 departments without duplicates or stub abstractions.
+- **Decision:** Implement 100 genuinely distinct, unit+negative-tested native capabilities (`5` per department in `capabilities/*/tools_phase9.py`), validated against `registry/fingerprint.py`, `tests/test_phase9_ecosystem.py`, and the full all-tool negative sweep in `examples/omni_universal_audit_studio.py`.
+- **Consequences:** Advances verified countable progress to `902` (`1.804%` of 50,000) with a uniform floor of `>=45` verified tools per department across all 20 departments.

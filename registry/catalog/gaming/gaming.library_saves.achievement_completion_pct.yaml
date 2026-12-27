@@ -1,0 +1,71 @@
+tool_id: gaming.library_saves.achievement_completion_pct
+name: Game Library Achievement Trophy Progression & Rarity Scorer
+version: 1.0.0
+category: gaming
+subcategory: library_saves
+description: Aggregate per-game unlocked vs total achievements reporting global completion
+  %, platinum/100% titles, and remaining count.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Cross-Platform Game Achievement Completion Accounting
+implementation_path: capabilities.gaming.tools_phase9:achievement_completion_pct
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - games
+  properties:
+    games:
+      type: array
+      minItems: 1
+      items:
+        type: object
+        required:
+        - title
+        - unlocked
+        - total
+output_schema:
+  type: object
+  required:
+  - overall_completion_pct
+  - perfect_games
+  - remaining_achievements
+  properties:
+    overall_completion_pct:
+      type: number
+    perfect_games:
+      type: array
+    remaining_achievements:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: c744df89efc98a8a0d176681b66f11d1556d8e5fe5933a19bc2d55db6cb36bb4

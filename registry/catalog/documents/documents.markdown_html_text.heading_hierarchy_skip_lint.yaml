@@ -1,0 +1,62 @@
+tool_id: documents.markdown_html_text.heading_hierarchy_skip_lint
+name: Markdown Heading Level Hierarchy Skip Auditor
+version: 1.0.0
+category: documents
+subcategory: markdown_html_text
+description: Scan Markdown ATX headers (#..######) ensuring levels never skip upward
+  (e.g. H1 -> H3) cleanly.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- markdownlint MD001 Heading Increment Validation
+implementation_path: capabilities.documents.tools_phase9:heading_hierarchy_skip_lint
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - markdown
+  properties:
+    markdown:
+      type: string
+      minLength: 3
+output_schema:
+  type: object
+  required:
+  - skipped_lines
+  - valid
+  properties:
+    skipped_lines:
+      type: array
+    valid:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 367e758f3c110da2789e84efa79677c89ca750c3c9d2ebbfcf6886ca722019e8

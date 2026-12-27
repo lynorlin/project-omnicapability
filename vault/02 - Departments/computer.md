@@ -2,8 +2,8 @@
 department_id: computer
 title: "Computer and Operating Systems"
 target_tools: 1500
-registered_tools: 41
-verified_tools: 40
+registered_tools: 46
+verified_tools: 45
 tags: [department, computer]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, computer]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 1,500
-- **Currently Registered:** 41
-- **Verified Countable:** 40
+- **Currently Registered:** 46
+- **Verified Countable:** 45
 - **Module Directory:** `capabilities/computer`
 
 ## Taxonomy Subcategories & Families
@@ -40,6 +40,8 @@ Families: `directory_index`, `incremental_backup_plan`, `symlink_audit`, `file_a
 - **`computer.filesystem.largest_files_top_n`** (VERIFIED, `local_free`) — Directory Top-N Largest Disk Consumers Profiler: Report the N largest files inside a directory tree with exact byte and MiB sizes cleanly read-only.
 - **`computer.filesystem.stale_lockfile_scan`** (VERIFIED, `local_free`) — Read-Only Stale .lock / .pid Lockfile Age Auditor: Scan a directory tree read-only for leftover .lock or .pid files older than max_age_hours without deleting them.
 - **`computer.filesystem.symlink_audit`** (VERIFIED, `local_free`) — Directory Symlink & Escape Auditor: Scan a local directory for symbolic links and flag broken targets or links pointing outside the root directory.
+- **`computer.filesystem_utilities.empty_zero_tree_prune_dry`** (VERIFIED, `local_free`) — Dry-Run Workspace Cleanup (Empty Dirs + Temp Files) Previewer: Report empty directories and .tmp/.bak files under root_path read-only without mutating disk.
+- **`computer.filesystem_utilities.extension_mismatch_magic`** (VERIFIED, `local_free`) — File Magic-Bytes Signature vs Filename Extension Verifier: Read first 16 magic header bytes of a local file read-only to detect PNG/JPEG/PDF/ZIP/WAV extension spoofing.
 - **`computer.filesystem_utilities.path_depth_limit_audit`** (VERIFIED, `local_free`) — Read-Only Deeply Nested Directory Depth Auditor: Measure directory tree nesting depth and report paths exceeding max_depth read-only.
 - **`computer.filesystem_utilities.temp_artifact_size_summary`** (VERIFIED, `local_free`) — Read-Only Cache & Temporary Artifact Footprint Summary: Sum byte footprints across __pycache__, .tmp, .log, and .bak files inside a workspace read-only without deletion.
 - **`computer.fs.extension_histogram`** (VERIFIED, `local_free`) — Directory File Extension & Byte Distribution Analyzer: Aggregate workspace file counts and cumulative byte sizes grouped by lowercase extension cleanly.
@@ -65,5 +67,8 @@ Families: `directory_index`, `incremental_backup_plan`, `symlink_audit`, `file_a
 - **`computer.system.hardware_profile`** (VERIFIED, `local_free`) — Host Hardware & Runtime Profiler: Inspect local OS, CPU architecture, logical core count, Python version, CUDA GPU availability, and disk free space.
 - **`computer.system.installed_tools_probe`** (VERIFIED, `local_free`) — Local Toolchain Availability Probe: Probe PATH for installed developer and media binaries (git, python, cargo, rustc, node, docker, ffmpeg).
 - **`computer.system.subprocess_sandbox_probe`** (VERIFIED, `local_free`) — Isolated Subprocess Sandbox Probe: Execute a real Python worker inside sandbox/runner.py process isolation to verify scrubbed environment and IPC.
+- **`computer.system_inspection.byte_unit_human_format`** (VERIFIED, `local_free`) — Dual IEC Binary (GiB) & SI Decimal (GB) Storage Formatter: Convert raw byte count into exact human-readable IEC (1024) and SI (1000) storage strings cleanly.
 - **`computer.system_inspection.env_var_duplicate_path_check`** (VERIFIED, `local_free`) — OS PATH String Duplicate & Empty-Segment Cleaner: Parse a PATH environment string using separator and report duplicates/empty slots alongside deduplicated PATH.
+- **`computer.system_inspection.ipv4_private_rfc1918_check`** (VERIFIED, `local_free`) — IPv4 RFC1918 / CGNAT / Loopback Address Scope Classifier: Classify an IPv4 address string into loopback, rfc1918_private, link_local, cgnat_rfc6598, or public_routable.
 - **`computer.system_inspection.python_venv_site_check`** (VERIFIED, `local_free`) — Python Interpreter & Virtualenv Isolation Inspector: Report active Python version, prefix vs base_prefix virtualenv state, and default stdout/filesystem encoding cleanly.
+- **`computer.system_inspection.semver_toolchain_constraint`** (VERIFIED, `local_free`) — Local Binary / Interpreter Version Range Satisfaction Checker: Check whether an installed version string (e.g. '3.12.4') satisfies min_version and exclusive max_version bounds.

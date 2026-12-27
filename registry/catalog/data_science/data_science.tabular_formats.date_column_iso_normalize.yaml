@@ -1,0 +1,64 @@
+tool_id: data_science.tabular_formats.date_column_iso_normalize
+name: Mixed Format Date Array to ISO-8601 Normalizer
+version: 1.0.0
+category: data_science
+subcategory: tabular_formats
+description: Parse heterogeneous date strings (YYYY-MM-DD, MM/DD/YYYY, YYYY/MM/DD)
+  cleanly into canonical YYYY-MM-DD.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- ISO 8601 Date Canonicalization Pipeline
+implementation_path: capabilities.data_science.tools_phase9:date_column_iso_normalize
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - raw_dates
+  properties:
+    raw_dates:
+      type: array
+      minItems: 1
+      items:
+        type: string
+output_schema:
+  type: object
+  required:
+  - iso_dates
+  - count
+  properties:
+    iso_dates:
+      type: array
+    count:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: aea5ebb652490c84677c8ab1e02bbda0d85587d2ae7dfd2b3844662c9710c605

@@ -1,0 +1,73 @@
+tool_id: business.planning_analytics.tam_sam_som_funnel
+name: TAM > SAM > SOM Market Sizing Consistency & Share Checker
+version: 1.0.0
+category: business
+subcategory: planning_analytics
+description: Verify Total/Serviceable/Obtainable market estimates satisfy TAM >= SAM
+  >= SOM and compute implied share ratios.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Venture Market Sizing TAM/SAM/SOM Funnel Consistency
+implementation_path: capabilities.business.tools_phase9:tam_sam_som_funnel
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - tam_usd
+  - sam_usd
+  - som_usd
+  properties:
+    tam_usd:
+      type: number
+      minimum: 1
+    sam_usd:
+      type: number
+      minimum: 1
+    som_usd:
+      type: number
+      minimum: 1
+output_schema:
+  type: object
+  required:
+  - valid_hierarchy
+  - som_of_sam_pct
+  - som_of_tam_pct
+  properties:
+    valid_hierarchy:
+      type: boolean
+    som_of_sam_pct:
+      type: number
+    som_of_tam_pct:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 6dc98887fb9822685ee5c6e049cc611bfc4647e5a0e88770d7a36e736363daeb

@@ -1,0 +1,73 @@
+tool_id: devops.capacity_cost.storage_iops_throughput_cap
+name: Cloud Block Volume IOPS * BlockSize Bandwidth Calculator
+version: 1.0.0
+category: devops
+subcategory: capacity_cost
+description: Calculate actual effective MB/s throughput bottlenecked by volume IOPS
+  ceiling vs provisioned MiB/s limit.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- EBS / Cloud Persistent Disk IOPS Throughput Cap Math
+implementation_path: capabilities.devops.tools_phase9:storage_iops_throughput_cap
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - io_kib
+  - iops_limit
+  - throughput_cap_mib_s
+  properties:
+    io_kib:
+      type: number
+      minimum: 4
+    iops_limit:
+      type: integer
+      minimum: 100
+    throughput_cap_mib_s:
+      type: number
+      minimum: 10
+output_schema:
+  type: object
+  required:
+  - iops_implied_mib_s
+  - effective_mib_s
+  - bottleneck
+  properties:
+    iops_implied_mib_s:
+      type: number
+    effective_mib_s:
+      type: number
+    bottleneck:
+      type: string
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 5eb3190e122ce5234155704d68d1df6e16361e0499326ce8c86fd36a8fefc0a8
