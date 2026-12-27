@@ -1,0 +1,70 @@
+tool_id: automation.reporting_notifications.webhook_delivery_slo_rate
+name: Outbound Webhook Delivery Success Rate & P95 Latency Scorer
+version: 1.0.0
+category: automation
+subcategory: reporting_notifications
+description: Compute 2xx delivery success rate and P95 response latency across outbound
+  webhook delivery telemetry records.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Webhook Delivery Reliability SLO Metering
+implementation_path: capabilities.automation.tools_phase10:webhook_delivery_slo_rate
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - deliveries
+  properties:
+    deliveries:
+      type: array
+      minItems: 1
+      items:
+        type: object
+        required:
+        - status_code
+        - latency_ms
+output_schema:
+  type: object
+  required:
+  - success_rate_pct
+  - p95_latency_ms
+  - dead_letter_count
+  properties:
+    success_rate_pct:
+      type: number
+    p95_latency_ms:
+      type: number
+    dead_letter_count:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: c60c505dc025eab65909bdf75234b26b0b34ba58930dff5b694caab1c43f3d46

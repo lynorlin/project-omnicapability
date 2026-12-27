@@ -1,0 +1,62 @@
+tool_id: ai_ml.ai_research.scaling_law_chinchilla_tokens
+name: Chinchilla Compute-Optimal Token & Training FLOPs Calculator
+version: 1.0.0
+category: ai_ml
+subcategory: ai_research
+description: Compute Chinchilla compute-optimal pretraining token count (20x params)
+  and 6ND training FLOPs for model scale.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Hoffmann et al. (2022) Chinchilla 20-Tokens-per-Param Rule
+implementation_path: capabilities.ai_ml.tools_phase10:scaling_law_chinchilla_tokens
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - model_params_billions
+  properties:
+    model_params_billions:
+      type: number
+      minimum: 0.01
+output_schema:
+  type: object
+  required:
+  - optimal_tokens_billions
+  - estimated_training_flops_1e21
+  properties:
+    optimal_tokens_billions:
+      type: number
+    estimated_training_flops_1e21:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 704deeccb45116e69f392b376ea9dfec596014ae2b4f25d70221c2b0945091b1

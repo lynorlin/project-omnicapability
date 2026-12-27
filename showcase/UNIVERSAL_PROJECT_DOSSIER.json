@@ -1,22 +1,22 @@
 {
   "comparison": {
-    "verified_countable_tools": 902,
-    "total_registered": 903,
-    "completion_vs_50k_pct": 1.804,
+    "verified_countable_tools": 1002,
+    "total_registered": 1003,
+    "completion_vs_50k_pct": 2.004,
     "departments_exercised": 20,
-    "negative_cases_blocked": 4200,
+    "negative_cases_blocked": 4673,
     "negative_unexpected_successes": 0,
-    "negative_sweep_ms": 11445.58,
-    "static_prompt_tokens_est": 82724,
+    "negative_sweep_ms": 10486.93,
+    "static_prompt_tokens_est": 91897,
     "dynamic_top5_tokens_est": 356,
-    "token_savings_pct": 99.57,
-    "discovery_latency_ms": 63.99,
+    "token_savings_pct": 99.61,
+    "discovery_latency_ms": 96.38,
     "bundles_verified_counts": {
-      "core": 90,
-      "software_engineering": 226,
-      "ai_and_data": 271,
-      "creative_and_games": 315,
-      "productivity_and_knowledge": 360
+      "core": 100,
+      "software_engineering": 251,
+      "ai_and_data": 301,
+      "creative_and_games": 350,
+      "productivity_and_knowledge": 400
     },
     "milestone_progression": [
       {
@@ -63,13 +63,18 @@
         "version": "v0.11.0",
         "verified": 902,
         "dept_floor": 45
+      },
+      {
+        "version": "v0.12.0",
+        "verified": 1002,
+        "dept_floor": 50
       }
     ]
   },
   "department_executions": {
     "software": {
       "tool_id": "software.code.python_nesting_depth_audit",
-      "duration_ms": 5.72,
+      "duration_ms": 5.445,
       "output": {
         "depths_by_function": {
           "capability_tool": 0,
@@ -88,7 +93,7 @@
     },
     "ai_ml": {
       "tool_id": "ai_ml.data.char_vocab_entropy",
-      "duration_ms": 1.956,
+      "duration_ms": 0.879,
       "output": {
         "bits_per_char": 4.7772,
         "vocab_size": 67,
@@ -97,7 +102,7 @@
     },
     "agents": {
       "tool_id": "agents.planning.dag_ready_frontier",
-      "duration_ms": 0.807,
+      "duration_ms": 0.489,
       "output": {
         "ready_ids": [
           "verify"
@@ -108,7 +113,7 @@
     },
     "automation": {
       "tool_id": "automation.workflow.topo_wave_duration",
-      "duration_ms": 0.695,
+      "duration_ms": 0.62,
       "output": {
         "sequential_seconds": 16.5,
         "parallel_seconds": 15.6,
@@ -117,7 +122,7 @@
     },
     "business": {
       "tool_id": "business.finance.saas_quick_ratio",
-      "duration_ms": 0.502,
+      "duration_ms": 0.393,
       "output": {
         "quick_ratio": 6.0,
         "net_mrr_change": 22500,
@@ -126,7 +131,7 @@
     },
     "communication": {
       "tool_id": "communication.readability_clarity.flesch_reading_ease_grade",
-      "duration_ms": 1.345,
+      "duration_ms": 0.61,
       "output": {
         "reading_ease": 24.53,
         "band": "academic"
@@ -134,7 +139,7 @@
     },
     "computer": {
       "tool_id": "computer.system.cpu_core_topology_probe",
-      "duration_ms": 0.588,
+      "duration_ms": 0.542,
       "output": {
         "logical_cpus": 12,
         "pointer_bits": 64,
@@ -144,7 +149,7 @@
     },
     "cybersecurity": {
       "tool_id": "cybersecurity.static_secrets.weak_hash_call_ast_scan",
-      "duration_ms": 4.003,
+      "duration_ms": 3.495,
       "output": {
         "findings": [],
         "clean": true
@@ -152,10 +157,10 @@
     },
     "data_science": {
       "tool_id": "data_science.statistics.iqr_fence_outlier_filter",
-      "duration_ms": 1.06,
+      "duration_ms": 0.669,
       "output": {
-        "lower_fence": 45.0,
-        "upper_fence": 45.0,
+        "lower_fence": 50.0,
+        "upper_fence": 50.0,
         "outlier_indices": [
           1,
           18
@@ -164,7 +169,7 @@
     },
     "design": {
       "tool_id": "design.image_processing.image_histogram_entropy_pil",
-      "duration_ms": 2.372,
+      "duration_ms": 1.769,
       "output": {
         "luminance_entropy_bits": 1.4852,
         "unique_levels": 3
@@ -185,7 +190,7 @@
     },
     "documents": {
       "tool_id": "documents.text.reading_level_word_stats",
-      "duration_ms": 1.342,
+      "duration_ms": 0.947,
       "output": {
         "heading_count": 10,
         "code_fence_count": 1,
@@ -195,7 +200,7 @@
     },
     "game_development": {
       "tool_id": "game.world_generation.bresenham_line_of_sight",
-      "duration_ms": 0.477,
+      "duration_ms": 0.445,
       "output": {
         "line_of_sight": true,
         "ray_cells": [
@@ -233,7 +238,7 @@
     },
     "gaming": {
       "tool_id": "gaming.performance_telemetry.vram_frame_budget_split",
-      "duration_ms": 0.566,
+      "duration_ms": 0.473,
       "output": {
         "framebuffer_mb": 94.92,
         "texture_pool_gb": 4.107,
@@ -242,7 +247,7 @@
     },
     "mathematics": {
       "tool_id": "math.linear_algebra.power_iteration_eigen",
-      "duration_ms": 1.421,
+      "duration_ms": 1.294,
       "output": {
         "dominant_eigenvalue": 4.618034,
         "eigenvector": [
@@ -253,7 +258,7 @@
     },
     "multimedia": {
       "tool_id": "multimedia.audio_dsp.dynamic_range_crest_factor",
-      "duration_ms": 16.313,
+      "duration_ms": 12.806,
       "output": {
         "crest_factor_db": 6.114,
         "peak_linear": 0.89896,
@@ -262,7 +267,7 @@
     },
     "productivity": {
       "tool_id": "productivity.writing.markdown_heading_slugs",
-      "duration_ms": 0.924,
+      "duration_ms": 0.789,
       "output": {
         "headings": [
           {
@@ -321,7 +326,7 @@
     },
     "reasoning": {
       "tool_id": "reasoning.search_graphs.kahns_cycle_witness_extract",
-      "duration_ms": 0.536,
+      "duration_ms": 0.402,
       "output": {
         "is_dag": true,
         "cycle_witness": []
@@ -329,7 +334,7 @@
     },
     "research": {
       "tool_id": "research.knowledge.tf_idf_cosine_pairs",
-      "duration_ms": 1.004,
+      "duration_ms": 0.569,
       "output": {
         "similarity_matrix": [
           [
@@ -357,7 +362,7 @@
     },
     "web_development": {
       "tool_id": "web.perf.lcp_ttfb_budget_audit",
-      "duration_ms": 0.589,
+      "duration_ms": 0.427,
       "output": {
         "lcp_ms": 800,
         "rating": "good",

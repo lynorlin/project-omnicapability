@@ -1,0 +1,72 @@
+tool_id: gaming.library_saves.save_slot_checksum_compare
+name: Game Save Payload SHA-256 Snapshot & Byte-Diff Comparator
+version: 1.0.0
+category: gaming
+subcategory: library_saves
+description: Hash two save-file payloads and report SHA-256 match, size delta, and
+  first differing byte offset.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Save State Integrity Verification
+implementation_path: capabilities.gaming.tools_phase10:save_slot_checksum_compare
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - slot_a_text
+  - slot_b_text
+  properties:
+    slot_a_text:
+      type: string
+      minLength: 1
+    slot_b_text:
+      type: string
+      minLength: 1
+output_schema:
+  type: object
+  required:
+  - identical
+  - sha256_a
+  - sha256_b
+  - first_diff_offset
+  properties:
+    identical:
+      type: boolean
+    sha256_a:
+      type: string
+    sha256_b:
+      type: string
+    first_diff_offset:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: d794f7f7c7e6078c61ffe6a641d4fd0a486760ef2e29a36bf46c7ffe70ad25b7

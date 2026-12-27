@@ -1,0 +1,65 @@
+tool_id: productivity.personal_finance_home.budget_envelope_variance
+name: Monthly Budget Envelope Planned vs Actual Variance Auditor
+version: 1.0.0
+category: productivity
+subcategory: personal_finance_home
+description: Compare planned envelope allocations against actual spend per category
+  and flag overspent buckets.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Zero-Based Envelope Budgeting Variance
+implementation_path: capabilities.productivity.tools_phase10:budget_envelope_variance
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - envelopes
+  properties:
+    envelopes:
+      type: array
+      minItems: 1
+output_schema:
+  type: object
+  required:
+  - net_remaining
+  - overspent_categories
+  - details
+  properties:
+    net_remaining:
+      type: number
+    overspent_categories:
+      type: array
+    details:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 8ad964ec98c4ae01c21670e68a20031c17947a785f51bf362de5925e81bd8be6

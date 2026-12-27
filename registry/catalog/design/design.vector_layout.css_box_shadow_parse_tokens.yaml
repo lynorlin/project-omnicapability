@@ -1,0 +1,64 @@
+tool_id: design.vector_layout.css_box_shadow_parse_tokens
+name: CSS Box-Shadow Minimalist Opacity & Blur Spread Auditor
+version: 1.0.0
+category: design
+subcategory: vector_layout
+description: Audit CSS box-shadow values rejecting heavy opaque shadows (alpha > 0.16)
+  or harsh blur/spread slop.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Restrained Editorial Micro-Elevation Shadow Guidelines
+implementation_path: capabilities.design.tools_phase10:css_box_shadow_parse_tokens
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - shadow_css
+  properties:
+    shadow_css:
+      type: string
+      minLength: 5
+output_schema:
+  type: object
+  required:
+  - alpha
+  - restrained_editorial
+  properties:
+    alpha:
+      type:
+      - number
+      - 'null'
+    restrained_editorial:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: fd8595b6509f83a04c5bb3c70f2b825395618c9d59de18351cd66428ea2652e3

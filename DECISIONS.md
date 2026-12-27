@@ -83,3 +83,9 @@
 - **Context:** Accelerating verified native expansion smoothly toward the `1,000+` verified capability milestone across all 20 departments without duplicates or stub abstractions.
 - **Decision:** Implement 100 genuinely distinct, unit+negative-tested native capabilities (`5` per department in `capabilities/*/tools_phase9.py`), validated against `registry/fingerprint.py`, `tests/test_phase9_ecosystem.py`, and the full all-tool negative sweep in `examples/omni_universal_audit_studio.py`.
 - **Consequences:** Advances verified countable progress to `902` (`1.804%` of 50,000) with a uniform floor of `>=45` verified tools per department across all 20 departments.
+
+## ADR-015 — Phase 10 Thousand-Tool Milestone (`1,002` Verified / `>=50` per Dept)
+- **Status:** Accepted
+- **Context:** Completing Phase 2D (`>=1,000` verified countable capabilities) with zero alias inflation, stubbing, or weakened negative-input guarantees across all 20 departments.
+- **Decision:** Implement 100 additional native capabilities (`5` per department in `capabilities/*/tools_phase10.py`) backed by unit and negative-input assertions in `tests/test_phase10_ecosystem.py`, verified against `registry/fingerprint.py`, `core/verification/verifier.py`, and the 20-department `examples/omni_universal_audit_studio.py` sweep.
+- **Consequences:** Crosses `1,000+` verified countable capabilities (`1,002` verified / `2.004%` of 50,000) with a minimum of `>=50` verified tools in every single department (`0` duplicates, `0` verification failures).

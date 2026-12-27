@@ -2,8 +2,8 @@
 department_id: computer
 title: "Computer and Operating Systems"
 target_tools: 1500
-registered_tools: 46
-verified_tools: 45
+registered_tools: 51
+verified_tools: 50
 tags: [department, computer]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, computer]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 1,500
-- **Currently Registered:** 46
-- **Verified Countable:** 45
+- **Currently Registered:** 51
+- **Verified Countable:** 50
 - **Module Directory:** `capabilities/computer`
 
 ## Taxonomy Subcategories & Families
@@ -40,15 +40,17 @@ Families: `directory_index`, `incremental_backup_plan`, `symlink_audit`, `file_a
 - **`computer.filesystem.largest_files_top_n`** (VERIFIED, `local_free`) — Directory Top-N Largest Disk Consumers Profiler: Report the N largest files inside a directory tree with exact byte and MiB sizes cleanly read-only.
 - **`computer.filesystem.stale_lockfile_scan`** (VERIFIED, `local_free`) — Read-Only Stale .lock / .pid Lockfile Age Auditor: Scan a directory tree read-only for leftover .lock or .pid files older than max_age_hours without deleting them.
 - **`computer.filesystem.symlink_audit`** (VERIFIED, `local_free`) — Directory Symlink & Escape Auditor: Scan a local directory for symbolic links and flag broken targets or links pointing outside the root directory.
+- **`computer.filesystem_utilities.duplicate_filename_collision_scan`** (VERIFIED, `local_free`) — Read-Only Cross-Directory Duplicate Basename Scanner: Scan directory tree read-only to identify filenames appearing across multiple folders for flat-bundle collision safety.
 - **`computer.filesystem_utilities.empty_zero_tree_prune_dry`** (VERIFIED, `local_free`) — Dry-Run Workspace Cleanup (Empty Dirs + Temp Files) Previewer: Report empty directories and .tmp/.bak files under root_path read-only without mutating disk.
 - **`computer.filesystem_utilities.extension_mismatch_magic`** (VERIFIED, `local_free`) — File Magic-Bytes Signature vs Filename Extension Verifier: Read first 16 magic header bytes of a local file read-only to detect PNG/JPEG/PDF/ZIP/WAV extension spoofing.
+- **`computer.filesystem_utilities.gitignore_untracked_sim`** (VERIFIED, `local_free`) — Gitignore Glob Pattern Path Filter Simulator: Simulate .gitignore exclusion patterns against relative file paths returning kept and ignored path lists.
 - **`computer.filesystem_utilities.path_depth_limit_audit`** (VERIFIED, `local_free`) — Read-Only Deeply Nested Directory Depth Auditor: Measure directory tree nesting depth and report paths exceeding max_depth read-only.
 - **`computer.filesystem_utilities.temp_artifact_size_summary`** (VERIFIED, `local_free`) — Read-Only Cache & Temporary Artifact Footprint Summary: Sum byte footprints across __pycache__, .tmp, .log, and .bak files inside a workspace read-only without deletion.
 - **`computer.fs.extension_histogram`** (VERIFIED, `local_free`) — Directory File Extension & Byte Distribution Analyzer: Aggregate workspace file counts and cumulative byte sizes grouped by lowercase extension cleanly.
 - **`computer.fs.hidden_dotfiles_audit`** (VERIFIED, `local_free`) — Workspace Hidden Dotfiles & Config Inventory: Read-only scan of top-level hidden dotfiles and directories inside a target workspace directory.
 - **`computer.fs.path_length_windows_audit`** (VERIFIED, `local_free`) — Cross-Platform Path Length & Reserved Filename Auditor: Scan a list of file paths for Windows MAX_PATH (>240 chars) limits and reserved DOS names (CON, PRN, NUL).
 - **`computer.fs.zero_byte_empty_scan`** (VERIFIED, `local_free`) — Zero-Byte File & Empty Directory Scanner: Scan a directory tree read-only for 0-byte empty files and empty folders cleanly.
-- **`computer.native.rust_fnv_checksum`** (UNVERIFIED, `local_free`) — Rust Native FNV-1a & Adler-32 Checksum: Execute the compiled zero-dependency Rust binary (omni_native_hash) in a scrubbed sandbox to compute FNV-1a 64-bit and Adler-32 checksums.
+- **`computer.native.rust_fnv_checksum`** (IMPLEMENTED, `local_free`) — Rust Native FNV-1a & Adler-32 Checksum: Execute the compiled zero-dependency Rust binary (omni_native_hash) in a scrubbed sandbox to compute FNV-1a 64-bit and Adler-32 checksums.
 - **`computer.net.dns_resolve_check`** (VERIFIED, `local_free`) — Local DNS Resolution & Latency Inspector: Resolve a hostname to IPv4/IPv6 addresses via OS resolver and measure lookup duration.
 - **`computer.net.ip_address_classify`** (VERIFIED, `local_free`) — IPv4/IPv6 Address Scope & Reserved Range Classifier: Classify IP addresses into loopback, private RFC1918, link-local, multicast, or globally routable scope.
 - **`computer.net.tcp_port_probe`** (VERIFIED, `local_free`) — Localhost & Authorized TCP Socket Readiness Probe: Probe whether a TCP service port is open on loopback/target host cleanly with sub-second timeout.
@@ -70,5 +72,8 @@ Families: `directory_index`, `incremental_backup_plan`, `symlink_audit`, `file_a
 - **`computer.system_inspection.byte_unit_human_format`** (VERIFIED, `local_free`) — Dual IEC Binary (GiB) & SI Decimal (GB) Storage Formatter: Convert raw byte count into exact human-readable IEC (1024) and SI (1000) storage strings cleanly.
 - **`computer.system_inspection.env_var_duplicate_path_check`** (VERIFIED, `local_free`) — OS PATH String Duplicate & Empty-Segment Cleaner: Parse a PATH environment string using separator and report duplicates/empty slots alongside deduplicated PATH.
 - **`computer.system_inspection.ipv4_private_rfc1918_check`** (VERIFIED, `local_free`) — IPv4 RFC1918 / CGNAT / Loopback Address Scope Classifier: Classify an IPv4 address string into loopback, rfc1918_private, link_local, cgnat_rfc6598, or public_routable.
+- **`computer.system_inspection.memory_page_align_calc`** (VERIFIED, `local_free`) — Virtual Memory Page Size (4KiB/64KiB/2MiB) Allocation Aligner: Round requested byte allocation cleanly upward to page_bytes alignment reporting slack waste %.
+- **`computer.system_inspection.port_range_conflict_check`** (VERIFIED, `local_free`) — Local Service Port Binding Conflict & Privileged Range Auditor: Audit local service port maps detecting duplicate host port collisions and privileged <1024 ports cleanly.
 - **`computer.system_inspection.python_venv_site_check`** (VERIFIED, `local_free`) — Python Interpreter & Virtualenv Isolation Inspector: Report active Python version, prefix vs base_prefix virtualenv state, and default stdout/filesystem encoding cleanly.
 - **`computer.system_inspection.semver_toolchain_constraint`** (VERIFIED, `local_free`) — Local Binary / Interpreter Version Range Satisfaction Checker: Check whether an installed version string (e.g. '3.12.4') satisfies min_version and exclusive max_version bounds.
+- **`computer.system_inspection.uptime_human_duration`** (VERIFIED, `local_free`) — System Seconds Uptime to Days/Hours/Minutes/Seconds Formatter: Break raw OS/service uptime seconds into exact days, hours, minutes, seconds and ISO display label.

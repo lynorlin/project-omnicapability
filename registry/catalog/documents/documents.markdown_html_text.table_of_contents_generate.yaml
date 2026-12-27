@@ -1,0 +1,66 @@
+tool_id: documents.markdown_html_text.table_of_contents_generate
+name: Markdown ATX Heading Extractor & Anchor TOC Builder
+version: 1.0.0
+category: documents
+subcategory: markdown_html_text
+description: Scan Markdown ATX headings outside fenced code blocks and generate an
+  indented GitHub-slug TOC.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- GitHub Flavored Markdown Anchor Slugs
+implementation_path: capabilities.documents.tools_phase10:table_of_contents_generate
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - markdown
+  properties:
+    markdown:
+      type: string
+      minLength: 2
+    max_depth:
+      type: integer
+      minimum: 1
+      maximum: 6
+output_schema:
+  type: object
+  required:
+  - toc_markdown
+  - heading_count
+  properties:
+    toc_markdown:
+      type: string
+    heading_count:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 628b78b9b66287e16de301b9bbdd328ef5d860c9abfd19d68873979a71b4f47e

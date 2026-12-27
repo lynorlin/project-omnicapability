@@ -1,0 +1,67 @@
+tool_id: ai_ml.data_engineering.chat_turn_alternation_lint
+name: SFT Multi-Turn User/Assistant Role Alternation Auditor
+version: 1.0.0
+category: ai_ml
+subcategory: data_engineering
+description: Verify conversational training turns strictly alternate user/assistant
+  after optional system turn and end cleanly on assistant.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Chat Fine-Tuning Alternation Protocol
+implementation_path: capabilities.ai_ml.tools_phase10:chat_turn_alternation_lint
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - roles
+  properties:
+    roles:
+      type: array
+      minItems: 2
+      items:
+        type: string
+output_schema:
+  type: object
+  required:
+  - valid_alternation
+  - ends_with_assistant
+  - issues
+  properties:
+    valid_alternation:
+      type: boolean
+    ends_with_assistant:
+      type: boolean
+    issues:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: c0ce2a7b1c269daa1ab276984a2815af407a3924b5348a897f0f0f9cc09808b5

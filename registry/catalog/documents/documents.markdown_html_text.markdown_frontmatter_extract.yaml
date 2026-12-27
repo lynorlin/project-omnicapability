@@ -1,0 +1,65 @@
+tool_id: documents.markdown_html_text.markdown_frontmatter_extract
+name: Markdown YAML-Like Frontmatter Parser & Body Splitter
+version: 1.0.0
+category: documents
+subcategory: markdown_html_text
+description: Extract --- fenced frontmatter key/value metadata and remaining document
+  body cleanly.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Obsidian / Jekyll Markdown Frontmatter Convention
+implementation_path: capabilities.documents.tools_phase10:markdown_frontmatter_extract
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - markdown
+  properties:
+    markdown:
+      type: string
+      minLength: 3
+output_schema:
+  type: object
+  required:
+  - has_frontmatter
+  - metadata
+  - body
+  properties:
+    has_frontmatter:
+      type: boolean
+    metadata:
+      type: object
+    body:
+      type: string
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: c5bbe3fd9277f55c98c70bb4a2a4ac8dbe5a240ffcfab40d4aa8cf4a83bb5f3a

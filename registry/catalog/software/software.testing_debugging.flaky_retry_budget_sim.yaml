@@ -1,0 +1,73 @@
+tool_id: software.testing_debugging.flaky_retry_budget_sim
+name: CI Suite Pass Probability Under Per-Test Flake & Retry Caps
+version: 1.0.0
+category: software
+subcategory: testing_debugging
+description: Compute green-build suite probability given per-test reliability p, suite
+  test count, and max retries cleanly.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Binomial Independent CI Flake Probability Model
+implementation_path: capabilities.software.tools_phase10:flaky_retry_budget_sim
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - per_test_pass_prob
+  - test_count
+  - max_retries
+  properties:
+    per_test_pass_prob:
+      type: number
+      minimum: 0.5
+      maximum: 1.0
+    test_count:
+      type: integer
+      minimum: 1
+      maximum: 10000
+    max_retries:
+      type: integer
+      minimum: 0
+      maximum: 10
+output_schema:
+  type: object
+  required:
+  - suite_pass_no_retry_pct
+  - suite_pass_with_retry_pct
+  properties:
+    suite_pass_no_retry_pct:
+      type: number
+    suite_pass_with_retry_pct:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 84fe863d032e2116d2b15f5269d686693e9d2d07b3542162eabfd00d88a0b50a

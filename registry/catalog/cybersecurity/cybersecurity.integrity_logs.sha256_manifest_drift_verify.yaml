@@ -1,0 +1,68 @@
+tool_id: cybersecurity.integrity_logs.sha256_manifest_drift_verify
+name: Read-Only Directory vs Expected SHA-256 Integrity Verifier
+version: 1.0.0
+category: cybersecurity
+subcategory: integrity_logs
+description: Verify files on disk under root_path read-only against expected relative-path
+  SHA-256 checksums.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- NIST SP 800-53 SI-7 Software File Integrity Verification
+implementation_path: capabilities.cybersecurity.tools_phase10:sha256_manifest_drift_verify
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - root_path
+  - expected_hashes
+  properties:
+    root_path:
+      type: string
+      minLength: 1
+    expected_hashes:
+      type: object
+output_schema:
+  type: object
+  required:
+  - mismatched_files
+  - missing_files
+  - intact
+  properties:
+    mismatched_files:
+      type: array
+    missing_files:
+      type: array
+    intact:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- filesystem:read
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: safe_read_only
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 1f3702f0cc9a7ccb4e90a99ede97663ab6679f6bada68f8e1219ba873c7d669e

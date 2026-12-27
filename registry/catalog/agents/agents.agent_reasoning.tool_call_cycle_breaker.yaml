@@ -1,0 +1,73 @@
+tool_id: agents.agent_reasoning.tool_call_cycle_breaker
+name: Agent Identical-Call Loop Guard & Cycle Breaker
+version: 1.0.0
+category: agents
+subcategory: agent_reasoning
+description: Inspect recent (tool_id:args_sig) call trace history to detect repeated
+  loops >= repeat_limit.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Bounded Agent Execution Loop Prevention
+implementation_path: capabilities.agents.tools_phase10:tool_call_cycle_breaker
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - call_signatures
+  - repeat_limit
+  properties:
+    call_signatures:
+      type: array
+      minItems: 1
+      items:
+        type: string
+    repeat_limit:
+      type: integer
+      minimum: 2
+output_schema:
+  type: object
+  required:
+  - loop_detected
+  - offending_signature
+  - max_consecutive
+  properties:
+    loop_detected:
+      type: boolean
+    offending_signature:
+      type:
+      - string
+      - 'null'
+    max_consecutive:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 81a820260b188df4c230b7a7c0a9587e249ec962e94f645dd3c993adb78af22c

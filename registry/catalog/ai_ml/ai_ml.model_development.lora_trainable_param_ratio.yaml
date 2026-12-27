@@ -1,0 +1,80 @@
+tool_id: ai_ml.model_development.lora_trainable_param_ratio
+name: LoRA Adapter Parameter Count & Base-Model Footprint Calculator
+version: 1.0.0
+category: ai_ml
+subcategory: model_development
+description: Compute exact trainable LoRA rank-r matrices across layers and target
+  projections returning % of base params.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Hu et al. (2021) LoRA Low-Rank Adaptation Parameter Sizing
+implementation_path: capabilities.ai_ml.tools_phase10:lora_trainable_param_ratio
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - base_params_millions
+  - num_layers
+  - d_model
+  - rank
+  - adapted_matrices_per_layer
+  properties:
+    base_params_millions:
+      type: number
+      minimum: 1
+    num_layers:
+      type: integer
+      minimum: 1
+    d_model:
+      type: integer
+      minimum: 64
+    rank:
+      type: integer
+      minimum: 1
+      maximum: 512
+    adapted_matrices_per_layer:
+      type: integer
+      minimum: 1
+      maximum: 12
+output_schema:
+  type: object
+  required:
+  - lora_trainable_params
+  - trainable_pct
+  properties:
+    lora_trainable_params:
+      type: integer
+    trainable_pct:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 2f09bb1af080237eff924084ebf0e6cc47185f73a2a1bc4b7928f13c9048cac7

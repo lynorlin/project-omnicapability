@@ -1,0 +1,68 @@
+tool_id: computer.system_inspection.uptime_human_duration
+name: System Seconds Uptime to Days/Hours/Minutes/Seconds Formatter
+version: 1.0.0
+category: computer
+subcategory: system_inspection
+description: Break raw OS/service uptime seconds into exact days, hours, minutes,
+  seconds and ISO display label.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- POSIX Uptime Duration Decomposition
+implementation_path: capabilities.computer.tools_phase10:uptime_human_duration
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - seconds
+  properties:
+    seconds:
+      type: number
+      minimum: 0
+output_schema:
+  type: object
+  required:
+  - days
+  - hours
+  - minutes
+  - formatted
+  properties:
+    days:
+      type: integer
+    hours:
+      type: integer
+    minutes:
+      type: integer
+    formatted:
+      type: string
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: da857072c658981a710b4d5a37db6e8ecda6cbeb50893c1831def1310495df5c

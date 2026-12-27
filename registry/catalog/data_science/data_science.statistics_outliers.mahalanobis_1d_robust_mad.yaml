@@ -1,0 +1,71 @@
+tool_id: data_science.statistics_outliers.mahalanobis_1d_robust_mad
+name: Median & MAD Robust Modified Z-Score Outlier Detector
+version: 1.0.0
+category: data_science
+subcategory: statistics_outliers
+description: Compute Iglewicz & Hoaglin Median Absolute Deviation modified Z-scores
+  cleanly via NumPy flagging |M_i| > 3.5.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Iglewicz & Hoaglin Modified Z-Score MAD Outlier Rule
+implementation_path: capabilities.data_science.tools_phase10:mahalanobis_1d_robust_mad
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - values
+  properties:
+    values:
+      type: array
+      minItems: 4
+      items:
+        type: number
+    threshold:
+      type: number
+      minimum: 1.5
+output_schema:
+  type: object
+  required:
+  - median
+  - mad
+  - outlier_indices
+  properties:
+    median:
+      type: number
+    mad:
+      type: number
+    outlier_indices:
+      type: array
+dependencies:
+- numpy
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 6ab5e7d4c5399be6036c98d397df13e24bb6faab86243fd467e5485742ff153a

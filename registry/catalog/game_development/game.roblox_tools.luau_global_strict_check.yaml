@@ -1,0 +1,65 @@
+tool_id: game.roblox_tools.luau_global_strict_check
+name: Roblox Luau --!strict Directive & Deprecated Wait/Spawn Linter
+version: 1.0.0
+category: game_development
+subcategory: roblox_tools
+description: Audit Roblox Luau scripts for --!strict mode header, legacy wait()/spawn()/delay()
+  usage, and missing local bindings.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Roblox Luau Type Checker & Task Library Migration
+implementation_path: capabilities.game_development.tools_phase10:luau_global_strict_check
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - luau_source
+  properties:
+    luau_source:
+      type: string
+      minLength: 4
+output_schema:
+  type: object
+  required:
+  - has_strict_directive
+  - deprecated_calls
+  - clean
+  properties:
+    has_strict_directive:
+      type: boolean
+    deprecated_calls:
+      type: array
+    clean:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: edbffb6afdaeecd6bd3e11ee2610f53e8cf846054d80ecfaeccf66dfbe80226c

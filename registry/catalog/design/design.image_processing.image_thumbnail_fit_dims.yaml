@@ -1,0 +1,71 @@
+tool_id: design.image_processing.image_thumbnail_fit_dims
+name: Pillow Aspect-Preserving Image Thumbnail Contain-Box Solver
+version: 1.0.0
+category: design
+subcategory: image_processing
+description: Inspect real image dimensions via Pillow and compute exact aspect-preserving
+  thumbnail size fitting inside max_w x max_h.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Pillow Image Aspect-Preserving Contain Sizing
+implementation_path: capabilities.design.tools_phase10:image_thumbnail_fit_dims
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - image_path
+  - max_w
+  - max_h
+  properties:
+    image_path:
+      type: string
+      minLength: 1
+    max_w:
+      type: integer
+      minimum: 8
+    max_h:
+      type: integer
+      minimum: 8
+output_schema:
+  type: object
+  required:
+  - orig_size
+  - fit_size
+  properties:
+    orig_size:
+      type: array
+    fit_size:
+      type: array
+dependencies:
+- pillow
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- filesystem:read
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: safe_read_only
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: bf51baadc350e6de9e2074d30584a23f2540c4085e3f6ef31d0fa86e6df9ecd9

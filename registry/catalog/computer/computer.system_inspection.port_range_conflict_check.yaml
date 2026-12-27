@@ -1,0 +1,70 @@
+tool_id: computer.system_inspection.port_range_conflict_check
+name: Local Service Port Binding Conflict & Privileged Range Auditor
+version: 1.0.0
+category: computer
+subcategory: system_inspection
+description: Audit local service port maps detecting duplicate host port collisions
+  and privileged <1024 ports cleanly.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Local Microservice TCP Port Allocation Conflict Check
+implementation_path: capabilities.computer.tools_phase10:port_range_conflict_check
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - services
+  properties:
+    services:
+      type: array
+      minItems: 1
+      items:
+        type: object
+        required:
+        - name
+        - port
+output_schema:
+  type: object
+  required:
+  - conflicting_ports
+  - privileged_ports
+  - conflict_free
+  properties:
+    conflicting_ports:
+      type: array
+    privileged_ports:
+      type: array
+    conflict_free:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: d6db1fd0dadb1d30ae14d46f72239d949e30f8977b12e33562303f06767ed2b6

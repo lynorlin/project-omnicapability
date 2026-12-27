@@ -1,0 +1,80 @@
+tool_id: devops.capacity_cost.spot_vs_ondemand_savings
+name: Compute Spot vs On-Demand Fleet Cost & Interruption Risk Model
+version: 1.0.0
+category: devops
+subcategory: capacity_cost
+description: Compute monthly fleet expenditure and expected checkpoint overhead comparing
+  spot vs on-demand mixes.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- FinOps Cloud Spot Allocation Modeling
+implementation_path: capabilities.devops.tools_phase10:spot_vs_ondemand_savings
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - ondemand_hourly
+  - spot_hourly
+  - node_count
+  properties:
+    ondemand_hourly:
+      type: number
+      exclusiveMinimum: 0
+    spot_hourly:
+      type: number
+      exclusiveMinimum: 0
+    node_count:
+      type: integer
+      minimum: 1
+    spot_fraction:
+      type: number
+      minimum: 0
+      maximum: 1
+    monthly_hours:
+      type: number
+      exclusiveMinimum: 0
+output_schema:
+  type: object
+  required:
+  - ondemand_monthly
+  - blended_monthly
+  - savings_pct
+  properties:
+    ondemand_monthly:
+      type: number
+    blended_monthly:
+      type: number
+    savings_pct:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: a9f3948692f1d40d9c1ea6641aa78a6361ed4e1600490a35b12a40c06bc5194c

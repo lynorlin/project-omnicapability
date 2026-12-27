@@ -1,0 +1,80 @@
+tool_id: game.world_generation.perlin_value_noise_grid
+name: Deterministic Seeded Multi-Octave Value Noise Heightmap
+version: 1.0.0
+category: game_development
+subcategory: world_generation
+description: Generate a deterministic 2D fractal value-noise heightmap grid in [0,
+  1] for terrain/biome prototyping.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Procedural Terrain FBM Value Noise
+implementation_path: capabilities.game_development.tools_phase10:perlin_value_noise_grid
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - width
+  - height
+  properties:
+    width:
+      type: integer
+      minimum: 2
+      maximum: 64
+    height:
+      type: integer
+      minimum: 2
+      maximum: 64
+    seed:
+      type: integer
+    scale:
+      type: number
+      exclusiveMinimum: 0
+    octaves:
+      type: integer
+      minimum: 1
+      maximum: 6
+output_schema:
+  type: object
+  required:
+  - grid
+  - min_value
+  - max_value
+  properties:
+    grid:
+      type: array
+    min_value:
+      type: number
+    max_value:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 0bf43787212beea229347befff0adda87b094c1fd6d4cd84f4adb15ecd08d988

@@ -1,0 +1,68 @@
+tool_id: math.symbolic_calculus.polynomial_horner_eval
+name: Horner Polynomial Evaluator & Symbolic First Derivative
+version: 1.0.0
+category: mathematics
+subcategory: symbolic_calculus
+description: Evaluate polynomial P(x) and its exact derivative P'(x) using numerically
+  stable Horner's method (descending coefficients).
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Horner's Rule & Polynomial Differentiation
+implementation_path: capabilities.mathematics.tools_phase10:polynomial_horner_eval
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - coefficients
+  - x
+  properties:
+    coefficients:
+      type: array
+      minItems: 1
+    x:
+      type: number
+output_schema:
+  type: object
+  required:
+  - value
+  - derivative_value
+  - derivative_coefficients
+  properties:
+    value:
+      type: number
+    derivative_value:
+      type: number
+    derivative_coefficients:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: b9d274004a97de1ba0a2377a7debe4def629b61810cf9cb2dea98f2c1d090acc

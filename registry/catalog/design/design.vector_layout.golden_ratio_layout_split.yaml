@@ -1,0 +1,66 @@
+tool_id: design.vector_layout.golden_ratio_layout_split
+name: Golden Ratio (1.618) Editorial Two-Column Proportion Splitter
+version: 1.0.0
+category: design
+subcategory: vector_layout
+description: Split a container width cleanly by Golden Ratio phi into main column
+  px and sidebar column px minus gutter.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Swiss / Classical Golden Section Editorial Proportion
+implementation_path: capabilities.design.tools_phase10:golden_ratio_layout_split
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - container_px
+  - gap_px
+  properties:
+    container_px:
+      type: number
+      minimum: 200
+    gap_px:
+      type: number
+      minimum: 0
+output_schema:
+  type: object
+  required:
+  - main_px
+  - sidebar_px
+  properties:
+    main_px:
+      type: number
+    sidebar_px:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: b88b3a67cc7243399b768b339225a22a90518e2aab0af005d9d20658d136b666

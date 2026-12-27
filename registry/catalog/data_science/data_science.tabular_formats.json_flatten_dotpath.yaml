@@ -1,0 +1,61 @@
+tool_id: data_science.tabular_formats.json_flatten_dotpath
+name: Arbitrary Nested JSON Object Dotted-Path Flattener
+version: 1.0.0
+category: data_science
+subcategory: tabular_formats
+description: Flatten deeply nested JSON dicts and indexed arrays into single-level
+  dotted key dictionaries cleanly.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Tabular Dotted-Path ETL Flattening
+implementation_path: capabilities.data_science.tools_phase10:json_flatten_dotpath
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - payload
+  properties:
+    payload:
+      type: object
+output_schema:
+  type: object
+  required:
+  - flattened
+  - leaf_count
+  properties:
+    flattened:
+      type: object
+    leaf_count:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 4734c84ffac85109b74d6f98f14b74307b16615af969e0b12157fd5ed3f076e8

@@ -1,0 +1,66 @@
+tool_id: reasoning.probabilistic_decision.nash_pure_equilibrium_two_p
+name: 2-Player Bimatrix Pure-Strategy Nash Equilibrium Finder
+version: 1.0.0
+category: reasoning
+subcategory: probabilistic_decision
+description: Identify all pure-strategy Nash equilibria in a 2-player finite normal-form
+  payoff bimatrix.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Non-Cooperative Normal-Form Game Theory (Nash 1950)
+implementation_path: capabilities.reasoning.tools_phase10:nash_pure_equilibrium_two_p
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - payoff_row
+  - payoff_col
+  properties:
+    payoff_row:
+      type: array
+      minItems: 1
+    payoff_col:
+      type: array
+      minItems: 1
+output_schema:
+  type: object
+  required:
+  - equilibria
+  - has_pure_equilibrium
+  properties:
+    equilibria:
+      type: array
+    has_pure_equilibrium:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: b12416da3af6eb20ce08e7ec0aa24348e80601dd77090de0f35b2a48a677be5f

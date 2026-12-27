@@ -1,0 +1,72 @@
+tool_id: multimedia.audio_dsp.fade_in_out_envelope_samples
+name: Audio Linear/Sine Fade-In & Fade-Out Gain Envelope Applier
+version: 1.0.0
+category: multimedia
+subcategory: audio_dsp
+description: Apply smooth linear or cosine fade-in / fade-out sample gains to prevent
+  digital click artifacts.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- DSP Windowing & Clickless Audio Crossfades
+implementation_path: capabilities.multimedia.tools_phase10:fade_in_out_envelope_samples
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - samples
+  - fade_in_samples
+  - fade_out_samples
+  properties:
+    samples:
+      type: array
+      minItems: 2
+    fade_in_samples:
+      type: integer
+      minimum: 0
+    fade_out_samples:
+      type: integer
+      minimum: 0
+    curve:
+      type: string
+      enum:
+      - linear
+      - sine
+output_schema:
+  type: object
+  required:
+  - faded_samples
+  properties:
+    faded_samples:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: f9c24c3eb4443883f79031bc26a8e208b6ec4e9aae989c96b93b16878d602251

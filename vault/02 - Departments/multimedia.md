@@ -2,8 +2,8 @@
 department_id: multimedia
 title: "Video and Audio"
 target_tools: 2000
-registered_tools: 45
-verified_tools: 45
+registered_tools: 50
+verified_tools: 50
 tags: [department, multimedia]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, multimedia]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 2,000
-- **Currently Registered:** 45
-- **Verified Countable:** 45
+- **Currently Registered:** 50
+- **Verified Countable:** 50
 - **Module Directory:** `capabilities/multimedia`
 
 ## Taxonomy Subcategories & Families
@@ -45,7 +45,9 @@ Families: `bitrate_calculator`, `aspect_ratio_fit`, `ffmpeg_cmd_builder`, `story
 - **`multimedia.audio.zero_crossing_rate`** (VERIFIED, `local_free`) — Audio Zero-Crossing Rate (ZCR) Speech/Percussive Feature: Compute signal Zero-Crossing Rate (crossings/sample and Hz equivalent) across a WAV recording via soundfile + NumPy.
 - **`multimedia.audio_dsp.bpm_onset_peak_estimate`** (VERIFIED, `local_free`) — Acoustic Envelope Autocorrelation Beat Tempo (BPM) Estimator: Estimate dominant periodic beat tempo in [60, 180] BPM from RMS amplitude envelope autocorrelation over a WAV file.
 - **`multimedia.audio_dsp.dynamic_range_crest_factor`** (VERIFIED, `local_free`) — Audio Peak-to-RMS Crest Factor (dB) Dynamic Range Meter: Measure peak-to-RMS Crest Factor in dB across a WAV audio file via soundfile + NumPy cleanly.
+- **`multimedia.audio_dsp.fade_in_out_envelope_samples`** (VERIFIED, `local_free`) — Audio Linear/Sine Fade-In & Fade-Out Gain Envelope Applier: Apply smooth linear or cosine fade-in / fade-out sample gains to prevent digital click artifacts.
 - **`multimedia.audio_dsp.nyquist_alias_freq_fold`** (VERIFIED, `local_free`) — Audio ADC Sampling Nyquist & Aliased Fold-Back Frequency Solver: Compute Nyquist frequency fs/2, whether input signal f_in aliases, and apparent folded frequency cleanly.
+- **`multimedia.audio_dsp.rms_loudness_lufs_approx`** (VERIFIED, `local_free`) — PCM Normalized Sample RMS Peak & dBFS Crest Factor Analyzer: Measure RMS level (dBFS), true sample peak (dBFS), and crest factor from normalized [-1, 1] audio samples.
 - **`multimedia.audio_dsp.wav_channel_split_balance`** (VERIFIED, `local_free`) — Stereo WAV Left/Right Channel RMS Balance & Offset Meter: Inspect stereo WAV L/R channels via soundfile + NumPy reporting L/R RMS dBFS and channel imbalance dB.
 - **`multimedia.image.contact_sheet`** (VERIFIED, `local_free`) — Thumbnail Grid Contact Sheet Generator: Compose multiple image files into a uniform labeled contact sheet PNG via Pillow.
 - **`multimedia.image.crop_aspect_center`** (VERIFIED, `local_free`) — Aspect-Ratio Center-Crop Image Formatter: Center-crop an image cleanly to exact 16:9, 4:3, or 1:1 proportions using Pillow without distortion.
@@ -61,6 +63,7 @@ Families: `bitrate_calculator`, `aspect_ratio_fit`, `ffmpeg_cmd_builder`, `story
 - **`multimedia.subtitles.srt_to_vtt`** (VERIFIED, `local_free`) — SRT to WebVTT Converter & Time-Shifter: Convert SubRip (.srt) captions into WebVTT (.vtt) format with optional millisecond offset shift.
 - **`multimedia.subtitles.vtt_merge_cues`** (VERIFIED, `local_free`) — WebVTT Cue Transcript Paragraph Merger: Extract clean plain-text transcript paragraphs from a WebVTT (.vtt) subtitle file by stripping timestamps and tags.
 - **`multimedia.subtitles.vtt_to_srt_convert`** (VERIFIED, `local_free`) — WebVTT to SubRip (.srt) Subtitle Converter: Parse WebVTT subtitle cues and emit sequentially numbered SubRip (.srt) formatted subtitles.
+- **`multimedia.subtitles_captions.srt_cue_split_merge_check`** (VERIFIED, `local_free`) — SRT Subtitle Cue Timing Overlap & Line-Length Audit: Parse SRT subtitle cues to flag timing overlaps, CPS reading speed excesses, and >42-character lines.
 - **`multimedia.subtitles_captions.srt_line_length_cps_lint`** (VERIFIED, `local_free`) — Netflix-Style SRT Subtitle Line Count & 42-Char Width Linter: Audit SRT caption cue text blocks for >2 lines per cue or >42 characters per line cleanly.
 - **`multimedia.subtitles_captions.vtt_cue_clean_plain`** (VERIFIED, `local_free`) — WebVTT / SRT Caption Timestamp & Markup Stripper: Strip WEBVTT headers, numeric cue IDs, timecode ranges, and inline <b>/<i>/<u> tags into plain reading prose.
 - **`multimedia.video.aspect_letterbox`** (VERIFIED, `local_free`) — Video Aspect-Ratio Fit & Padding Calculator: Calculate even-aligned scaled dimensions and letterbox/pillarbox margins to fit source video into target frame.
@@ -71,6 +74,8 @@ Families: `bitrate_calculator`, `aspect_ratio_fit`, `ffmpeg_cmd_builder`, `story
 - **`multimedia.video.frame_timecode_convert`** (VERIFIED, `local_free`) — SMPTE Frame <-> Timecode Converter: Convert integer frame numbers to SMPTE non-drop-frame HH:MM:SS:FF timecodes and seconds at exact FPS.
 - **`multimedia.video.gop_keyframe_plan`** (VERIFIED, `local_free`) — Video GOP Keyframe & VBV Buffer Planner: Compute optimal H.264/HEVC keyframe interval, GOP frame count, and VBV buffer sizing for streaming targets.
 - **`multimedia.video.storage_size_estimate`** (VERIFIED, `local_free`) — Muxed Video+Audio Export File Size Estimator: Estimate encoded MP4/MKV container storage size in MiB and GiB from video kbps, audio kbps, and clip seconds.
+- **`multimedia.video_planning.chroma_subsampling_bandwidth`** (VERIFIED, `local_free`) — Uncompressed Video Chroma Subsampling (4:4:4/4:2:2/4:2:0) Bitrate: Compute uncompressed pixel throughput and Gbps data rate across bit depths and chroma formats.
 - **`multimedia.video_planning.color_lut_cube_parse_lint`** (VERIFIED, `local_free`) — Adobe .cube 3D LUT Header & Sample Table Integrity Validator: Parse .cube 3D color LUT text validating LUT_3D_SIZE and exact N^3 RGB triplet entry count.
 - **`multimedia.video_planning.color_primaries_bt709_check`** (VERIFIED, `local_free`) — Video Color Space (BT.709 SDR vs BT.2020 HDR) Profile Validator: Validate video stream color_primaries, transfer, and matrix metadata against strict SDR (BT.709) or HDR10 (BT.2020+PQ).
+- **`multimedia.video_planning.frame_timecode_smpte_convert`** (VERIFIED, `local_free`) — Frame Number <-> Non-Drop SMPTE HH:MM:SS:FF Timecode Converter: Convert integer frame indices into non-drop SMPTE HH:MM:SS:FF timecodes and total seconds for any integer fps.
 - **`multimedia.video_planning.gop_segment_hls_calc`** (VERIFIED, `local_free`) — HLS/DASH ABR Segment Alignment & Keyframe GOP Calculator: Compute exact keyframe interval (frames) and segment count aligning GOP evenly with HLS target segment seconds.

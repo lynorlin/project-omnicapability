@@ -1,0 +1,80 @@
+tool_id: productivity.personal_finance_home.loan_emi_extra_payoff
+name: Amortized Loan Extra Monthly Payment Payoff & Interest Saver
+version: 1.0.0
+category: productivity
+subcategory: personal_finance_home
+description: Compare standard fixed loan amortization against extra monthly principal
+  payments to compute months & interest saved.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Standard Fixed-Rate Amortization Schedule
+implementation_path: capabilities.productivity.tools_phase10:loan_emi_extra_payoff
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - principal
+  - annual_rate_pct
+  - months
+  - extra_monthly
+  properties:
+    principal:
+      type: number
+      exclusiveMinimum: 0
+    annual_rate_pct:
+      type: number
+      minimum: 0
+    months:
+      type: integer
+      minimum: 1
+    extra_monthly:
+      type: number
+      minimum: 0
+output_schema:
+  type: object
+  required:
+  - base_emi
+  - months_with_extra
+  - months_saved
+  - interest_saved
+  properties:
+    base_emi:
+      type: number
+    months_with_extra:
+      type: integer
+    months_saved:
+      type: integer
+    interest_saved:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 6381c1e1818aebb6298a189dbbb58aec556acbc99cc953e1069b8fab6838d190

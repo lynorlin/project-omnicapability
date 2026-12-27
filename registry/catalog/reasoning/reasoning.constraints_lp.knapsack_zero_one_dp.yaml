@@ -1,0 +1,70 @@
+tool_id: reasoning.constraints_lp.knapsack_zero_one_dp
+name: Exact 0/1 Knapsack Dynamic Programming Optimizer
+version: 1.0.0
+category: reasoning
+subcategory: constraints_lp
+description: Solve integer-weight 0/1 knapsack maximization exactly via dynamic programming
+  with item reconstruction.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- 0/1 Knapsack Combinatorial Optimization
+implementation_path: capabilities.reasoning.tools_phase10:knapsack_zero_one_dp
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - items
+  - capacity
+  properties:
+    items:
+      type: array
+      minItems: 1
+    capacity:
+      type: integer
+      minimum: 1
+      maximum: 5000
+output_schema:
+  type: object
+  required:
+  - max_value
+  - total_weight
+  - selected_names
+  properties:
+    max_value:
+      type: number
+    total_weight:
+      type: integer
+    selected_names:
+      type: array
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 22eeeeebcfe26ecc99073a2c7579b64832a61f041a1fbb538a31187f084a329e

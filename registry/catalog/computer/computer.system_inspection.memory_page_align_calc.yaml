@@ -1,0 +1,72 @@
+tool_id: computer.system_inspection.memory_page_align_calc
+name: Virtual Memory Page Size (4KiB/64KiB/2MiB) Allocation Aligner
+version: 1.0.0
+category: computer
+subcategory: system_inspection
+description: Round requested byte allocation cleanly upward to page_bytes alignment
+  reporting slack waste %.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- OS Virtual Memory Page Boundary Alignment
+implementation_path: capabilities.computer.tools_phase10:memory_page_align_calc
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - requested_bytes
+  - page_bytes
+  properties:
+    requested_bytes:
+      type: integer
+      minimum: 1
+    page_bytes:
+      type: integer
+      enum:
+      - 4096
+      - 65536
+      - 2097152
+output_schema:
+  type: object
+  required:
+  - aligned_bytes
+  - pages_used
+  - slack_pct
+  properties:
+    aligned_bytes:
+      type: integer
+    pages_used:
+      type: integer
+    slack_pct:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: df2cba6e2eb0c99f18d95848dd40397daabceca8122ecd2077ddd5a37559665b

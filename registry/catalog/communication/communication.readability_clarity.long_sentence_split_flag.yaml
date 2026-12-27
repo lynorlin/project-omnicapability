@@ -1,0 +1,66 @@
+tool_id: communication.readability_clarity.long_sentence_split_flag
+name: Long Run-On Sentence (>Max Words) Editorial Locator
+version: 1.0.0
+category: communication
+subcategory: readability_clarity
+description: Identify sentences exceeding max_words threshold reporting exact word
+  counts for concise rewriting.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Plain-Language <=25-Word Sentence Conciseness Rule
+implementation_path: capabilities.communication.tools_phase10:long_sentence_split_flag
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - text
+  properties:
+    text:
+      type: string
+      minLength: 10
+    max_words:
+      type: integer
+      minimum: 5
+      maximum: 100
+output_schema:
+  type: object
+  required:
+  - long_sentences
+  - clean
+  properties:
+    long_sentences:
+      type: array
+    clean:
+      type: boolean
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: a53dd182b2ce78bf4a853b1b56651c977d18a5815f862a63a6932856da34e60d

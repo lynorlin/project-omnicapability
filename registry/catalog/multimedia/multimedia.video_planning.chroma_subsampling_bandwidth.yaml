@@ -1,0 +1,84 @@
+tool_id: multimedia.video_planning.chroma_subsampling_bandwidth
+name: Uncompressed Video Chroma Subsampling (4:4:4/4:2:2/4:2:0) Bitrate
+version: 1.0.0
+category: multimedia
+subcategory: video_planning
+description: Compute uncompressed pixel throughput and Gbps data rate across bit depths
+  and chroma formats.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- ITU-R BT.709 / SDI Uncompressed Video Bandwidth
+implementation_path: capabilities.multimedia.tools_phase10:chroma_subsampling_bandwidth
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - width
+  - height
+  - fps
+  - bit_depth
+  - chroma
+  properties:
+    width:
+      type: integer
+      minimum: 16
+    height:
+      type: integer
+      minimum: 16
+    fps:
+      type: number
+      exclusiveMinimum: 0
+    bit_depth:
+      type: integer
+      enum:
+      - 8
+      - 10
+      - 12
+    chroma:
+      type: string
+      enum:
+      - '4:4:4'
+      - '4:2:2'
+      - '4:2:0'
+output_schema:
+  type: object
+  required:
+  - raw_gbps
+  - bits_per_pixel
+  properties:
+    raw_gbps:
+      type: number
+    bits_per_pixel:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 4cc92945988d910bae961292d26b8ab07de322100c9f3fd5adeadfedfb103298

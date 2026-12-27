@@ -2,8 +2,8 @@
 department_id: documents
 title: "Documents and Files"
 target_tools: 1500
-registered_tools: 45
-verified_tools: 45
+registered_tools: 50
+verified_tools: 50
 tags: [department, documents]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, documents]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 1,500
-- **Currently Registered:** 45
-- **Verified Countable:** 45
+- **Currently Registered:** 50
+- **Verified Countable:** 50
 - **Module Directory:** `capabilities/documents`
 
 ## Taxonomy Subcategories & Families
@@ -29,6 +29,8 @@ Families: `zip_inspect_pack`, `file_multi_hash`, `duplicate_file_hash`, `batch_r
 - **`documents.archives.zip_slip_safety_audit`** (VERIFIED, `local_free`) — ZIP Archive Path-Traversal (Zip Slip) Inspector: Inspect a base64/raw-bytes ZIP archive directory listing without extraction to flag '..' or rooted Zip-Slip paths.
 - **`documents.archives_hashing.crc32_adler32_file_hash`** (VERIFIED, `local_free`) — Dual IEEE CRC32 & RFC 1950 Adler32 Payload Checksum Utility: Compute unsigned 32-bit hex CRC32 (ISO 3309) and Adler32 checksums cleanly for UTF-8 strings.
 - **`documents.archives_hashing.csv_duplicate_row_prune`** (VERIFIED, `local_free`) — RFC-4180 CSV Exact Duplicate Row Detector & Deduplicator: Detect exact repeated data rows in CSV text while preserving header and first-seen order cleanly.
+- **`documents.archives_hashing.file_line_ending_normalize_preview`** (VERIFIED, `local_free`) — Text Line Ending Inspector & CRLF/LF Normalization Preview: Count CRLF/LF/CR occurrences in text, flag mixed line endings, and normalize deterministically.
+- **`documents.archives_hashing.ini_config_parse_audit`** (VERIFIED, `local_free`) — INI Configuration Section Parser & Duplicate Key Auditor: Parse INI config text into section mappings while detecting duplicate keys and orphan top-level settings.
 - **`documents.archives_hashing.jsonl_line_schema_filter`** (VERIFIED, `local_free`) — NDJSON / JSONL Streaming Line Validator & Clean Row Filter: Validate every non-empty line in JSON Lines text reporting malformed line numbers and clean parsed dict records.
 - **`documents.archives_hashing.sha256_tree_manifest_build`** (VERIFIED, `local_free`) — Sorted Relative-Path SHA-256 Tree Release Manifest Builder: Hash all regular files under root_path read-only into a reproducible sorted SHA256SUMS manifest dictionary.
 - **`documents.data.csv_column_reorder`** (VERIFIED, `local_free`) — CSV Column Projection & Rename Transformer: Project, reorder, or rename columns in an RFC 4180 CSV document cleanly via stdlib csv.
@@ -57,7 +59,10 @@ Families: `zip_inspect_pack`, `file_multi_hash`, `duplicate_file_hash`, `batch_r
 - **`documents.markdown_html_text.codeblock_language_audit`** (VERIFIED, `local_free`) — Markdown Fenced Code Block Syntax-Tag Auditor: Verify opening fenced code blocks (```) in Markdown declare an explicit syntax highlighting language tag.
 - **`documents.markdown_html_text.glossary_term_bold_lint`** (VERIFIED, `local_free`) — Technical Document Terminology Spelling & Casing Consistency Check: Verify canonical technical product/term spellings appear with consistent case across Markdown prose.
 - **`documents.markdown_html_text.heading_hierarchy_skip_lint`** (VERIFIED, `local_free`) — Markdown Heading Level Hierarchy Skip Auditor: Scan Markdown ATX headers (#..######) ensuring levels never skip upward (e.g. H1 -> H3) cleanly.
+- **`documents.markdown_html_text.markdown_frontmatter_extract`** (VERIFIED, `local_free`) — Markdown YAML-Like Frontmatter Parser & Body Splitter: Extract --- fenced frontmatter key/value metadata and remaining document body cleanly.
 - **`documents.markdown_html_text.relative_link_target_lint`** (VERIFIED, `local_free`) — Read-Only Workspace Relative Markdown Link Existence Checker: Extract local relative Markdown links [text](rel/path) and verify target existence under base_dir read-only.
+- **`documents.markdown_html_text.table_of_contents_generate`** (VERIFIED, `local_free`) — Markdown ATX Heading Extractor & Anchor TOC Builder: Scan Markdown ATX headings outside fenced code blocks and generate an indented GitHub-slug TOC.
+- **`documents.markdown_html_text.wiki_to_md_link_convert`** (VERIFIED, `local_free`) — Obsidian [[WikiLink]] to Standard Markdown Link Converter: Rewrite [[Page|Alias]] and [[Page#Heading]] wikilinks into standard relative .md Markdown links.
 - **`documents.pdf.print_html_build`** (VERIFIED, `local_free`) — Print-Ready @page CSS HTML Document Generator: Render structured sections into print-ready semantic HTML with A4/Letter @page margins and clean typography.
 - **`documents.presentations.pptx_build`** (VERIFIED, `local_free`) — PowerPoint (.pptx) Presentation Builder: Generate a real .pptx PowerPoint presentation file from structured slide titles and bullet points via python-pptx.
 - **`documents.presentations.pptx_inspect`** (VERIFIED, `local_free`) — PowerPoint (.pptx) Slide Text Extractor: Extract slide titles, text paragraphs, and slide count from a local .pptx presentation via python-pptx.

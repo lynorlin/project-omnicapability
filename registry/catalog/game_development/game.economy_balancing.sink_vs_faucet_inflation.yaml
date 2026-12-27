@@ -1,0 +1,73 @@
+tool_id: game.economy_balancing.sink_vs_faucet_inflation
+name: Virtual Game Economy Currency Faucet vs Sink Inflation Check
+version: 1.0.0
+category: game_development
+subcategory: economy_balancing
+description: Compare daily per-player currency generation (faucets) vs consumption
+  (sinks) to quantify inflation risk.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Machinations Virtual Economy Balance
+implementation_path: capabilities.game_development.tools_phase10:sink_vs_faucet_inflation
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - faucets_daily
+  - sinks_daily
+  - active_players
+  properties:
+    faucets_daily:
+      type: number
+      exclusiveMinimum: 0
+    sinks_daily:
+      type: number
+      minimum: 0
+    active_players:
+      type: integer
+      minimum: 1
+output_schema:
+  type: object
+  required:
+  - net_daily_per_player
+  - sink_to_faucet_ratio
+  - regime
+  properties:
+    net_daily_per_player:
+      type: number
+    sink_to_faucet_ratio:
+      type: number
+    regime:
+      type: string
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 6deb59083c5de78d2976afe88ce58d18de3d2a241621e5cb43d14b784a636d4d

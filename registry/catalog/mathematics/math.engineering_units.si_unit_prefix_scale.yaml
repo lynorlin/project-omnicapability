@@ -1,0 +1,69 @@
+tool_id: math.engineering_units.si_unit_prefix_scale
+name: SI Metric & Binary Prefix Engineering Scaler
+version: 1.0.0
+category: mathematics
+subcategory: engineering_units
+description: Convert numerical magnitudes across SI metric prefixes (pico to tera)
+  cleanly.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- BIPM International System of Units (SI)
+implementation_path: capabilities.mathematics.tools_phase10:si_unit_prefix_scale
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - value
+  - from_prefix
+  - to_prefix
+  properties:
+    value:
+      type: number
+    from_prefix:
+      type: string
+      minLength: 1
+    to_prefix:
+      type: string
+      minLength: 1
+output_schema:
+  type: object
+  required:
+  - converted_value
+  - scale_factor
+  properties:
+    converted_value:
+      type: number
+    scale_factor:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 53d31e2abacad8a5bbfe126ede042da5738594a187bb22129b88c359fc2d32c6

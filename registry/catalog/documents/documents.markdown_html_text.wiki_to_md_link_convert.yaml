@@ -1,0 +1,62 @@
+tool_id: documents.markdown_html_text.wiki_to_md_link_convert
+name: Obsidian [[WikiLink]] to Standard Markdown Link Converter
+version: 1.0.0
+category: documents
+subcategory: markdown_html_text
+description: Rewrite [[Page|Alias]] and [[Page#Heading]] wikilinks into standard relative
+  .md Markdown links.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- CommonMark Relative Link Export
+implementation_path: capabilities.documents.tools_phase10:wiki_to_md_link_convert
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - markdown
+  properties:
+    markdown:
+      type: string
+      minLength: 2
+output_schema:
+  type: object
+  required:
+  - converted_markdown
+  - links_converted
+  properties:
+    converted_markdown:
+      type: string
+    links_converted:
+      type: integer
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: d717f0301b420d3c6d861e8c8a55db0ec25bfa7b17d03a78181db894a1f30278

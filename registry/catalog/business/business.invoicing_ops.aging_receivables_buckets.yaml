@@ -1,0 +1,70 @@
+tool_id: business.invoicing_ops.aging_receivables_buckets
+name: Accounts Receivable (AR) Days-Past-Due Aging Scheduler
+version: 1.0.0
+category: business
+subcategory: invoicing_ops
+description: Bucket open customer invoices into current, 1-30, 31-60, 61-90, and 90+
+  days overdue exposure totals.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- GAAP Accounts Receivable Aging Schedule
+implementation_path: capabilities.business.tools_phase10:aging_receivables_buckets
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - invoices
+  properties:
+    invoices:
+      type: array
+      minItems: 1
+      items:
+        type: object
+        required:
+        - amount
+        - days_overdue
+output_schema:
+  type: object
+  required:
+  - buckets
+  - total_receivables
+  - over_90_pct
+  properties:
+    buckets:
+      type: object
+    total_receivables:
+      type: number
+    over_90_pct:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 598e13196ab6a4ea435d80be4fc9559084a1628f377967c4a1fe4cc2dd4ac35d

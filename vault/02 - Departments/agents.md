@@ -2,8 +2,8 @@
 department_id: agents
 title: "AI Agent Development"
 target_tools: 3000
-registered_tools: 45
-verified_tools: 45
+registered_tools: 50
+verified_tools: 50
 tags: [department, agents]
 ---
 
@@ -12,8 +12,8 @@ tags: [department, agents]
 Back to [[00 - Home MOC]] | [[18-Layer System Architecture]]
 
 - **Target Allocation:** 3,000
-- **Currently Registered:** 45
-- **Verified Countable:** 45
+- **Currently Registered:** 50
+- **Verified Countable:** 50
 - **Module Directory:** `capabilities/agents`
 
 ## Taxonomy Subcategories & Families
@@ -33,14 +33,19 @@ Families: `working_memory_compact`, `episodic_search`, `tool_ranking`, `executio
 ## Implemented Capabilities
 
 - **`agents.agent_collaboration.critic_severity_triage`** (VERIFIED, `local_free`) — Multi-Critic Agent Review Severity & Merge-Gate Aggregator: Aggregate reviewer agent findings into blocker/warning/info tallies deciding automated merge approval.
+- **`agents.agent_collaboration.handoff_payload_validate`** (VERIFIED, `local_free`) — Inter-Agent Delegation Handoff Contract Validator: Validate structured task delegation envelopes require task_id, owner_role, scope, and done_criteria.
 - **`agents.agent_collaboration.voting_borda_quorum`** (VERIFIED, `local_free`) — Quorum-Enforced Multi-Agent Ranked Consensus Selector: Enforce minimum panel voter turnout fraction before aggregating ranked multi-agent candidate preferences.
 - **`agents.agent_construction.schema_required_field_lint`** (VERIFIED, `local_free`) — Agent Tool JSON-Schema Required-Property Consistency Linter: Verify agent tool calling schemas declare every 'required' field inside 'properties' with explicit type.
+- **`agents.agent_construction.system_prompt_token_budget`** (VERIFIED, `local_free`) — Agent Context Window System+Tools Overhead Budgeter: Verify static system prompt, schema, and memory tokens leave >= min_headroom inside context window.
 - **`agents.agent_construction.tool_permission_subset_check`** (VERIFIED, `local_free`) — Agent Role Capability Ceiling & Least-Privilege Subset Validator: Verify that tools/permissions requested by a worker agent stay strictly inside its authorized sandbox ceiling.
 - **`agents.agent_memory_exec.episodic_decay_half_life`** (VERIFIED, `local_free`) — Exponential Temporal Decay Episodic Memory Re-Ranker: Re-weight episodic memory base relevance scores using exponential half-life temporal decay exp(-ln2 * age / half_life).
 - **`agents.agent_memory_exec.semantic_chunk_overlap_slice`** (VERIFIED, `local_free`) — Word-Bounded Sliding-Window Context Chunk Slicer: Split document prose into word-bounded overlapping RAG/memory chunks parametrized by chunk_words and overlap_words.
+- **`agents.agent_memory_exec.working_memory_scratchpad_diff`** (VERIFIED, `local_free`) — Agent Working-Memory State Snapshot Diff Auditor: Diff before/after agent scratchpad KV dictionaries into exact added, modified, and deleted state keys.
+- **`agents.agent_reasoning.beam_search_prune_candidates`** (VERIFIED, `local_free`) — Agent Thought/Plan Candidate Beam Width & Threshold Pruner: Filter candidate agent plan branches above min_score and keep top beam_width states cleanly.
 - **`agents.agent_reasoning.plan_critique_diff_audit`** (VERIFIED, `local_free`) — Iterative Plan Revision Step-Churn & Stability Scorer: Compare initial and revised agent step IDs reporting added steps, dropped steps, and Jaccard plan stability.
 - **`agents.agent_reasoning.retry_budget_escalation`** (VERIFIED, `local_free`) — Agent Tool Failure Streak Escalation Policy Advisor: Decide between 'retry_same', 'switch_fallback', or 'escalate_human' given consecutive errors, fallbacks left, and budget.
 - **`agents.agent_reasoning.subgoal_dependency_closure`** (VERIFIED, `local_free`) — Task DAG Subgoal Transitive Prerequisite Closure Extractor: Compute minimal ancestor subgraph prerequisites needed to achieve a specific target subgoal cleanly.
+- **`agents.agent_reasoning.tool_call_cycle_breaker`** (VERIFIED, `local_free`) — Agent Identical-Call Loop Guard & Cycle Breaker: Inspect recent (tool_id:args_sig) call trace history to detect repeated loops >= repeat_limit.
 - **`agents.collaboration.consensus_vote`** (VERIFIED, `local_free`) — Multi-Agent Weighted Consensus Aggregator: Aggregate candidate answers from multiple agents using weighted voting and compute agreement entropy.
 - **`agents.collaboration.contract_net_bid`** (VERIFIED, `local_free`) — Contract-Net Multi-Agent Bid Ranker: Score and award task contracts among bidding specialist agents by capability match, inverse cost, and ETA.
 - **`agents.collaboration.handoff_pack`** (VERIFIED, `local_free`) — Agent-to-Agent Handoff Packet Builder: Construct a deterministic structured handoff bundle with goal, constraints, verified artifacts, and open risks.

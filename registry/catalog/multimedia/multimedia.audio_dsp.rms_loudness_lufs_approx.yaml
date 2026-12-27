@@ -1,0 +1,65 @@
+tool_id: multimedia.audio_dsp.rms_loudness_lufs_approx
+name: PCM Normalized Sample RMS Peak & dBFS Crest Factor Analyzer
+version: 1.0.0
+category: multimedia
+subcategory: audio_dsp
+description: Measure RMS level (dBFS), true sample peak (dBFS), and crest factor from
+  normalized [-1, 1] audio samples.
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- AES17 Digital Audio Peak & RMS Measurement
+implementation_path: capabilities.multimedia.tools_phase10:rms_loudness_lufs_approx
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - samples
+  properties:
+    samples:
+      type: array
+      minItems: 1
+output_schema:
+  type: object
+  required:
+  - rms_dbfs
+  - peak_dbfs
+  - crest_factor_db
+  properties:
+    rms_dbfs:
+      type: number
+    peak_dbfs:
+      type: number
+    crest_factor_db:
+      type: number
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 923e620a8964e957170c17944fa3aaa50b6a4fcc9dbeb661f6afdff21e621af1

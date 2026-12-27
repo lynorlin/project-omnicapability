@@ -1,0 +1,66 @@
+tool_id: design.color_accessibility.complementary_triadic_palette
+name: HSL Seed Color Complementary & Triadic Harmony Generator
+version: 1.0.0
+category: design
+subcategory: color_accessibility
+description: 'Compute exact HSL-rotated complementary (+180deg) and triadic (+120deg,
+  +240deg) #RRGGBB swatches from seed hex.'
+capability_type: native
+implementation_status: verified
+verification_status: verified
+source_references:
+- Classical Color Wheel Complementary & Triadic Rotation
+implementation_path: capabilities.design.tools_phase10:complementary_triadic_palette
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - seed_hex
+  properties:
+    seed_hex:
+      type: string
+      minLength: 7
+      maxLength: 7
+output_schema:
+  type: object
+  required:
+  - complementary
+  - triadic_a
+  - triadic_b
+  properties:
+    complementary:
+      type: string
+    triadic_a:
+      type: string
+    triadic_b:
+      type: string
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: false
+authentication_requirements:
+  required: false
+permissions:
+- none
+side_effects: []
+cost_classification: local_free
+license: Apache-2.0
+security_classification: local_compute
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations: []
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: f1a4a2ae2e5aec27e118efc2edda57a5a5277a5a88fa85e59ca237696ecef8af

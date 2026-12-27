@@ -178,9 +178,9 @@ def run_universal_audit_and_compare(
                 "design.charts.matplotlib_render",
                 {
                     "chart_type": "bar",
-                    "title": "Omnicapability Verified Capabilities Evolution (v0.1 -> v0.11)",
-                    "labels": ["v0.1", "v0.3", "v0.4", "v0.5", "v0.6", "v0.7", "v0.8", "v0.9", "v0.10", "v0.11"],
-                    "values": [148, 246, 300, 437, 502, 562, 642, 722, 802, verify_rep["verified_countable"]],
+                    "title": "Omnicapability Verified Capabilities Evolution (v0.1 -> v0.12)",
+                    "labels": ["v0.1", "v0.3", "v0.4", "v0.5", "v0.6", "v0.7", "v0.8", "v0.9", "v0.10", "v0.11", "v0.12"],
+                    "values": [148, 246, 300, 437, 502, 562, 642, 722, 802, 902, verify_rep["verified_countable"]],
                     "accent_hex": "#346538",
                     "output_path": str(chart_path),
                 },
@@ -215,7 +215,8 @@ def run_universal_audit_and_compare(
             {"version": "v0.8.0", "verified": 642, "dept_floor": 32},
             {"version": "v0.9.0", "verified": 722, "dept_floor": 36},
             {"version": "v0.10.0", "verified": 802, "dept_floor": 40},
-            {"version": "v0.11.0", "verified": verify_rep["verified_countable"], "dept_floor": min(reg_stats["by_department_verified"].values())},
+            {"version": "v0.11.0", "verified": 902, "dept_floor": 45},
+            {"version": "v0.12.0", "verified": verify_rep["verified_countable"], "dept_floor": min(reg_stats["by_department_verified"].values())},
         ],
     }
 
@@ -228,9 +229,9 @@ def run_universal_audit_and_compare(
     md_lines = [
         "# Project Omnicapability — 20-Department Universal Execution & Comparative Report",
         "",
-        "## Headline Comparison (Baseline v0.1.0 -> Refined v0.10.0)",
+        "## Headline Comparison (Baseline v0.1.0 -> Refined v0.12.0)",
         "",
-        f"- **Verified Countable Capabilities:** `148` -> **`{verify_rep['verified_countable']}`** (`{comparison['completion_vs_50k_pct']}%` of `50,000` target, `>=40` verified in every single department).",
+        f"- **Verified Countable Capabilities:** `148` -> **`{verify_rep['verified_countable']}`** (`{comparison['completion_vs_50k_pct']}%` of `50,000` target, `>={min(reg_stats['by_department_verified'].values())}` verified in every single department).",
         f"- **All-Tool Negative Boundary Sweep:** **`{neg_blocked}`** malformed/edge inputs cleanly rejected across all `{verify_rep['verified_countable']}` verified tools in `{comparison['negative_sweep_ms']} ms` (`{neg_unexpected}` leaks).",
         f"- **Context Token Efficiency (Dynamic Discovery vs Static Prompt):** Static `{verify_rep['verified_countable']}`-tool prompt consumes ~`{static_tokens_est:,}` tokens vs `{dynamic_tokens_est:,}` tokens for `top-5` hybrid discovery (**`{comparison['token_savings_pct']}%` token reduction** in `{comparison['discovery_latency_ms']} ms`).",
         f"- **Departments Live-Exercised in Single Run:** **`{len(dept_results)} / 20`** departments cleanly executed against real project artifacts and synthetic media fixtures.",
