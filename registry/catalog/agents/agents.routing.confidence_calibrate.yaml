@@ -20,6 +20,9 @@ input_schema:
   properties:
     scores:
       type: object
+      minProperties: 1
+      additionalProperties:
+        type: number
     temperature:
       type: number
       minimum: 0.05

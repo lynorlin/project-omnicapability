@@ -27,12 +27,14 @@ input_schema:
       minItems: 1
     a_ub:
       type: array
+      minItems: 1
       items:
         type: array
         items:
           type: number
     b_ub:
       type: array
+      minItems: 1
       items:
         type: number
 output_schema:

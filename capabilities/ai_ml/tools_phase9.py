@@ -169,7 +169,7 @@ def prefix_cache_hit_savings(shared_prefix_tokens: int, request_total_tokens: li
     "input_schema": {
         "type": "object",
         "required": ["param_grid"],
-        "properties": {"param_grid": {"type": "object"}, "max_trials": {"type": "integer", "minimum": 1, "maximum": 500}},
+        "properties": {"param_grid": {"type": "object", "minProperties": 1}, "max_trials": {"type": "integer", "minimum": 1, "maximum": 500}},
     },
     "output_schema": {
         "type": "object",

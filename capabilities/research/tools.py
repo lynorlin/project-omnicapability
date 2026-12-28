@@ -102,6 +102,7 @@ def doi_validate(doi: str) -> dict[str, Any]:
             "claim": {"type": "string", "minLength": 5},
             "sources": {
                 "type": "array",
+                "minItems": 1,
                 "items": {
                     "type": "object",
                     "required": ["source_id", "text"],

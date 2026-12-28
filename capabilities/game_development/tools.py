@@ -216,7 +216,7 @@ def obj_mesh_analyze(obj_text: str) -> dict[str, Any]:
         "type": "object",
         "required": ["weights"],
         "properties": {
-            "weights": {"type": "object", "additionalProperties": {"type": "number", "exclusiveMinimum": 0}},
+            "weights": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "number", "exclusiveMinimum": 0}},
             "trials": {"type": "integer", "minimum": 10, "maximum": 50000},
             "seed": {"type": "integer"},
         },

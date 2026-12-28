@@ -305,6 +305,10 @@ class CapabilityRegistry:
         updated = spec.model_copy(update=updates)
         return self.register(updated, check_duplicates=False, allow_update=True)
 
+    def count(self) -> int:
+        with self._conn() as conn:
+            return int(conn.execute("SELECT COUNT(*) FROM tools").fetchone()[0])
+
     def stats(self) -> dict[str, Any]:
         with self._conn() as conn:
             total = conn.execute("SELECT COUNT(*) FROM tools").fetchone()[0]

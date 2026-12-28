@@ -21,6 +21,7 @@ input_schema:
   properties:
     columns:
       type: object
+      minProperties: 1
     stale_days:
       type: integer
       minimum: 1

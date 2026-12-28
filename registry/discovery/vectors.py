@@ -47,6 +47,7 @@ class DenseVectorIndex:
     def __init__(self, db_path: Path):
         self.db_path = db_path
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
+        self._mem_cache: tuple[list[str], np.ndarray] | None = None
         self._init_schema()
 
     @contextmanager
@@ -70,6 +71,10 @@ class DenseVectorIndex:
                 )
                 """
             )
+
+    def count(self) -> int:
+        with self._conn() as conn:
+            return int(conn.execute("SELECT COUNT(*) FROM tool_vectors").fetchone()[0])
 
     def sync_specs(self, specs: list[ToolSpec]) -> int:
         """Index missing or updated ToolSpecs into dense float32 vector blobs."""
@@ -95,6 +100,7 @@ class DenseVectorIndex:
                     """,
                     upserts,
                 )
+                self._mem_cache = None
             return len(upserts)
 
     def query_scores(self, query: str, candidate_ids: list[str] | None = None) -> dict[str, float]:
@@ -102,20 +108,27 @@ class DenseVectorIndex:
         if not query.strip():
             return {}
         q_vec = embed_text_dense(query)
-        with self._conn() as conn:
-            if candidate_ids:
-                placeholders = ",".join("?" for _ in candidate_ids)
-                rows = conn.execute(
-                    f"SELECT tool_id, vector_blob FROM tool_vectors WHERE tool_id IN ({placeholders})",
-                    candidate_ids,
-                ).fetchall()
-            else:
-                rows = conn.execute("SELECT tool_id, vector_blob FROM tool_vectors").fetchall()
+        if candidate_ids is None and self._mem_cache is not None:
+            tool_ids, mat = self._mem_cache
+        else:
+            with self._conn() as conn:
+                if candidate_ids:
+                    placeholders = ",".join("?" for _ in candidate_ids)
+                    rows = conn.execute(
+                        f"SELECT tool_id, vector_blob FROM tool_vectors WHERE tool_id IN ({placeholders})",
+                        candidate_ids,
+                    ).fetchall()
+                else:
+                    rows = conn.execute("SELECT tool_id, vector_blob FROM tool_vectors").fetchall()
+            valid = [(r["tool_id"], r["vector_blob"]) for r in rows if len(r["vector_blob"]) == _DIM * 4]
+            if not valid:
+                return {}
+            tool_ids = [t for t, _ in valid]
+            mat = np.frombuffer(b"".join(b for _, b in valid), dtype=np.float32).reshape(len(valid), _DIM)
+            if candidate_ids is None:
+                self._mem_cache = (tool_ids, mat)
 
-        scores: dict[str, float] = {}
-        for r in rows:
-            v = np.frombuffer(r["vector_blob"], dtype=np.float32)
-            if len(v) == _DIM:
-                sim = float(np.dot(q_vec, v))
-                scores[r["tool_id"]] = max(0.0, round(sim, 4))
-        return scores
+        if mat.shape[0] == 0:
+            return {}
+        sims = np.clip(mat @ q_vec, 0.0, None)
+        return {tid: round(float(s), 4) for tid, s in zip(tool_ids, sims.tolist())}

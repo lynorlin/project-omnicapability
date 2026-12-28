@@ -128,7 +128,7 @@ def timeblock_utilization_audit(blocks: list[dict[str, Any]], workday_minutes: i
         "type": "object",
         "required": ["columns", "stale_days"],
         "properties": {
-            "columns": {"type": "object"},
+            "columns": {"type": "object", "minProperties": 1},
             "stale_days": {"type": "integer", "minimum": 1},
         },
     },
@@ -171,7 +171,7 @@ def kanban_wip_limit_check(columns: dict[str, dict[str, Any]], stale_days: int) 
         "type": "object",
         "required": ["subtotals", "tax_amount", "tip_amount"],
         "properties": {
-            "subtotals": {"type": "object"},
+            "subtotals": {"type": "object", "minProperties": 1},
             "tax_amount": {"type": "number", "minimum": 0},
             "tip_amount": {"type": "number", "minimum": 0},
         },

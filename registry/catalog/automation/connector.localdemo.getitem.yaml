@@ -1,0 +1,68 @@
+tool_id: connector.localdemo.getitem
+name: 'localdemo: Fetch item by ID from local server'
+version: 0.1.0
+category: automation
+subcategory: api_connectors
+description: Fetch item by ID from local server
+capability_type: connector
+implementation_status: specified
+verification_status: unverified
+source_references:
+- http://127.0.0.1:62864
+implementation_path: integrations.openapi.executor:invoke_connector
+supported_platforms:
+- cross_platform
+input_schema:
+  type: object
+  required:
+  - item_id
+  properties:
+    item_id:
+      type: string
+    detail:
+      type: string
+output_schema:
+  type: object
+  properties:
+    status_code:
+      type: integer
+    body:
+      type:
+      - object
+      - array
+      - string
+      - 'null'
+dependencies: []
+hardware_requirements: {}
+network_requirements:
+  requires_network: true
+  base_url: http://127.0.0.1:62864
+  method: GET
+  path: /items/{item_id}
+authentication_requirements:
+  required: false
+permissions:
+- network:outbound
+side_effects: []
+cost_classification: free_external
+license: Apache-2.0
+security_classification: network_egress
+execution_mode: in_process
+timeout_seconds: 30
+retry_policy:
+  max_retries: 0
+  backoff_seconds: 0.5
+cache_policy:
+  cacheable: false
+  ttl_seconds: 0
+concurrency_policy:
+  max_concurrent: 8
+  thread_safe: true
+test_cases: []
+benchmark_results: {}
+known_limitations:
+- Generated from OpenAPI specification; unverified until integration-tested against
+  an authorized target.
+maintainer: omnicapability-core
+documentation_path: ''
+capability_fingerprint: 1d9c69708cb6c6c0fa3daeea82f0dd6d648a985f6cec82253ce3f5720e8541a2

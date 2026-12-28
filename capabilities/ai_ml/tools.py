@@ -197,8 +197,8 @@ def pii_anonymize(text: str) -> dict[str, Any]:
         "type": "object",
         "required": ["train_texts", "eval_texts"],
         "properties": {
-            "train_texts": {"type": "array", "items": {"type": "string"}},
-            "eval_texts": {"type": "array", "items": {"type": "string"}},
+            "train_texts": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+            "eval_texts": {"type": "array", "minItems": 1, "items": {"type": "string"}},
             "ngram_n": {"type": "integer", "minimum": 3, "maximum": 15},
         },
     },
@@ -347,8 +347,8 @@ def classification_metrics(y_true: list[Any], y_pred: list[Any]) -> dict[str, An
         "type": "object",
         "required": ["ranked_ids", "relevant_ids"],
         "properties": {
-            "ranked_ids": {"type": "array", "items": {"type": "string"}},
-            "relevant_ids": {"type": "array", "items": {"type": "string"}},
+            "ranked_ids": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+            "relevant_ids": {"type": "array", "minItems": 1, "items": {"type": "string"}},
             "k": {"type": "integer", "minimum": 1},
         },
     },

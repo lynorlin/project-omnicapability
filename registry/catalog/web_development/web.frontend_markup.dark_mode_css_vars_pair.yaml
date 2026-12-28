@@ -21,8 +21,10 @@ input_schema:
   properties:
     light_tokens:
       type: object
+      minProperties: 1
     dark_tokens:
       type: object
+      minProperties: 1
 output_schema:
   type: object
   required:

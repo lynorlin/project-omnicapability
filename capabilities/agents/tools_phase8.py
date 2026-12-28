@@ -93,7 +93,7 @@ def plan_critique_diff_audit(initial_steps: list[str], revised_steps: list[str])
         "required": ["panel_size", "ballots", "min_quorum_ratio"],
         "properties": {
             "panel_size": {"type": "integer", "minimum": 1},
-            "ballots": {"type": "array", "items": {"type": "array", "minItems": 1, "items": {"type": "string"}}},
+            "ballots": {"type": "array", "minItems": 1, "items": {"type": "array", "minItems": 1, "items": {"type": "string"}}},
             "min_quorum_ratio": {"type": "number", "minimum": 0.1, "maximum": 1.0},
         },
     },

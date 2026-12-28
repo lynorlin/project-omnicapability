@@ -286,6 +286,7 @@ def csp_map_color(variables: list[str], domain: list[Any], neq_edges: list[list[
             "capacity": {"type": "integer", "minimum": 0, "maximum": 10000},
             "items": {
                 "type": "array",
+                "minItems": 1,
                 "items": {
                     "type": "object",
                     "required": ["id", "weight", "value"],
@@ -346,8 +347,8 @@ def knapsack_dp(capacity: int, items: list[dict[str, Any]]) -> dict[str, Any]:
         "required": ["c", "a_ub", "b_ub"],
         "properties": {
             "c": {"type": "array", "items": {"type": "number"}, "minItems": 1},
-            "a_ub": {"type": "array", "items": {"type": "array", "items": {"type": "number"}}},
-            "b_ub": {"type": "array", "items": {"type": "number"}},
+            "a_ub": {"type": "array", "minItems": 1, "items": {"type": "array", "items": {"type": "number"}}},
+            "b_ub": {"type": "array", "minItems": 1, "items": {"type": "number"}},
         },
     },
     "output_schema": {
@@ -384,8 +385,8 @@ def linear_program(c: list[float], a_ub: list[list[float]], b_ub: list[float]) -
         "type": "object",
         "required": ["priors", "likelihoods"],
         "properties": {
-            "priors": {"type": "object", "additionalProperties": {"type": "number", "minimum": 0}},
-            "likelihoods": {"type": "object", "additionalProperties": {"type": "number", "minimum": 0}},
+            "priors": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "number", "minimum": 0}},
+            "likelihoods": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "number", "minimum": 0}},
         },
     },
     "output_schema": {
@@ -430,7 +431,7 @@ def bayesian_update(priors: dict[str, float], likelihoods: dict[str, float]) -> 
                     "properties": {"id": {"type": "string"}, "scores": {"type": "array", "items": {"type": "number"}}},
                 },
             },
-            "maximize": {"type": "array", "items": {"type": "boolean"}},
+            "maximize": {"type": "array", "minItems": 1, "items": {"type": "boolean"}},
         },
     },
     "output_schema": {

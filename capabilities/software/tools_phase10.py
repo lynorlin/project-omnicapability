@@ -60,7 +60,7 @@ def python_empty_except_scan(source: str) -> dict[str, Any]:
     "input_schema": {
         "type": "object",
         "required": ["table_name", "columns"],
-        "properties": {"table_name": {"type": "string", "minLength": 2}, "columns": {"type": "object"}},
+        "properties": {"table_name": {"type": "string", "minLength": 2}, "columns": {"type": "object", "minProperties": 1}},
     },
     "output_schema": {
         "type": "object",

@@ -28,6 +28,7 @@ from core.runtime.engine import capability_tool
         "properties": {
             "tasks": {
                 "type": "array",
+                "minItems": 1,
                 "items": {
                     "type": "object",
                     "required": ["title", "minutes"],
@@ -245,6 +246,7 @@ def subscription_audit(subscriptions: list[dict[str, Any]]) -> dict[str, Any]:
             "target_servings": {"type": "number", "exclusiveMinimum": 0},
             "ingredients": {
                 "type": "array",
+                "minItems": 1,
                 "items": {
                     "type": "object",
                     "required": ["name", "quantity", "unit"],

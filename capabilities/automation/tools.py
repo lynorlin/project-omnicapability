@@ -251,7 +251,7 @@ def idempotency_digest(action: str, payload: dict[str, Any]) -> dict[str, Any]:
         "type": "object",
         "required": ["items", "chunk_size"],
         "properties": {
-            "items": {"type": "array"},
+            "items": {"type": "array", "minItems": 1},
             "chunk_size": {"type": "integer", "minimum": 1},
         },
     },

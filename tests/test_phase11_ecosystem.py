@@ -611,6 +611,68 @@ class TestPhase11Ecosystem(unittest.TestCase):
         self._neg("automation.workflow.topo_wave_duration", {"waves": [["missing_task"]], "durations_s": {"other": 1.0}, "max_workers": 2})
         self._neg("game.roblox_tools.instance_attribute_schema_check", {"attributes": {"hp": 10}, "schema": {"hp": "not_a_dict"}})
 
+    def test_round2_refinements_nan_inf_lazy_sync_vector_cli_ui(self) -> None:
+        from click.testing import CliRunner
+        from apps.cli.main import cli
+        from capabilities.documents.tools_office import xlsx_build, pptx_build, pptx_inspect
+
+        # 1. Non-finite float (NaN / +Inf / -Inf) rejection across numeric schemas
+        self._neg("math.geometry.polygon_metrics", {"vertices": [[0, 0], [float("nan"), 0], [0, 3]]})
+        self._neg("ai_ml.model.lora_vram_estimate", {"params_billions": float("inf")})
+        self._neg("ai_ml.model.lora_vram_estimate", {"params_billions": float("-inf")})
+        self._neg("business.finance.break_even", {"fixed_costs": float("nan"), "unit_price": 50, "unit_variable_cost": 30})
+
+        # Factory negative synthesis must include non-finite number & empty-object checks
+        math_spec = self.client.registry.get("business.finance.break_even")
+        self.assertIsNotNone(math_spec)
+        neg_cases = self.client.factory.synthesize_negative_cases(math_spec)
+        self.assertTrue(any(isinstance(c.get("fixed_costs"), float) and c["fixed_costs"] != c["fixed_costs"] for c in neg_cases))
+
+        bay_spec = self.client.registry.get("reasoning.probabilistic.bayesian_update")
+        self.assertIsNotNone(bay_spec)
+        bay_negs = self.client.factory.synthesize_negative_cases(bay_spec)
+        self.assertIn({"priors": {}}, bay_negs)
+
+        # 2. Multi-arg non-empty array/object schema bounds & handler guards
+        self._neg("reasoning.decision.topsis_rank", {"alternatives": [{"id": "a", "values": [1]}, {"id": "b", "values": [2]}], "weights": [], "benefit_criteria": [True]})
+        self._neg("reasoning.decision.topsis_rank", {"alternatives": [{"id": "a", "values": [1]}, {"id": "b", "values": [2]}], "weights": [1.0, 2.0], "benefit_criteria": [True]})
+        self._neg("reasoning.probabilistic.bayesian_update", {"priors": {}, "likelihoods": {"H1": 0.9}})
+        self._neg("ai_ml.eval.retrieval_metrics", {"ranked_ids": [], "relevant_ids": ["d1"]})
+        self._neg("data_science.stats.correlation_matrix", {"series": {}})
+        self._neg("productivity.kitchen.recipe_scale", {"base_servings": 2, "target_servings": 4, "ingredients": []})
+        self._neg("agents.routing.confidence_calibrate", {"scores": {}})
+        self._neg("web.frontend_markup.dark_mode_css_vars_pair", {"light_tokens": {}, "dark_tokens": {"bg": "#000"}})
+
+        with self.assertRaises(ValueError):
+            xlsx_build("   ", "Sheet1", ["A"], [[1]])
+        with self.assertRaises(ValueError):
+            pptx_build("   ", [{"title": "Intro"}])
+        with self.assertRaises(ValueError):
+            pptx_inspect("   ")
+
+        # 3. Digest-gated incremental sync & vectorized cosine search consistency
+        sync_skip = self.client.sync_builtin_tools(force=False)
+        self.assertTrue(sync_skip.get("skipped_unchanged"))
+        self.assertGreaterEqual(sync_skip.get("total_tools", 0), 1102)
+        sync_force = self.client.sync_builtin_tools(force=True)
+        self.assertNotIn("skipped_unchanged", sync_force)
+
+        s1 = self.client.vectors.query_scores("ast security sink python")
+        s2 = self.client.vectors.query_scores("ast security sink python")
+        self.assertEqual(s1, s2)
+        self.assertGreater(len(s1), 1000)
+
+        # 4. CLI invalid JSON graceful exit code 2 & Dashboard HTML XSS escaping
+        runner = CliRunner()
+        res_bad = runner.invoke(cli, ["--workspace", str(self.client.root), "run", "math.geometry.polygon_metrics", "--input-json", "{invalid"])
+        self.assertEqual(res_bad.exit_code, 2)
+        self.assertIn("Invalid JSON input", res_bad.output)
+
+        from pathlib import Path
+        html = (Path(__file__).resolve().parents[1] / "apps" / "dashboard" / "static" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("function esc(value)", html)
+        self.assertIn("${esc(t.description)}", html)
+
     def test_1102_verified_and_55_per_department_milestone(self) -> None:
         rep = verify_registry(self.client.registry)
         self.assertEqual(rep["integrity_failed"], 0)

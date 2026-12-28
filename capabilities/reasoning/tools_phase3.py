@@ -148,8 +148,8 @@ def critical_path_cpm(tasks: list[dict[str, Any]]) -> dict[str, Any]:
         "properties": {
             "start": {"type": "string", "minLength": 1},
             "goal": {"type": "string", "minLength": 1},
-            "edges": {"type": "object"},
-            "heuristics": {"type": "object"},
+            "edges": {"type": "object", "minProperties": 1},
+            "heuristics": {"type": "object", "minProperties": 1},
             "beam_width": {"type": "integer", "minimum": 1, "maximum": 20},
         },
     },

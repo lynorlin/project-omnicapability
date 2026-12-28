@@ -73,7 +73,7 @@ def goal_conflict_detect(constraints: list[dict[str, Any]]) -> dict[str, Any]:
         "type": "object",
         "required": ["scores"],
         "properties": {
-            "scores": {"type": "object"},
+            "scores": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "number"}},
             "temperature": {"type": "number", "minimum": 0.05},
             "min_margin": {"type": "number", "minimum": 0.01},
         },

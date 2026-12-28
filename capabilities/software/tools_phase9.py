@@ -60,7 +60,7 @@ def python_global_mutation_scan(source: str) -> dict[str, Any]:
     "input_schema": {
         "type": "object",
         "required": ["class_name", "sample"],
-        "properties": {"class_name": {"type": "string", "minLength": 2}, "sample": {"type": "object"}},
+        "properties": {"class_name": {"type": "string", "minLength": 2}, "sample": {"type": "object", "minProperties": 1}},
     },
     "output_schema": {
         "type": "object",
@@ -192,7 +192,7 @@ def release_tag_gap_audit(commits: list[str], proposed_bump: str) -> dict[str, A
     "input_schema": {
         "type": "object",
         "required": ["modules"],
-        "properties": {"modules": {"type": "object"}},
+        "properties": {"modules": {"type": "object", "minProperties": 1}},
     },
     "output_schema": {
         "type": "object",

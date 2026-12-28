@@ -215,6 +215,9 @@ class ToolFactory:
                     cases.append({field_name: "   "})
             elif ftype in ("integer", "number"):
                 cases.append({field_name: "not_a_number"})
+                cases.append({field_name: float("nan")})
+                if ftype == "number":
+                    cases.append({field_name: float("inf")})
                 if "minimum" in fdef:
                     cases.append({field_name: fdef["minimum"] - 1})
                 if "exclusiveMinimum" in fdef:
@@ -231,6 +234,8 @@ class ToolFactory:
                 cases.append({field_name: "not_a_boolean"})
             elif ftype == "object":
                 cases.append({field_name: "not_an_object"})
+                if "minProperties" in fdef and fdef["minProperties"] > 0:
+                    cases.append({field_name: {}})
         if not cases:
             cases.append({"__unexpected_field__": "__invalid__"})
         return cases

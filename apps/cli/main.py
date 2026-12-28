@@ -34,7 +34,7 @@ def cli(ctx: click.Context, workspace: str | None) -> None:
 def init(ctx: click.Context) -> None:
     """Initialize local .omni workspace state and sync built-in verified capabilities."""
     client = _client(ctx.obj.get("workspace"))
-    sync_res = client.sync_builtin_tools()
+    sync_res = client.sync_builtin_tools(force=True)
     stats = client.stats()
     click.echo(json.dumps({"initialized": True, "workspace": str(client.root), "sync": sync_res, "stats": stats}, indent=2))
 
@@ -98,7 +98,11 @@ def info(ctx: click.Context, tool_id: str) -> None:
 def run(ctx: click.Context, tool_id: str, input_json: str, input_file: str | None) -> None:
     """Execute a registered tool with schema validation, permissions, and audit logging."""
     client = _client(ctx.obj.get("workspace"))
-    args = json.loads(Path(input_file).read_text(encoding="utf-8")) if input_file else json.loads(input_json)
+    try:
+        args = json.loads(Path(input_file).read_text(encoding="utf-8")) if input_file else json.loads(input_json)
+    except json.JSONDecodeError as exc:
+        click.echo(json.dumps({"tool_id": tool_id, "status": "error", "error": f"Invalid JSON input: {exc}"}), err=True)
+        sys.exit(2)
     res = client.run(tool_id, args)
     payload = {
         "tool_id": res.tool_id,
@@ -193,7 +197,12 @@ def workflow_run(ctx: click.Context, workflow_file: str, input_json: str) -> Non
     client = _client(ctx.obj.get("workspace"))
     raw = yaml.safe_load(Path(workflow_file).read_text(encoding="utf-8"))
     spec = WorkflowSpec(**raw)
-    res = client.run_workflow(spec, json.loads(input_json))
+    try:
+        wf_inputs = json.loads(input_json)
+    except json.JSONDecodeError as exc:
+        click.echo(json.dumps({"status": "error", "error": f"Invalid JSON input: {exc}"}), err=True)
+        sys.exit(2)
+    res = client.run_workflow(spec, wf_inputs)
     click.echo(json.dumps({
         "run_id": res.run_id,
         "status": res.status,

@@ -39,6 +39,10 @@ from core.runtime.engine import capability_tool
     },
 })
 def xlsx_build(output_path: str, sheet_name: str, headers: list[str], rows: list[list[Any]]) -> dict[str, Any]:
+    if not output_path.strip():
+        raise ValueError("output_path must not be empty.")
+    if not sheet_name.strip():
+        raise ValueError("sheet_name must not be empty.")
     import xlsxwriter
 
     out = Path(output_path)
@@ -94,6 +98,8 @@ def xlsx_build(output_path: str, sheet_name: str, headers: list[str], rows: list
     },
 })
 def pptx_build(output_path: str, slides: list[dict[str, Any]]) -> dict[str, Any]:
+    if not output_path.strip():
+        raise ValueError("output_path must not be empty.")
     from pptx import Presentation
 
     prs = Presentation()
@@ -141,6 +147,8 @@ def pptx_build(output_path: str, slides: list[dict[str, Any]]) -> dict[str, Any]
     },
 })
 def pptx_inspect(pptx_path: str) -> dict[str, Any]:
+    if not pptx_path.strip():
+        raise ValueError("pptx_path must not be empty.")
     from pptx import Presentation
 
     prs = Presentation(pptx_path)

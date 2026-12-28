@@ -20,6 +20,7 @@ input_schema:
   properties:
     param_grid:
       type: object
+      minProperties: 1
     max_trials:
       type: integer
       minimum: 1

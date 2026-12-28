@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import hashlib
 import importlib
+import json
 import pkgutil
 from pathlib import Path
 from typing import Any
@@ -319,12 +321,52 @@ class OmniClient:
         if auto_sync:
             self.sync_builtin_tools()
 
-    def sync_builtin_tools(self) -> dict[str, Any]:
+    def _capabilities_code_digest(self) -> str:
+        """Compute a fast stat-based digest over capabilities/*.py modules for incremental startup sync."""
+        cap_root = Path(__file__).resolve().parent.parent / "capabilities"
+        h = hashlib.sha256()
+        h.update(f"modules={len(DEFAULT_CAPABILITY_MODULES)}".encode("utf-8"))
+        if cap_root.exists():
+            for p in sorted(cap_root.rglob("*.py")):
+                try:
+                    st = p.stat()
+                    h.update(f"{p.relative_to(cap_root)}:{st.st_mtime_ns}:{st.st_size};".encode("utf-8"))
+                except OSError:
+                    continue
+        return h.hexdigest()
+
+    def sync_builtin_tools(self, *, force: bool = False) -> dict[str, Any]:
         """Load built-in capability modules and register them into the SQLite+FTS5 registry."""
+        digest_file = self.state_dir / ".sync_digest.json"
+        cur_digest = self._capabilities_code_digest()
+        if not force and digest_file.exists():
+            try:
+                saved = json.loads(digest_file.read_text(encoding="utf-8"))
+                if (
+                    saved.get("digest") == cur_digest
+                    and int(saved.get("registry_count", 0)) > 0
+                    and self.registry.count() >= int(saved["registry_count"])
+                    and self.vectors.count() >= int(saved["registry_count"])
+                ):
+                    return {
+                        "skipped_unchanged": True,
+                        "registered": 0,
+                        "total_tools": self.registry.count(),
+                    }
+            except Exception:
+                pass
+
         load_all_builtin_capabilities()
         specs = GLOBAL_TOOL_HANDLERS.all_specs()
         res = self.registry.bulk_register(specs, check_duplicates=True)
         self.vectors.sync_specs(self.registry.list_tools(limit=100000))
+        try:
+            digest_file.write_text(
+                json.dumps({"digest": cur_digest, "registry_count": len(specs)}),
+                encoding="utf-8",
+            )
+        except OSError:
+            pass
         return res
 
     def search(

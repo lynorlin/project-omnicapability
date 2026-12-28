@@ -134,7 +134,7 @@ def critical_css_size_budget(css: str, budget_bytes: int = 14336) -> dict[str, A
     "input_schema": {
         "type": "object",
         "required": ["light_tokens", "dark_tokens"],
-        "properties": {"light_tokens": {"type": "object"}, "dark_tokens": {"type": "object"}},
+        "properties": {"light_tokens": {"type": "object", "minProperties": 1}, "dark_tokens": {"type": "object", "minProperties": 1}},
     },
     "output_schema": {
         "type": "object",

@@ -1,7 +1,7 @@
 # Development Status (`DEVELOPMENT_STATUS.md`)
 
-**Last Verified:** 2026-12-27  
-**Current Milestone:** Refinement Round 1 Complete (`1,102` Verified Capabilities across all 20 Departments, `>=55` per Department; 19.86x Runtime Speedup, Cross-Subcategory Dedup, Zero Blank-Path/Whitespace/Empty-Collection Leaks)
+**Last Verified:** 2026-12-28  
+**Current Milestone:** Refinement Round 2 Complete (`1,102` Verified Capabilities across all 20 Departments, `>=55` per Department; 22.75x Runtime / 17.62x Warm-Startup / 6.49x Vector-Search Speedups; 7,689 Negative Boundary Probes Blocked with Zero Leaks)
 
 ## Registry Counts (Exact Measured Snapshot)
 
@@ -37,11 +37,11 @@
 
 ## Latest Test, Sweep & Comparative Summary
 
-- Full Test Suite (`python -m unittest discover -s tests -v`): **85 test methods passed, 0 failed, 0 errors** in `101.502s`.
-- All-Tool Negative Boundary Sweep (`examples/omni_universal_audit_studio.py`): **6,083 negative boundary inputs cleanly blocked** across all `1,102` verified tools in `16,668.31 ms` (`0` unexpected successes).
-- Context Token Efficiency: Static `1,102`-tool schema injection costs ~`103,707` tokens vs `376` tokens via hybrid `top-5` discovery (**`99.64%` token savings** in `71.28 ms`).
-- Benchmark Overhead (`python -m benchmarks.run_benchmarks`): 50 sequential validated executions in **`243.88 ms`** (`4.878 ms` avg — **19.86x speedup** vs pre-refinement `4,844.21 ms`); parallel 3-step DAG workflow in **`53.08 ms`** (**5.67x speedup** vs `301.01 ms`).
+- Full Test Suite (`python -m unittest discover -s tests -v`): **86 test methods passed, 0 failed, 0 errors** in `106.442s`.
+- All-Tool Negative Boundary Sweep (`examples/omni_universal_audit_studio.py`): **7,689 negative boundary inputs cleanly blocked** across all `1,102` verified tools in `15,921.19 ms` (`0` unexpected successes).
+- Context Token Efficiency: Static `1,102`-tool schema injection costs ~`103,850` tokens vs `376` tokens via hybrid `top-5` discovery (**`99.64%` token savings** in `75.31 ms`).
+- Benchmark Overhead (`python -m benchmarks.run_benchmarks`): 50 sequential validated executions in **`212.92 ms`** (`4.258 ms` avg — **22.75x speedup** vs pre-refinement `4,844.21 ms`); parallel 3-step DAG workflow in **`26.02 ms`** (**11.57x speedup** vs `301.01 ms`); warm `OmniClient(auto_sync=True)` startup in **`217.47 ms`** (**17.62x speedup** vs `3,832.80 ms`); 50 full-catalog vector cosine queries in **`37.93 ms`** (**`0.759 ms`/query — 6.49x speedup** vs `246.14 ms`).
 - Registry Verification (`omni tools verify`): `1,104` audited (including `.omni` CLI demo connector), `1,104` integrity passed, `0` failures, `1,102` verified countable.
 - Continuous Maintenance (`omni factory maintenance`): `1,104` audited, `0` integrity failures, `1,104/1,104` schema-synthesized negative case coverage.
 - Modular Bundles (`omni bundle list`): All `5` bundles (`core`: 110, `software_engineering`: 276, `ai_and_data`: 331, `creative_and_games`: 385, `productivity_and_knowledge`: 440 verified tools) resolved with `0` missing dependencies.
-- Health Diagnostics (`omni doctor`): `audit_chain` valid (`40,262` entries).
+- Health Diagnostics (`omni doctor`): `audit_chain` valid (`48,032` entries).

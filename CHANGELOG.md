@@ -1,5 +1,13 @@
 # Changelog (`CHANGELOG.md`)
 
+## [0.13.2] - 2026-12-28 — Refinement Round 2 (Non-Finite Numeric Guards, Incremental SDK Startup, Vectorized Cosine Scoring & CLI/UI Hardening)
+
+### Fixed / Hardened / Optimized
+- **Global Non-Finite Numeric Guard (`core/schema.py`, `factory/pipeline.py`):** Rejected `NaN`, `+Inf`, and `-Inf` floats in `validate_json_schema` unless `"allow_non_finite": true` is explicitly set (protecting all 472 required numeric inputs plus optional numeric fields and outputs), and extended `ToolFactory.synthesize_negative_cases` with `NaN`, `+Inf`, and empty-object (`{}` when `minProperties > 0`) boundary probes, expanding the all-tool negative sweep from `6,083` to **`7,689` blocked inputs (`0` leaks)**.
+- **Digest-Gated Incremental Startup & Vectorized Semantic Scoring (`sdk/client.py`, `registry/store.py`, `registry/discovery/vectors.py`):** Added stat-based capability code digest caching (`.omni/.sync_digest.json`) in `OmniClient.sync_builtin_tools(force=False)` plus SQLite `count()` checks, cutting warm `OmniClient(auto_sync=True)` startup from `3,832.80 ms` to **`217.47 ms`** (`17.62x` speedup) while auto-resyncing on any `capabilities/*.py` edit or `omni init` (`force=True`). Vectorized `DenseVectorIndex.query_scores` via contiguous float32 matrix multiplication with invalidation-safe in-memory caching (`246.14 ms` -> **`37.93 ms`** across 50 full-catalog queries; `6.49x` speedup).
+- **Multi-Arg Schema Bounds & Office Path Guards:** Hardened semantic non-empty array (`minItems: 1`) and object (`minProperties: 1`) constraints across `ai_ml`, `agents`, `automation`, `data_science`, `game_development`, `productivity`, `reasoning`, `research`, `software`, and `web_development`; added parameter length mismatch validation to `reasoning.decision.topsis_rank`; and rejected blank paths in `xlsx_build`, `pptx_build`, and `pptx_inspect`. Removed stale `sample_text` workspace scratch file.
+- **CLI & Web Workbench UX Hardening (`apps/cli/main.py`, `apps/dashboard/static/index.html`):** Added clean JSON error reporting (`exit 2`, no stack trace) for malformed `--input-json` on `omni run` and `omni workflow run`; wired `omni init` to `sync_builtin_tools(force=True)`; added HTML entity escaping (`esc()`) across all dynamically rendered DOM templates in the Workbench UI so tool descriptions containing HTML tags (e.g., `<table>`) render safely; and improved `buildExampleFromSchema`.
+
 ## [0.13.1] - 2026-12-27 — Refinement Round 1 (Runtime Performance, Deduplication & Boundary Hardening)
 
 ### Fixed / Refined

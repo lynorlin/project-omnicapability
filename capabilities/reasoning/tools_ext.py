@@ -34,8 +34,8 @@ from core.runtime.engine import capability_tool
                     "properties": {"id": {"type": "string"}, "values": {"type": "array", "items": {"type": "number"}}},
                 },
             },
-            "weights": {"type": "array", "items": {"type": "number", "minimum": 0}},
-            "benefit_criteria": {"type": "array", "items": {"type": "boolean"}},
+            "weights": {"type": "array", "minItems": 1, "items": {"type": "number", "minimum": 0}},
+            "benefit_criteria": {"type": "array", "minItems": 1, "items": {"type": "boolean"}},
         },
     },
     "output_schema": {
@@ -47,6 +47,8 @@ from core.runtime.engine import capability_tool
 def topsis_rank(
     alternatives: list[dict[str, Any]], weights: list[float], benefit_criteria: list[bool]
 ) -> dict[str, Any]:
+    if len(weights) != len(benefit_criteria):
+        raise ValueError("weights and benefit_criteria must have matching length.")
     m = len(alternatives)
     n = len(weights)
     w_sum = sum(weights) or 1.0

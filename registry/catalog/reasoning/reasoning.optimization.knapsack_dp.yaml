@@ -25,6 +25,7 @@ input_schema:
       maximum: 10000
     items:
       type: array
+      minItems: 1
       items:
         type: object
         required:

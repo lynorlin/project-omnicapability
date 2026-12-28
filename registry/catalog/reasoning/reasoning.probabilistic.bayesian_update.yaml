@@ -21,11 +21,13 @@ input_schema:
   properties:
     priors:
       type: object
+      minProperties: 1
       additionalProperties:
         type: number
         minimum: 0
     likelihoods:
       type: object
+      minProperties: 1
       additionalProperties:
         type: number
         minimum: 0

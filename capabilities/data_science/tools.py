@@ -265,7 +265,7 @@ def outlier_detect(values: list[float], iqr_multiplier: float = 1.5) -> dict[str
         "type": "object",
         "required": ["series"],
         "properties": {
-            "series": {"type": "object", "additionalProperties": {"type": "array", "items": {"type": "number"}, "minItems": 2}}
+            "series": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "array", "items": {"type": "number"}, "minItems": 2}}
         },
     },
     "output_schema": {

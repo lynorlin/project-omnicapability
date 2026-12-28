@@ -68,8 +68,8 @@ def file_glob_match(
         "type": "object",
         "required": ["records", "mapping"],
         "properties": {
-            "records": {"type": "array", "items": {"type": "object"}},
-            "mapping": {"type": "object", "additionalProperties": {"type": "string"}},
+            "records": {"type": "array", "minItems": 1, "items": {"type": "object"}},
+            "mapping": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "string"}},
             "defaults": {"type": "object"},
         },
     },

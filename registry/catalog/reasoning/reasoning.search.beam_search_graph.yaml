@@ -32,8 +32,10 @@ input_schema:
       pattern: \S
     edges:
       type: object
+      minProperties: 1
     heuristics:
       type: object
+      minProperties: 1
     beam_width:
       type: integer
       minimum: 1

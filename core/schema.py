@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import re
 from typing import Any, Literal
 
@@ -153,6 +154,9 @@ def validate_json_schema(data: Any, schema: dict[str, Any], path: str = "$") -> 
             errors.append(f"{path}: string does not match pattern {schema['pattern']!r}")
 
     if isinstance(data, (int, float)) and not isinstance(data, bool):
+        if not math.isfinite(data) and not schema.get("allow_non_finite", False):
+            errors.append(f"{path}: non-finite number {data!r} is not allowed")
+            return errors
         if "minimum" in schema and data < schema["minimum"]:
             errors.append(f"{path}: {data} < minimum {schema['minimum']}")
         if "maximum" in schema and data > schema["maximum"]:

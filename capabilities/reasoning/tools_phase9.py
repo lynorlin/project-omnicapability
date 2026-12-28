@@ -116,7 +116,7 @@ def graph_2color_bipartite(nodes: list[str], edges: list[list[str]]) -> dict[str
         "required": ["state_probs", "action_payoffs"],
         "properties": {
             "state_probs": {"type": "array", "minItems": 2, "items": {"type": "number", "minimum": 0}},
-            "action_payoffs": {"type": "object"},
+            "action_payoffs": {"type": "object", "minProperties": 1},
         },
     },
     "output_schema": {

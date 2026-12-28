@@ -103,7 +103,7 @@ def beam_search_prune_candidates(
     "input_schema": {
         "type": "object",
         "required": ["envelope"],
-        "properties": {"envelope": {"type": "object"}},
+        "properties": {"envelope": {"type": "object", "minProperties": 1}},
     },
     "output_schema": {
         "type": "object",
