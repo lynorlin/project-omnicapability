@@ -3,8 +3,8 @@
 ## Headline Comparison (Baseline v0.1.0 -> Refined v0.13.0)
 
 - **Verified Countable Capabilities:** `148` -> **`1102`** (`2.204%` of `50,000` target, `>=55` verified in every single department).
-- **All-Tool Negative Boundary Sweep:** **`7689`** malformed/edge inputs cleanly rejected across all `1102` verified tools in `13287.71 ms` (`0` leaks).
-- **Context Token Efficiency (Dynamic Discovery vs Static Prompt):** Static `1102`-tool prompt consumes ~`103,850` tokens vs `376` tokens for `top-5` hybrid discovery (**`99.64%` token reduction** in `17.36 ms`).
+- **All-Tool Negative Boundary Sweep:** **`7689`** malformed/edge inputs cleanly rejected across all `1102` verified tools in `17821.06 ms` (`0` leaks).
+- **Context Token Efficiency (Dynamic Discovery vs Static Prompt):** Static `1102`-tool prompt consumes ~`103,850` tokens vs `376` tokens for `top-5` hybrid discovery (**`99.64%` token reduction** in `16.55 ms`).
 - **Departments Live-Exercised in Single Run:** **`20 / 20`** departments cleanly executed against real project artifacts and synthetic media fixtures.
 
 ## Modular Bundle Verification Summary
@@ -21,23 +21,23 @@
 
 | Department | Executed Tool | Latency (ms) |
 |---|---|---:|
-| `agents` | `agents.planning.dag_ready_frontier` | 0.405 |
-| `ai_ml` | `ai_ml.data.char_vocab_entropy` | 0.914 |
-| `automation` | `automation.workflow.topo_wave_duration` | 0.384 |
-| `business` | `business.finance.saas_quick_ratio` | 0.418 |
-| `communication` | `communication.readability_clarity.flesch_reading_ease_grade` | 0.931 |
-| `computer` | `computer.system.cpu_core_topology_probe` | 0.518 |
-| `cybersecurity` | `cybersecurity.static_secrets.weak_hash_call_ast_scan` | 5.706 |
-| `data_science` | `data_science.statistics.iqr_fence_outlier_filter` | 0.669 |
-| `design` | `design.image_processing.image_histogram_entropy_pil` | 1.566 |
-| `devops` | `devops.cicd_observability.dora_metrics_tier_classify` | 0.443 |
-| `documents` | `documents.text.reading_level_word_stats` | 0.739 |
-| `game_development` | `game.world_generation.bresenham_line_of_sight` | 0.371 |
-| `gaming` | `gaming.performance_telemetry.vram_frame_budget_split` | 0.396 |
-| `mathematics` | `math.linear_algebra.power_iteration_eigen` | 1.426 |
-| `multimedia` | `multimedia.audio_dsp.dynamic_range_crest_factor` | 14.642 |
-| `productivity` | `productivity.writing.markdown_heading_slugs` | 0.874 |
-| `reasoning` | `reasoning.search_graphs.kahns_cycle_witness_extract` | 0.361 |
-| `research` | `research.knowledge.tf_idf_cosine_pairs` | 0.628 |
-| `software` | `software.code.python_nesting_depth_audit` | 9.348 |
-| `web_development` | `web.perf.lcp_ttfb_budget_audit` | 0.362 |
+| `agents` | `agents.planning.dag_ready_frontier` | 0.412 |
+| `ai_ml` | `ai_ml.data.char_vocab_entropy` | 0.878 |
+| `automation` | `automation.workflow.topo_wave_duration` | 0.421 |
+| `business` | `business.finance.saas_quick_ratio` | 0.395 |
+| `communication` | `communication.readability_clarity.flesch_reading_ease_grade` | 0.672 |
+| `computer` | `computer.system.cpu_core_topology_probe` | 0.377 |
+| `cybersecurity` | `cybersecurity.static_secrets.weak_hash_call_ast_scan` | 6.563 |
+| `data_science` | `data_science.statistics.iqr_fence_outlier_filter` | 0.641 |
+| `design` | `design.image_processing.image_histogram_entropy_pil` | 1.41 |
+| `devops` | `devops.cicd_observability.dora_metrics_tier_classify` | 0.328 |
+| `documents` | `documents.text.reading_level_word_stats` | 0.655 |
+| `game_development` | `game.world_generation.bresenham_line_of_sight` | 0.39 |
+| `gaming` | `gaming.performance_telemetry.vram_frame_budget_split` | 0.392 |
+| `mathematics` | `math.linear_algebra.power_iteration_eigen` | 1.433 |
+| `multimedia` | `multimedia.audio_dsp.dynamic_range_crest_factor` | 16.056 |
+| `productivity` | `productivity.writing.markdown_heading_slugs` | 0.834 |
+| `reasoning` | `reasoning.search_graphs.kahns_cycle_witness_extract` | 0.461 |
+| `research` | `research.knowledge.tf_idf_cosine_pairs` | 0.783 |
+| `software` | `software.code.python_nesting_depth_audit` | 8.709 |
+| `web_development` | `web.perf.lcp_ttfb_budget_audit` | 0.459 |

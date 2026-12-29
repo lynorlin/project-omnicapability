@@ -1052,6 +1052,56 @@ class TestPhase11Ecosystem(unittest.TestCase):
             self.assertEqual(ro.exit_code, 2)
             self.assertIn("missing 'paths'", ro.output)
 
+    def test_round9_refinements_telemetry_prune_docker_and_desktop_wait(self) -> None:
+        """Round 9: TelemetryStore.prune_traces, bounded get_recent_traces, Dockerfile hardening, and Desktop readiness probe."""
+        import socket
+        import tempfile
+        from apps.desktop.launcher import _wait_for_workbench, launch_desktop
+        from observability.telemetry import TelemetryStore
+
+        # 1. TelemetryStore.prune_traces & bounded get_recent_traces
+        with tempfile.TemporaryDirectory() as tmp:
+            store = TelemetryStore(Path(tmp) / "tele.sqlite")
+            for _ in range(505):
+                store.record_execution(
+                    tool_id="math.arithmetic.add",
+                    duration_ms=1.5,
+                    status="success",
+                )
+            self.assertEqual(len(store.get_recent_traces(limit=9999)), 500)
+            self.assertEqual(len(store.get_recent_traces(limit=0)), 1)
+            deleted = store.prune_traces(keep_latest=5)
+            self.assertEqual(deleted, 500)
+            self.assertEqual(len(store.get_recent_traces(limit=100)), 5)
+            stats = store.get_tool_stats("math.arithmetic.add")
+            self.assertIsNotNone(stats)
+            self.assertEqual(stats["total_runs"], 505)
+            # Negative keep_latest safely clamps to 0 without raising or losing lifetime stats
+            self.assertEqual(store.prune_traces(keep_latest=-1), 5)
+            self.assertEqual(store.prune_traces(keep_latest=5), 0)
+            self.assertEqual(store.get_tool_stats("math.arithmetic.add")["total_runs"], 505)
+
+        # 2. Dockerfile packages/benchmarks copy, non-root user, and /api/stats HEALTHCHECK
+        repo_root = Path(__file__).resolve().parent.parent
+        dockerfile_text = (repo_root / "infrastructure" / "Dockerfile").read_text(encoding="utf-8")
+        self.assertIn("COPY packages ./packages", dockerfile_text)
+        self.assertIn("COPY benchmarks ./benchmarks", dockerfile_text)
+        self.assertIn("USER omniuser", dockerfile_text)
+        self.assertIn("HEALTHCHECK", dockerfile_text)
+        self.assertIn("/api/stats", dockerfile_text)
+
+        # 3. Desktop launcher port validation & _wait_for_workbench fast closed-port timeout
+        with self.assertRaises(ValueError):
+            launch_desktop(port=0)
+        with self.assertRaises(ValueError):
+            launch_desktop(port=70000)
+
+        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        sock.bind(("127.0.0.1", 0))
+        unused_port = sock.getsockname()[1]
+        sock.close()
+        self.assertFalse(_wait_for_workbench(unused_port, timeout_s=0.1))
+
     def test_1102_verified_and_55_per_department_milestone(self) -> None:
         rep = verify_registry(self.client.registry)
         self.assertEqual(rep["integrity_failed"], 0)

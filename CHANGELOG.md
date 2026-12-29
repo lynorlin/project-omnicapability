@@ -1,5 +1,13 @@
 # Changelog (`CHANGELOG.md`)
 
+## [0.13.9] - 2026-12-29 — Refinement Round 9 (Non-Root Healthchecked Dockerfile, Telemetry Trace Retention Pruning, Desktop Readiness Probe & Deep Vault Parity)
+
+### Fixed / Hardened / Synchronized
+- **Container Packaging & Non-Root Hardening (`infrastructure/Dockerfile`):** Added `COPY packages ./packages` and `COPY benchmarks ./benchmarks` (fixing missing-module errors for `omni bundle list` and `omni benchmark` in containers), created non-root `omniuser` (`--uid 10001`), used `--no-deps`, and added a live `/api/stats` `HEALTHCHECK`.
+- **Bounded Telemetry Retention (`observability/telemetry.py`):** Added `TelemetryStore.prune_traces(keep_latest: int = 10000) -> int` to bound `execution_traces` disk growth while preserving lifetime `tool_stats` aggregates, and clamped `get_recent_traces(limit)` to `[1, 500]`.
+- **Deterministic Desktop Readiness Probe (`apps/desktop/launcher.py`):** Replaced the fixed `0.6s` startup sleep with `_wait_for_workbench(port, timeout_s=6.0)` polling `/api/stats` and validated `port` range `1..65535`.
+- **Deep Obsidian Architecture & Verification Parity (`vault/`):** Updated core architecture & security notes (`18-Layer System Architecture`, `Universal Tool Runtime & Sandbox`, `Hybrid Discovery & Tool Factory`, `Security Threat Model & Licensing`) alongside live Round 9 benchmark/verification tracking (`93 / 93` tests passing in `89.372s`, `15.25x` warm startup, `12.57x` parallel DAG speedup, `102,630` valid audit entries).
+
 ## [0.13.8] - 2026-12-29 — Refinement Round 8 (Sandbox Env/UTF-8 Hardening, Coordinator Consensus Fix, CLI Error Exit Codes & Registry Catalog Sync)
 
 ### Fixed / Hardened / Synchronized

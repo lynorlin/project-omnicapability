@@ -143,11 +143,32 @@ class TelemetryStore:
             return {r["tool_id"]: dict(r) for r in rows}
 
     def get_recent_traces(self, limit: int = 50) -> list[dict[str, Any]]:
+        bounded = max(1, min(500, int(limit)))
         with self._conn() as conn:
             rows = conn.execute(
-                "SELECT * FROM execution_traces ORDER BY started_at DESC LIMIT ?", (limit,)
+                "SELECT * FROM execution_traces ORDER BY started_at DESC LIMIT ?", (bounded,)
             ).fetchall()
             return [dict(r) for r in rows]
+
+    def prune_traces(self, keep_latest: int = 10000) -> int:
+        """Trim old execution_traces rows while preserving lifetime tool_stats aggregates."""
+        keep = max(0, int(keep_latest))
+        with self._conn() as conn:
+            total = int(conn.execute("SELECT COUNT(*) FROM execution_traces").fetchone()[0])
+            if total <= keep:
+                return 0
+            cur = conn.execute(
+                """
+                DELETE FROM execution_traces
+                WHERE trace_id NOT IN (
+                    SELECT trace_id FROM execution_traces
+                    ORDER BY started_at DESC, rowid DESC
+                    LIMIT ?
+                )
+                """,
+                (keep,),
+            )
+            return int(cur.rowcount)
 
     def get_summary(self) -> dict[str, Any]:
         with self._conn() as conn:

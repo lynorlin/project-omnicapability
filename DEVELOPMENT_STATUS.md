@@ -1,7 +1,7 @@
 # Development Status (`DEVELOPMENT_STATUS.md`)
 
 **Last Verified:** 2026-12-29  
-**Current Milestone:** Refinement Round 8 Complete (`1,102` Verified Capabilities across all 20 Departments, `>=55` per Department; Sandbox Credential & UTF-8 Truncation Hardening, Deterministic ReviewCoordinator Consensus, Clean CLI Exit Codes, Synced JSON/YAML Catalogs, `5.82x` Live Discovery Speedup, and `92/92` Tests Passing)
+**Current Milestone:** Refinement Round 9 Complete (`1,102` Verified Capabilities across all 20 Departments, `>=55` per Department; Non-Root Healthchecked Dockerfile, Bounded `TelemetryStore` Trace Retention/Pruning, Deterministic Desktop Readiness Polling, Deep Obsidian Architecture Parity, `15.25x` Warm SDK Startup, `12.57x` Parallel DAG Speedup, and `93/93` Tests Passing)
 
 ## Registry Counts (Exact Measured Snapshot)
 
@@ -37,12 +37,12 @@
 
 ## Latest Test, Sweep & Comparative Summary
 
-- Full Test Suite (`python -m unittest discover -s tests -v`): **92 test methods passed, 0 failed, 0 errors** in `87.293s`.
+- Full Test Suite (`python -m unittest discover -s tests -v`): **93 test methods passed, 0 failed, 0 errors** in `89.372s`.
 - Full Positive Execution Latency Profile (`1,103` live verified/registered tools via R4 profiler): **`p50 = 5.742 ms`**, **`p90 = 7.953 ms`**, **`p95 = 11.095 ms`**; `computer.system.hardware_profile` reduced from `2,686.93 ms` to **`7.05 ms`** (**381.1x speedup**).
-- All-Tool Negative Boundary Sweep (`examples/omni_universal_audit_studio.py`): **7,689 negative boundary inputs cleanly blocked** across all `1,102` verified tools in **`13,287.71 ms`** (`0` unexpected successes).
-- Context Token Efficiency & Discovery Accuracy: Static `1,102`-tool schema injection costs ~`103,850` tokens vs `376` tokens via hybrid `top-5` discovery (**`99.64%` token savings** in `17.36 ms`); 10-query cross-department evaluation achieves **`Recall@5 = 1.0`**, **`MRR@5 = 1.0`**.
-- Benchmark Overhead (`python -m benchmarks.run_benchmarks`): 50 sequential validated executions in **`197.83 ms`** (`3.957 ms` avg — **24.49x speedup** vs pre-R1 `4,844.21 ms`); parallel 3-step DAG workflow in **`26.47 ms`** (**11.37x speedup** vs `301.01 ms`); warm `OmniClient` startup in **`276.12 ms`** (**13.88x speedup**); 50 live hybrid searches in **`412.01 ms`** (**`8.24 ms`/query — 5.82x speedup** vs `2,399.38 ms`); `avg_beam_plan_ms = 15.17 ms` (**3.97x speedup**); 50k scaling `avg_discovery_ms = 13.51 ms`; 20-department sample **`p50 = 0.299 ms`**, **`p95 = 0.410 ms`**.
+- All-Tool Negative Boundary Sweep (`examples/omni_universal_audit_studio.py`): **7,689 negative boundary inputs cleanly blocked** across all `1,102` verified tools in **`17,821.06 ms`** (`0` unexpected successes).
+- Context Token Efficiency & Discovery Accuracy: Static `1,102`-tool schema injection costs ~`103,850` tokens vs `376` tokens via hybrid `top-5` discovery (**`99.64%` token savings** in `16.55 ms`); 10-query cross-department evaluation achieves **`Recall@5 = 1.0`**, **`MRR@5 = 1.0`**.
+- Benchmark Overhead (`python -m benchmarks.run_benchmarks`): 50 sequential validated executions in **`256.48 ms`** (`5.130 ms` avg — **18.89x speedup** vs pre-R1 `4,844.21 ms`); parallel 3-step DAG workflow in **`23.94 ms`** (**12.57x speedup** vs `301.01 ms`); warm `OmniClient` startup in **`251.37 ms`** (**15.25x speedup**); 50 live hybrid searches in **`478.19 ms`** (**`9.56 ms`/query — 5.02x speedup** vs `2,399.38 ms`); `avg_beam_plan_ms = 50.49 ms`; 50k scaling `avg_discovery_ms = 13.12 ms` (**2.22x speedup**); 20-department sample **`p50 = 0.278 ms`**, **`p95 = 0.423 ms`**.
 - Registry Verification (`omni tools verify`): `1,104` audited (including `.omni` CLI demo connector), `1,104` integrity passed, `0` failures, `1,102` verified countable.
 - Continuous Maintenance (`omni factory maintenance`): `1,104` audited, `0` integrity failures, `1,104/1,104` schema-synthesized negative case coverage.
 - Modular Bundles (`omni bundle list`): All `5` bundles (`core`: 110, `software_engineering`: 276, `ai_and_data`: 331, `creative_and_games`: 385, `productivity_and_knowledge`: 440 verified tools) resolved with `0` missing dependencies.
-- Health Diagnostics (`omni doctor`): `audit_chain` valid (`94,842` entries).
+- Health Diagnostics (`omni doctor`): `audit_chain` valid (`102,630` entries).
