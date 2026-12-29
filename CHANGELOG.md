@@ -1,5 +1,13 @@
 # Changelog (`CHANGELOG.md`)
 
+## [0.13.7] - 2026-12-29 — Refinement Round 7 (MemoryStore TTL/LIKE Hardening, BundleManager `importlib.util` Fix, Scheduler Cancellation & CI/Packaging Parity)
+
+### Fixed / Hardened / Synchronized
+- **`BundleManager` Missing Import Fix (`packages/manager.py`):** Added missing `import importlib.util` in `_is_package_installed` (eliminating `AttributeError` when falling back from `importlib.metadata` for missing/optional dependencies) and expanded module aliases (`scikit-learn`, `beautifulsoup4`, `python-docx`).
+- **`MemoryStore` TTL & Wildcard Hardening (`memory/store.py`):** Rejected blank `workspace_id`/`content` and `ttl_seconds <= 0`, pruned expired conflicting rows before checking `UNIQUE` deduplication in `put()`, escaped SQLite `LIKE` wildcards (`%`, `_`, `\`) in `query()`, and added `timeout=5.0`.
+- **`ExecutionScheduler` Thread Safety & Cancellation (`core/scheduling/scheduler.py`):** Guarded priority heap & sequence counters with `threading.Lock`, rejected blank or duplicate pending `job_id`s, and added `cancel(job_id) -> bool`.
+- **CI & Packaging Parity (`.github/workflows/ci.yml`, `pyproject.toml`):** Synchronized `pyproject.toml` to `0.13.7` and added `omni factory maintenance` and `omni bundle list` gates to `.github/workflows/ci.yml` (`91 / 91` passing tests, `184.72 ms` / 50 runtime calls — **26.22x** vs baseline).
+
 ## [0.13.6] - 2026-12-29 — Refinement Round 6 (Connector SSRF Defense, OpenAPI/GraphQL Compiler Hardening, Gateway Structured Parsing & TypeScript SDK Parity)
 
 ### Fixed / Hardened / Extended

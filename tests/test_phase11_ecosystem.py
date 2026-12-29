@@ -938,6 +938,66 @@ class TestPhase11Ecosystem(unittest.TestCase):
         self.assertEqual(wf_res.step_outputs["merkle"]["file_count"], 2)
         self.assertEqual(len(wf_res.step_outputs["card_hash"]["sha256"]), 64)
 
+    def test_round7_refinements_memory_ttl_bundle_scheduler_and_packaging(self) -> None:
+        import sqlite3
+        import tempfile
+        from pathlib import Path
+        from core.scheduling.scheduler import ExecutionScheduler
+        from memory.store import MemoryStore
+        from packages.manager import _is_package_installed
+
+        # 1. MemoryStore TTL expiry cleanup + blank guards + LIKE wildcard escaping
+        with tempfile.TemporaryDirectory() as mtmp:
+            mem = MemoryStore(Path(mtmp) / "mem.db")
+            with self.assertRaises(ValueError):
+                mem.put("", "semantic", "bad workspace")
+            with self.assertRaises(ValueError):
+                mem.put("ws1", "semantic", "   ")
+            with self.assertRaises(ValueError):
+                mem.put("ws1", "semantic", "expired", ttl_seconds=0)
+
+            first = mem.put("ws1", "semantic", "100% deterministic_token", tags=["ci"], ttl_seconds=60)
+            self.assertFalse(first["deduplicated"])
+            # Force row expiration directly in SQLite and verify re-storing succeeds instead of ghost dedup
+            with mem._conn() as conn:
+                conn.execute("UPDATE memories SET expires_at = '2000-01-01T00:00:00+00:00' WHERE memory_id = ?", (first["memory_id"],))
+            restored = mem.put("ws1", "semantic", "100% deterministic_token", tags=["ci"], ttl_seconds=60)
+            self.assertFalse(restored["deduplicated"])
+            self.assertNotEqual(restored["memory_id"], first["memory_id"])
+
+            # LIKE wildcard '%' must not match arbitrary notes
+            mem.put("ws1", "semantic", "unrelated entry without percent")
+            hits = mem.query("ws1", keyword="100%")
+            self.assertEqual(len(hits), 1)
+            self.assertIn("100%", hits[0]["content"])
+
+        # 2. BundleManager missing package probe uses importlib.util cleanly without AttributeError
+        self.assertFalse(_is_package_installed("nonexistent_pkg_xyz_999"))
+        self.assertTrue(_is_package_installed("PyYAML"))
+
+        # 3. ExecutionScheduler validation, duplicate job_id guard, cancellation, and priority order
+        sched = ExecutionScheduler(self.client.runtime)
+        with self.assertRaises(ValueError):
+            sched.enqueue("", "math.geometry.polygon_metrics")
+        sched.enqueue("j_low", "documents.files.multi_hash", {"text": "low"}, priority=1)
+        with self.assertRaises(ValueError):
+            sched.enqueue("j_low", "documents.files.multi_hash", {"text": "dup"}, priority=1)
+        sched.enqueue("j_cancel", "documents.files.multi_hash", {"text": "cancel"}, priority=5)
+        sched.enqueue("j_high", "documents.files.multi_hash", {"text": "high"}, priority=10)
+        self.assertTrue(sched.cancel("j_cancel"))
+        self.assertFalse(sched.cancel("j_missing"))
+        self.assertEqual(sched.pending_count(), 2)
+        outcomes = sched.drain()
+        self.assertEqual([o["job_id"] for o in outcomes], ["j_high", "j_low"])
+
+        # 4. pyproject.toml & CI workflow parity
+        root = Path(__file__).resolve().parents[1]
+        pyproj = (root / "pyproject.toml").read_text(encoding="utf-8")
+        self.assertIn('version = "0.13.7"', pyproj)
+        ci_yml = (root / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+        self.assertIn("omni factory maintenance", ci_yml)
+        self.assertIn("omni bundle list", ci_yml)
+
     def test_1102_verified_and_55_per_department_milestone(self) -> None:
         rep = verify_registry(self.client.registry)
         self.assertEqual(rep["integrity_failed"], 0)

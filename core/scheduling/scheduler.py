@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import heapq
+import threading
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -24,28 +25,50 @@ class ScheduledJob:
 
 
 class ExecutionScheduler:
-    """In-memory priority job queue with bounded execution dispatch against ToolRuntime."""
+    """Thread-safe priority job queue with cancellation & bounded execution dispatch."""
 
     def __init__(self, runtime: ToolRuntime):
         self.runtime = runtime
         self._heap: list[ScheduledJob] = []
         self._seq = 0
+        self._lock = threading.Lock()
 
     def enqueue(self, job_id: str, tool_id: str, arguments: dict[str, Any] | None = None, *, priority: int = 1) -> None:
-        self._seq += 1
-        heapq.heappush(
-            self._heap,
-            ScheduledJob(priority=priority, seq=self._seq, job_id=job_id, tool_id=tool_id, arguments=dict(arguments or {})),
-        )
+        if not str(job_id).strip():
+            raise ValueError("job_id must not be empty.")
+        if not str(tool_id).strip():
+            raise ValueError("tool_id must not be empty.")
+        with self._lock:
+            if any(j.job_id == job_id for j in self._heap):
+                raise ValueError(f"Duplicate pending job_id: {job_id!r}")
+            self._seq += 1
+            heapq.heappush(
+                self._heap,
+                ScheduledJob(priority=priority, seq=self._seq, job_id=job_id, tool_id=tool_id, arguments=dict(arguments or {})),
+            )
+
+    def cancel(self, job_id: str) -> bool:
+        """Cancel a queued job before execution."""
+        with self._lock:
+            for idx, job in enumerate(self._heap):
+                if job.job_id == job_id:
+                    self._heap.pop(idx)
+                    heapq.heapify(self._heap)
+                    return True
+            return False
 
     def pending_count(self) -> int:
-        return len(self._heap)
+        with self._lock:
+            return len(self._heap)
 
     def drain(self) -> list[dict[str, Any]]:
         """Execute all queued jobs in priority order and return structured outcomes."""
         outcomes: list[dict[str, Any]] = []
-        while self._heap:
-            job = heapq.heappop(self._heap)
+        while True:
+            with self._lock:
+                if not self._heap:
+                    break
+                job = heapq.heappop(self._heap)
             res: ExecutionResult = self.runtime.execute(job.tool_id, job.arguments)
             outcomes.append({
                 "job_id": job.job_id,

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.metadata
+import importlib.util
 import json
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -30,6 +31,9 @@ _PIP_TO_MODULE_ALIASES = {
     "pillow": "PIL",
     "opencv-python": "cv2",
     "python-pptx": "pptx",
+    "python-docx": "docx",
+    "scikit-learn": "sklearn",
+    "beautifulsoup4": "bs4",
 }
 
 
@@ -39,7 +43,7 @@ def _is_package_installed(pkg_name: str) -> bool:
         return True
     except importlib.metadata.PackageNotFoundError:
         mod_name = _PIP_TO_MODULE_ALIASES.get(pkg_name.lower(), pkg_name.replace("-", "_"))
-        return importlib.util.find_spec(mod_name) is not None  # type: ignore[attr-defined]
+        return importlib.util.find_spec(mod_name) is not None
 
 
 class BundleManager:

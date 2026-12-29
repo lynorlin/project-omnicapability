@@ -29,8 +29,11 @@ jobs:
           pip install torch --index-url https://download.pytorch.org/whl/cpu
       - name: Run full unittest suite
         run: python -m unittest discover -s tests -v
-      - name: Run registry integrity verification
-        run: omni tools verify
+      - name: Run registry integrity verification and maintenance sweep
+        run: |
+          omni tools verify
+          omni factory maintenance
+          omni bundle list
       - name: Run diagnostics
         run: omni doctor
 

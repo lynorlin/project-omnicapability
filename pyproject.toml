@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "omnicapability"
-version = "0.1.0"
+version = "0.13.7"
 description = "Universal Open-Source Intelligence, Tooling and Execution Infrastructure"
 readme = "README.md"
 license = { text = "Apache-2.0" }

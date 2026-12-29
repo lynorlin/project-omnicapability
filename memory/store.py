@@ -24,7 +24,7 @@ class MemoryStore:
 
     @contextmanager
     def _conn(self) -> Iterator[sqlite3.Connection]:
-        conn = sqlite3.connect(self.db_path)
+        conn = sqlite3.connect(self.db_path, timeout=5.0)
         conn.row_factory = sqlite3.Row
         try:
             yield conn
@@ -62,11 +62,27 @@ class MemoryStore:
         ttl_seconds: int | None = None,
     ) -> dict[str, Any]:
         """Store a memory entry with automatic content-hash deduplication and optional TTL."""
+        if not str(workspace_id).strip():
+            raise ValueError("workspace_id must not be empty.")
+        if not str(content).strip():
+            raise ValueError("memory content must not be empty.")
+        if ttl_seconds is not None and ttl_seconds <= 0:
+            raise ValueError("ttl_seconds must be positive when provided.")
         content_hash = hashlib.sha256(content.strip().encode("utf-8")).hexdigest()
         now = datetime.now(timezone.utc)
-        expires_at = (now + timedelta(seconds=ttl_seconds)).isoformat() if ttl_seconds else None
+        now_iso = now.isoformat()
+        expires_at = (now + timedelta(seconds=ttl_seconds)).isoformat() if ttl_seconds is not None else None
         memory_id = uuid.uuid4().hex[:16]
         with self._conn() as conn:
+            # Evict any expired duplicate before checking deduplication so re-storing works cleanly
+            conn.execute(
+                """
+                DELETE FROM memories
+                WHERE workspace_id = ? AND memory_type = ? AND content_hash = ?
+                  AND expires_at IS NOT NULL AND expires_at <= ?
+                """,
+                (workspace_id, memory_type, content_hash, now_iso),
+            )
             existing = conn.execute(
                 "SELECT memory_id FROM memories WHERE workspace_id = ? AND memory_type = ? AND content_hash = ?",
                 (workspace_id, memory_type, content_hash),
@@ -88,7 +104,7 @@ class MemoryStore:
                     content_hash,
                     provenance,
                     json.dumps(tags or []),
-                    now.isoformat(),
+                    now_iso,
                     expires_at,
                 ),
             )
@@ -104,6 +120,7 @@ class MemoryStore:
     ) -> list[dict[str, Any]]:
         """Retrieve non-expired memories scoped strictly to the specified workspace."""
         now_iso = datetime.now(timezone.utc).isoformat()
+        bounded_limit = max(1, min(500, int(limit)))
         sql = """
             SELECT * FROM memories
             WHERE workspace_id = ?
@@ -114,11 +131,12 @@ class MemoryStore:
             sql += " AND memory_type = ?"
             params.append(memory_type)
         if keyword.strip():
-            sql += " AND (content LIKE ? OR tags_json LIKE ?)"
-            pat = f"%{keyword.strip()}%"
+            escaped = keyword.strip().replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+            sql += " AND (content LIKE ? ESCAPE '\\' OR tags_json LIKE ? ESCAPE '\\')"
+            pat = f"%{escaped}%"
             params.extend([pat, pat])
         sql += " ORDER BY created_at DESC LIMIT ?"
-        params.append(limit)
+        params.append(bounded_limit)
         with self._conn() as conn:
             rows = conn.execute(sql, params).fetchall()
             return [dict(r) for r in rows]
