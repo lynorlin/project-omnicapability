@@ -100,7 +100,8 @@ class TestPhase3Ecosystem(unittest.TestCase):
         self.assertTrue(cv.agreed)
 
         # BundleManager + Factory Stage A/D/E/G
-        bundles_yaml = Path("d:/cckkkkk/packages/bundles.yaml")
+        repo_root = Path(__file__).resolve().parents[1]
+        bundles_yaml = repo_root / "packages" / "bundles.yaml"
         mgr = BundleManager(bundles_yaml, self.client.registry)
         self.assertIn("ai_and_data", mgr.list_bundles())
         resolved = mgr.resolve_bundle("ai_and_data")
@@ -110,7 +111,7 @@ class TestPhase3Ecosystem(unittest.TestCase):
         mgr.export_bundle_manifest("ai_and_data", manifest_path)
         self.assertTrue(manifest_path.exists())
 
-        gaps = self.client.factory.discover_taxonomy_gaps(Path("d:/cckkkkk/registry/taxonomy/departments.yaml"))
+        gaps = self.client.factory.discover_taxonomy_gaps(repo_root / "registry" / "taxonomy" / "departments.yaml")
         self.assertEqual(len(gaps), 20)
         sweep = self.client.factory.run_maintenance_sweep()
         self.assertEqual(sweep["integrity_failed"], 0)
