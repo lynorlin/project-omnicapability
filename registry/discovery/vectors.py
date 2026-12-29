@@ -7,6 +7,7 @@ import math
 import re
 import sqlite3
 import struct
+import threading
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Iterator
@@ -48,11 +49,12 @@ class DenseVectorIndex:
         self.db_path = db_path
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
         self._mem_cache: tuple[list[str], np.ndarray] | None = None
+        self._cache_lock = threading.Lock()
         self._init_schema()
 
     @contextmanager
     def _conn(self) -> Iterator[sqlite3.Connection]:
-        conn = sqlite3.connect(self.db_path)
+        conn = sqlite3.connect(self.db_path, timeout=5.0)
         conn.row_factory = sqlite3.Row
         try:
             yield conn
@@ -100,7 +102,8 @@ class DenseVectorIndex:
                     """,
                     upserts,
                 )
-                self._mem_cache = None
+                with self._cache_lock:
+                    self._mem_cache = None
             return len(upserts)
 
     def query_scores(self, query: str, candidate_ids: list[str] | None = None) -> dict[str, float]:
@@ -108,8 +111,12 @@ class DenseVectorIndex:
         if not query.strip():
             return {}
         q_vec = embed_text_dense(query)
-        if candidate_ids is None and self._mem_cache is not None:
-            tool_ids, mat = self._mem_cache
+        cached = None
+        if candidate_ids is None:
+            with self._cache_lock:
+                cached = self._mem_cache
+        if cached is not None:
+            tool_ids, mat = cached
         else:
             with self._conn() as conn:
                 if candidate_ids:
@@ -126,7 +133,8 @@ class DenseVectorIndex:
             tool_ids = [t for t, _ in valid]
             mat = np.frombuffer(b"".join(b for _, b in valid), dtype=np.float32).reshape(len(valid), _DIM)
             if candidate_ids is None:
-                self._mem_cache = (tool_ids, mat)
+                with self._cache_lock:
+                    self._mem_cache = (tool_ids, mat)
 
         if mat.shape[0] == 0:
             return {}

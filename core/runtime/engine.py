@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import importlib
 import json
+import threading
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -36,24 +37,26 @@ class ToolHandlerRegistry:
     def __init__(self) -> None:
         self._handlers: dict[str, Callable[..., dict[str, Any]]] = {}
         self._specs: dict[str, ToolSpec] = {}
+        self._lock = threading.Lock()
 
     def register(self, spec: ToolSpec, fn: Callable[..., dict[str, Any]]) -> Callable[..., dict[str, Any]]:
-        prev = self._specs.get(spec.tool_id)
-        if prev is not None and prev.implementation_path != spec.implementation_path:
-            raise ValueError(
-                f"Duplicate tool_id '{spec.tool_id}' defined in both '{prev.implementation_path}' and '{spec.implementation_path}'."
-            )
-        self._specs[spec.tool_id] = spec
-        self._handlers[spec.tool_id] = fn
-        return fn
+        with self._lock:
+            prev = self._specs.get(spec.tool_id)
+            if prev is not None and prev.implementation_path != spec.implementation_path:
+                raise ValueError(
+                    f"Duplicate tool_id '{spec.tool_id}' defined in both '{prev.implementation_path}' and '{spec.implementation_path}'."
+                )
+            self._specs[spec.tool_id] = spec
+            self._handlers[spec.tool_id] = fn
+            return fn
 
     def get_handler(self, tool_id: str) -> Callable[..., dict[str, Any]] | None:
-        if tool_id in self._handlers:
-            return self._handlers[tool_id]
-        return None
+        with self._lock:
+            return self._handlers.get(tool_id)
 
     def all_specs(self) -> list[ToolSpec]:
-        return list(self._specs.values())
+        with self._lock:
+            return list(self._specs.values())
 
 
 GLOBAL_TOOL_HANDLERS = ToolHandlerRegistry()
@@ -180,6 +183,8 @@ class ToolRuntime:
         self.audit_logger = audit_logger
         self.handlers = handler_registry or GLOBAL_TOOL_HANDLERS
         self._cache: dict[str, tuple[float, dict[str, Any]]] = {}
+        self._cache_lock = threading.Lock()
+        self._max_cache_entries = 2048
 
     def _cache_key(self, tool_id: str, args: dict[str, Any], idempotency_key: str | None) -> str:
         canonical = json.dumps({"tool_id": tool_id, "args": args, "idem": idempotency_key}, sort_keys=True)
@@ -247,23 +252,26 @@ class ToolRuntime:
         cacheable = bool(spec.cache_policy.get("cacheable", False))
         ttl = float(spec.cache_policy.get("ttl_seconds", 0))
         c_key = self._cache_key(tool_id, args, idempotency_key)
-        if (cacheable or idempotency_key) and c_key in self._cache:
-            cached_at, cached_output = self._cache[c_key]
-            if idempotency_key or (ttl > 0 and (time.time() - cached_at) <= ttl):
-                trace_id = (
-                    self.telemetry.record_execution(tool_id, 0.0, "success", cache_hit=True)
-                    if self.telemetry
-                    else ""
-                )
-                return ExecutionResult(
-                    tool_id=tool_id,
-                    status="success",
-                    output=cached_output,
-                    duration_ms=0.0,
-                    cache_hit=True,
-                    cost_classification=spec.cost_classification,
-                    trace_id=trace_id,
-                )
+        if cacheable or idempotency_key:
+            with self._cache_lock:
+                cached = self._cache.get(c_key)
+            if cached is not None:
+                cached_at, cached_output = cached
+                if idempotency_key or (ttl > 0 and (time.time() - cached_at) <= ttl):
+                    trace_id = (
+                        self.telemetry.record_execution(tool_id, 0.0, "success", cache_hit=True)
+                        if self.telemetry
+                        else ""
+                    )
+                    return ExecutionResult(
+                        tool_id=tool_id,
+                        status="success",
+                        output=cached_output,
+                        duration_ms=0.0,
+                        cache_hit=True,
+                        cost_classification=spec.cost_classification,
+                        trace_id=trace_id,
+                    )
 
         # 4. Resolve callable
         fn = self.handlers.get_handler(tool_id)
@@ -305,7 +313,11 @@ class ToolRuntime:
                     raise TypeError(f"Tool '{tool_id}' returned {type(output).__name__}, expected dict.")
                 assert_valid_schema(output, spec.output_schema, label="output")
                 if cacheable or idempotency_key:
-                    self._cache[c_key] = (time.time(), output)
+                    with self._cache_lock:
+                        if len(self._cache) >= self._max_cache_entries and c_key not in self._cache:
+                            oldest = next(iter(self._cache))
+                            self._cache.pop(oldest, None)
+                        self._cache[c_key] = (time.time(), output)
                 trace_id = (
                     self.telemetry.record_execution(tool_id, duration_ms, "success", metadata={"attempts": attempts})
                     if self.telemetry

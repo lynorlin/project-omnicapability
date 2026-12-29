@@ -27,3 +27,4 @@ Back to [[00 - Home MOC]]. Full text in `D:\cckkkkk\DECISIONS.md`.
 - **ADR-018:** Refinement Round 2 — Non-finite `NaN`/`Inf` schema guard, `17.62x` incremental SDK startup, `6.49x` vectorized vector scoring, `7,689`-case negative sweep, and CLI/UI hardening.
 - **ADR-019:** Refinement Round 3 — Universal runtime confinement across 70 `filesystem:*` tools, `4.56x` batch discovery / `11.66 ms` 50k latency, `MRR@5 = 1.0`, `p95 = 0.541 ms`, and MCP `-32602` validation.
 - **ADR-020:** Refinement Round 4 — Full `1,103`-tool latency profile (`p50=5.742 ms`, `p95=11.095 ms`), `381x` hardware probe speedup (`7.05 ms`), hardened Workflow DAG syntax/dunder checks, and recursive `NaN`/`Inf` output guards.
+- **ADR-021:** Refinement Round 5 — Thread-safe `AuditLogger` SHA-256 chaining, bounded runtime cache, FastAPI REST validation + 64 KB audit tail-read, and full Obsidian `vault/` parity.

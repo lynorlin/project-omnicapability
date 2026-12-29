@@ -2,7 +2,7 @@
 title: Project Omnicapability — Home MOC
 tags: [moc, omnicapability, index]
 version: 1.0.0
-phase: "Phase 1 Complete"
+phase: "Phase 2D Complete — Refinement Rounds 1–5 (1,102 Verified Tools)"
 target_tools: 50000
 ---
 

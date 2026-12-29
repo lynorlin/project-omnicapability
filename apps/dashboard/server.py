@@ -9,7 +9,7 @@ from typing import Any
 import yaml
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import HTMLResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from models.gateway.gateway import detect_hardware_profile
 from sdk.client import OmniClient
@@ -17,19 +17,20 @@ from workflows.engine import WorkflowSpec
 
 
 class ExecuteRequest(BaseModel):
-    tool_id: str
-    arguments: dict[str, Any] = {}
+    tool_id: str = Field(..., min_length=1)
+    arguments: dict[str, Any] = Field(default_factory=dict)
 
 
 class WorkflowExecuteRequest(BaseModel):
     workflow: dict[str, Any]
-    inputs: dict[str, Any] = {}
+    inputs: dict[str, Any] = Field(default_factory=dict)
+    approved_steps: list[str] = Field(default_factory=list)
 
 
 class FeedbackRequest(BaseModel):
-    tool_id: str
+    tool_id: str = Field(..., min_length=1)
     query: str = ""
-    rating: int
+    rating: int = Field(..., ge=-1, le=1)
     note: str = ""
 
 
@@ -127,7 +128,7 @@ def create_app(workspace_root: Path | None = None) -> FastAPI:
     def run_workflow_api(req: WorkflowExecuteRequest) -> dict[str, Any]:
         try:
             spec = WorkflowSpec(**req.workflow)
-            res = client.run_workflow(spec, req.inputs)
+            res = client.run_workflow(spec, req.inputs, approved_steps=set(req.approved_steps))
         except Exception as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
         return {
@@ -157,9 +158,21 @@ def create_app(workspace_root: Path | None = None) -> FastAPI:
         valid, count = client.audit_logger.verify_chain()
         recent = []
         if client.audit_logger.log_path.exists():
-            lines = client.audit_logger.log_path.read_text(encoding="utf-8").splitlines()
-            recent = [json.loads(ln) for ln in lines[-20:] if ln.strip()]
-            recent.reverse()
+            # Bounded 64 KB tail-read avoids loading multi-MB JSONL logs into RAM on every poll
+            with client.audit_logger.log_path.open("rb") as fh:
+                fh.seek(0, 2)
+                size = fh.tell()
+                fh.seek(max(0, size - 65536))
+                tail_text = fh.read().decode("utf-8", errors="replace")
+            lines = tail_text.splitlines()
+            if size > 65536 and lines:
+                lines = lines[1:]
+            for ln in reversed(lines[-20:]):
+                if ln.strip():
+                    try:
+                        recent.append(json.loads(ln))
+                    except json.JSONDecodeError:
+                        continue
         return {"chain_valid": valid, "total_entries": count, "recent": recent}
 
     @app.get("/api/doctor")

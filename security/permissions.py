@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 import re
+import threading
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
@@ -160,6 +161,7 @@ class AuditLogger:
     def __init__(self, log_path: Path):
         self.log_path = log_path
         self.log_path.parent.mkdir(parents=True, exist_ok=True)
+        self._lock = threading.Lock()
         self._last_hash = self._read_last_hash()
 
     def _read_last_hash(self) -> str:
@@ -178,40 +180,42 @@ class AuditLogger:
             return "0" * 64
 
     def record(self, event_type: str, tool_id: str, status: str, details: dict[str, Any] | None = None) -> dict[str, Any]:
-        payload = {
-            "timestamp": datetime.now(timezone.utc).isoformat(),
-            "event_type": event_type,
-            "tool_id": tool_id,
-            "status": status,
-            "details": redact_secrets(details or {}),
-            "prev_hash": self._last_hash,
-        }
-        canonical = json.dumps(payload, sort_keys=True, ensure_ascii=False)
-        entry_hash = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
-        payload["entry_hash"] = entry_hash
-        with self.log_path.open("a", encoding="utf-8") as fh:
-            fh.write(json.dumps(payload, ensure_ascii=False) + "\n")
-        self._last_hash = entry_hash
-        return payload
+        with self._lock:
+            payload = {
+                "timestamp": datetime.now(timezone.utc).isoformat(),
+                "event_type": event_type,
+                "tool_id": tool_id,
+                "status": status,
+                "details": redact_secrets(details or {}),
+                "prev_hash": self._last_hash,
+            }
+            canonical = json.dumps(payload, sort_keys=True, ensure_ascii=False)
+            entry_hash = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+            payload["entry_hash"] = entry_hash
+            with self.log_path.open("a", encoding="utf-8") as fh:
+                fh.write(json.dumps(payload, ensure_ascii=False) + "\n")
+            self._last_hash = entry_hash
+            return payload
 
     def verify_chain(self) -> tuple[bool, int]:
         """Verify integrity of the entire hash-chained audit log."""
-        if not self.log_path.exists():
-            return True, 0
-        expected_prev = "0" * 64
-        count = 0
-        with self.log_path.open("r", encoding="utf-8") as fh:
-            for line in fh:
-                if not line.strip():
-                    continue
-                entry = json.loads(line)
-                actual_hash = entry.pop("entry_hash", None)
-                if entry.get("prev_hash") != expected_prev:
-                    return False, count
-                canonical = json.dumps(entry, sort_keys=True, ensure_ascii=False)
-                computed = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
-                if computed != actual_hash:
-                    return False, count
-                expected_prev = actual_hash
-                count += 1
-        return True, count
+        with self._lock:
+            if not self.log_path.exists():
+                return True, 0
+            expected_prev = "0" * 64
+            count = 0
+            with self.log_path.open("r", encoding="utf-8") as fh:
+                for line in fh:
+                    if not line.strip():
+                        continue
+                    entry = json.loads(line)
+                    actual_hash = entry.pop("entry_hash", None)
+                    if entry.get("prev_hash") != expected_prev:
+                        return False, count
+                    canonical = json.dumps(entry, sort_keys=True, ensure_ascii=False)
+                    computed = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+                    if computed != actual_hash:
+                        return False, count
+                    expected_prev = actual_hash
+                    count += 1
+            return True, count

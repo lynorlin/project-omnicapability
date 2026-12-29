@@ -771,6 +771,102 @@ class TestPhase11Ecosystem(unittest.TestCase):
         self.assertEqual(res_dun.status, "failed")
         self.assertIn("restricted workflow reference", (res_dun.error or "").lower())
 
+    def test_round5_refinements_thread_safety_audit_cache_and_fastapi_api(self) -> None:
+        import asyncio
+        import concurrent.futures
+        import json
+        import tempfile
+        from pathlib import Path
+        from apps.dashboard.server import create_app
+        from security.permissions import AuditLogger
+
+        def _asgi_call(app_obj, method: str, path: str, body_obj: dict | None = None) -> tuple[int, dict]:
+            raw_body = json.dumps(body_obj).encode("utf-8") if body_obj is not None else b""
+            headers = [(b"content-type", b"application/json")] if body_obj is not None else []
+            scope = {
+                "type": "http", "asgi": {"version": "3.0"}, "http_version": "1.1",
+                "method": method, "scheme": "http", "path": path, "raw_path": path.encode("ascii"),
+                "query_string": b"", "headers": headers,
+                "client": ("127.0.0.1", 50000), "server": ("127.0.0.1", 8420),
+            }
+            sent_body = False
+            status_code = 500
+            chunks: list[bytes] = []
+
+            async def receive() -> dict:
+                nonlocal sent_body
+                if not sent_body:
+                    sent_body = True
+                    return {"type": "http.request", "body": raw_body, "more_body": False}
+                return {"type": "http.disconnect"}
+
+            async def send(msg: dict) -> None:
+                nonlocal status_code
+                if msg["type"] == "http.response.start":
+                    status_code = msg["status"]
+                elif msg["type"] == "http.response.body":
+                    chunks.append(msg.get("body", b""))
+
+            asyncio.run(app_obj(scope, receive, send))
+            raw = b"".join(chunks).decode("utf-8")
+            return status_code, json.loads(raw) if raw else {}
+
+        # 1. Concurrent AuditLogger stress test -> hash chain must never split or corrupt
+        with tempfile.TemporaryDirectory() as tmp_aud:
+            aud = AuditLogger(Path(tmp_aud) / "concurrent_audit.jsonl")
+
+            def _worker(wid: int) -> None:
+                for i in range(15):
+                    aud.record("tool_execute", "math.geometry.polygon_metrics", "success", {"w": wid, "i": i})
+
+            with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+                futs = [pool.submit(_worker, w) for w in range(8)]
+                for f in futs:
+                    f.result()
+            ok, count = aud.verify_chain()
+            self.assertTrue(ok, msg="Concurrent AuditLogger corrupted SHA-256 hash chain.")
+            self.assertEqual(count, 120)
+
+        # 2. Bounded ToolRuntime._cache & parallel ToolRuntime.execute safety
+        rt = self.client.runtime
+        rt._max_cache_entries = 10
+        rt._cache.clear()
+        for i in range(15):
+            r = rt.execute("documents.files.multi_hash", {"text": f"cache-item-{i}"}, idempotency_key=f"k-{i}")
+            self.assertEqual(r.status, "success")
+        self.assertLessEqual(len(rt._cache), 10)
+        rt._max_cache_entries = 2048
+
+        # 3. FastAPI Workbench input validation, approved_steps, and >64KB tail-read /api/audit
+        app = create_app(workspace_root=self.client.root)
+        self.assertEqual(_asgi_call(app, "POST", "/api/run", {"tool_id": "", "arguments": {}})[0], 422)
+        self.assertEqual(_asgi_call(app, "POST", "/api/feedback", {"tool_id": "x", "query": "q", "rating": 5})[0], 422)
+
+        wf_gate = {
+            "workflow_id": "api_gate",
+            "name": "API Approval Gate",
+            "steps": [{"id": "s1", "tool_id": "design.color.wcag_contrast", "requires_approval": True, "inputs": {"foreground": "#000000", "background": "#FFFFFF"}}],
+        }
+        st_wait, b_wait = _asgi_call(app, "POST", "/api/workflow/run", {"workflow": wf_gate, "inputs": {}})
+        self.assertEqual(st_wait, 200)
+        self.assertEqual(b_wait["status"], "awaiting_approval")
+
+        st_ok, b_ok = _asgi_call(app, "POST", "/api/workflow/run", {"workflow": wf_gate, "inputs": {}, "approved_steps": ["s1"]})
+        self.assertEqual(st_ok, 200)
+        self.assertEqual(b_ok["status"], "completed")
+
+        # Write enough audit entries to exceed 64KB tail-read window in a scratch app workspace
+        with tempfile.TemporaryDirectory() as api_tmp:
+            t_app = create_app(workspace_root=Path(api_tmp))
+            for idx in range(320):
+                st_r, _ = _asgi_call(t_app, "POST", "/api/run", {"tool_id": "documents.files.multi_hash", "arguments": {"text": "x" * 180 + str(idx)}})
+                self.assertEqual(st_r, 200)
+            st_aud, body = _asgi_call(t_app, "GET", "/api/audit")
+            self.assertEqual(st_aud, 200)
+            self.assertTrue(body["chain_valid"])
+            self.assertEqual(len(body["recent"]), 20)
+            self.assertGreaterEqual(body["total_entries"], 320)
+
     def test_1102_verified_and_55_per_department_milestone(self) -> None:
         rep = verify_registry(self.client.registry)
         self.assertEqual(rep["integrity_failed"], 0)

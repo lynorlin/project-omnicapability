@@ -1,5 +1,12 @@
 # Changelog (`CHANGELOG.md`)
 
+## [0.13.5] - 2026-12-29 — Refinement Round 5 (Thread-Safe Hash-Chained Auditing, Bounded Runtime Caching, FastAPI Validation & Obsidian Vault Parity)
+
+### Fixed / Hardened / Synchronized
+- **Concurrency & Thread-Safety Hardening (`security/permissions.py`, `core/runtime/engine.py`, `registry/discovery/vectors.py`, `registry/store.py`, `learning/feedback.py`):** Added `threading.Lock` synchronization around `AuditLogger.record` and `verify_chain` (preventing parallel DAG waves and FastAPI workers from splitting SHA-256 hash links), synchronized `ToolHandlerRegistry` and bounded `ToolRuntime._cache` (`_max_cache_entries = 2048`), guarded `DenseVectorIndex._mem_cache`, and standardized `sqlite3.connect(..., timeout=5.0)` across registry/vector/learning stores.
+- **FastAPI Workbench REST & O(1) Audit Tail-Read (`apps/dashboard/server.py`):** Added strict Pydantic field validation (`tool_id` `min_length=1`, `rating` `[-1, 1]`), added `approved_steps` support on `/api/workflow/run`, and replaced full-file `.read_text().splitlines()` in `/api/audit` with bounded 64 KB tail-seeking.
+- **Obsidian Vault Parity (`vault/`):** Synchronized `vault/00 - Home MOC.md`, `vault/06 - Verification & Benchmarks/Verification Matrix.md`, `vault/07 - Roadmap & Progress/Phase 0-7 Roadmap & Checklist.md`, and `vault/04 - Decisions (ADRs)/ADR Index.md` with current `1,102` verified / Round 1–5 benchmark numbers and `ADR-021`.
+
 ## [0.13.4] - 2026-12-29 — Refinement Round 4 (All-1,103-Tool Latency Profiler, 381x Hardware Probe Speedup, Workflow DAG Hardening & Nested Output Non-Finite Guards)
 
 ### Fixed / Hardened / Optimized
