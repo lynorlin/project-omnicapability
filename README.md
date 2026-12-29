@@ -77,8 +77,8 @@ Version 1 establishes a **>=55 verified tool floor in every single department** 
 Requires Python **3.11+** (tested on Python 3.12 across Windows and Ubuntu).
 
 ```bash
-git clone <your-repo-url>
-cd omnicapability
+git clone https://github.com/lynorlin/project-omnicapability.git
+cd project-omnicapability
 
 # Editable install with core runtime dependencies
 pip install -e . --no-build-isolation --no-deps
