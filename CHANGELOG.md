@@ -1,5 +1,13 @@
 # Changelog (`CHANGELOG.md`)
 
+## [0.13.6] - 2026-12-29 — Refinement Round 6 (Connector SSRF Defense, OpenAPI/GraphQL Compiler Hardening, Gateway Structured Parsing & TypeScript SDK Parity)
+
+### Fixed / Hardened / Extended
+- **OpenAPI Connector SSRF & Path Traversal Defense (`integrations/openapi/executor.py`, `integrations/openapi/importer.py`):** Added `_validate_target_url` rejecting link-local/cloud-metadata (`169.254.0.0/16`, `fe80::/10`), multicast hosts, non-HTTP schemes, embedded `user:pass@` URL credentials, and `..` path traversal segments; updated `OpenAPIImporter.compile_connectors` to merge `path_item`-level shared parameters and reject empty namespaces or empty `paths` maps.
+- **GraphQL Default Argument & Namespace Hardening (`integrations/graphql/importer.py`):** Stripped default `= value` clauses before schema mapping so `(limit: Int = 10)` maps to `integer` instead of `object`, and rejected empty/blank namespaces.
+- **ModelGateway Structured Fence Extraction (`models/gateway/gateway.py`):** Added `_extract_json_block` supporting bare triple-backtick code fences (` ```\n{...}\n``` `) and normalized malformed JSON errors to `SchemaValidationError`.
+- **TypeScript SDK Full Workbench Parity & Cross-Dept File-Confined DAG (`sdk/typescript/index.ts`, `tests/test_phase11_ecosystem.py`):** Extended `OmniHttpClient` with `getTool`, `runWorkflow` (with `approvedSteps`), `planObjective`, `sendFeedback`, `listBundles`, and `getAudit`, and verified an end-to-end file-confined `multimedia -> design -> documents -> cybersecurity` DAG alongside `90 / 90` passing tests (`183.69 ms` / 50 runtime calls — **26.37x** vs pre-R1).
+
 ## [0.13.5] - 2026-12-29 — Refinement Round 5 (Thread-Safe Hash-Chained Auditing, Bounded Runtime Caching, FastAPI Validation & Obsidian Vault Parity)
 
 ### Fixed / Hardened / Synchronized

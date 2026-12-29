@@ -41,6 +41,8 @@ class OpenAPIImporter:
         subcategory: str = "api_connectors",
     ) -> list[ToolSpec]:
         """Compile OpenAPI operations into unverified connector ToolSpecs with explicit cost/auth disclosure."""
+        if not str(namespace).strip():
+            raise ValueError("OpenAPI importer requires a non-empty namespace.")
         ns = _slug(namespace)
         servers = openapi_doc.get("servers", [])
         base_url = servers[0].get("url", "") if servers and isinstance(servers[0], dict) else ""
@@ -48,9 +50,12 @@ class OpenAPIImporter:
 
         specs: list[ToolSpec] = []
         paths = openapi_doc.get("paths", {})
+        if not isinstance(paths, dict) or not paths:
+            raise ValueError("Invalid OpenAPI specification: 'paths' must be a non-empty mapping.")
         for path_str, path_item in paths.items():
             if not isinstance(path_item, dict):
                 continue
+            shared_params = [p for p in path_item.get("parameters", []) if isinstance(p, dict) and "name" in p]
             for method in ("get", "post", "put", "patch", "delete"):
                 op = path_item.get(method)
                 if not isinstance(op, dict):
@@ -63,13 +68,14 @@ class OpenAPIImporter:
 
                 props: dict[str, Any] = {}
                 required: list[str] = []
+                merged_params: dict[str, dict[str, Any]] = {p["name"]: p for p in shared_params}
                 for param in op.get("parameters", []):
-                    if not isinstance(param, dict) or "name" not in param:
-                        continue
-                    pname = param["name"]
+                    if isinstance(param, dict) and "name" in param:
+                        merged_params[param["name"]] = param
+                for pname, param in merged_params.items():
                     pschema = param.get("schema", {"type": "string"})
                     props[pname] = pschema if isinstance(pschema, dict) else {"type": "string"}
-                    if param.get("required"):
+                    if param.get("required") and pname not in required:
                         required.append(pname)
 
                 req_body = op.get("requestBody", {})

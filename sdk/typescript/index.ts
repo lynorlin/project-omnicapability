@@ -28,6 +28,16 @@ export interface ExecutionResponse {
   trace_id: string;
 }
 
+export interface WorkflowRunResponse {
+  run_id: string;
+  workflow_id: string;
+  status: "completed" | "failed" | "awaiting_approval";
+  step_statuses: Record<string, string>;
+  step_outputs: Record<string, unknown>;
+  error: string | null;
+  checkpoint_path: string | null;
+}
+
 export class OmniHttpClient {
   private readonly baseUrl: string;
 
@@ -48,6 +58,12 @@ export class OmniHttpClient {
     return (await res.json()) as { count: number; tools: ToolSummary[] };
   }
 
+  async getTool(toolId: string): Promise<ToolSummary> {
+    const res = await fetch(`${this.baseUrl}/api/tools/${encodeURIComponent(toolId)}`);
+    if (!res.ok) throw new Error(`getTool failed: HTTP ${res.status}`);
+    return (await res.json()) as ToolSummary;
+  }
+
   async runTool(
     toolId: string,
     args: Record<string, unknown> = {}
@@ -61,9 +77,53 @@ export class OmniHttpClient {
     return (await res.json()) as ExecutionResponse;
   }
 
+  async runWorkflow(
+    workflow: Record<string, unknown>,
+    inputs: Record<string, unknown> = {},
+    approvedSteps: string[] = []
+  ): Promise<WorkflowRunResponse> {
+    const res = await fetch(`${this.baseUrl}/api/workflow/run`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ workflow, inputs, approved_steps: approvedSteps }),
+    });
+    if (!res.ok) throw new Error(`runWorkflow failed: HTTP ${res.status}`);
+    return (await res.json()) as WorkflowRunResponse;
+  }
+
+  async planObjective(objective: string, category?: string): Promise<Record<string, unknown>> {
+    const params = new URLSearchParams({ objective });
+    if (category) params.set("category", category);
+    const res = await fetch(`${this.baseUrl}/api/plan?${params.toString()}`);
+    if (!res.ok) throw new Error(`planObjective failed: HTTP ${res.status}`);
+    return (await res.json()) as Record<string, unknown>;
+  }
+
+  async sendFeedback(toolId: string, query: string, rating: -1 | 0 | 1, note = ""): Promise<Record<string, unknown>> {
+    const res = await fetch(`${this.baseUrl}/api/feedback`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ tool_id: toolId, query, rating, note }),
+    });
+    if (!res.ok) throw new Error(`sendFeedback failed: HTTP ${res.status}`);
+    return (await res.json()) as Record<string, unknown>;
+  }
+
+  async listBundles(): Promise<Record<string, unknown>> {
+    const res = await fetch(`${this.baseUrl}/api/bundles`);
+    if (!res.ok) throw new Error(`listBundles failed: HTTP ${res.status}`);
+    return (await res.json()) as Record<string, unknown>;
+  }
+
   async getStats(): Promise<Record<string, unknown>> {
     const res = await fetch(`${this.baseUrl}/api/stats`);
     if (!res.ok) throw new Error(`getStats failed: HTTP ${res.status}`);
+    return (await res.json()) as Record<string, unknown>;
+  }
+
+  async getAudit(): Promise<Record<string, unknown>> {
+    const res = await fetch(`${this.baseUrl}/api/audit`);
+    if (!res.ok) throw new Error(`getAudit failed: HTTP ${res.status}`);
     return (await res.json()) as Record<string, unknown>;
   }
 

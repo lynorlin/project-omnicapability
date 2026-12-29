@@ -867,6 +867,77 @@ class TestPhase11Ecosystem(unittest.TestCase):
             self.assertEqual(len(body["recent"]), 20)
             self.assertGreaterEqual(body["total_entries"], 320)
 
+    def test_round6_refinements_ssrf_connectors_gateway_and_cross_dept_dag(self) -> None:
+        from pathlib import Path
+        from core.schema import SchemaValidationError
+        from integrations.openapi.executor import invoke_connector
+        from integrations.openapi.importer import OpenAPIImporter
+        from integrations.graphql.importer import GraphQLImporter
+        from workflows.engine import WorkflowSpec
+
+        # 1. OpenAPI connector SSRF & credential smuggling blocks
+        with self.assertRaises(ValueError):
+            invoke_connector(base_url="http://169.254.169.254/latest/meta-data", path="/")
+        with self.assertRaises(ValueError):
+            invoke_connector(base_url="http://user:secret@127.0.0.1:8000", path="/api")
+        with self.assertRaises(ValueError):
+            invoke_connector(base_url="https://example.com", path="/v1/../../etc/passwd")
+
+        # 2. OpenAPI shared path-level parameters & GraphQL default value type extraction
+        oas = OpenAPIImporter()
+        with self.assertRaises(ValueError):
+            oas.compile_connectors({"paths": {}}, namespace="empty")
+        specs = oas.compile_connectors(
+            {
+                "servers": [{"url": "https://api.example.com"}],
+                "paths": {
+                    "/items/{tenant_id}": {
+                        "parameters": [{"name": "tenant_id", "in": "path", "required": True, "schema": {"type": "string"}}],
+                        "get": {"operationId": "listItems", "summary": "List tenant items cleanly"},
+                    }
+                },
+            },
+            namespace="demo",
+        )
+        self.assertEqual(len(specs), 1)
+        self.assertIn("tenant_id", specs[0].input_schema["required"])
+
+        gql = GraphQLImporter()
+        with self.assertRaises(ValueError):
+            gql.compile_connectors("type Query { ping: String }", namespace="   ")
+        gql_specs = gql.compile_connectors("type Query { search(limit: Int = 10, active: Boolean = true): [String!]! }", namespace="demo")
+        self.assertEqual(gql_specs[0].input_schema["properties"]["limit"]["type"], "integer")
+        self.assertEqual(gql_specs[0].input_schema["properties"]["active"]["type"], "boolean")
+
+        # 3. ModelGateway bare fence extraction & invalid JSON SchemaValidationError
+        out_schema = {"type": "object", "required": ["answer"], "properties": {"answer": {"type": "integer"}}}
+        parsed = self.client.gateway.generate_structured("```\n{\"answer\": 42}\n```", out_schema)
+        self.assertEqual(parsed["answer"], 42)
+        with self.assertRaises(SchemaValidationError):
+            self.client.gateway.generate_structured("{not valid json", out_schema)
+
+        # 4. TypeScript SDK surface parity check
+        ts_src = (Path(__file__).resolve().parents[1] / "sdk" / "typescript" / "index.ts").read_text(encoding="utf-8")
+        for method_name in ("runWorkflow(", "planObjective(", "sendFeedback(", "listBundles(", "getAudit(", "approved_steps"):
+            self.assertIn(method_name, ts_src)
+
+        # 5. Cross-department file-confined multi-step DAG (multimedia -> design -> documents -> cybersecurity)
+        wf = WorkflowSpec(
+            workflow_id="cross_dept_r6",
+            name="Cross-Department File-Confined Media+Security DAG",
+            steps=[
+                {"id": "tone", "tool_id": "multimedia.audio.wav_generate_tone", "inputs": {"output_path": "r6_pipe/tone.wav", "frequency_hz": 440.0, "duration_seconds": 0.2}},
+                {"id": "card", "tool_id": "design.assets.social_card_png", "inputs": {"output_path": "r6_pipe/card.png", "title": "Omni R6", "subtitle": "Verified Cross-Dept DAG"}},
+                {"id": "wav_stats", "tool_id": "multimedia.audio.wav_analyze", "depends_on": ["tone"], "inputs": {"wav_path": "r6_pipe/tone.wav"}},
+                {"id": "card_hash", "tool_id": "documents.files.multi_hash", "depends_on": ["card"], "inputs": {"file_path": "r6_pipe/card.png"}},
+                {"id": "merkle", "tool_id": "cybersecurity.integrity.merkle_manifest", "depends_on": ["wav_stats", "card_hash"], "inputs": {"directory": "r6_pipe"}},
+            ],
+        )
+        wf_res = self.client.run_workflow(wf)
+        self.assertEqual(wf_res.status, "completed", msg=wf_res.error)
+        self.assertEqual(wf_res.step_outputs["merkle"]["file_count"], 2)
+        self.assertEqual(len(wf_res.step_outputs["card_hash"]["sha256"]), 64)
+
     def test_1102_verified_and_55_per_department_milestone(self) -> None:
         rep = verify_registry(self.client.registry)
         self.assertEqual(rep["integrity_failed"], 0)

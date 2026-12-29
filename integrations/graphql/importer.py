@@ -51,6 +51,8 @@ class GraphQLImporter:
         subcategory: str = "api_connectors",
     ) -> list[ToolSpec]:
         """Extract Query and Mutation operations from GraphQL SDL into connector ToolSpecs."""
+        if not str(namespace).strip():
+            raise ValueError("GraphQL importer requires a non-empty namespace.")
         ns = _slug(namespace)
         specs: list[ToolSpec] = []
         block_pat = re.compile(r"type\s+(Query|Mutation)\s*\{([^}]*)\}", re.DOTALL)
@@ -77,7 +79,8 @@ class GraphQLImporter:
                             continue
                         aname, atype = arg_chunk.split(":", 1)
                         aname = aname.strip()
-                        jschema, is_req = _gql_type_to_json_schema(atype)
+                        atype_clean = atype.split("=", 1)[0].strip()
+                        jschema, is_req = _gql_type_to_json_schema(atype_clean)
                         props[aname] = jschema
                         if is_req:
                             required.append(aname)

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import ipaddress
 import json
 import urllib.error
 import urllib.parse
@@ -10,6 +11,25 @@ from typing import Any
 
 from core.schema import ToolSpec
 from security.permissions import tag_untrusted_content
+
+
+def _validate_target_url(base_url: str) -> None:
+    parsed = urllib.parse.urlparse(base_url)
+    if parsed.scheme not in ("http", "https"):
+        raise ValueError(f"Unsupported URL scheme in base_url: {base_url!r}")
+    if parsed.username or parsed.password:
+        raise ValueError("Embedded URL credentials in base_url are prohibited.")
+    host = (parsed.hostname or "").strip().lower()
+    if not host:
+        raise ValueError(f"Missing hostname in base_url: {base_url!r}")
+    # Block link-local cloud metadata services (169.254.0.0/16, fe80::/10) while keeping local loopback tests allowed
+    try:
+        ip = ipaddress.ip_address(host)
+        if ip.is_link_local or ip.is_multicast:
+            raise ValueError(f"Link-local or multicast host '{host}' is blocked by connector SSRF policy.")
+    except ValueError as exc:
+        if "blocked" in str(exc):
+            raise
 
 
 def invoke_connector(
@@ -31,8 +51,9 @@ def invoke_connector(
 
     if not resolved_base:
         raise ValueError("Connector has no configured base_url in network_requirements or arguments.")
-    if not resolved_base.startswith(("http://", "https://")):
-        raise ValueError(f"Unsupported URL scheme in base_url: {resolved_base!r}")
+    _validate_target_url(resolved_base)
+    if ".." in urllib.parse.unquote(resolved_path).split("/"):
+        raise ValueError(f"Path traversal segment in connector path is not allowed: {resolved_path!r}")
 
     remaining_query: dict[str, Any] = {}
     for k, v in params.items():

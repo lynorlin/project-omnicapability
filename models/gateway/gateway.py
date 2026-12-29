@@ -304,6 +304,21 @@ class ModelGateway:
         for i in range(0, len(text), step):
             yield text[i : i + step]
 
+    @staticmethod
+    def _extract_json_block(text: str) -> str | None:
+        stripped = text.strip()
+        if stripped.startswith(("{", "[")):
+            return stripped
+        if "```json" in text:
+            return text.split("```json", 1)[1].split("```", 1)[0].strip()
+        if "```" in text:
+            inner = text.split("```", 1)[1].split("```", 1)[0].strip()
+            if "\n" in inner and not inner.lstrip().startswith(("{", "[")):
+                inner = inner.split("\n", 1)[1].strip()
+            if inner.startswith(("{", "[")):
+                return inner
+        return None
+
     def generate_structured(
         self,
         prompt: str,
@@ -318,17 +333,15 @@ class ModelGateway:
         from core.schema import SchemaValidationError, assert_valid_schema
 
         if provider == "deterministic_offline":
-            stripped = prompt.strip()
-            raw_json = None
-            if stripped.startswith("{") or stripped.startswith("["):
-                raw_json = stripped
-            elif "```json" in prompt:
-                raw_json = prompt.split("```json", 1)[1].split("```", 1)[0].strip()
+            raw_json = self._extract_json_block(prompt)
             if raw_json is None:
                 raise SchemaValidationError(
                     ["deterministic_offline requires explicit JSON input or an LLM provider for schema extraction."]
                 )
-            parsed = json.loads(raw_json)
+            try:
+                parsed = json.loads(raw_json)
+            except json.JSONDecodeError as exc:
+                raise SchemaValidationError([f"Invalid JSON payload: {exc}"]) from exc
             assert_valid_schema(parsed, output_schema, "$gateway_structured")
             return parsed
 
@@ -339,10 +352,11 @@ class ModelGateway:
             system_prompt=(system_prompt + "\nReturn strictly valid JSON matching the schema.").strip(),
             base_url=base_url,
         )
-        text = resp.content.strip()
-        if "```json" in text:
-            text = text.split("```json", 1)[1].split("```", 1)[0].strip()
-        parsed = json.loads(text)
+        raw_json = self._extract_json_block(resp.content) or resp.content.strip()
+        try:
+            parsed = json.loads(raw_json)
+        except json.JSONDecodeError as exc:
+            raise SchemaValidationError([f"Model response was not valid JSON: {exc}"]) from exc
         assert_valid_schema(parsed, output_schema, "$gateway_structured")
         return parsed
 
