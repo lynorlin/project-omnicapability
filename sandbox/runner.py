@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import sys
 import threading
@@ -41,12 +42,27 @@ class SandboxSubprocessResult:
     truncated: bool = False
 
 
+_SECRET_ENV_SUBSTRINGS = ("API_KEY", "SECRET", "TOKEN", "PASSWORD", "PASSWD", "PRIVATE_KEY", "AUTHORIZATION")
+
+
 def build_scrubbed_env(extra_env: dict[str, str] | None = None) -> dict[str, str]:
     """Construct a minimal environment dictionary excluding host API keys and tokens."""
     env = {k: os.environ[k] for k in SAFE_ENV_KEYS if k in os.environ}
     if extra_env:
-        env.update({str(k): str(v) for k, v in extra_env.items()})
+        for k, v in extra_env.items():
+            key_str = str(k)
+            upper = key_str.upper()
+            if any(marker in upper for marker in _SECRET_ENV_SUBSTRINGS):
+                raise PermissionError(f"Refusing to inject credential-like environment key '{key_str}' into sandbox.")
+            env[key_str] = str(v)
     return env
+
+
+def _truncate_utf8(text: str, max_bytes: int) -> tuple[str, bool]:
+    raw = text.encode("utf-8", errors="replace")
+    if len(raw) <= max_bytes:
+        return text, False
+    return raw[:max_bytes].decode("utf-8", errors="ignore"), True
 
 
 def run_sandboxed_subprocess(
@@ -58,6 +74,10 @@ def run_sandboxed_subprocess(
     extra_env: dict[str, str] | None = None,
 ) -> SandboxSubprocessResult:
     """Execute a native binary or CLI tool with scrubbed environment, timeout, and output caps."""
+    if not command or not str(command[0]).strip():
+        raise ValueError("Subprocess command must be a non-empty list.")
+    if timeout_seconds <= 0:
+        raise ValueError(f"timeout_seconds must be positive, got {timeout_seconds}")
     start = time.perf_counter()
     env = build_scrubbed_env(extra_env)
     work_dir = str(cwd) if cwd else None
@@ -76,15 +96,9 @@ def run_sandboxed_subprocess(
         raise SandboxTimeoutError(f"Subprocess {command[0]!r} timed out after {timeout_seconds}s") from exc
 
     duration_ms = (time.perf_counter() - start) * 1000.0
-    stdout = proc.stdout or ""
-    stderr = proc.stderr or ""
-    truncated = False
-    if len(stdout.encode("utf-8", errors="replace")) > max_output_bytes:
-        stdout = stdout[:max_output_bytes]
-        truncated = True
-    if len(stderr.encode("utf-8", errors="replace")) > max_output_bytes:
-        stderr = stderr[:max_output_bytes]
-        truncated = True
+    stdout, trunc_out = _truncate_utf8(proc.stdout or "", max_output_bytes)
+    stderr, trunc_err = _truncate_utf8(proc.stderr or "", max_output_bytes)
+    truncated = trunc_out or trunc_err
 
     return SandboxSubprocessResult(
         returncode=proc.returncode,
@@ -133,7 +147,7 @@ def run_python_worker_subprocess(
     cwd: Path | None = None,
 ) -> tuple[dict[str, Any], float]:
     """Execute a 'module:callable' tool inside an isolated child Python process with scrubbed env and OS timeout kill."""
-    if ":" not in implementation_path:
+    if not re.match(r"^[A-Za-z_][A-Za-z0-9_.]*:[A-Za-z_][A-Za-z0-9_]*$", implementation_path):
         raise ValueError(f"Invalid implementation_path: {implementation_path!r}")
     mod_name, attr_name = implementation_path.split(":", 1)
     runner_code = (
@@ -155,6 +169,8 @@ def run_python_worker_subprocess(
     )
     if res.returncode != 0:
         raise RuntimeError(f"Worker subprocess failed (rc={res.returncode}): {res.stderr.strip()}")
+    if res.truncated:
+        raise RuntimeError("Worker subprocess output exceeded max_output_bytes limit.")
     parsed = json.loads(res.stdout)
     if not isinstance(parsed, dict):
         raise TypeError("Worker subprocess output must be a JSON object.")

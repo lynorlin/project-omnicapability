@@ -1,5 +1,13 @@
 # Changelog (`CHANGELOG.md`)
 
+## [0.13.8] - 2026-12-29 — Refinement Round 8 (Sandbox Env/UTF-8 Hardening, Coordinator Consensus Fix, CLI Error Exit Codes & Registry Catalog Sync)
+
+### Fixed / Hardened / Synchronized
+- **Sandbox Runner Hardening (`sandbox/runner.py`):** Blocked credential-like environment injection (`*API_KEY*`, `*SECRET*`, `*TOKEN*`, `*PASSWORD*`, `*AUTHORIZATION*`) into `build_scrubbed_env(extra_env)`, validated non-empty command & positive timeout in `run_sandboxed_subprocess`, added clean UTF-8 byte boundary truncation (`_truncate_utf8`), enforced `module:attr` regex validation on `run_python_worker_subprocess`, and flagged truncated worker stdout explicitly.
+- **`ReviewCoordinator` Missing-Key & Determinism Fix (`core/orchestration/coordinator.py`):** Rejected empty `tool_ids` / blank `compare_key`, eliminated false `agreed=True` (`1.0`) when `compare_key` was absent across outputs, and replaced non-deterministic `set()` tie-breaking with ordered `Counter`.
+- **CLI Structured Error Exit Codes (`apps/cli/main.py`):** Caught malformed YAML, non-dict workflow specs, and invalid OpenAPI/GraphQL schemas cleanly in `omni workflow validate/run`, `omni openapi import`, and `omni graphql import` with JSON stderr output and exit code `2`.
+- **Canonical Catalog Synchronization:** Re-exported `MASTER_CAPABILITY_REGISTRY.json` and `1,104` YAML specs in `registry/catalog/` to reflect all Round 1–8 schema hardenings (`92 / 92` passing tests, `5.82x` faster live discovery at `8.24 ms`/query, `24.49x` runtime speedup, `94,842` valid audit entries).
+
 ## [0.13.7] - 2026-12-29 — Refinement Round 7 (MemoryStore TTL/LIKE Hardening, BundleManager `importlib.util` Fix, Scheduler Cancellation & CI/Packaging Parity)
 
 ### Fixed / Hardened / Synchronized

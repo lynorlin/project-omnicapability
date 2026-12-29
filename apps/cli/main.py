@@ -183,9 +183,15 @@ def workflow() -> None:
 @click.pass_context
 def workflow_validate(ctx: click.Context, workflow_file: str) -> None:
     client = _client(ctx.obj.get("workspace"))
-    raw = yaml.safe_load(Path(workflow_file).read_text(encoding="utf-8"))
-    spec = WorkflowSpec(**raw)
-    waves = client.workflows.validate_dag(spec)
+    try:
+        raw = yaml.safe_load(Path(workflow_file).read_text(encoding="utf-8"))
+        if not isinstance(raw, dict):
+            raise ValueError("Workflow YAML must decode to an object mapping.")
+        spec = WorkflowSpec(**raw)
+        waves = client.workflows.validate_dag(spec)
+    except Exception as exc:
+        click.echo(json.dumps({"valid": False, "error": str(exc)}), err=True)
+        sys.exit(2)
     click.echo(json.dumps({"valid": True, "waves": [[s.id for s in w] for w in waves]}, indent=2))
 
 
@@ -195,12 +201,14 @@ def workflow_validate(ctx: click.Context, workflow_file: str) -> None:
 @click.pass_context
 def workflow_run(ctx: click.Context, workflow_file: str, input_json: str) -> None:
     client = _client(ctx.obj.get("workspace"))
-    raw = yaml.safe_load(Path(workflow_file).read_text(encoding="utf-8"))
-    spec = WorkflowSpec(**raw)
     try:
+        raw = yaml.safe_load(Path(workflow_file).read_text(encoding="utf-8"))
+        if not isinstance(raw, dict):
+            raise ValueError("Workflow YAML must decode to an object mapping.")
+        spec = WorkflowSpec(**raw)
         wf_inputs = json.loads(input_json)
-    except json.JSONDecodeError as exc:
-        click.echo(json.dumps({"status": "error", "error": f"Invalid JSON input: {exc}"}), err=True)
+    except Exception as exc:
+        click.echo(json.dumps({"status": "error", "error": f"Invalid workflow or JSON input: {exc}"}), err=True)
         sys.exit(2)
     res = client.run_workflow(spec, wf_inputs)
     click.echo(json.dumps({
@@ -251,8 +259,12 @@ def openapi() -> None:
 @click.pass_context
 def openapi_import(ctx: click.Context, spec_path: str, namespace: str, register: bool) -> None:
     client = _client(ctx.obj.get("workspace"))
-    doc = client.openapi.load_spec(spec_path)
-    specs = client.openapi.compile_connectors(doc, namespace=namespace)
+    try:
+        doc = client.openapi.load_spec(spec_path)
+        specs = client.openapi.compile_connectors(doc, namespace=namespace)
+    except Exception as exc:
+        click.echo(json.dumps({"status": "error", "error": str(exc)}), err=True)
+        sys.exit(2)
     if register:
         res = client.registry.bulk_register(specs, check_duplicates=True)
         click.echo(json.dumps({"compiled": len(specs), "registered": res}, indent=2))
@@ -273,8 +285,12 @@ def graphql() -> None:
 @click.pass_context
 def graphql_import(ctx: click.Context, sdl_path: str, namespace: str, endpoint_url: str, register: bool) -> None:
     client = _client(ctx.obj.get("workspace"))
-    sdl = client.graphql.load_sdl(sdl_path)
-    specs = client.graphql.compile_connectors(sdl, namespace=namespace, endpoint_url=endpoint_url)
+    try:
+        sdl = client.graphql.load_sdl(sdl_path)
+        specs = client.graphql.compile_connectors(sdl, namespace=namespace, endpoint_url=endpoint_url)
+    except Exception as exc:
+        click.echo(json.dumps({"status": "error", "error": str(exc)}), err=True)
+        sys.exit(2)
     if register:
         res = client.registry.bulk_register(specs, check_duplicates=True)
         click.echo(json.dumps({"compiled": len(specs), "registered": res}, indent=2))

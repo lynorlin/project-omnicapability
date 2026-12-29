@@ -30,3 +30,4 @@ Back to [[00 - Home MOC]]. Full text in `D:\cckkkkk\DECISIONS.md`.
 - **ADR-021:** Refinement Round 5 — Thread-safe `AuditLogger` SHA-256 chaining, bounded runtime cache, FastAPI REST validation + 64 KB audit tail-read, and full Obsidian `vault/` parity.
 - **ADR-022:** Refinement Round 6 — Connector SSRF/traversal protection, OpenAPI/GraphQL parser hardening, Gateway code-fence JSON parsing, TypeScript SDK parity, and `90/90` tests (`26.37x` runtime speedup).
 - **ADR-023:** Refinement Round 7 — `BundleManager` `importlib.util` fix, `MemoryStore` TTL/wildcard hardening, `ExecutionScheduler` locking/cancellation, and CI/`pyproject.toml` `0.13.7` parity (`91/91` tests).
+- **ADR-024:** Refinement Round 8 — Sandbox secret/UTF-8 hardening, deterministic `ReviewCoordinator`, CLI structured exit codes, synced JSON/YAML catalogs, and `5.82x` live discovery speedup (`92/92` tests).

@@ -998,6 +998,60 @@ class TestPhase11Ecosystem(unittest.TestCase):
         self.assertIn("omni factory maintenance", ci_yml)
         self.assertIn("omni bundle list", ci_yml)
 
+    def test_round8_refinements_sandbox_coordinator_cli_and_catalog_sync(self) -> None:
+        import sys
+        import tempfile
+        from pathlib import Path
+        from click.testing import CliRunner
+        from apps.cli.main import cli
+        from core.orchestration.coordinator import ReviewCoordinator
+        from sandbox.runner import build_scrubbed_env, run_python_worker_subprocess, run_sandboxed_subprocess
+
+        # 1. Sandbox secret env injection block, UTF-8 byte truncation & worker path validation
+        with self.assertRaises(PermissionError):
+            build_scrubbed_env({"OPENAI_API_KEY": "sk-secret"})
+        with self.assertRaises(PermissionError):
+            build_scrubbed_env({"custom_bearer_token": "tok"})
+        with self.assertRaises(ValueError):
+            run_sandboxed_subprocess([])
+        with self.assertRaises(ValueError):
+            run_sandboxed_subprocess([sys.executable, "-c", "pass"], timeout_seconds=0)
+        res_trunc = run_sandboxed_subprocess([sys.executable, "-c", "print('x' * 500)"], max_output_bytes=64)
+        self.assertTrue(res_trunc.truncated)
+        self.assertEqual(len(res_trunc.stdout.encode("utf-8")), 64)
+        with self.assertRaises(ValueError):
+            run_python_worker_subprocess("bad;import os:fn", {})
+
+        # 2. ReviewCoordinator empty/missing compare_key guards (no false agreement=1.0 on missing key)
+        coord = ReviewCoordinator(self.client.runtime)
+        with self.assertRaises(ValueError):
+            coord.cross_verify([], {}, compare_key="sha256")
+        with self.assertRaises(ValueError):
+            coord.cross_verify(["documents.files.multi_hash"], {}, compare_key="  ")
+        missing_key_res = coord.cross_verify(
+            ["documents.files.multi_hash", "design.color.wcag_contrast"],
+            {"text": "abc", "foreground": "#111111", "background": "#FFFFFF"},
+            compare_key="nonexistent_output_field",
+        )
+        self.assertFalse(missing_key_res.agreed)
+        self.assertEqual(missing_key_res.agreement_ratio, 0.0)
+        self.assertIsNone(missing_key_res.selected_output)
+
+        # 3. CLI clean JSON exit code 2 on malformed workflow/OpenAPI/GraphQL files
+        runner = CliRunner()
+        with tempfile.TemporaryDirectory() as ctmp:
+            bad_wf = Path(ctmp) / "bad_wf.yaml"
+            bad_wf.write_text("- not_an_object\n", encoding="utf-8")
+            rv = runner.invoke(cli, ["--workspace", str(self.client.root), "workflow", "validate", str(bad_wf)])
+            self.assertEqual(rv.exit_code, 2)
+            self.assertIn("Workflow YAML must decode", rv.output)
+
+            bad_oas = Path(ctmp) / "bad_oas.json"
+            bad_oas.write_text('{"openapi": "3.0.0"}', encoding="utf-8")
+            ro = runner.invoke(cli, ["--workspace", str(self.client.root), "openapi", "import", str(bad_oas), "--namespace", "demo"])
+            self.assertEqual(ro.exit_code, 2)
+            self.assertIn("missing 'paths'", ro.output)
+
     def test_1102_verified_and_55_per_department_milestone(self) -> None:
         rep = verify_registry(self.client.registry)
         self.assertEqual(rep["integrity_failed"], 0)
