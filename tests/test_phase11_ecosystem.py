@@ -673,6 +673,49 @@ class TestPhase11Ecosystem(unittest.TestCase):
         self.assertIn("function esc(value)", html)
         self.assertIn("${esc(t.description)}", html)
 
+    def test_round3_refinements_runtime_confinement_discovery_mcp(self) -> None:
+        # 1. Universal workspace path confinement enforced at ToolRuntime boundary across filesystem:* tools
+        traversal_cases = [
+            ("documents.spreadsheets.xlsx_build", {"output_path": "../escape.xlsx", "sheet_name": "S1", "headers": ["A"], "rows": [[1]]}),
+            ("design.image.dominant_palette", {"image_path": "../../outside.png"}),
+            ("multimedia.audio.wav_analyze", {"wav_path": "../outside.wav"}),
+            ("multimedia.image.contact_sheet", {"image_paths": ["../outside.png"], "output_path": "ok.png"}),
+            ("documents.presentations.pptx_inspect", {"pptx_path": "../outside.pptx"}),
+        ]
+        for tid, bad_args in traversal_cases:
+            res = self.client.run(tid, bad_args)
+            self.assertEqual(res.status, "denied", msg=f"Expected denial for {tid}: {res}")
+            self.assertIn("escapes allowed workspace roots", res.error or "")
+
+        # Optional empty file_path on multi_hash falls back to text hashing without confinement error
+        mh = self._ok("documents.files.multi_hash", {"text": "omni", "file_path": ""})
+        self.assertEqual(mh["byte_length"], 4)
+
+        # Relative workspace output path resolves inside client.root cleanly
+        rel_xlsx = self.client.run(
+            "documents.spreadsheets.xlsx_build",
+            {"output_path": "r3_rel/out.xlsx", "sheet_name": "S1", "headers": ["A"], "rows": [[1]]},
+        )
+        self.assertEqual(rel_xlsx.status, "success", msg=rel_xlsx.error)
+        self.assertTrue((self.client.root / "r3_rel" / "out.xlsx").exists())
+
+        # 2. Bulk telemetry / learning queries & DiscoveryEngine semantic fallback across all departments
+        self.client.telemetry.get_bulk_tool_stats(["documents.files.multi_hash", "math.geometry.polygon_metrics"])
+        bulk_priors = self.client.learning.get_bulk_ranking_priors(["documents.files.multi_hash"])
+        self.assertIsInstance(bulk_priors, dict)
+
+        # Natural language query with stopwords must still surface target tool cleanly
+        matches = self.client.discovery.search("bellman ford negative cycle for the graph", limit=5, verified_only=True)
+        self.assertIn("reasoning.graph.bellman_ford_neg_cycle", [m.spec.tool_id for m in matches])
+
+        # 3. MCP server strict -32602 JSON-RPC validation
+        bad_lim = self.client.mcp.handle_request({"jsonrpc": "2.0", "id": 10, "method": "tools/call", "params": {"name": "omni_discover", "arguments": {"query": "ast", "limit": "bad"}}})
+        self.assertEqual(bad_lim["error"]["code"], -32602)
+        bad_exec = self.client.mcp.handle_request({"jsonrpc": "2.0", "id": 11, "method": "tools/call", "params": {"name": "omni_execute", "arguments": {"tool_id": ""}}})
+        self.assertEqual(bad_exec["error"]["code"], -32602)
+        bad_args = self.client.mcp.handle_request({"jsonrpc": "2.0", "id": 12, "method": "tools/call", "params": {"name": "omni_execute", "arguments": {"tool_id": "math.geometry.polygon_metrics", "arguments": "not_an_obj"}}})
+        self.assertEqual(bad_args["error"]["code"], -32602)
+
     def test_1102_verified_and_55_per_department_milestone(self) -> None:
         rep = verify_registry(self.client.registry)
         self.assertEqual(rep["integrity_failed"], 0)

@@ -25,3 +25,4 @@ Back to [[00 - Home MOC]]. Full text in `D:\cckkkkk\DECISIONS.md`.
 - **ADR-016:** Draft-7 schema hardening and Phase 11 hundred-tool expansion (`1,102` total verified countable, `>=55` per department).
 - **ADR-017:** Refinement Round 1 — 23.7x runtime/telemetry speedup, cross-subcategory dedup (16 replaced), and zero-leak blank/empty boundary hardening.
 - **ADR-018:** Refinement Round 2 — Non-finite `NaN`/`Inf` schema guard, `17.62x` incremental SDK startup, `6.49x` vectorized vector scoring, `7,689`-case negative sweep, and CLI/UI hardening.
+- **ADR-019:** Refinement Round 3 — Universal runtime confinement across 70 `filesystem:*` tools, `4.56x` batch discovery / `11.66 ms` 50k latency, `MRR@5 = 1.0`, `p95 = 0.541 ms`, and MCP `-32602` validation.

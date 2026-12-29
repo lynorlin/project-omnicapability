@@ -1,5 +1,13 @@
 # Changelog (`CHANGELOG.md`)
 
+## [0.13.3] - 2026-12-29 — Refinement Round 3 (Universal Runtime Path Confinement, Batch Discovery Acceleration & MCP Hardening)
+
+### Fixed / Hardened / Optimized
+- **Universal Runtime Path Confinement Across All 70 Filesystem Tools (`core/runtime/engine.py`):** Added `_confine_filesystem_args` inside `ToolRuntime.execute` whenever `"filesystem:read"` or `"filesystem:write"` is declared, resolving both single path arguments and path-list arguments against `active_policy.allowed_roots` before execution, blocking traversal/outside-root access cleanly with `status="denied"` and audit logging, and staging `test_phase3_ecosystem.py`'s font inspection inside the workspace root.
+- **4.56x Hybrid Discovery & 3.82x Beam Planning Speedups (`registry/discovery/engine.py`, `observability/telemetry.py`, `learning/feedback.py`):** Added `TelemetryStore.get_bulk_tool_stats` and `OperationalLearningStore.get_bulk_ranking_priors` (eliminating `200+` per-query SQLite open/close roundtrips), cached tokenized doc vectors keyed by `(tool_id, capability_fingerprint)`, added stopword filtering for FTS5 `OR` queries, and replaced the biased `LIMIT 250` fallback with full-catalog vectorized semantic retrieval — cutting 50 live searches from `2,399.38 ms` to **`526.23 ms`** (`10.52 ms`/query), 50k-tool discovery from `28.41 ms` to **`11.66 ms`** (`2.44x` speedup), and average beam planning from `60.26 ms` to **`15.76 ms`**.
+- **20-Department Benchmark & Discovery Accuracy Instrumentation (`benchmarks/run_benchmarks.py`):** Added reproducible `Recall@5` / `MRR@5` cross-department evaluation (`1.0` / `1.0`) and 20-department validated latency distribution (`p50 = 0.279 ms`, `p95 = 0.541 ms`, `max = 0.541 ms`).
+- **MCP JSON-RPC Input Validation (`integrations/mcp/server.py`):** Added strict parameter validation returning JSON-RPC `-32602` on malformed `omni_discover` limits/categories and `omni_execute` tool IDs or non-object arguments.
+
 ## [0.13.2] - 2026-12-28 — Refinement Round 2 (Non-Finite Numeric Guards, Incremental SDK Startup, Vectorized Cosine Scoring & CLI/UI Hardening)
 
 ### Fixed / Hardened / Optimized

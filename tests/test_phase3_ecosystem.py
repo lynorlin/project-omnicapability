@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import shutil
 import struct
 import tempfile
 import unittest
@@ -386,10 +387,14 @@ class TestPhase3Ecosystem(unittest.TestCase):
         self.assertTrue(gl["passed"])
         self._neg("communication.translation.glossary_enforce", {"source_text": "", "translated_text": "x", "protected_terms": []})
 
-        # Remaining design tools (including TTF font inspect if system font exists, or graceful check)
+        # Remaining design tools (including TTF font inspect staged in workspace under strict path confinement)
         sys_font = next((p for p in ["C:/Windows/Fonts/arial.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"] if Path(p).exists()), None)
         if sys_font:
-            fm = self._ok("design.typography.font_metrics_inspect", {"font_path": sys_font})
+            # Outside workspace root must be denied by ToolRuntime path confinement
+            self._neg("design.typography.font_metrics_inspect", {"font_path": sys_font})
+            staged_font = self.root / Path(sys_font).name
+            shutil.copy2(sys_font, staged_font)
+            fm = self._ok("design.typography.font_metrics_inspect", {"font_path": str(staged_font)})
             self.assertGreater(fm["glyph_count"], 100)
         self._neg("design.typography.font_metrics_inspect", {"font_path": ""})
         cvd = self._ok("design.a11y.cvd_contrast_audit", {"fg_hex": "#111111", "bg_hex": "#FBFBFA"})

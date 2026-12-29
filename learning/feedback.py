@@ -66,3 +66,31 @@ class OperationalLearningStore:
         # Laplace-smoothed normalized score capped at +-0.15
         avg = float(row["s"]) / (n + 2.0)
         return round(max(-0.15, min(0.15, avg * 0.15)), 4)
+
+    def get_bulk_ranking_priors(self, tool_ids: list[str] | None = None) -> dict[str, float]:
+        """Compute bounded [-0.15, +0.15] priors for many tools in a single SQLite query."""
+        if tool_ids is not None and not tool_ids:
+            return {}
+        with self._conn() as conn:
+            if tool_ids is None:
+                rows = conn.execute(
+                    "SELECT tool_id, COUNT(*) AS n, COALESCE(SUM(rating), 0) AS s FROM tool_feedback GROUP BY tool_id"
+                ).fetchall()
+            else:
+                placeholders = ",".join("?" for _ in tool_ids)
+                rows = conn.execute(
+                    f"""
+                    SELECT tool_id, COUNT(*) AS n, COALESCE(SUM(rating), 0) AS s
+                    FROM tool_feedback
+                    WHERE tool_id IN ({placeholders})
+                    GROUP BY tool_id
+                    """,
+                    tool_ids,
+                ).fetchall()
+        priors: dict[str, float] = {}
+        for r in rows:
+            n = int(r["n"])
+            if n > 0:
+                avg = float(r["s"]) / (n + 2.0)
+                priors[r["tool_id"]] = round(max(-0.15, min(0.15, avg * 0.15)), 4)
+        return priors

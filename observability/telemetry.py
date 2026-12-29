@@ -127,6 +127,21 @@ class TelemetryStore:
             row = conn.execute("SELECT * FROM tool_stats WHERE tool_id = ?", (tool_id,)).fetchone()
             return dict(row) if row else None
 
+    def get_bulk_tool_stats(self, tool_ids: list[str] | None = None) -> dict[str, dict[str, Any]]:
+        """Fetch stats for many tools in a single SQLite query instead of N+1 connections."""
+        if tool_ids is not None and not tool_ids:
+            return {}
+        with self._conn() as conn:
+            if tool_ids is None:
+                rows = conn.execute("SELECT * FROM tool_stats").fetchall()
+            else:
+                placeholders = ",".join("?" for _ in tool_ids)
+                rows = conn.execute(
+                    f"SELECT * FROM tool_stats WHERE tool_id IN ({placeholders})",
+                    tool_ids,
+                ).fetchall()
+            return {r["tool_id"]: dict(r) for r in rows}
+
     def get_recent_traces(self, limit: int = 50) -> list[dict[str, Any]]:
         with self._conn() as conn:
             rows = conn.execute(

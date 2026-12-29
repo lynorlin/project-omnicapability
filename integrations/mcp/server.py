@@ -95,13 +95,28 @@ class OmniMCPServer:
             return {"jsonrpc": "2.0", "id": req_id, "result": {"tools": self._tool_definitions()}}
 
         if method == "tools/call":
+            if not isinstance(params, dict):
+                return {"jsonrpc": "2.0", "id": req_id, "error": {"code": -32602, "message": "Invalid params: expected object"}}
             name = params.get("name")
-            args = params.get("arguments") or {}
+            args = params.get("arguments")
+            if args is None:
+                args = {}
+            if not isinstance(args, dict):
+                return {"jsonrpc": "2.0", "id": req_id, "error": {"code": -32602, "message": "Invalid arguments: expected JSON object"}}
             if name == "omni_discover":
+                raw_limit = args.get("limit", 8)
+                try:
+                    limit_val = int(raw_limit)
+                except (TypeError, ValueError):
+                    return {"jsonrpc": "2.0", "id": req_id, "error": {"code": -32602, "message": f"Invalid limit: {raw_limit!r}"}}
+                limit_val = max(1, min(25, limit_val))
+                cat_val = args.get("category")
+                if cat_val is not None and not isinstance(cat_val, str):
+                    return {"jsonrpc": "2.0", "id": req_id, "error": {"code": -32602, "message": "Invalid category: expected string"}}
                 matches = self.discovery.search(
                     query=str(args.get("query", "")),
-                    limit=int(args.get("limit", 8)),
-                    category=args.get("category"),
+                    limit=limit_val,
+                    category=cat_val,
                     verified_only=bool(args.get("verified_only", False)),
                 )
                 payload = [
@@ -128,9 +143,15 @@ class OmniMCPServer:
                 }
 
             if name == "omni_execute":
-                tool_id = str(args.get("tool_id", ""))
-                tool_args = args.get("arguments") or {}
-                res = self.runtime.execute(tool_id, tool_args)
+                raw_tid = args.get("tool_id")
+                if not isinstance(raw_tid, str) or not raw_tid.strip():
+                    return {"jsonrpc": "2.0", "id": req_id, "error": {"code": -32602, "message": "Missing or invalid tool_id"}}
+                tool_args = args.get("arguments")
+                if tool_args is None:
+                    tool_args = {}
+                if not isinstance(tool_args, dict):
+                    return {"jsonrpc": "2.0", "id": req_id, "error": {"code": -32602, "message": "Tool arguments must be an object"}}
+                res = self.runtime.execute(raw_tid, tool_args)
                 is_err = res.status != "success"
                 out_obj = {
                     "tool_id": res.tool_id,

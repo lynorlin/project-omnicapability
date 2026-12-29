@@ -67,6 +67,37 @@ _RAW_WHITESPACE_EXEMPT_TOOLS = frozenset({
     "documents.archives_hashing.crc32_adler32_file_hash",
 })
 
+_FS_SINGLE_PATH_KEYS = frozenset({
+    "root_path", "directory", "source_dir", "backup_dir", "file_path", "output_path",
+    "image_path", "input_path", "baseline_path", "candidate_path", "font_path",
+    "archive_path", "base_dir", "pptx_path", "xlsx_path", "baseline_dir",
+    "current_dir", "cache_dir", "wav_path", "input_wav", "output_wav",
+    "image_a", "image_b",
+})
+_FS_LIST_PATH_KEYS = frozenset({"source_paths", "image_paths"})
+
+
+def _confine_filesystem_args(spec: ToolSpec, args: dict[str, Any], policy: PermissionPolicy) -> dict[str, Any]:
+    """Resolve and confine filesystem path arguments within active_policy.allowed_roots."""
+    perms = set(spec.permissions or ())
+    if "filesystem:read" not in perms and "filesystem:write" not in perms:
+        return args
+    req = set((spec.input_schema or {}).get("required") or [])
+    confined = dict(args)
+    for key, val in args.items():
+        is_single = key in _FS_SINGLE_PATH_KEYS or key.endswith(("_path", "_dir", "_wav"))
+        is_list = key in _FS_LIST_PATH_KEYS or key.endswith("_paths")
+        if is_single and isinstance(val, str):
+            if val == "" and key not in req:
+                continue
+            confined[key] = str(policy.resolve_confined_path(val))
+        elif is_list and isinstance(val, list):
+            confined[key] = [
+                str(policy.resolve_confined_path(item)) if isinstance(item, str) else item
+                for item in val
+            ]
+    return confined
+
 
 def _harden_input_schema(tool_id: str, schema: dict[str, Any]) -> dict[str, Any]:
     """Ensure required string inputs (except raw byte/digest tools) reject blank/whitespace strings."""
@@ -194,6 +225,21 @@ class ToolRuntime:
                 tool_id=tool_id,
                 status="error",
                 error=f"Input validation failed: {exc}",
+                cost_classification=spec.cost_classification,
+            )
+
+        # 2b. Workspace path confinement for all filesystem:read / filesystem:write tools
+        try:
+            args = _confine_filesystem_args(spec, args, active_policy)
+        except PermissionDeniedError as exc:
+            if self.audit_logger:
+                self.audit_logger.record("tool_execute", tool_id, "denied", {"reason": str(exc)})
+            if self.telemetry:
+                self.telemetry.record_execution(tool_id, 0.0, "denied", error_message=str(exc))
+            return ExecutionResult(
+                tool_id=tool_id,
+                status="denied",
+                error=str(exc),
                 cost_classification=spec.cost_classification,
             )
 

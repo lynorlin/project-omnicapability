@@ -118,6 +118,64 @@ def benchmark_orchestrator_and_vectors(workspace_root: Path) -> dict[str, Any]:
         plan = client.orchestrator.plan(q, top_k=5)
         assert plan.selected_tool_id is not None
     beam_ms = (time.perf_counter() - t0) * 1000.0
+
+    # Hybrid Discovery latency & Top-5 Recall/MRR across cross-department ground-truth pairs
+    discovery_eval = [
+        ("cyclomatic complexity python ast", "software.code.cyclomatic_complexity"),
+        ("k-shingle jaccard contamination nlp", "ai_ml.data.minhash_jaccard_shingles"),
+        ("wcag aa contrast ratio", "design.color.wcag_contrast"),
+        ("black scholes european call put", "business.finance.black_scholes_option"),
+        ("bellman ford negative cycle", "reasoning.graph.bellman_ford_neg_cycle"),
+        ("bayesian posterior priors likelihoods", "reasoning.probabilistic.bayesian_update"),
+        ("topsis multi criteria ideal ranking", "reasoning.decision.topsis_rank"),
+        ("roblox remoteevent payload bytes", "game.roblox.remote_payload_validate"),
+        ("cron expression next timestamps", "automation.triggers.cron_next_runs"),
+        ("hmac sha256 verify webhook", "automation.triggers.webhook_hmac_verify"),
+    ]
+    d0 = time.perf_counter()
+    hits = 0
+    rr_sum = 0.0
+    for _ in range(5):
+        for q, expected_id in discovery_eval:
+            matches = warm_client.discovery.search(q, limit=5, verified_only=True)
+            ids = [m.spec.tool_id for m in matches]
+            if expected_id in ids:
+                hits += 1
+                rr_sum += 1.0 / (ids.index(expected_id) + 1)
+    disc_50_ms = (time.perf_counter() - d0) * 1000.0
+    total_eval = len(discovery_eval) * 5
+
+    # Cross-department validated execution latency distribution (all 20 departments sampled)
+    dept_samples = [
+        ("software.code.ast_symbols", {"source": "def f(x):\n    return x + 1\n"}),
+        ("ai_ml.eval.classification_metrics", {"y_true": ["a", "b", "a"], "y_pred": ["a", "b", "b"]}),
+        ("game.assets.lod_triangle_budget", {"base_triangles": 10000, "levels": 4}),
+        ("web.security.cors_preflight_eval", {"request_origin": "https://a.com", "request_method": "GET", "allowed_origins": ["https://a.com"], "allowed_methods": ["GET"]}),
+        ("productivity.finance.budget_50_30_20", {"monthly_income": 5000, "needs": 2400, "wants": 1400, "savings": 1200}),
+        ("agents.execution.call_validate", {"arguments": {"x": 1}, "input_schema": {"type": "object", "required": ["x"], "properties": {"x": {"type": "integer"}}}}),
+        ("automation.batch.chunk_partition", {"items": [1, 2, 3, 4], "chunk_size": 2}),
+        ("data_science.eval.confusion_matrix_stats", {"y_true": ["a", "b", "a"], "y_pred": ["a", "b", "b"]}),
+        ("research.citation.apa_reference_format", {"authors": "A. Author", "year": 2025, "title": "Paper", "venue": "Conf"}),
+        ("design.color.wcag_contrast", {"foreground": "#111111", "background": "#FFFFFF"}),
+        ("cybersecurity.access.least_privilege_diff", {"before_perms": ["read", "write"], "after_perms": ["read"]}),
+        ("devops.ci.matrix_job_count", {"axes": {"os": ["linux", "win"], "py": ["3.11", "3.12"]}}),
+        ("gaming.display.fov_aspect_convert", {"hfov_deg": 90.0, "aspect_w": 16, "aspect_h": 9}),
+        ("multimedia.audio_dsp.fade_in_out_envelope_samples", {"samples": [1.0, 1.0, 1.0, 1.0, 1.0], "fade_in_samples": 1, "fade_out_samples": 1}),
+        ("business.finance.break_even", {"fixed_costs": 1000, "unit_price": 50, "unit_variable_cost": 30}),
+        ("computer.diagnostics.log_tail_errors", {"log_text": "INFO ok\nERROR failed\n"}),
+        ("documents.archives_hashing.crc32_adler32_file_hash", {"payload": "omnicapability"}),
+        ("math.geometry.polygon_metrics", {"vertices": [[0, 0], [4, 0], [4, 3], [0, 3]]}),
+        ("communication.a11y.apca_contrast", {"text_hex": "#111111", "bg_hex": "#FFFFFF"}),
+        ("reasoning.optimization.knapsack_dp", {"capacity": 5, "items": [{"id": "a", "weight": 2, "value": 10}]}),
+    ]
+    dept_latencies: list[float] = []
+    for tid, args in dept_samples:
+        r = client.run(tid, args)
+        if r.status == "success":
+            dept_latencies.append(r.duration_ms)
+    dept_sorted = sorted(dept_latencies)
+    n_lat = len(dept_sorted)
+
     m0 = time.perf_counter()
     sweep = client.factory.run_maintenance_sweep()
     maint_ms = (time.perf_counter() - m0) * 1000.0
@@ -125,6 +183,14 @@ def benchmark_orchestrator_and_vectors(workspace_root: Path) -> dict[str, Any]:
         "live_registered_tools": sweep["total_audited"],
         "warm_client_startup_ms": round(warm_startup_ms, 2),
         "vector_50_queries_ms": round(vector_50_ms, 2),
+        "hybrid_50_searches_ms": round(disc_50_ms, 2),
+        "avg_hybrid_search_ms": round(disc_50_ms / 50.0, 2),
+        "discovery_recall_at_5": round(hits / total_eval, 4),
+        "discovery_mrr_at_5": round(rr_sum / total_eval, 4),
+        "dept_sampled_count": n_lat,
+        "dept_p50_ms": round(dept_sorted[n_lat // 2], 3) if n_lat else 0.0,
+        "dept_p95_ms": round(dept_sorted[min(n_lat - 1, int(n_lat * 0.95))], 3) if n_lat else 0.0,
+        "dept_max_ms": round(dept_sorted[-1], 3) if n_lat else 0.0,
         "avg_beam_plan_ms": round(beam_ms / len(queries), 2),
         "full_maintenance_sweep_ms": round(maint_ms, 2),
     }
