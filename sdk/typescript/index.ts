@@ -132,4 +132,43 @@ export class OmniHttpClient {
     if (!res.ok) throw new Error(`getDoctor failed: HTTP ${res.status}`);
     return (await res.json()) as Record<string, unknown>;
   }
+
+  async getConnectClients(): Promise<Record<string, unknown>> {
+    const res = await fetch(`${this.baseUrl}/api/connect/clients`);
+    if (!res.ok) throw new Error(`getConnectClients failed: HTTP ${res.status}`);
+    return (await res.json()) as Record<string, unknown>;
+  }
+
+  async getConnectSnippet(
+    target: string,
+    options?: { transport?: "stdio" | "http"; url?: string; portable?: boolean }
+  ): Promise<Record<string, unknown>> {
+    const params = new URLSearchParams({ target });
+    if (options?.transport) params.set("transport", options.transport);
+    if (options?.url) params.set("url", options.url);
+    if (options?.portable) params.set("portable", "true");
+    const res = await fetch(`${this.baseUrl}/api/connect/snippet?${params.toString()}`);
+    if (!res.ok) throw new Error(`getConnectSnippet failed: HTTP ${res.status}`);
+    return (await res.json()) as Record<string, unknown>;
+  }
+
+  async verifyMcpConnection(): Promise<Record<string, unknown>> {
+    const res = await fetch(`${this.baseUrl}/api/connect/verify`, { method: "POST" });
+    if (!res.ok) throw new Error(`verifyMcpConnection failed: HTTP ${res.status}`);
+    return (await res.json()) as Record<string, unknown>;
+  }
+
+  async callMcp(
+    method: string,
+    params: Record<string, unknown> = {},
+    id: number | string = 1
+  ): Promise<Record<string, unknown>> {
+    const res = await fetch(`${this.baseUrl}/mcp`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", id, method, params }),
+    });
+    if (!res.ok) throw new Error(`callMcp failed: HTTP ${res.status}`);
+    return (await res.json()) as Record<string, unknown>;
+  }
 }

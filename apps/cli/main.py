@@ -491,5 +491,79 @@ def factory_maintenance(ctx: click.Context, category: str | None) -> None:
     click.echo(json.dumps(rep, indent=2))
 
 
+@cli.group()
+def connect() -> None:
+    """Generate, install, and verify MCP/HTTP connections for Claude, Antigravity, Cursor, Codex & other agents."""
+
+
+@connect.command("list")
+def connect_list() -> None:
+    """List supported AI agent & IDE connection targets."""
+    from integrations.mcp.connect import list_connect_targets
+
+    click.echo(json.dumps(list_connect_targets(), indent=2))
+
+
+@connect.command("show")
+@click.argument("target")
+@click.option("--transport", default="stdio", type=click.Choice(["stdio", "http"]))
+@click.option("--url", default="http://127.0.0.1:8420/mcp", help="HTTP JSON-RPC /mcp URL for http transport.")
+@click.option("--portable", is_flag=True, help="Omit machine-specific --workspace path for shareable project configs.")
+@click.pass_context
+def connect_show(ctx: click.Context, target: str, transport: str, url: str, portable: bool) -> None:
+    """Render ready-to-use MCP/HTTP config snippet and setup commands for TARGET."""
+    from integrations.mcp.connect import build_connect_snippet
+
+    client = _client(ctx.obj.get("workspace"))
+    try:
+        snippet = build_connect_snippet(target, client.root, transport=transport, http_url=url, portable=portable)
+    except ValueError as exc:
+        click.echo(json.dumps({"status": "error", "error": str(exc)}), err=True)
+        sys.exit(2)
+    click.echo(json.dumps(snippet, indent=2))
+
+
+@connect.command("install")
+@click.argument("target")
+@click.option("--transport", default="stdio", type=click.Choice(["stdio", "http"]))
+@click.option("--url", default="http://127.0.0.1:8420/mcp")
+@click.option("--output", default=None, help="Explicit config file path to write/merge instead of client default.")
+@click.option("--portable", is_flag=True, help="Omit machine-specific --workspace path.")
+@click.pass_context
+def connect_install(ctx: click.Context, target: str, transport: str, url: str, output: str | None, portable: bool) -> None:
+    """Non-destructively write or merge `omnicapability` MCP entry for TARGET."""
+    from integrations.mcp.connect import install_connect_config
+
+    client = _client(ctx.obj.get("workspace"))
+    try:
+        res = install_connect_config(
+            target_id=target,
+            workspace_root=client.root,
+            output_path=Path(output) if output else None,
+            transport=transport,
+            http_url=url,
+            portable=portable,
+        )
+    except Exception as exc:
+        click.echo(json.dumps({"status": "error", "error": str(exc)}), err=True)
+        sys.exit(2)
+    click.echo(json.dumps(res, indent=2))
+
+
+@connect.command("verify")
+@click.pass_context
+def connect_verify(ctx: click.Context) -> None:
+    """Run live MCP handshake, tool discovery, and sample execution verification."""
+    from integrations.mcp.connect import verify_mcp_connection
+
+    client = _client(ctx.obj.get("workspace"))
+    try:
+        rep = verify_mcp_connection(client.mcp)
+    except Exception as exc:
+        click.echo(json.dumps({"connected": False, "error": str(exc)}), err=True)
+        sys.exit(1)
+    click.echo(json.dumps(rep, indent=2))
+
+
 if __name__ == "__main__":
     cli()

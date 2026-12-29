@@ -7,10 +7,15 @@ from pathlib import Path
 from typing import Any
 
 import yaml
-from fastapi import FastAPI, HTTPException, Query
-from fastapi.responses import HTMLResponse
+from fastapi import FastAPI, HTTPException, Query, Request, Response
+from fastapi.responses import HTMLResponse, JSONResponse
 from pydantic import BaseModel, Field
 
+from integrations.mcp.connect import (
+    build_connect_snippet,
+    list_connect_targets,
+    verify_mcp_connection,
+)
 from models.gateway.gateway import detect_hardware_profile
 from sdk.client import OmniClient
 from workflows.engine import WorkflowSpec
@@ -226,6 +231,68 @@ def create_app(workspace_root: Path | None = None) -> FastAPI:
     @app.get("/api/factory/maintenance")
     def get_factory_maintenance() -> dict[str, Any]:
         return client.factory.run_maintenance_sweep()
+
+    @app.get("/api/connect/clients")
+    def get_connect_clients() -> dict[str, Any]:
+        return {"clients": list_connect_targets()}
+
+    @app.get("/api/connect/snippet")
+    def get_connect_snippet(
+        target: str = Query(default="claude-code"),
+        transport: str = Query(default="stdio"),
+        url: str = Query(default="http://127.0.0.1:8420/mcp"),
+        portable: bool = Query(default=False),
+    ) -> dict[str, Any]:
+        try:
+            return build_connect_snippet(
+                target_id=target,
+                workspace_root=root,
+                transport=transport,
+                http_url=url,
+                portable=portable,
+            )
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    @app.post("/api/connect/verify")
+    def post_connect_verify() -> dict[str, Any]:
+        return verify_mcp_connection(client.mcp)
+
+    @app.post("/mcp")
+    async def mcp_http_endpoint(request: Request) -> Response:
+        try:
+            payload = await request.json()
+        except Exception as exc:
+            return JSONResponse(
+                status_code=400,
+                content={"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": f"Parse error: {exc}"}},
+            )
+        if isinstance(payload, list):
+            if not payload:
+                return JSONResponse(
+                    status_code=400,
+                    content={"jsonrpc": "2.0", "id": None, "error": {"code": -32600, "message": "Invalid Request: empty batch"}},
+                )
+            responses: list[dict[str, Any]] = []
+            for item in payload:
+                if not isinstance(item, dict):
+                    responses.append({"jsonrpc": "2.0", "id": None, "error": {"code": -32600, "message": "Invalid Request"}})
+                    continue
+                resp = client.mcp.handle_request(item)
+                if resp is not None:
+                    responses.append(resp)
+            if not responses:
+                return Response(status_code=204)
+            return JSONResponse(content=responses)
+        if not isinstance(payload, dict):
+            return JSONResponse(
+                status_code=400,
+                content={"jsonrpc": "2.0", "id": None, "error": {"code": -32600, "message": "Invalid Request: expected JSON object"}},
+            )
+        resp = client.mcp.handle_request(payload)
+        if resp is None:
+            return Response(status_code=204)
+        return JSONResponse(content=resp)
 
     return app
 

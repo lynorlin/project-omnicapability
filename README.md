@@ -118,8 +118,14 @@ omni bundle list
 # Model Context Protocol (stdio JSON-RPC 2.0) server
 omni serve --mcp
 
-# FastAPI Web Workbench (http://127.0.0.1:8420)
+# FastAPI Web Workbench (http://127.0.0.1:8420) & HTTP MCP (/mcp)
 omni serve --web --port 8420
+
+# Connect Claude Code, Claude Desktop, Antigravity, Cursor, Windsurf, VS Code, or Codex
+omni connect list
+omni connect install claude-code --portable
+omni connect show antigravity --transport http
+omni connect verify
 
 # Desktop Workbench launcher
 python -m apps.desktop.launcher
@@ -164,7 +170,8 @@ python examples/omni_universal_audit_studio.py
 ```
 
 Measured Version 1 highlights (detailed tables & environment specs in [BENCHMARKS.md](BENCHMARKS.md) and [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md)):
-- **Test Suite:** `93 / 93` test suites passing (`0` failures, `0` errors).
+- **Test Suite:** `94 / 94` test suites passing (`0` failures, `0` errors).
+- **Live MCP Agent Handshake (`omni connect verify`):** `connected: true`, `protocol_version: 2024-11-05`, works over both local stdio (`omni serve --mcp` / `.mcp.json`) and HTTP JSON-RPC (`POST /mcp`).
 - **Negative Boundary Defense:** `7,689` synthesized invalid/boundary inputs cleanly blocked across all `1,102` verified tools (`0` unexpected successes).
 - **50k Discovery Scaling:** `50,000` tool fixtures ingested in `2.65s`; average hybrid discovery query `13.12 ms` at 50k scale (`Recall@5 = 1.0`, `MRR@5 = 1.0` on live cross-department suite).
 - **Representative Execution Latency:** `p50 = 0.278 ms`, `p95 = 0.423 ms` across 20-department compute sample; `50` sequential validated executions with SQLite telemetry & SHA-256 audit logging in `256.48 ms` (`18.89x` speedup over baseline).

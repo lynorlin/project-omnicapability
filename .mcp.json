@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "omnicapability": {
+      "command": "python",
+      "args": [
+        "-m",
+        "apps.cli.main",
+        "serve",
+        "--mcp"
+      ]
+    }
+  }
+}

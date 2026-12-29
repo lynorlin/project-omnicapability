@@ -1,5 +1,12 @@
 # Changelog (`CHANGELOG.md`)
 
+## [0.14.0] - 2026-12-29 — Refinement Round 10 / V1.0.1 (Universal AI Agent Connection Workflow, HTTP `/mcp` Endpoint & Workbench UI Polish)
+
+### Added / Fixed
+- **Agent Connection Workflow (`integrations/mcp/connect.py`, `.mcp.json`, `apps/cli/main.py`):** Added `omni connect` (`list`, `show`, `install`, `verify`) supporting non-destructive JSON/TOML config merging and live MCP verification across **Claude Code** (`.mcp.json` + portable root `.mcp.json`), **Claude Desktop**, **Antigravity** (`mcp_config.json`), **Cursor**, **Windsurf**, **VS Code** (`servers`), **OpenAI Codex CLI** (`config.toml`), and **HTTP JSON-RPC / REST**.
+- **HTTP MCP JSON-RPC 2.0 Endpoint (`apps/dashboard/server.py`, `sdk/typescript/index.ts`):** Added `POST /mcp` (supporting single and batch JSON-RPC 2.0 calls plus `204` notification ACKs), `GET /api/connect/clients`, `GET /api/connect/snippet`, `POST /api/connect/verify`, and matching TypeScript SDK methods (`getConnectClients`, `getConnectSnippet`, `verifyMcpConnection`, `callMcp`).
+- **Web Workbench UI Fixes & Connect Tab (`apps/dashboard/static/index.html`):** Added **Connect Agents** tab with live handshake verification; fixed CSS Grid `min-width: 0` + `.table-wrap` overflow clipping on **Traces & Audit**; fixed recursive nested-array/object sample argument generation (e.g., `dpll_sat_solve` pre-fills valid `[[1]]`); made **20 Departments** rows clickable to filter **Tool Marketplace**; and added loading states (`94 / 94` unit & integration tests passing in `192.716s`).
+
 ## [0.13.9] - 2026-12-29 — Refinement Round 9 (Non-Root Healthchecked Dockerfile, Telemetry Trace Retention Pruning, Desktop Readiness Probe & Deep Vault Parity)
 
 ### Fixed / Hardened / Synchronized

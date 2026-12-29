@@ -32,3 +32,4 @@ Back to [[00 - Home MOC]]. Full text in `D:\cckkkkk\DECISIONS.md`.
 - **ADR-023:** Refinement Round 7 — `BundleManager` `importlib.util` fix, `MemoryStore` TTL/wildcard hardening, `ExecutionScheduler` locking/cancellation, and CI/`pyproject.toml` `0.13.7` parity (`91/91` tests).
 - **ADR-024:** Refinement Round 8 — Sandbox secret/UTF-8 hardening, deterministic `ReviewCoordinator`, CLI structured exit codes, synced JSON/YAML catalogs, and `5.82x` live discovery speedup (`92/92` tests).
 - **ADR-025:** Refinement Round 9 — Non-root healthchecked Dockerfile, `TelemetryStore.prune_traces`, Desktop `/api/stats` readiness probe, and deep Obsidian architecture parity (`93/93` tests).
+- **ADR-026:** Refinement Round 10 — Universal AI agent connection workflow (`omni connect`, `.mcp.json`, HTTP `POST /mcp`), TypeScript SDK parity, and Web Workbench **Connect Agents** tab + UI overflow/schema fixes (`94/94` tests).

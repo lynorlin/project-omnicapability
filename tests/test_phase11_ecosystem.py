@@ -1102,6 +1102,162 @@ class TestPhase11Ecosystem(unittest.TestCase):
         sock.close()
         self.assertFalse(_wait_for_workbench(unused_port, timeout_s=0.1))
 
+    def test_round10_refinements_agent_connect_workflow_http_mcp_and_ui(self) -> None:
+        """Round 10: Agent connection generator/installer (Claude, Antigravity, Cursor, Codex, VS Code), POST /mcp, CLI connect, and UI fixes."""
+        import asyncio
+        import json
+        import tempfile
+        from pathlib import Path
+        from click.testing import CliRunner
+        from apps.cli.main import cli
+        from apps.dashboard.server import create_app
+        from integrations.mcp.connect import (
+            build_connect_snippet,
+            install_connect_config,
+            list_connect_targets,
+            verify_mcp_connection,
+        )
+
+        # 1. All 8 targets + portable vs workspace snippet generation + negative guards
+        targets = {t["target_id"] for t in list_connect_targets()}
+        self.assertTrue({"claude-code", "claude-desktop", "antigravity", "cursor", "windsurf", "vscode", "codex", "http"}.issubset(targets))
+
+        cc_portable = build_connect_snippet("claude-code", self.client.root, transport="stdio", portable=True)
+        self.assertEqual(cc_portable["config_object"]["mcpServers"]["omnicapability"]["args"], ["-m", "apps.cli.main", "serve", "--mcp"])
+        ag_http = build_connect_snippet("antigravity", self.client.root, transport="http", http_url="http://127.0.0.1:8420/mcp")
+        self.assertEqual(ag_http["config_object"]["mcpServers"]["omnicapability"]["serverUrl"], "http://127.0.0.1:8420/mcp")
+        vs_stdio = build_connect_snippet("vscode", self.client.root, transport="stdio", portable=True)
+        self.assertIn("servers", vs_stdio["config_object"])
+        codex_toml = build_connect_snippet("codex", self.client.root, transport="stdio", portable=True)
+        self.assertIn("[mcp_servers.omnicapability]", codex_toml["rendered_snippet"])
+
+        with self.assertRaises(ValueError):
+            build_connect_snippet("unknown_agent", self.client.root)
+        with self.assertRaises(ValueError):
+            build_connect_snippet("claude-desktop", self.client.root, transport="http")
+        with self.assertRaises(ValueError):
+            build_connect_snippet("antigravity", self.client.root, transport="http", http_url="javascript:alert(1)")
+        with self.assertRaises(ValueError):
+            build_connect_snippet("antigravity", self.client.root, transport="http", http_url="http://user:pass@127.0.0.1:8420/mcp")
+
+        # 2. Non-destructive JSON & TOML merge + corrupt JSON guard
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg_json = Path(tmp) / ".mcp.json"
+            cfg_json.write_text(json.dumps({"mcpServers": {"existing_tool": {"command": "npx", "args": ["demo"]}}}), encoding="utf-8")
+            inst = install_connect_config("claude-code", self.client.root, output_path=cfg_json, portable=True)
+            self.assertTrue(inst["merged_existing"])
+            merged = json.loads(cfg_json.read_text(encoding="utf-8"))
+            self.assertIn("existing_tool", merged["mcpServers"])
+            self.assertIn("omnicapability", merged["mcpServers"])
+
+            cfg_toml = Path(tmp) / "config.toml"
+            cfg_toml.write_text('[mcp_servers.other]\ncommand = "echo"\n', encoding="utf-8")
+            inst_t = install_connect_config("codex", self.client.root, output_path=cfg_toml, portable=True)
+            self.assertTrue(inst_t["merged_existing"])
+            toml_txt = cfg_toml.read_text(encoding="utf-8")
+            self.assertIn("[mcp_servers.other]", toml_txt)
+            self.assertIn("[mcp_servers.omnicapability]", toml_txt)
+
+            bad_json = Path(tmp) / "broken.json"
+            bad_json.write_text("{not valid json", encoding="utf-8")
+            with self.assertRaises(Exception):
+                install_connect_config("antigravity", self.client.root, output_path=bad_json)
+
+        # 3. End-to-end MCP loopback verification + FastAPI POST /mcp & UI Connect tab
+        vrep = verify_mcp_connection(self.client.mcp)
+        self.assertTrue(vrep["connected"])
+        self.assertEqual(vrep["sample_execution_area"], 12.0)
+
+        app = create_app(workspace_root=self.client.root)
+
+        def asgi_call(method: str, path: str, query_string: str = "", raw_body: bytes | None = None) -> tuple[int, bytes]:
+            headers = [(b"content-type", b"application/json")] if raw_body is not None else []
+            scope = {
+                "type": "http",
+                "asgi": {"version": "3.0"},
+                "http_version": "1.1",
+                "method": method,
+                "scheme": "http",
+                "path": path,
+                "raw_path": path.encode("ascii"),
+                "query_string": query_string.encode("ascii"),
+                "headers": headers,
+                "client": ("127.0.0.1", 50010),
+                "server": ("127.0.0.1", 8420),
+            }
+            sent = False
+            status = 500
+            chunks: list[bytes] = []
+
+            async def receive() -> dict:
+                nonlocal sent
+                if not sent:
+                    sent = True
+                    return {"type": "http.request", "body": raw_body or b"", "more_body": False}
+                return {"type": "http.disconnect"}
+
+            async def send(msg: dict) -> None:
+                nonlocal status
+                if msg["type"] == "http.response.start":
+                    status = msg["status"]
+                elif msg["type"] == "http.response.body":
+                    chunks.append(msg.get("body", b""))
+
+            asyncio.run(app(scope, receive, send))
+            return status, b"".join(chunks)
+
+        st_ui, body_ui = asgi_call("GET", "/")
+        self.assertEqual(st_ui, 200)
+        self.assertIn(b"Connect Agents", body_ui)
+        self.assertIn(b"table-wrap", body_ui)
+
+        st_snip, body_snip = asgi_call("GET", "/api/connect/snippet", "target=antigravity&transport=http")
+        self.assertEqual(st_snip, 200)
+        self.assertIn(b"serverUrl", body_snip)
+
+        st_bad_snip, _ = asgi_call("GET", "/api/connect/snippet", "target=badclient")
+        self.assertEqual(st_bad_snip, 400)
+
+        st_ver, body_ver = asgi_call("POST", "/api/connect/verify", raw_body=b"{}")
+        self.assertEqual(st_ver, 200)
+        self.assertTrue(json.loads(body_ver)["connected"])
+
+        st_mcp, body_mcp = asgi_call(
+            "POST",
+            "/mcp",
+            raw_body=json.dumps({"jsonrpc": "2.0", "id": 42, "method": "tools/list"}).encode("utf-8"),
+        )
+        self.assertEqual(st_mcp, 200)
+        self.assertEqual(len(json.loads(body_mcp)["result"]["tools"]), 3)
+
+        st_notif, _ = asgi_call(
+            "POST",
+            "/mcp",
+            raw_body=json.dumps({"jsonrpc": "2.0", "method": "notifications/initialized"}).encode("utf-8"),
+        )
+        self.assertEqual(st_notif, 204)
+
+        st_bad_json, body_bad_json = asgi_call("POST", "/mcp", raw_body=b"{bad")
+        self.assertEqual(st_bad_json, 400)
+        self.assertEqual(json.loads(body_bad_json)["error"]["code"], -32700)
+
+        # 4. Click CLI `omni connect` commands & repo-root portable `.mcp.json`
+        runner = CliRunner()
+        r_list = runner.invoke(cli, ["connect", "list"])
+        self.assertEqual(r_list.exit_code, 0, msg=r_list.output)
+        self.assertIn("antigravity", r_list.output)
+
+        r_ver = runner.invoke(cli, ["--workspace", str(self.client.root), "connect", "verify"])
+        self.assertEqual(r_ver.exit_code, 0, msg=r_ver.output)
+        self.assertTrue(json.loads(r_ver.output)["connected"])
+
+        r_bad = runner.invoke(cli, ["--workspace", str(self.client.root), "connect", "show", "nonexistent"])
+        self.assertEqual(r_bad.exit_code, 2)
+
+        repo_root = Path(__file__).resolve().parent.parent
+        root_mcp = json.loads((repo_root / ".mcp.json").read_text(encoding="utf-8"))
+        self.assertEqual(root_mcp["mcpServers"]["omnicapability"]["args"], ["-m", "apps.cli.main", "serve", "--mcp"])
+
     def test_1102_verified_and_55_per_department_milestone(self) -> None:
         rep = verify_registry(self.client.registry)
         self.assertEqual(rep["integrity_failed"], 0)

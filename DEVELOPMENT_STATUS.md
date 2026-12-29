@@ -1,7 +1,7 @@
 # Development Status (`DEVELOPMENT_STATUS.md`)
 
 **Last Verified:** 2026-12-29  
-**Current Milestone:** Refinement Round 9 Complete (`1,102` Verified Capabilities across all 20 Departments, `>=55` per Department; Non-Root Healthchecked Dockerfile, Bounded `TelemetryStore` Trace Retention/Pruning, Deterministic Desktop Readiness Polling, Deep Obsidian Architecture Parity, `15.25x` Warm SDK Startup, `12.57x` Parallel DAG Speedup, and `93/93` Tests Passing)
+**Current Milestone:** Refinement Round 10 / V1.0.1 Complete (`1,102` Verified Capabilities across all 20 Departments, `>=55` per Department; Universal Agent Connection Workflow (`omni connect`, `.mcp.json`, HTTP JSON-RPC `POST /mcp`, TypeScript `callMcp` / `verifyMcpConnection`, and Workbench **Connect Agents** tab + UI overflow/nested-schema fixes), and `94/94` Tests Passing)
 
 ## Registry Counts (Exact Measured Snapshot)
 
@@ -37,7 +37,8 @@
 
 ## Latest Test, Sweep & Comparative Summary
 
-- Full Test Suite (`python -m unittest discover -s tests -v`): **93 test methods passed, 0 failed, 0 errors** in `89.372s`.
+- Full Test Suite (`python -m unittest discover -s tests -v`): **94 test methods passed, 0 failed, 0 errors** in `192.716s`.
+- Live MCP & Agent Connection Verification (`omni connect verify`): `connected: true`, `protocol_version: 2024-11-05`, `tools_exposed: ["omni_discover", "omni_execute", "omni_registry_stats"]`, `verified_countable: 1,102`, `sample_execution_area: 12.0` (`1,290.14 ms`); supports `claude-code`, `claude-desktop`, `antigravity`, `cursor`, `windsurf`, `vscode`, `codex`, and `http` (`POST /mcp`).
 - Full Positive Execution Latency Profile (`1,103` live verified/registered tools via R4 profiler): **`p50 = 5.742 ms`**, **`p90 = 7.953 ms`**, **`p95 = 11.095 ms`**; `computer.system.hardware_profile` reduced from `2,686.93 ms` to **`7.05 ms`** (**381.1x speedup**).
 - All-Tool Negative Boundary Sweep (`examples/omni_universal_audit_studio.py`): **7,689 negative boundary inputs cleanly blocked** across all `1,102` verified tools in **`17,821.06 ms`** (`0` unexpected successes).
 - Context Token Efficiency & Discovery Accuracy: Static `1,102`-tool schema injection costs ~`103,850` tokens vs `376` tokens via hybrid `top-5` discovery (**`99.64%` token savings** in `16.55 ms`); 10-query cross-department evaluation achieves **`Recall@5 = 1.0`**, **`MRR@5 = 1.0`**.
@@ -45,4 +46,4 @@
 - Registry Verification (`omni tools verify`): `1,104` audited (including `.omni` CLI demo connector), `1,104` integrity passed, `0` failures, `1,102` verified countable.
 - Continuous Maintenance (`omni factory maintenance`): `1,104` audited, `0` integrity failures, `1,104/1,104` schema-synthesized negative case coverage.
 - Modular Bundles (`omni bundle list`): All `5` bundles (`core`: 110, `software_engineering`: 276, `ai_and_data`: 331, `creative_and_games`: 385, `productivity_and_knowledge`: 440 verified tools) resolved with `0` missing dependencies.
-- Health Diagnostics (`omni doctor`): `audit_chain` valid (`102,630` entries).
+- Health Diagnostics (`omni doctor`): `audit_chain` valid (`102,642` entries).

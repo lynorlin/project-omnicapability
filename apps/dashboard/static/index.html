@@ -140,10 +140,23 @@
 
     .split-layout {
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr);
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
       gap: 18px;
       align-items: start;
     }
+
+    .split-layout > * { min-width: 0; }
+
+    .table-wrap {
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    .row-link {
+      cursor: pointer;
+      transition: background 140ms var(--ease-out);
+    }
+    .row-link:hover { background: var(--subtle); }
 
     @media (max-width: 920px) {
       .split-layout { grid-template-columns: 1fr; }
@@ -289,7 +302,11 @@
       color: var(--ink-muted);
       font-weight: 500;
     }
-    td.mono { font-family: var(--font-mono); font-size: 12px; }
+    td.mono {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      word-break: break-word;
+    }
 
     .hidden { display: none; }
 
@@ -310,6 +327,7 @@
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="workflows">Workflow Runner</button>
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="departments">20 Departments</button>
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="planner">Planner &amp; Bundles</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="connect">Connect Agents</button>
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="factory">Factory &amp; QA</button>
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="telemetry">Traces &amp; Audit</button>
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="doctor">System &amp; Providers</button>
@@ -438,20 +456,20 @@
         <div class="split-layout">
           <div class="card">
             <h2 style="font-family: var(--font-serif); font-weight: 500; margin-top: 0;">Recent Execution Traces</h2>
-            <div style="overflow-x:auto;">
+            <div class="table-wrap">
               <table>
                 <thead><tr><th>Tool ID</th><th>Status</th><th>Latency</th><th>Timestamp</th></tr></thead>
-                <tbody id="traces-body"></tbody>
+                <tbody id="traces-body"><tr><td colspan="4" style="color:var(--ink-muted);">Loading execution traces...</td></tr></tbody>
               </table>
             </div>
           </div>
           <div class="card">
             <h2 style="font-family: var(--font-serif); font-weight: 500; margin-top: 0;">Hash-Chained Audit Log</h2>
-            <p id="audit-chain-status" style="font-size: 13px; color: var(--ink-muted);"></p>
-            <div style="overflow-x:auto;">
+            <p id="audit-chain-status" style="font-size: 13px; color: var(--ink-muted);">Verifying hash chain...</p>
+            <div class="table-wrap">
               <table>
                 <thead><tr><th>Event</th><th>Tool</th><th>Status</th><th>Hash Prefix</th></tr></thead>
-                <tbody id="audit-body"></tbody>
+                <tbody id="audit-body"><tr><td colspan="4" style="color:var(--ink-muted);">Loading audit entries...</td></tr></tbody>
               </table>
             </div>
           </div>
@@ -477,6 +495,51 @@
               <thead><tr><th>Bundle ID</th><th>Departments</th><th>Verified</th><th>Missing Deps</th></tr></thead>
               <tbody id="bundles-body"></tbody>
             </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="panel-connect" class="hidden">
+        <div class="split-layout">
+          <div class="card">
+            <h2 style="font-family: var(--font-serif); font-weight: 500; margin-top: 0;">Connect AI Agents &amp; IDEs</h2>
+            <p style="color: var(--ink-muted); margin-top: 0;">Generate ready-to-use MCP (stdio or HTTP JSON-RPC 2.0) and REST setups for Claude Code, Claude Desktop, Antigravity, Cursor, Windsurf, VS Code, or Codex CLI.</p>
+            <div class="controls">
+              <label for="connect-target" class="hidden">Target Client</label>
+              <select id="connect-target">
+                <option value="claude-code">Claude Code (.mcp.json)</option>
+                <option value="claude-desktop">Claude Desktop</option>
+                <option value="antigravity">Antigravity (mcp_config.json)</option>
+                <option value="cursor">Cursor (.cursor/mcp.json)</option>
+                <option value="windsurf">Windsurf</option>
+                <option value="vscode">VS Code (.vscode/mcp.json)</option>
+                <option value="codex">OpenAI Codex CLI (config.toml)</option>
+                <option value="http">HTTP JSON-RPC (/mcp) &amp; REST</option>
+              </select>
+              <label for="connect-transport" class="hidden">Transport</label>
+              <select id="connect-transport">
+                <option value="stdio">stdio (Local MCP)</option>
+                <option value="http">http (POST /mcp)</option>
+              </select>
+              <label style="display:flex; align-items:center; gap:6px; font-size:13px;">
+                <input id="connect-portable" type="checkbox" checked />
+                Portable config
+              </label>
+            </div>
+            <div style="font-size:12px; color:var(--ink-muted); margin-bottom:6px;" id="connect-path-note">Loading target configuration...</div>
+            <pre id="connect-snippet" class="output-box">Loading snippet...</pre>
+            <div style="margin-top: 12px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+              <button class="btn-primary" id="connect-copy-btn" type="button">Copy Config</button>
+              <button class="tab-btn" id="connect-verify-btn" type="button">Verify Live MCP Handshake</button>
+              <span id="connect-copy-status" style="font-size:12px; color:var(--ink-muted);"></span>
+            </div>
+          </div>
+          <div class="card">
+            <h2 style="font-family: var(--font-serif); font-weight: 500; margin-top: 0;">CLI Commands &amp; Loopback Verification</h2>
+            <p style="color: var(--ink-muted); margin-top: 0;">Run these commands to inspect, merge non-destructively, or verify live MCP discovery &amp; execution.</p>
+            <pre id="connect-cli-box" class="output-box">Loading commands...</pre>
+            <h3 style="font-size:13px; font-weight:600; margin:16px 0 6px;">MCP Handshake Verification Result</h3>
+            <pre id="connect-verify-output" class="output-box">Click "Verify Live MCP Handshake" to test initialize, tools/list, omni_discover, and omni_execute.</pre>
           </div>
         </div>
       </section>
@@ -515,18 +578,35 @@
       ));
     }
 
-    function buildExampleFromSchema(schema) {
+    function sampleForSchemaDef(def, depth = 0) {
+      if (!def || typeof def !== 'object' || depth > 4) return 'sample';
+      if (def.default !== undefined) return def.default;
+      if (Array.isArray(def.examples) && def.examples.length) return def.examples[0];
+      if (Array.isArray(def.enum) && def.enum.length) return def.enum[0];
+      const t = Array.isArray(def.type) ? def.type[0] : def.type;
+      if (t === 'string') return (def.minLength && def.minLength > 0) ? 'sample' : 'sample';
+      if (t === 'integer') return def.minimum ?? 1;
+      if (t === 'number') return def.minimum ?? 1.0;
+      if (t === 'boolean') return false;
+      if (t === 'array') {
+        const count = Math.max(1, Number(def.minItems || 0));
+        if (!def.minItems && !def.items) return [];
+        const itemSample = def.items ? sampleForSchemaDef(def.items, depth + 1) : 'sample';
+        return Array.from({ length: Math.min(count, 2) }, () => itemSample);
+      }
+      if (t === 'object') {
+        const nestedProps = def.properties || {};
+        if (!Object.keys(nestedProps).length) return {};
+        return buildExampleFromSchema(def, depth + 1);
+      }
+      return 'sample';
+    }
+
+    function buildExampleFromSchema(schema, depth = 0) {
       const props = (schema && schema.properties) || {};
       const out = {};
       for (const [k, def] of Object.entries(props)) {
-        const t = Array.isArray(def.type) ? def.type[0] : def.type;
-        if (def.enum && def.enum.length) out[k] = def.enum[0];
-        else if (t === 'string') out[k] = (def.minLength && def.minLength > 0) ? 'sample' : '';
-        else if (t === 'integer') out[k] = def.minimum ?? 1;
-        else if (t === 'number') out[k] = def.minimum ?? 1.0;
-        else if (t === 'boolean') out[k] = false;
-        else if (t === 'array') out[k] = (def.minItems && def.minItems > 0) ? [def.items && def.items.type === 'number' ? 1 : 'sample'] : [];
-        else if (t === 'object') out[k] = {};
+        out[k] = sampleForSchemaDef(def, depth);
       }
       return out;
     }
@@ -556,7 +636,14 @@
         }
         const pct = ((d.verified / d.target) * 100).toFixed(2);
         const tr = document.createElement('tr');
-        tr.innerHTML = `<td>${esc(d.name)}</td><td class="mono">${esc(d.id)}</td><td class="mono">${d.target.toLocaleString()}</td><td class="mono">${d.registered}</td><td class="mono">${d.verified}</td><td class="mono">${pct}%</td>`;
+        tr.className = 'row-link';
+        tr.title = `Open ${d.name} in Tool Marketplace`;
+        tr.innerHTML = `<td>${esc(d.name)}</td><td class="mono">${esc(d.id)}</td><td class="mono">${d.target.toLocaleString()}</td><td class="mono">${d.registered.toLocaleString()}</td><td class="mono">${d.verified.toLocaleString()}</td><td class="mono">${pct}%</td>`;
+        tr.onclick = () => {
+          document.getElementById('dept-filter').value = d.id;
+          document.querySelector('nav.tabs .tab-btn[data-tab="marketplace"]').click();
+          loadTools();
+        };
         tbody.appendChild(tr);
       }
     }
@@ -683,13 +770,45 @@
     }
 
     async function loadFactoryQA() {
+      document.getElementById('maintenance-output').textContent = 'Running Stage G maintenance sweep...';
       const [mRes, gRes] = await Promise.all([fetch('/api/factory/maintenance'), fetch('/api/factory/gaps')]);
       const mData = await mRes.json();
       const gData = await gRes.json();
       document.getElementById('maintenance-output').textContent = JSON.stringify(mData, null, 2);
       document.getElementById('gaps-body').innerHTML = gData.gaps.map(g =>
-        `<tr><td class="mono">${esc(g.department_id)}</td><td class="mono">${esc(g.verified)}</td><td class="mono">${esc(g.target)}</td><td class="mono">${esc(g.remaining_gap)}</td></tr>`
+        `<tr><td class="mono">${esc(g.department_id)}</td><td class="mono">${Number(g.verified).toLocaleString()}</td><td class="mono">${Number(g.target).toLocaleString()}</td><td class="mono">${Number(g.remaining_gap).toLocaleString()}</td></tr>`
       ).join('');
+    }
+
+    async function loadConnectTab() {
+      const target = document.getElementById('connect-target').value;
+      const transportSel = document.getElementById('connect-transport');
+      if (target === 'claude-desktop' && transportSel.value !== 'stdio') transportSel.value = 'stdio';
+      if (target === 'http' && transportSel.value !== 'http') transportSel.value = 'http';
+      const transport = transportSel.value;
+      const portable = document.getElementById('connect-portable').checked;
+      const url = `${window.location.origin}/mcp`;
+      const res = await fetch(
+        `/api/connect/snippet?target=${encodeURIComponent(target)}&transport=${encodeURIComponent(transport)}&url=${encodeURIComponent(url)}&portable=${portable}`
+      );
+      const data = await res.json();
+      if (!res.ok) {
+        document.getElementById('connect-snippet').textContent = data.detail || 'Failed to build config.';
+        return;
+      }
+      document.getElementById('connect-path-note').textContent = data.default_path
+        ? `Target config path: ${data.default_path} (${data.format.toUpperCase()})`
+        : `${data.notes}`;
+      document.getElementById('connect-snippet').textContent = data.rendered_snippet;
+      document.getElementById('connect-cli-box').textContent = (data.cli_commands || []).join('\n');
+    }
+
+    async function verifyConnectUI() {
+      const outEl = document.getElementById('connect-verify-output');
+      outEl.textContent = 'Running live MCP handshake & tool execution check...';
+      const res = await fetch('/api/connect/verify', { method: 'POST' });
+      const data = await res.json();
+      outEl.textContent = JSON.stringify(data, null, 2);
     }
 
     document.querySelectorAll('nav.tabs .tab-btn').forEach(btn => {
@@ -697,16 +816,30 @@
         document.querySelectorAll('nav.tabs .tab-btn').forEach(b => b.setAttribute('aria-selected', 'false'));
         btn.setAttribute('aria-selected', 'true');
         const tab = btn.dataset.tab;
-        ['marketplace', 'workflows', 'departments', 'planner', 'factory', 'telemetry', 'doctor'].forEach(p => {
+        ['marketplace', 'workflows', 'departments', 'planner', 'connect', 'factory', 'telemetry', 'doctor'].forEach(p => {
           document.getElementById('panel-' + p).classList.toggle('hidden', p !== tab);
         });
         if (tab === 'telemetry') loadTelemetry();
         if (tab === 'doctor') loadDoctor();
         if (tab === 'planner') loadPlannerBundles();
         if (tab === 'factory') loadFactoryQA();
+        if (tab === 'connect') loadConnectTab();
       };
     });
     document.getElementById('plan-btn').onclick = loadPlannerBundles;
+    document.getElementById('connect-target').onchange = loadConnectTab;
+    document.getElementById('connect-transport').onchange = loadConnectTab;
+    document.getElementById('connect-portable').onchange = loadConnectTab;
+    document.getElementById('connect-verify-btn').onclick = verifyConnectUI;
+    document.getElementById('connect-copy-btn').onclick = async () => {
+      const text = document.getElementById('connect-snippet').textContent || '';
+      try {
+        await navigator.clipboard.writeText(text);
+        document.getElementById('connect-copy-status').textContent = 'Copied to clipboard.';
+      } catch {
+        document.getElementById('connect-copy-status').textContent = 'Select snippet above to copy.';
+      }
+    };
 
     async function sendFeedback(rating) {
       if (!selectedTool) return;
