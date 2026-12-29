@@ -45,14 +45,10 @@ from sandbox.runner import run_sandboxed_subprocess
 def hardware_profile(path: str = ".") -> dict[str, Any]:
     if not str(path).strip():
         raise ValueError("path must not be blank.")
-    usage = shutil.disk_usage(Path(path).resolve())
-    cuda = False
-    try:
-        import torch  # type: ignore
+    from models.gateway.gateway import detect_hardware_profile
 
-        cuda = bool(torch.cuda.is_available())
-    except Exception:
-        pass
+    usage = shutil.disk_usage(Path(path).resolve())
+    hw = detect_hardware_profile()
     return {
         "os": platform.system(),
         "os_release": platform.release(),
@@ -61,7 +57,7 @@ def hardware_profile(path: str = ".") -> dict[str, Any]:
         "python_version": sys.version.split()[0],
         "disk_total_gb": round(usage.total / (1024 ** 3), 2),
         "disk_free_gb": round(usage.free / (1024 ** 3), 2),
-        "cuda_available": cuda,
+        "cuda_available": hw.has_cuda_gpu,
     }
 
 

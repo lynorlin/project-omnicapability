@@ -1,7 +1,7 @@
 # Development Status (`DEVELOPMENT_STATUS.md`)
 
 **Last Verified:** 2026-12-29  
-**Current Milestone:** Refinement Round 3 Complete (`1,102` Verified Capabilities across all 20 Departments, `>=55` per Department; Universal Runtime Path Confinement, `4.56x` Discovery Speedup / `11.66 ms` at 50k scale, `MRR@5 = 1.0`, `p95 = 0.541 ms` across 20 Depts, and `87/87` Passing Tests)
+**Current Milestone:** Refinement Round 4 Complete (`1,102` Verified Capabilities across all 20 Departments, `>=55` per Department; Full 1,103-Tool Positive Latency Profiler `p50=5.742 ms` / `p95=11.095 ms`, `381x` Hardware Probe Speedup, Hardened Workflow DAGs & Nested `NaN`/`Inf` Output Guards, `88/88` Tests Passing)
 
 ## Registry Counts (Exact Measured Snapshot)
 
@@ -37,11 +37,12 @@
 
 ## Latest Test, Sweep & Comparative Summary
 
-- Full Test Suite (`python -m unittest discover -s tests -v`): **87 test methods passed, 0 failed, 0 errors** in `79.465s`.
-- All-Tool Negative Boundary Sweep (`examples/omni_universal_audit_studio.py`): **7,689 negative boundary inputs cleanly blocked** across all `1,102` verified tools in `16,300.46 ms` (`0` unexpected successes).
-- Context Token Efficiency & Discovery Accuracy: Static `1,102`-tool schema injection costs ~`103,850` tokens vs `376` tokens via hybrid `top-5` discovery (**`99.64%` token savings** in `16.17 ms`); 10-query cross-department evaluation achieves **`Recall@5 = 1.0`**, **`MRR@5 = 1.0`**.
-- Benchmark Overhead (`python -m benchmarks.run_benchmarks`): 50 sequential validated executions in **`237.78 ms`** (`4.756 ms` avg — **20.37x speedup** vs pre-R1 `4,844.21 ms`); parallel 3-step DAG workflow in **`18.12 ms`** (**16.61x speedup** vs `301.01 ms`); warm `OmniClient` startup in **`220.60 ms`** (**17.37x speedup**); 50 live hybrid searches in **`526.23 ms`** (**`10.52 ms`/query — 4.56x speedup** vs `2,399.38 ms`); `avg_beam_plan_ms = 15.76 ms` (**3.82x speedup**); 50k scaling `avg_discovery_ms = 11.66 ms`; 20-department sample **`p50 = 0.279 ms`**, **`p95 = 0.541 ms`**.
+- Full Test Suite (`python -m unittest discover -s tests -v`): **88 test methods passed, 0 failed, 0 errors** in `78.901s`.
+- Full Positive Execution Latency Profile (`1,103` live verified/registered tools via `tests` sweep): **`p50 = 5.742 ms`**, **`p90 = 7.953 ms`**, **`p95 = 11.095 ms`**; `computer.system.hardware_profile` reduced from `2,686.93 ms` to **`7.05 ms`** (**381.1x speedup**).
+- All-Tool Negative Boundary Sweep (`examples/omni_universal_audit_studio.py`): **7,689 negative boundary inputs cleanly blocked** across all `1,102` verified tools in **`13,912.47 ms`** (`0` unexpected successes).
+- Context Token Efficiency & Discovery Accuracy: Static `1,102`-tool schema injection costs ~`103,850` tokens vs `376` tokens via hybrid `top-5` discovery (**`99.64%` token savings** in `15.53 ms`); 10-query cross-department evaluation achieves **`Recall@5 = 1.0`**, **`MRR@5 = 1.0`**.
+- Benchmark Overhead (`python -m benchmarks.run_benchmarks`): 50 sequential validated executions in **`207.65 ms`** (`4.153 ms` avg — **23.33x speedup** vs pre-R1 `4,844.21 ms`); parallel 3-step DAG workflow in **`25.62 ms`** (**11.75x speedup** vs `301.01 ms`); warm `OmniClient` startup in **`230.49 ms`** (**16.63x speedup**); 50 live hybrid searches in **`434.88 ms`** (**`8.70 ms`/query — 5.52x speedup** vs `2,399.38 ms`); `avg_beam_plan_ms = 17.42 ms` (**3.46x speedup**); 50k scaling `avg_discovery_ms = 12.64 ms`; 20-department sample **`p50 = 0.292 ms`**, **`p95 = 0.543 ms`**.
 - Registry Verification (`omni tools verify`): `1,104` audited (including `.omni` CLI demo connector), `1,104` integrity passed, `0` failures, `1,102` verified countable.
 - Continuous Maintenance (`omni factory maintenance`): `1,104` audited, `0` integrity failures, `1,104/1,104` schema-synthesized negative case coverage.
 - Modular Bundles (`omni bundle list`): All `5` bundles (`core`: 110, `software_engineering`: 276, `ai_and_data`: 331, `creative_and_games`: 385, `productivity_and_knowledge`: 440 verified tools) resolved with `0` missing dependencies.
-- Health Diagnostics (`omni doctor`): `audit_chain` valid (`55,902` entries).
+- Health Diagnostics (`omni doctor`): `audit_chain` valid (`63,692` entries).

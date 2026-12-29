@@ -5,11 +5,50 @@ from __future__ import annotations
 import json
 import os
 import platform
+import shutil
+import subprocess
+import sys
 import time
 import urllib.error
 import urllib.request
 from dataclasses import dataclass, field
 from typing import Any
+
+
+_CUDA_PROBE_CACHE: tuple[bool, str | None] | None = None
+
+
+def _fast_cuda_probe() -> tuple[bool, str | None]:
+    """Detect CUDA GPU quickly via loaded torch module or nvidia-smi without a 2.6s cold torch import."""
+    global _CUDA_PROBE_CACHE
+    if _CUDA_PROBE_CACHE is not None:
+        return _CUDA_PROBE_CACHE
+    if "torch" in sys.modules:
+        try:
+            torch_mod = sys.modules["torch"]
+            if torch_mod.cuda.is_available():
+                _CUDA_PROBE_CACHE = (True, torch_mod.cuda.get_device_name(0))
+                return _CUDA_PROBE_CACHE
+        except Exception:
+            pass
+    smi = shutil.which("nvidia-smi")
+    if smi:
+        try:
+            proc = subprocess.run(
+                [smi, "--query-gpu=name", "--format=csv,noheader"],
+                capture_output=True,
+                text=True,
+                timeout=2,
+            )
+            if proc.returncode == 0:
+                lines = [ln.strip() for ln in proc.stdout.splitlines() if ln.strip()]
+                if lines:
+                    _CUDA_PROBE_CACHE = (True, lines[0])
+                    return _CUDA_PROBE_CACHE
+        except Exception:
+            pass
+    _CUDA_PROBE_CACHE = (False, None)
+    return _CUDA_PROBE_CACHE
 
 
 @dataclass
@@ -34,18 +73,9 @@ class ModelResponse:
 
 
 def detect_hardware_profile() -> HardwareProfile:
-    """Detect CPU cores and CUDA GPU availability without requiring paid dependencies."""
+    """Detect CPU cores and CUDA GPU availability without requiring heavy/paid imports."""
     cores = os.cpu_count() or 1
-    has_cuda = False
-    gpu_name = None
-    try:
-        import torch  # type: ignore
-
-        if torch.cuda.is_available():
-            has_cuda = True
-            gpu_name = torch.cuda.get_device_name(0)
-    except Exception:
-        pass
+    has_cuda, gpu_name = _fast_cuda_probe()
     tier = "gpu_workstation" if has_cuda else ("cpu_multi" if cores >= 8 else "cpu_light")
     return HardwareProfile(
         os_name=platform.system(),

@@ -53,9 +53,12 @@ def matplotlib_render(
     """Render clean non-slop editorial charts to disk."""
     if len(labels) != len(values):
         raise ValueError("labels and values must have equal length.")
-    import matplotlib
+    import sys
 
-    matplotlib.use("Agg")
+    if "matplotlib.pyplot" not in sys.modules:
+        import matplotlib
+
+        matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
     fig, ax = plt.subplots(figsize=(9, 4.8), dpi=140)

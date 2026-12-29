@@ -1,5 +1,12 @@
 # Changelog (`CHANGELOG.md`)
 
+## [0.13.4] - 2026-12-29 — Refinement Round 4 (All-1,103-Tool Latency Profiler, 381x Hardware Probe Speedup, Workflow DAG Hardening & Nested Output Non-Finite Guards)
+
+### Fixed / Hardened / Optimized
+- **381x Hardware Probe Speedup (`models/gateway/gateway.py`, `capabilities/computer/tools.py`, `capabilities/design/tools_ext2.py`):** Profiled all **1,103** live positively executed tools (`p50 = 5.742 ms`, `p95 = 11.095 ms`), uncovering `computer.system.hardware_profile` at `2,686.93 ms` due to synchronous `import torch`. Replaced cold `import torch` inside `detect_hardware_profile` and `hardware_profile` with cached `_fast_cuda_probe` (`sys.modules` + `nvidia-smi`), cutting `hardware_profile` to **`7.05 ms`** (`381.1x` speedup) without 300 MB DLL overhead; guarded `matplotlib.use("Agg")` import in `matplotlib_render`.
+- **Workflow DAG Interpolation & Condition Hardening (`workflows/engine.py`):** Hardened `_resolve_ref`, `_resolve_value`, and `_eval_condition` to reject empty workflows, malformed/unparseable `when` expressions (e.g., `"false"` evaluating truthy or `"unknown_var > 0"` silently passing), dunder reference traversal (`__class__`), incomplete `$inputs`/`$steps` prefixes, and excessive nesting depth (`>32`), while adding `$steps.<id>.status` condition support.
+- **Recursive Nested `NaN`/`Inf` Output & Input Guard (`core/schema.py`):** Added `_find_non_finite_float` inside `assert_valid_schema` so non-finite floats are blocked recursively even inside untyped `object` and `array` subtrees on both inputs and tool outputs.
+
 ## [0.13.3] - 2026-12-29 — Refinement Round 3 (Universal Runtime Path Confinement, Batch Discovery Acceleration & MCP Hardening)
 
 ### Fixed / Hardened / Optimized

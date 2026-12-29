@@ -716,6 +716,61 @@ class TestPhase11Ecosystem(unittest.TestCase):
         bad_args = self.client.mcp.handle_request({"jsonrpc": "2.0", "id": 12, "method": "tools/call", "params": {"name": "omni_execute", "arguments": {"tool_id": "math.geometry.polygon_metrics", "arguments": "not_an_obj"}}})
         self.assertEqual(bad_args["error"]["code"], -32602)
 
+    def test_round4_refinements_workflow_hardening_and_fast_hw_probe(self) -> None:
+        import time
+        from workflows.engine import WorkflowSpec
+        from core.schema import assert_valid_schema, SchemaValidationError
+
+        # 1. Hardware profile fast nvidia-smi / cached probe (<1500ms cold even without torch loaded)
+        t0 = time.perf_counter()
+        hw = self._ok("computer.system.hardware_profile", {})
+        hw2 = self._ok("computer.system.hardware_profile", {})
+        dt_warm_ms = (time.perf_counter() - t0) * 1000.0
+        self.assertGreaterEqual(hw["cpu_cores"], 1)
+        self.assertIn("cuda_available", hw)
+        self.assertLess(dt_warm_ms, 1500.0)
+        self.assertEqual(hw["cuda_available"], hw2["cuda_available"])
+
+        # 2. Nested untyped NaN/Inf floats blocked by assert_valid_schema on inputs & outputs
+        with self.assertRaises(SchemaValidationError):
+            assert_valid_schema({"series": [1.0, float("nan")]}, {"type": "object", "properties": {"series": {"type": "array"}}}, label="output")
+        self._neg("reasoning.optimization.knapsack_dp", {"capacity": 5, "items": [{"id": "x", "weight": 1, "value": float("inf")}]})
+
+        # 3. Workflow DAG hardening: empty workflow, literal 'false', malformed condition, dunder ref, and status ref
+        with self.assertRaises(ValueError):
+            self.client.run_workflow(WorkflowSpec(workflow_id="empty", name="Empty", steps=[]))
+
+        wf_false = WorkflowSpec(
+            workflow_id="wf_false_cond",
+            name="False Condition Skip",
+            steps=[
+                {"id": "skip_me", "tool_id": "math.geometry.polygon_metrics", "when": "false", "inputs": {"vertices": [[0, 0], [1, 0], [0, 1]]}},
+                {"id": "after_skip", "tool_id": "business.finance.break_even", "depends_on": ["skip_me"], "when": "$steps.skip_me.status == 'skipped'", "inputs": {"fixed_costs": 100, "unit_price": 20, "unit_variable_cost": 10}},
+            ],
+        )
+        res_f = self.client.run_workflow(wf_false)
+        self.assertEqual(res_f.status, "completed")
+        self.assertEqual(res_f.step_statuses["skip_me"], "skipped")
+        self.assertEqual(res_f.step_statuses["after_skip"], "completed")
+
+        wf_bad_cond = WorkflowSpec(
+            workflow_id="wf_bad_cond",
+            name="Bad Cond",
+            steps=[{"id": "s1", "tool_id": "math.geometry.polygon_metrics", "when": "unknown_var > 0", "inputs": {"vertices": [[0, 0], [1, 0], [0, 1]]}}],
+        )
+        res_bad = self.client.run_workflow(wf_bad_cond)
+        self.assertEqual(res_bad.status, "failed")
+        self.assertIn("Invalid workflow condition", res_bad.error or "")
+
+        wf_dunder = WorkflowSpec(
+            workflow_id="wf_dunder",
+            name="Dunder Ref",
+            steps=[{"id": "s1", "tool_id": "documents.files.multi_hash", "inputs": {"text": "$inputs.__class__"}}],
+        )
+        res_dun = self.client.run_workflow(wf_dunder)
+        self.assertEqual(res_dun.status, "failed")
+        self.assertIn("restricted workflow reference", (res_dun.error or "").lower())
+
     def test_1102_verified_and_55_per_department_milestone(self) -> None:
         rep = verify_registry(self.client.registry)
         self.assertEqual(rep["integrity_failed"], 0)

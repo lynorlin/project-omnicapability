@@ -204,8 +204,27 @@ def validate_json_schema(data: Any, schema: dict[str, Any], path: str = "$") -> 
     return errors
 
 
+def _find_non_finite_float(data: Any, path: str) -> list[str]:
+    """Recursively reject NaN/Inf floats even inside untyped object/array subtrees."""
+    if isinstance(data, float) and not math.isfinite(data):
+        return [f"{path}: non-finite number {data!r} is not allowed"]
+    if isinstance(data, list):
+        errs: list[str] = []
+        for idx, item in enumerate(data):
+            errs.extend(_find_non_finite_float(item, f"{path}[{idx}]"))
+        return errs
+    if isinstance(data, dict):
+        errs = []
+        for k, v in data.items():
+            errs.extend(_find_non_finite_float(v, f"{path}.{k}"))
+        return errs
+    return []
+
+
 def assert_valid_schema(data: Any, schema: dict[str, Any], label: str = "payload") -> None:
     """Raise SchemaValidationError if data fails JSON Schema validation."""
     errors = validate_json_schema(data, schema, path=f"${label}")
+    if not errors and not (schema or {}).get("allow_non_finite", False):
+        errors.extend(_find_non_finite_float(data, f"${label}"))
     if errors:
         raise SchemaValidationError(errors)

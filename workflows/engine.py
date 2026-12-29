@@ -46,54 +46,113 @@ class WorkflowRunResult:
     checkpoint_path: str | None = None
 
 
-def _resolve_ref(expr: str, workflow_inputs: dict[str, Any], step_outputs: dict[str, Any], item: Any = None) -> Any:
+def _validate_ref_parts(parts: list[str], raw_expr: str) -> None:
+    if not parts or any(not p or p.startswith("__") for p in parts):
+        raise ValueError(f"Invalid or restricted workflow reference: {raw_expr!r}")
+
+
+def _resolve_ref(
+    expr: str,
+    workflow_inputs: dict[str, Any],
+    step_outputs: dict[str, Any],
+    item: Any = None,
+    step_statuses: dict[str, str] | None = None,
+) -> Any:
     if expr == "$item":
         return item
-    if expr.startswith("$item.") and isinstance(item, dict):
+    if expr.startswith("$item."):
+        parts = expr[6:].split(".")
+        _validate_ref_parts(parts, expr)
+        if not isinstance(item, dict):
+            return None
         cur: Any = item
-        for part in expr[6:].split("."):
+        for part in parts:
             cur = cur.get(part) if isinstance(cur, dict) else None
         return cur
     if expr.startswith("$inputs."):
+        parts = expr[8:].split(".")
+        _validate_ref_parts(parts, expr)
         cur = workflow_inputs
-        for part in expr[8:].split("."):
+        for part in parts:
             cur = cur.get(part) if isinstance(cur, dict) else None
         return cur
     if expr.startswith("$steps."):
         parts = expr[7:].split(".")
+        _validate_ref_parts(parts, expr)
+        if len(parts) == 2 and parts[1] == "status":
+            return (step_statuses or {}).get(parts[0])
         if len(parts) >= 2 and parts[1] == "output":
             cur = step_outputs.get(parts[0])
             for part in parts[2:]:
                 cur = cur.get(part) if isinstance(cur, dict) else None
             return cur
+        raise ValueError(f"Invalid step reference '{expr}'; expected '$steps.<id>.output...' or '$steps.<id>.status'.")
+    if expr.startswith("$"):
+        raise ValueError(f"Unsupported workflow reference prefix: {expr!r}")
     return expr
 
 
-def _resolve_value(val: Any, workflow_inputs: dict[str, Any], step_outputs: dict[str, Any], item: Any = None) -> Any:
+def _resolve_value(
+    val: Any,
+    workflow_inputs: dict[str, Any],
+    step_outputs: dict[str, Any],
+    item: Any = None,
+    step_statuses: dict[str, str] | None = None,
+    _depth: int = 0,
+) -> Any:
+    if _depth > 32:
+        raise ValueError("Workflow input nesting depth exceeds maximum limit (32).")
     if isinstance(val, str) and (val.startswith("$inputs.") or val.startswith("$steps.") or val.startswith("$item")):
-        return _resolve_ref(val, workflow_inputs, step_outputs, item)
+        return _resolve_ref(val, workflow_inputs, step_outputs, item, step_statuses=step_statuses)
+    if isinstance(val, str) and val.startswith("$") and val != "$item":
+        if val in ("$inputs", "$steps"):
+            raise ValueError(f"Incomplete workflow reference: {val!r}")
     if isinstance(val, dict):
-        return {k: _resolve_value(v, workflow_inputs, step_outputs, item) for k, v in val.items()}
+        return {
+            k: _resolve_value(v, workflow_inputs, step_outputs, item, step_statuses=step_statuses, _depth=_depth + 1)
+            for k, v in val.items()
+        }
     if isinstance(val, list):
-        return [_resolve_value(v, workflow_inputs, step_outputs, item) for v in val]
+        return [
+            _resolve_value(v, workflow_inputs, step_outputs, item, step_statuses=step_statuses, _depth=_depth + 1)
+            for v in val
+        ]
     return val
 
 
-def _eval_condition(expr: str | None, workflow_inputs: dict[str, Any], step_outputs: dict[str, Any]) -> bool:
-    """Safely evaluate simple predicates like '$steps.scan.output.count > 0' without Python eval()."""
+def _eval_condition(
+    expr: str | None,
+    workflow_inputs: dict[str, Any],
+    step_outputs: dict[str, Any],
+    step_statuses: dict[str, str] | None = None,
+) -> bool:
+    """Safely evaluate structured predicates like '$steps.scan.output.count > 0' without Python eval()."""
     if not expr:
         return True
-    m = re.match(r"^\s*(\$[a-zA-Z0-9_.]+)\s*(==|!=|>=|<=|>|<)\s*(.+?)\s*$", expr)
+    cleaned = expr.strip()
+    if cleaned.lower() == "true":
+        return True
+    if cleaned.lower() == "false":
+        return False
+
+    m = re.match(r"^\s*(\$[a-zA-Z0-9_.]+)\s*(==|!=|>=|<=|>|<)\s*(.+?)\s*$", cleaned)
     if not m:
-        val = _resolve_ref(expr.strip(), workflow_inputs, step_outputs)
-        return bool(val)
+        if re.match(r"^\$[a-zA-Z0-9_.]+$", cleaned):
+            val = _resolve_ref(cleaned, workflow_inputs, step_outputs, step_statuses=step_statuses)
+            return bool(val)
+        raise ValueError(f"Invalid workflow condition syntax: {expr!r}")
+
     lhs_raw, op, rhs_raw = m.groups()
-    lhs = _resolve_ref(lhs_raw, workflow_inputs, step_outputs)
-    rhs_clean = rhs_raw.strip().strip("\"'")
-    if rhs_clean.lower() == "true":
+    lhs = _resolve_ref(lhs_raw, workflow_inputs, step_outputs, step_statuses=step_statuses)
+    rhs_stripped = rhs_raw.strip()
+    rhs_clean = rhs_stripped.strip("\"'")
+    low = rhs_stripped.lower()
+    if low == "true":
         rhs: Any = True
-    elif rhs_clean.lower() == "false":
+    elif low == "false":
         rhs = False
+    elif low in ("null", "none"):
+        rhs = None
     else:
         try:
             rhs = float(rhs_clean) if "." in rhs_clean else int(rhs_clean)
@@ -127,6 +186,8 @@ class WorkflowEngine:
 
     def validate_dag(self, spec: WorkflowSpec) -> list[list[WorkflowStep]]:
         """Topologically sort steps into parallelizable execution waves; raises ValueError on cycles."""
+        if not spec.steps:
+            raise ValueError("Workflow must contain at least one step.")
         by_id = {s.id: s for s in spec.steps}
         if len(by_id) != len(spec.steps):
             raise ValueError("Workflow contains duplicate step IDs.")
@@ -164,36 +225,49 @@ class WorkflowEngine:
         workflow_inputs: dict[str, Any],
         step_outputs: dict[str, Any],
         approved_steps: set[str],
+        step_statuses: dict[str, str] | None = None,
     ) -> tuple[str, str, Any, str | None]:
         if step.requires_approval and step.id not in approved_steps:
             return step.id, "awaiting_approval", None, f"Step '{step.id}' requires human approval."
-        if not _eval_condition(step.when, workflow_inputs, step_outputs):
+        try:
+            cond_ok = _eval_condition(step.when, workflow_inputs, step_outputs, step_statuses=step_statuses)
+        except ValueError as exc:
+            return step.id, "failed", None, str(exc)
+        if not cond_ok:
             return step.id, "skipped", None, None
 
-        if step.for_each:
-            items = _resolve_value(step.for_each, workflow_inputs, step_outputs)
-            if not isinstance(items, list):
-                return step.id, "failed", None, f"for_each target for '{step.id}' is not a list."
-            if len(items) > step.max_iterations:
-                return (
-                    step.id,
-                    "failed",
-                    None,
-                    f"for_each count ({len(items)}) exceeds max_iterations ({step.max_iterations}).",
-                )
-            results = []
-            for item in items:
-                resolved_inputs = _resolve_value(step.inputs, workflow_inputs, step_outputs, item=item)
-                res: ExecutionResult = self.runtime.execute(step.tool_id, resolved_inputs)
-                if res.status != "success":
-                    if step.on_error == "skip":
-                        results.append({"error": res.error})
-                        continue
-                    return step.id, "failed", None, res.error
-                results.append(res.output)
-            return step.id, "completed", {"items": results, "count": len(results)}, None
+        try:
+            if step.for_each:
+                items = _resolve_value(step.for_each, workflow_inputs, step_outputs, step_statuses=step_statuses)
+                if not isinstance(items, list):
+                    return step.id, "failed", None, f"for_each target for '{step.id}' is not a list."
+                if len(items) > step.max_iterations:
+                    return (
+                        step.id,
+                        "failed",
+                        None,
+                        f"for_each count ({len(items)}) exceeds max_iterations ({step.max_iterations}).",
+                    )
+                results = []
+                for item in items:
+                    resolved_inputs = _resolve_value(
+                        step.inputs, workflow_inputs, step_outputs, item=item, step_statuses=step_statuses
+                    )
+                    res: ExecutionResult = self.runtime.execute(step.tool_id, resolved_inputs)
+                    if res.status != "success":
+                        if step.on_error == "skip":
+                            results.append({"error": res.error})
+                            continue
+                        return step.id, "failed", None, res.error
+                    results.append(res.output)
+                return step.id, "completed", {"items": results, "count": len(results)}, None
 
-        resolved_inputs = _resolve_value(step.inputs, workflow_inputs, step_outputs)
+            resolved_inputs = _resolve_value(
+                step.inputs, workflow_inputs, step_outputs, step_statuses=step_statuses
+            )
+        except ValueError as exc:
+            return step.id, "failed", None, str(exc)
+
         res = self.runtime.execute(step.tool_id, resolved_inputs)
         if res.status != "success":
             if step.on_error == "skip":
@@ -218,11 +292,13 @@ class WorkflowEngine:
 
         for wave in waves:
             if len(wave) == 1:
-                outcomes = [self._run_step(wave[0], workflow_inputs, step_outputs, approved)]
+                outcomes = [self._run_step(wave[0], workflow_inputs, step_outputs, approved, step_statuses)]
             else:
                 with concurrent.futures.ThreadPoolExecutor(max_workers=min(max_workers, len(wave))) as pool:
                     futures = [
-                        pool.submit(self._run_step, s, workflow_inputs, dict(step_outputs), approved)
+                        pool.submit(
+                            self._run_step, s, workflow_inputs, dict(step_outputs), approved, dict(step_statuses)
+                        )
                         for s in wave
                     ]
                     outcomes = [f.result() for f in futures]
